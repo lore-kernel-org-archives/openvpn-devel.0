@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CC1606A31C
-	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 18:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77121606A31C
+	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 18:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Iafdws71;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QoHFl6qF;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=baiMjIqm;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=LDm4+mrX
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZUEOIsUR;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=UaU2etxG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=MLay0Q10;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=A1s2dZnU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1NdUQ+CwaSCjRjwjEfyuvjuZHAzsO4svz38C9YVNUik=; b=Iafdws71NN78pH0J2VSv4bvaQf
-	HjjBcqo5UK4+pMdsQEEhCp1i3bGuOiT194kiSFoJwGQIM8mdFGG7LnXuQfR41BsxhuduAV+avxL5F
-	jSX9dbL/n2MkC5Lon501WfW4rn8jez5VlZ+1gtQbTYTHiSTya8MveBKkPJUF5QnIfeJE=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=5ITQ8ntyJRpAyqWdUfoyhY9LHeKloEkMLo2eRh/+yCg=; b=ZUEOIsUR+69dBahZN0Xw6blGNt
+	kI6sTdC3ZCQ/QPVmZHfj+FARDq0l/szrLxyIfpJRWHMNP4WjftBgAkzA8uV1FELxCUEvm/bSi78Dv
+	ZzyE6n6ehqxLfzT+o599F5hn7x/Cb5pZQUO1ej15x6md7YUbx9h6hFrE7ij+vgmjsXAY=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xXjWy-000000002CG-2R1q;
-	Sun, 29 Nov 2026 18:21:44 +0000
+	id 1xXjwZ-000000005BA-3drG;
+	Sun, 29 Nov 2026 18:48:11 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xXjWx-0000000024v-1nhV
+ (envelope-from <gerrit@openvpn.net>) id 1xXjwY-000000005B4-1vNH
  for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 18:21:43 +0000
+ Sun, 29 Nov 2026 18:48:10 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1ZdDEOiKP7SOfPkeMYKss11e68bdQk2YjArCxxH9lcA=; b=QoHFl6qFgmhb+7uu/mwc8wyVRH
- UkZ/fCSEHONHPjsfnR/ZjNuaEo4Bt0zc0bwCOaC4FGcjwXAQDMK4JhvbMGUb8FdrOzLN+Jfwm3Vhe
- 05DUU/yzRBz0fClFKzGrqWEcHQTIQX7L4nng45/6LBsWuQ3dZ0mFFVTuDOeEw0Iuh0cM=;
+ bh=adWaauLQ/x1+iZGMkmf7RrDb9tM09p9dHEOJBDOKhzE=; b=UaU2etxGwNy9Z2rUSCpL1UKqdn
+ qo1KYw7b75uyXn6oXkTUW3l2rrpIwEU+qAsycUGqAnHX4j7mgcnYKr7oatKZ+a1KeczHhTkWeIz0H
+ 66HlmUDUrXsj9grpG5vbXN9IrDhogzVmHO9klEk+hfcVhDBOxRmavzaEpgPzo8cqyDeE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1ZdDEOiKP7SOfPkeMYKss11e68bdQk2YjArCxxH9lcA=; b=baiMjIqmHjwXiiNxBE+qieTfJr
- FzpwTE6vPj2M3/sjXxYv7RzQ0CvEloSPZ/jOpJlO1aUiF7JhtvqLKBuvsEibI86B/2TC/m8qtxF+D
- fkDE1sizVvH9HuuRNqapbSdMq+rqKhsYY8qg6u0tHxr0YnijpVS8ny1lApSTbP0lvp4k=;
-Received: from mail-wm1-f44.google.com ([209.85.128.44])
+ bh=adWaauLQ/x1+iZGMkmf7RrDb9tM09p9dHEOJBDOKhzE=; b=MLay0Q10eluDlmmf4jE0ipD7JS
+ yWRmnJSRzzjkejP62mXFYqG3MEflo7cQaierokmQHzmDUfBMM5ykvr5Q/tsoRSH5DVkEobGLlgQP0
+ f40152iazSjaNouSuSH2dCIV4U0izSjFOAEwn96zomWcUZDrUntjca2A9M1sGgfX0Wmc=;
+Received: from mail-wr1-f45.google.com ([209.85.221.45])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xXjWw-000000005Ki-1IEF for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 18:21:43 +0000
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4a35a60499eso74194245e9.0
+ id 1xXjwX-000000005iI-1GLu for openvpn-devel@lists.sourceforge.net;
+ Sun, 29 Nov 2026 18:48:10 +0000
+Received: by mail-wr1-f45.google.com with SMTP id
+ ffacd0b85a97d-4a68190a2a7so8353086f8f.1
  for <openvpn-devel@lists.sourceforge.net>;
- Sun, 29 Nov 2026 10:21:42 -0800 (PST)
+ Sun, 29 Nov 2026 10:48:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1795976496; x=1796581296; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1795978083; x=1796582883; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1ZdDEOiKP7SOfPkeMYKss11e68bdQk2YjArCxxH9lcA=;
- b=LDm4+mrXRcRQ+q1x9ZzM/6F/oYa5qdyF+FXuHgFpXbrfXF+/zx+C6PhKYyCk38r6Sg
- As/kDq57ejBxvy8jZakYTSuRR0XH43gDZ0S+lF5WzIUFrUzzKb8QIwsEDM7i+OU72sEW
- Vbcvb2YVHL5WFp4P85zMgHqhcAhrE3TOofLKxCWwEYa3gQHerySuZyJaYnRU+UbO0Ytc
- AxP3HZ239izSjuw7nWmpr0+epGmZMZaxT14edRes95HqOSQfEQ7hjGeIA8XcwOwDa68F
- fWVzmrmulM6Wv0K7OGMAg4B6Ppo68DdiI8pKVXg21N7rhXzWGZprQfhEaBZRaISPNGcY
- Vevw==
+ :content-type; bh=adWaauLQ/x1+iZGMkmf7RrDb9tM09p9dHEOJBDOKhzE=;
+ b=A1s2dZnUuwpIr8s9u2NJ56tE8KgLNWslX+s2jzwaOrEOezLHZZvV8SsJtB+KQBkl0K
+ qT1OGjQz3Rt3SPJ6Ps/rg7sG/ehUb8iDBNPnI+J8pW3zCMcq8YDmbbRqKfTCi+6JbeMN
+ x7Ufu18TmWM+T3/kN4D2YgoLPJuyvDzh2oB90LmdbLDa98g0JOf9Oy+m9gh1tuaVPvkA
+ gwsX8MXySQAIaFx6giGbuTpRqqgNv8AUjbR3t3hyun/6cPuHsWmb7gmz8wTqxtNBm7IH
+ Z7yHBQMRu0pNXEKu/KhgLBTdMxHJQCqpoVla7VJhKuAv2tnIl82RV1i97s8Rp2xU0ViA
+ wEqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795976496; x=1796581296;
+ d=1e100.net; s=20260707; t=1795978083; x=1796582883;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=1ZdDEOiKP7SOfPkeMYKss11e68bdQk2YjArCxxH9lcA=;
- b=q6LSwW1y0OrUa2JFCxHDeF2uikq6Nnv52JvOakGh+Pc6w3Rah8lFelm1ZHYGH/x+SB
- hag+8bLwOMP3b3jpEAB2P6sLzfGN4rCNINeoG89te7FsZFWwlUap9rcTMVHk44iJWmJQ
- Ur9P2NnBw7/qsDieJA/zLczAWKuZCJ5+b8t6Qckojq8R/MOIYGOFSacJyyLGcskvRUZl
- qMrkBfqM+02iMKZVJQutALqiXzBBvrEHo84FwYeKjDCHuLD7Ek+dQDB4NcCyVTyQ150t
- tDAgw5HEllevft1PNXLF2l4xd9YMXpEdOAnWQMmvCO35HflhhfIr7II90L4t8zjcAE0k
- elqA==
-X-Gm-Message-State: APuU4Z8kf9aoKuxS87Gq1JXdXuquVZgav065IOxXkbuXwHojigJ+f5ob
- X1dArSZMBcG4wzoXDrpjeGYqCAZ7CIo7rMgJ8YJPdzmUCCsiBaLBvZvqn+h6KmEmPV5XLhqurbY
- pngAJtxXRmOz74gsmGQyCBgOKW2RPlI+vnir01Q/HwQdQXIVK8OPzNeegP8Ors3DoLMBb5GnmIh
- WNtZsEDQ==
-X-Gm-Gg: AZFdTZe3PuhEyUdYMLQ1FkHhzzHNtEyotObzZxygx+hTuaimU4aF9vFDA9sFH8a852N
- cpHpEOqGrRB8LcsAleCr/O/sE+AJYV0Odh1tFkzhYsDqipTCqSm9gLY4InOVheuAHMMM7vyIT0i
- ddf+6iMEpjBhgIhvbfozzyeBRfJj9v4Uiwe2dBYc6R2SpcsHVuUj4R9eA/ECGkKebSNH7SEfCUZ
- GGFkidFy/mgaaIzqAnWSDGJpXegJzBzV3DLG3HRy7tqNuaBbf+1p6fEqLSdpzYqdTfc9hV+AHbe
- ADS+6qejY4InPSNnyEJ5OpC8L5KAMytOzknw0t829Yig8p7OcizIkYhGeibRPyW7PFu5KEF/Pkq
- OU5blnVqKlYyWbagehG6enb8zM3MYQYCA1EBEpiong5UqWu8orTuP70rfFlV4QqqgMUgMpVfNFW
- bmYfUL6MJBlkLGNg33STe3lCEoTHbgKBYIAhB0MTlptFycdMGJybSSWs99Q+Xf5NLUuB9rUYetU
- DHR8DNwA7Jyvp7I3fD3NWXDvyWmXxHMXOe7v4eTL4HBOJ6n40qBXJI1g9pC8zWHuNUJivLmqDIO
- R0n+DoWp6qVkJvo0xpRvQEQNBGQv8GR8kz6g5M+aiwJHTq5jUR9/F9f51QeNfHr7QV+crqqt8m6
- /s4ru2EfcBELrnKWZgiaI4Lpo+mEsfwMHJvMto176338cyNNefRf0SHz8AHHYQnV9D1KlFpOsFc
- G1WyEOaKZgri2M9LKchJyDqemytvyt+Q0GconzfQ==
-X-Received: by 2002:a05:600c:848a:b0:4a1:fbd2:f689 with SMTP id
- 5b1f17b1804b1-4bb8880993amr591540435e9.7.1795976495587; 
- Sun, 29 Nov 2026 10:21:35 -0800 (PST)
+ bh=adWaauLQ/x1+iZGMkmf7RrDb9tM09p9dHEOJBDOKhzE=;
+ b=i+6LdTiJ0ANNP1IgyQcoeUntgSWy4zYeTcJflolObzMEjBLrQRh0Lg7ma9HRyKmLKm
+ Q1qbtFCRSVZQln33WAXLitbTW40YZv4d4AgStRqKxDyKy1D1lAM8b/L6evd6hLkdmjaH
+ RL0SZEMhOI0lbQtlgufTfr9j4gVhjwUyUeMK/1mQnwKSSo68rFUehKZGYzmxosSPl5yx
+ rGNgvU4vs75FI/Urlfvg8Gb4h4rn99hDInb0AEo5TzSd6lXm0ZVaJEvQmFc+gn6gvh9P
+ 01qk2//kfqYbHn165WSWuQDrVAfeP1zaP5rYGAk7UOVrOPeawf0XFdrq1ynptr9SKe3J
+ k4yw==
+X-Gm-Message-State: APuU4Z8MUd5weuE7m4VRVERC9BOiO6cRC8M4cuS18y1Qa7mLv2tw/FHi
+ CAp/Bqj+knN7VdmnYdnplh7Z/n2T+EC+nzU34Y+w8+AlodFgZSckJvckbAYGSsGxZatAQDMUW/r
+ KvZZMoFTb90Uo91jTKtiXbxl9BHWDOmbi2hhQbqT7MoWZlNeuSDwQgDHsMBCxI/iJCv8jUUu1gm
+ 4jGsHing==
+X-Gm-Gg: AZFdTZdVNJAKBXsvh+NtXgBkZOP9eSFhpmA3DhrC+lIWPOTTsI+oLIecvUxtqdse51W
+ kXI/rLrVEYiEYyK6HVgwBVxcAztufn+1fml2pjfi5OYpf9E7JtOeiYOarXL70pdsDIfP0hRnI66
+ oIPr3bhEOuBiD6fQ/2Cdx4rw6Gmo8gd7Tu6H5gkvs/iztEVUXt8b7/1pzjFNNFtJnERtjEj21k5
+ V1Hi80GGMEQ6LwE+o/zKJiElelqF0V6nIs+RVzgRiYa3fjdgEaWz/6kLvNrvsQkhqTk8v+zNHhF
+ gCq7aFTsVGs4BjZCW3XgUBNafzQrPV63TX86G1AoUHvQmnbyB0jBQR06l2zvtMtIeNcOt/SZ7+o
+ gA5qVCHsLP0tsrk3K3sGsOFIG75Slr3M/Ej1PUlUmlWKsnV+bZbJH3WeuNbWEbKJTQn0PaY3x/D
+ ERxKSJiLUcPf00PJwqWpVZwXRO+ZnBrk+Yz0ZZc6xDQGLEFHej85i0AniOwYPXcQI2rVOAS97WO
+ 01/MN0YV7u19yofE0g0l15EplcqxOiqtmrNUt/noS+MbKeP6yRI6nB2HiBg9qEAFZRVUk5YWpPV
+ cxn7gkvI5ByKQ91yj5DIeR0LGYShYJyMhIn8YPqr5zlyedlIIp4kW2NLy/vzCRi5Aqs7byhRKID
+ NT3QxOQHjNY5L1s0fQuJ4gww5vXIMQsvwSqIXRWJ63rOn4xYCz31LuDWfWjLDDAIdi07rmZRThD
+ 46cAdcb6708kbEBGo=
+X-Received: by 2002:a05:6000:4381:b0:4a6:ed6f:7a6d with SMTP id
+ ffacd0b85a97d-4abb1d93c3emr65517714f8f.28.1795978082529; 
+ Sun, 29 Nov 2026 10:48:02 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853b2437sm1202734415e9.13.2026.11.29.10.21.35
+ ffacd0b85a97d-4ab6c61e53asm65645189f8f.59.2026.11.29.10.48.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 10:21:35 -0800 (PST)
+ Sun, 29 Nov 2026 10:48:02 -0800 (PST)
 X-Google-Original-From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?=
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sun, 29 Nov 2026 18:21:35 +0000
+Date: Sun, 29 Nov 2026 18:48:01 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I7e85442c6d7309b90e18a0ced7ae709b26c6dfc7
-X-Gerrit-Change-Number: 2370
+X-Gerrit-Change-Id: Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d
+X-Gerrit-Change-Number: 2371
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2370?usp=email>
-X-Gerrit-Commit: 5c9c50999910bc2ab0dbbeb60868b6df3edc8178
-References: <gerrit.1795976493000.I7e85442c6d7309b90e18a0ced7ae709b26c6dfc7@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk1OTc2NDkzMDAwLkk3ZTg1NDQyYzZkNzMwOWI5MGUxOGEwY2VkN2FlNzA5YjI2YzZkZmM3QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <f5d89811fbe167ba416339664e4e68874e276c80-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2371?usp=email>
+X-Gerrit-Commit: 7e67d8075f38350f928a8d9772adcbd9326db2fd
+References: <gerrit.1795978080000.Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk1OTc4MDgwMDAwLklhN2ExYjE2NDgxMGM5MzA0YzcyZDFmZTJhZTY2YjJmYTlhNWFkZTJkQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <a037c4f316e439b1265be5c8d6be2eb830d72821-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xXjWw-000000005Ki-1IEF
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: tapctl: use
- delete_device() to remove a half-created adapter
+X-Headers-End: 1xXjwX-000000005iI-1GLu
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: options: share the
+ plain --dns server lookup
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +145,7 @@ Reply-To: razvanc@mailbox.org, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============5273204362733836723=="
+Content-Type: multipart/mixed; boundary="===============2656314507937802756=="
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -154,12 +154,12 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5273204362733836723==
+--===============2656314507937802756==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="XCI7irDOqYw="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="T/w+mtRYVIA="; charset=UTF-8
 
---XCI7irDOqYw=
+--T/w+mtRYVIA=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,127 +172,302 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2370?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2371?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: tapctl: use delete_device() to remove a half-created adap=
-ter
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: options: share the plain --dns server lookup
+=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-tapctl:=
- use delete_device() to remove a half-created adapter
+options: share the plain =
+--dns server lookup
 
-tap_create_adapter()=
- open-coded delete_device() on its cleanup path=2E
+tuntap_options_postprocess_dns() and dhcp_options_post=
+process_dns() had
+identical loops to find the first server without a non-pl=
+ain transport,
+DNSSEC or a non-standard port=2E Move them to first_plain_dn=
+s_server()=2E
 
-Change-Id: I7e85442c6d7=
-309b90e18a0ced7ae709b26c6dfc7
-Signed-off-by: Razvan Cojocaru <razvanc@mailb=
-ox=2Eorg>
+Change-Id: Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d
+Signed-=
+off-by: Razvan Cojocaru <razvanc@mailbox=2Eorg>
 ---
-M src/tapctl/tap=2Ec
-1 file changed, 1 insertion(+), 30 delet=
-ions(-)
+M src/openvpn/options=
+=2Ec
+1 file changed, 56 insertions(+), 65 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/chang=
-es/70/2370/1
+  git pull ssh://=
+gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/71/2371/1
 
-diff --git a/src/tapctl/tap=2Ec b/src/tapctl/tap=2Ec
-index a3=
-d83e9=2E=2Effe7869 100644
---- a/src/tapctl/tap=2Ec
-+++ b/src/tapctl/tap=2Ec=
-
-@@ -769,36 +769,7 @@
-     if (dwResult !=3D ERROR_SUCCESS)
-     {
-        =
- /* The adapter was installed=2E But, the adapter ID was unobtainable=2E Cl=
-ean-up=2E */
--        SP_REMOVEDEVICE_PARAMS removedevice_params =3D {
--   =
-         =2EClassInstallHeader =3D {
--                =2EcbSize =3D sizeof(=
-SP_CLASSINSTALL_HEADER),
--                =2EInstallFunction =3D DIF_REMOVE=
-,
--            },
--            =2EScope =3D DI_REMOVEDEVICE_GLOBAL,
--      =
-      =2EHwProfile =3D 0,
--        };
--
--        /* Set class installer par=
-ameters for DIF_REMOVE=2E */
--        if (SetupDiSetClassInstallParams(hDev=
-InfoList, &devinfo_data,
--                                         &removed=
-evice_params=2EClassInstallHeader,
--                                       =
-  sizeof(SP_REMOVEDEVICE_PARAMS)))
--        {
--            /* Call appropri=
-ate class installer=2E */
--            if (SetupDiCallClassInstaller(DIF_RE=
-MOVE, hDevInfoList, &devinfo_data))
--            {
--                /* Chec=
-k if a system reboot is required=2E */
--                check_reboot(hDevIn=
-foList, &devinfo_data, pbRebootRequired);
--            }
--            else
+diff --git a/s=
+rc/openvpn/options=2Ec b/src/openvpn/options=2Ec
+index 1e0b4d8=2E=2E24f4680=
+ 100644
+--- a/src/openvpn/options=2Ec
++++ b/src/openvpn/options=2Ec
+@@ -272=
+7,6 +2727,35 @@
+     }
+ }
+ 
++/**
++ * Return the first server that needs no =
+more than plain DNS on port 53,
++ * or NULL if there is none=2E
++ */
++stati=
+c const struct dns_server *
++first_plain_dns_server(const struct dns_server=
+ *s)
++{
++    for (; s; s =3D s->next)
++    {
++        bool non_standard_ser=
+ver_port =3D false;
++        for (size_t i =3D 0; i < s->addr_count; ++i)
++=
+        {
++            if (s->addr[i]=2Eport && s->addr[i]=2Eport !=3D 53)
 =
--            {
--                msg(M_NONFATAL | M_ERRNO, "%s: SetupDiCallC=
-lassInstaller(DIF_REMOVE) failed",
--                    __FUNCTION__);
--   =
++            {
++                non_standard_server_port =3D true;
++       =
+         break;
++            }
++        }
++        if ((s->transport && s->=
+transport !=3D DNS_TRANSPORT_PLAIN)
++            || (s->dnssec && s->dnssec=
+ !=3D DNS_SECURITY_NO) || non_standard_server_port)
++        {
++           =
+ /* Skip servers requiring unsupported config to be set */
++            con=
+tinue;
++        }
++        return s;
++    }
++    return NULL;
++}
++
+ #if def=
+ined(_WIN32) || defined(TARGET_ANDROID)
+ /**
+  * @brief Postprocess DNS rel=
+ated settings
+@@ -2793,49 +2822,30 @@
+     tt->dns_len =3D 0;
+     tt->dns6=
+_len =3D 0;
+ 
+-    const struct dns_server *s =3D dns->servers;
+-    while =
+(s)
++    const struct dns_server *s =3D first_plain_dns_server(dns->servers=
+);
++    if (s)
+     {
+-        bool non_standard_server_port =3D false;
++  =
+      bool overflow =3D false;
+         for (size_t i =3D 0; i < s->addr_co=
+unt; ++i)
+         {
+-            if (s->addr[i]=2Eport && s->addr[i]=2Epor=
+t !=3D 53)
++            if (s->addr[i]=2Efamily =3D=3D AF_INET && tt->dns_l=
+en + 1 < N_DHCP_ADDR)
+             {
+-                non_standard_server_p=
+ort =3D true;
+-                break;
++                tt->dns[tt->dns_len+=
++] =3D ntohl(s->addr[i]=2Ein=2Ea4=2Es_addr);
++            }
++            el=
+se if (tt->dns6_len + 1 < N_DHCP_ADDR)
++            {
++                tt->=
+dns6[tt->dns6_len++] =3D s->addr[i]=2Ein=2Ea6;
++            }
++            =
+else
++            {
++                overflow =3D true;
+             }
+    =
+     }
+-        if ((s->transport && s->transport !=3D DNS_TRANSPORT_PLAIN)=
+
+-            || (s->dnssec && s->dnssec !=3D DNS_SECURITY_NO) || non_stand=
+ard_server_port)
++        if (overflow)
+         {
+-            /* Skip ser=
+vers requiring unsupported config to be set */
+-            s =3D s->next;
+=
++            msg(M_WARN, "WARNING: couldn't copy all --dns server addresses=
+ to TUN/TAP");
          }
--        }
 -        else
 -        {
--            msg(M_NONFATAL =
-| M_ERRNO, "%s: SetupDiSetClassInstallParams failed", __FUNCTION__);
+-            bool overfl=
+ow =3D false;
+-            for (size_t i =3D 0; i < s->addr_count; ++i)
+-  =
+          {
+-                if (s->addr[i]=2Efamily =3D=3D AF_INET && tt->=
+dns_len + 1 < N_DHCP_ADDR)
+-                {
+-                    tt->dns[=
+tt->dns_len++] =3D ntohl(s->addr[i]=2Ein=2Ea4=2Es_addr);
+-                }=
+
+-                else if (tt->dns6_len + 1 < N_DHCP_ADDR)
+-               =
+ {
+-                    tt->dns6[tt->dns6_len++] =3D s->addr[i]=2Ein=2Ea6;
+=
+-                }
+-                else
+-                {
+-              =
+      overflow =3D true;
+-                }
+-            }
+-            if =
+(overflow)
+-            {
+-                msg(M_WARN, "WARNING: couldn't c=
+opy all --dns server addresses to TUN/TAP");
+-            }
+-            tt=
+->dhcp_options |=3D DHCP_OPTIONS_DHCP_OPTIONAL;
+-            return;
 -     =
    }
-+        delete_device(hDevInfoList, &devinfo_data, pbRebootRequired);=
-
++        tt->dhcp_options |=3D DHCP_OPTIONS_DHCP_OPTIONAL;
      }
+ }
+ =
+
+@@ -2948,43 +2958,24 @@
+             d =3D d->next;
+         }
  
- cleanup_hDevInfoList:
+-        =
+const struct dns_server *s =3D dns->servers;
+-        while (s)
++        co=
+nst struct dns_server *s =3D first_plain_dns_server(dns->servers);
++       =
+ if (s)
+         {
+-            bool non_standard_server_port =3D false;
+  =
+           for (size_t i =3D 0; i < s->addr_count; ++i)
+             {
+-   =
+             if (s->addr[i]=2Eport && s->addr[i]=2Eport !=3D 53)
++         =
+       const char *option;
++                const char *value;
++           =
+     if (s->addr[i]=2Efamily =3D=3D AF_INET)
+                 {
+-          =
+          non_standard_server_port =3D true;
+-                    break;
++ =
+                   option =3D "DNS";
++                    value =3D print_i=
+n_addr_t(s->addr[i]=2Ein=2Ea4=2Es_addr, IA_NET_ORDER, &gc);
+               =
+  }
+-            }
+-            if ((s->transport && s->transport !=3D DNS_=
+TRANSPORT_PLAIN)
+-                || (s->dnssec && s->dnssec !=3D DNS_SECUR=
+ITY_NO) || non_standard_server_port)
+-            {
+-                /* Ski=
+p servers requiring unsupported config to be set */
+-                s =3D =
+s->next;
+-            }
+-            else
+-            {
+-                f=
+or (size_t i =3D 0; i < s->addr_count; ++i)
++                else
+         =
+        {
+-                    const char *option;
+-                    con=
+st char *value;
+-                    if (s->addr[i]=2Efamily =3D=3D AF_INET=
+)
+-                    {
+-                        option =3D "DNS";
+-      =
+                  value =3D print_in_addr_t(s->addr[i]=2Ein=2Ea4=2Es_addr, =
+IA_NET_ORDER, &gc);
+-                    }
+-                    else
+-     =
+               {
+-                        option =3D "DNS6";
+-             =
+           value =3D print_in6_addr(s->addr[i]=2Ein=2Ea6, 0, &gc);
+-       =
+             }
+-                    setenv_foreign_option(o, option, value,=
+ es);
++                    option =3D "DNS6";
++                    value =
+=3D print_in6_addr(s->addr[i]=2Ein=2Ea6, 0, &gc);
+                 }
+-     =
+           break;
++                setenv_foreign_option(o, option, value, =
+es);
+             }
+         }
+     }
 
 -- 
-To view, visit https://gerrit=2Eopenv=
-pn=2Enet/c/openvpn/+/2370?usp=3Demail
-To unsubscribe, or for help writing m=
-ail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2E=
+openvpn=2Enet/c/openvpn/+/2371?usp=3Demail
+To unsubscribe, or for help writ=
+ing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail=
 
-Ger=
-rit-MessageType: newchange
+
+Gerrit-MessageType: newchange
 Gerrit-Project: openvpn
-Gerrit-Branch: master
-Ge=
-rrit-Change-Id: I7e85442c6d7309b90e18a0ced7ae709b26c6dfc7
-Gerrit-Change-Num=
-ber: 2370
+Gerrit-Branch: mast=
+er
+Gerrit-Change-Id: Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d
+Gerrit-Chang=
+e-Number: 2371
 Gerrit-PatchSet: 1
-Gerrit-Owner: R=C4=83zvan Cojocaru <razvanc@ma=
-ilbox=2Eorg>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Ger=
-rit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Atte=
-ntion: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Owner: R=C4=83zvan Cojocaru <razva=
+nc@mailbox=2Eorg>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg=
+>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit=
+-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---XCI7irDOqYw=
+--T/w+mtRYVIA=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -301,106 +476,235 @@ rently required from: Arne Schwabe=2E </p>
 <p>R=C4=83zvan Cojocaru would li=
 ke Arne Schwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D=
-"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2370?usp=3Demail">View Change</=
+"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2371?usp=3Demail">View Change</=
 a></p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; whit=
-e-space: pre-wrap;">tapctl: use delete_device() to remove a half-created ad=
-apter<br><br>tap_create_adapter() open-coded delete_device() on its cleanup=
- path=2E<br><br>Change-Id: I7e85442c6d7309b90e18a0ced7ae709b26c6dfc7<br>Sig=
-ned-off-by: Razvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;<br>---<br>M src/t=
-apctl/tap=2Ec<br>1 file changed, 1 insertion(+), 30 deletions(-)<br><br></p=
-re><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-s=
-pace: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/c=
-hanges/70/2370/1</pre><pre style=3D"font-family: monospace,monospace; white=
--space: pre-wrap;"><span>diff --git a/src/tapctl/tap=2Ec b/src/tapctl/tap=
-=2Ec</span><br><span>index a3d83e9=2E=2Effe7869 100644</span><br><span>--- =
-a/src/tapctl/tap=2Ec</span><br><span>+++ b/src/tapctl/tap=2Ec</span><br><sp=
-an>@@ -769,36 +769,7 @@</span><br><span>     if (dwResult !=3D ERROR_SUCCES=
-S)</span><br><span>     {</span><br><span>         /* The adapter was insta=
-lled=2E But, the adapter ID was unobtainable=2E Clean-up=2E */</span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-        SP_REMOVEDEVICE_PARAMS rem=
-ovedevice_params =3D {</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--            =2EClassInstallHeader =3D {</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-                =2EcbSize =3D sizeof(SP_CLASSINSTALL_HEA=
-DER),</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                =
-=2EInstallFunction =3D DIF_REMOVE,</span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-            },</span><br><span style=3D"color: hsl(0, 100%, 40=
-%);">-            =2EScope =3D DI_REMOVEDEVICE_GLOBAL,</span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-            =2EHwProfile =3D 0,</span><br>=
-<span style=3D"color: hsl(0, 100%, 40%);">-        };</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-        /* Set class installer parameters for DIF_REMOVE=2E */</=
-span><br><span style=3D"color: hsl(0, 100%, 40%);">-        if (SetupDiSetC=
-lassInstallParams(hDevInfoList, &amp;devinfo_data,</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-                                         &amp;=
-removedevice_params=2EClassInstallHeader,</span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-                                         sizeof(SP_REMO=
-VEDEVICE_PARAMS)))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
-     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            /* =
-Call appropriate class installer=2E */</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">-            if (SetupDiCallClassInstaller(DIF_REMOVE, hDev=
-InfoList, &amp;devinfo_data))</span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-            {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-                /* Check if a system reboot is required=2E */</span><br><sp=
-an style=3D"color: hsl(0, 100%, 40%);">-                check_reboot(hDevIn=
-foList, &amp;devinfo_data, pbRebootRequired);</span><br><span style=3D"colo=
-r: hsl(0, 100%, 40%);">-            }</span><br><span style=3D"color: hsl(0=
-, 100%, 40%);">-            else</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-            {</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">-                msg(M_NONFATAL | M_ERRNO, &quot;%s: SetupDiCallClassInst=
-aller(DIF_REMOVE) failed&quot;,</span><br><span style=3D"color: hsl(0, 100%=
-, 40%);">-                    __FUNCTION__);</span><br><span style=3D"color=
-: hsl(0, 100%, 40%);">-            }</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">-        else</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
-  {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            msg(M_=
-NONFATAL | M_ERRNO, &quot;%s: SetupDiSetClassInstallParams failed&quot;, __=
-FUNCTION__);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        }=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        delete_devi=
-ce(hDevInfoList, &amp;devinfo_data, pbRebootRequired);</span><br><span>    =
- }</span><br><span> </span><br><span> cleanup_hDevInfoList:</span><br></pre=
-><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/23=
-70?usp=3Demail">change 2370</a>=2E To unsubscribe, or for help writing mail=
- filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Dem=
-ail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/Emai=
-lMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eor=
-g/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet=
-/c/openvpn/+/2370?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Cha=
-nge"/></div></div>
+e-space: pre-wrap;">options: share the plain --dns server lookup<br><br>tun=
+tap_options_postprocess_dns() and dhcp_options_postprocess_dns() had<br>ide=
+ntical loops to find the first server without a non-plain transport,<br>DNS=
+SEC or a non-standard port=2E Move them to first_plain_dns_server()=2E<br><=
+br>Change-Id: Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d<br>Signed-off-by: R=
+azvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;<br>---<br>M src/openvpn/option=
+s=2Ec<br>1 file changed, 56 insertions(+), 65 deletions(-)<br><br></pre><pr=
+e class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: =
+pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes=
+/71/2371/1</pre><pre style=3D"font-family: monospace,monospace; white-space=
+: pre-wrap;"><span>diff --git a/src/openvpn/options=2Ec b/src/openvpn/optio=
+ns=2Ec</span><br><span>index 1e0b4d8=2E=2E24f4680 100644</span><br><span>--=
+- a/src/openvpn/options=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</=
+span><br><span>@@ -2727,6 +2727,35 @@</span><br><span>     }</span><br><spa=
+n> }</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+/**</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * Return the=
+ first server that needs no more than plain DNS on port 53,</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+ * or NULL if there is none=2E</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+ */</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+static const struct dns_server *</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+first_plain_dns_server(cons=
+t struct dns_server *s)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    for (; s; =
+s =3D s-&gt;next)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        bool non=
+_standard_server_port =3D false;</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+        for (size_t i =3D 0; i &lt; s-&gt;addr_count; ++i)</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+            if (s-&gt;addr[i]=2Ep=
+ort &amp;&amp; s-&gt;addr[i]=2Eport !=3D 53)</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+            {</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+                non_standard_server_port =3D true;</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+                break;</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        if ((s-&gt;transport &amp;&amp=
+; s-&gt;transport !=3D DNS_TRANSPORT_PLAIN)</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            || (s-&gt;dnssec &amp;&amp; s-&gt;dnsse=
+c !=3D DNS_SECURITY_NO) || non_standard_server_port)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            /* Skip servers requiring unsupported c=
+onfig to be set */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+           continue;</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        r=
+eturn s;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    return NULL;</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+</span><br><span> #if defined(_WIN32) || defin=
+ed(TARGET_ANDROID)</span><br><span> /**</span><br><span>  * @brief Postproc=
+ess DNS related settings</span><br><span>@@ -2793,49 +2822,30 @@</span><br>=
+<span>     tt-&gt;dns_len =3D 0;</span><br><span>     tt-&gt;dns6_len =3D 0=
+;</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+  const struct dns_server *s =3D dns-&gt;servers;</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-    while (s)</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    const struct dns_server *s =3D first_plain_dns_se=
+rver(dns-&gt;servers);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    if (s)</span><br><span>     {</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-        bool non_standard_server_port =3D false;</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        bool overflow =3D false=
+;</span><br><span>         for (size_t i =3D 0; i &lt; s-&gt;addr_count; ++=
+i)</span><br><span>         {</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-            if (s-&gt;addr[i]=2Eport &amp;&amp; s-&gt;addr[i]=2Epor=
+t !=3D 53)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+         =
+   if (s-&gt;addr[i]=2Efamily =3D=3D AF_INET &amp;&amp; tt-&gt;dns_len + 1 =
+&lt; N_DHCP_ADDR)</span><br><span>             {</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-                non_standard_server_port =3D tru=
+e;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                bre=
+ak;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+                =
+tt-&gt;dns[tt-&gt;dns_len++] =3D ntohl(s-&gt;addr[i]=2Ein=2Ea4=2Es_addr);</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+            else if (tt-&gt=
+;dns6_len + 1 &lt; N_DHCP_ADDR)</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+            {</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+                tt-&gt;dns6[tt-&gt;dns6_len++] =3D s-&gt;addr[i]=2Ein=
+=2Ea6;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            else</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+                overflow =3D=
+ true;</span><br><span>             }</span><br><span>         }</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-        if ((s-&gt;transport &am=
+p;&amp; s-&gt;transport !=3D DNS_TRANSPORT_PLAIN)</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-            || (s-&gt;dnssec &amp;&amp; s-&gt;d=
+nssec !=3D DNS_SECURITY_NO) || non_standard_server_port)</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        if (overflow)</span><br><span>=
+         {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-           =
+ /* Skip servers requiring unsupported config to be set */</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-            s =3D s-&gt;next;</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+            msg(M_WARN, &quo=
+t;WARNING: couldn&#39;t copy all --dns server addresses to TUN/TAP&quot;);<=
+/span><br><span>         }</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-        else</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            bool=
+ overflow =3D false;</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+           for (size_t i =3D 0; i &lt; s-&gt;addr_count; ++i)</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-            {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                if (s-&gt;addr[i]=2Efamily =
+=3D=3D AF_INET &amp;&amp; tt-&gt;dns_len + 1 &lt; N_DHCP_ADDR)</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-                {</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                    tt-&gt;dns[tt-&gt;=
+dns_len++] =3D ntohl(s-&gt;addr[i]=2Ein=2Ea4=2Es_addr);</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-                }</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                else if (tt-&gt;dns6_len + =
+1 &lt; N_DHCP_ADDR)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+              {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+              tt-&gt;dns6[tt-&gt;dns6_len++] =3D s-&gt;addr[i]=2Ein=2Ea6;</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-                }</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-                else</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-                {</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-                    overflow =3D=
+ true;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-               =
+ }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            }</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-            if (overflow)</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-            {</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-                msg(M_WARN, &qu=
+ot;WARNING: couldn&#39;t copy all --dns server addresses to TUN/TAP&quot;);=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            }</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-            tt-&gt;dhcp_optio=
+ns |=3D DHCP_OPTIONS_DHCP_OPTIONAL;</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-            return;</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-        }</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+        tt-&gt;dhcp_options |=3D DHCP_OPTIONS_DHCP_OPTIONAL;</span><br><s=
+pan>     }</span><br><span> }</span><br><span> </span><br><span>@@ -2948,43=
+ +2958,24 @@</span><br><span>             d =3D d-&gt;next;</span><br><span=
+>         }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-        const struct dns_server *s =3D dns-&gt;servers;</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-        while (s)</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+        const struct dns_server *s =
+=3D first_plain_dns_server(dns-&gt;servers);</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        if (s)</span><br><span>         {</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-            bool non_standard_=
+server_port =3D false;</span><br><span>             for (size_t i =3D 0; i =
+&lt; s-&gt;addr_count; ++i)</span><br><span>             {</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                if (s-&gt;addr[i]=2Epo=
+rt &amp;&amp; s-&gt;addr[i]=2Eport !=3D 53)</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+                const char *option;</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+                const char *value;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+                if (=
+s-&gt;addr[i]=2Efamily =3D=3D AF_INET)</span><br><span>                 {</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-                    non=
+_standard_server_port =3D true;</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-                    break;</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+                    option =3D &quot;DNS&quot;;</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+                    value =3D =
+print_in_addr_t(s-&gt;addr[i]=2Ein=2Ea4=2Es_addr, IA_NET_ORDER, &amp;gc);</=
+span><br><span>                 }</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-            }</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-            if ((s-&gt;transport &amp;&amp; s-&gt;transport !=3D DNS_TR=
+ANSPORT_PLAIN)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-       =
+         || (s-&gt;dnssec &amp;&amp; s-&gt;dnssec !=3D DNS_SECURITY_NO) || =
+non_standard_server_port)</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-            {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+            /* Skip servers requiring unsupported config to be set */</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-                s =3D s-&gt=
+;next;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            }</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-            else</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-            {</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-                for (size_t i =3D 0;=
+ i &lt; s-&gt;addr_count; ++i)</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+                else</span><br><span>                 {</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-                    const char=
+ *option;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            =
+        const char *value;</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-                    if (s-&gt;addr[i]=2Efamily =3D=3D AF_INET)</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-                    {</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-                        optio=
+n =3D &quot;DNS&quot;;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-                        value =3D print_in_addr_t(s-&gt;addr[i]=2Ein=2Ea4=
+=2Es_addr, IA_NET_ORDER, &amp;gc);</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-                    }</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-                    else</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-                    {</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-                        option =3D &quot;DNS6&quot;;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-                        valu=
+e =3D print_in6_addr(s-&gt;addr[i]=2Ein=2Ea6, 0, &amp;gc);</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                    }</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                    setenv_foreign_opt=
+ion(o, option, value, es);</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+                    option =3D &quot;DNS6&quot;;</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+                    value =3D print_in6=
+_addr(s-&gt;addr[i]=2Ein=2Ea6, 0, &amp;gc);</span><br><span>               =
+  }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                br=
+eak;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+               =
+ setenv_foreign_option(o, option, value, es);</span><br><span>             =
+}</span><br><span>         }</span><br><span>     }</span><br></pre><p>To v=
+iew, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2371?usp=
+=3Demail">change 2371</a>=2E To unsubscribe, or for help writing mail filte=
+rs, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">s=
+ettings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessa=
+ge"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/View=
+Action"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/ope=
+nvpn/+/2371?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/>=
+</div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newcha=
-nge </div>
+<div style=3D"display:none"> Gerrit-MessageType: newchange </=
+div>
 <div style=3D"display:none"> Gerrit-Project: openvpn </div>
-<div=
- style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"display=
-:none"> Gerrit-Change-Id: I7e85442c6d7309b90e18a0ced7ae709b26c6dfc7 </div>
-=
-<div style=3D"display:none"> Gerrit-Change-Number: 2370 </div>
 <div style=
-=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none"> G=
-errit-Owner: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div=
- style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc=
-2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel=
- &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt;=
- </div>
+=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:none"=
+> Gerrit-Change-Id: Ia7a1b164810c9304c72d1fe2ae66b2fa9a5ade2d </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Change-Number: 2371 </div>
+<div style=3D"disp=
+lay:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-Ow=
+ner: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=
+=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt=
+;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:n=
+one"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </d=
+iv>
 
 </body></html>
---XCI7irDOqYw=--
+--T/w+mtRYVIA=--
 
 
---===============5273204362733836723==
+--===============2656314507937802756==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============5273204362733836723==
+--===============2656314507937802756==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -411,5 +715,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============5273204362733836723==--
+--===============2656314507937802756==--
 
