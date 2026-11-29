@@ -1,76 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F5C606A31C
-	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 16:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B62606A31C
+	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 16:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=e0YTAVZ+;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Vn+TmDWc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SVO9Ptz3
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=gUzIx+jg;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=jeZvnSFu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=R6Wt1hUU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:References:In-Reply-To:To:From:Message-Id:
+	Date:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=z2lDojyvjJW7JxeLymEBCSUj6QciXSsrUAALlqNgDRo=; b=e0YTAVZ+Uf8zCS
-	0jG1vb6lXWY/mKoCnv0ZQ4N142Uzw/yrqkqcOCi1qj2hfLj4fQKjHw7CdKtDUzp424Tx4zEThU2hN
-	vQdvDpMaijth+73w/327qyFTuk6vtYj2w0hWcN4sjVl6JoYobCss5NXJ/gKey/J8wsKMkCFCkkG8i
-	KS0=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=SeDEo9oj1MU7b11VCJ8W7xIh9F41syRT22bDV88AD9M=; b=gUzIx+jgZVSafq
+	Pd0dh7hcUV+J5xvaADPZZgwARa3072ALJlTCsmjmWo6GSKBv+2hHcocB+wmXGBTPWm6BozzB+mCgx
+	RQFcs7/E+cbzIJDwN7ade5iClgN4zCythoZLjtyW3BM8uS7Fhn+zyddSiLNUDZXoJ0kVtyvDODjf7
+	f98=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xXhzg-000000002Me-3Hxq;
-	Sun, 29 Nov 2026 16:43:16 +0000
+	id 1xXiC3-000000004qN-3zFo;
+	Sun, 29 Nov 2026 16:56:03 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xXhzf-000000002MY-1AOc for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 16:43:15 +0000
+ (envelope-from <gert@chekov.greenie.muc.de>)
+ id 1xXiBu-000000004pt-2VCm for openvpn-devel@lists.sourceforge.net;
+ Sun, 29 Nov 2026 16:55:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=FWb8/mrYJXv/R6D0lAXIbPI3N9eRQEPxvJl5Ljkci9Q=; b=Vn+TmDWcFAw4yQatRqvABB6w9q
- 3ICMpPLXC4zjAd8UDg/tJx4ZK1jzI4SAfPEVW91ekYwVkvCqZn6tjVyF8svz1oPex/3GzDRkOrKbi
- Y0jqvh6k6zIiQQRH5jiRSINaM683vY8cSZ7KxmlaP1uEe9WEgt1b8IEOEoXPw100km6Q=;
+ d=sourceforge.net; s=x; h=References:In-Reply-To:Subject:Cc:To:From:
+ Message-Id:Date:Sender:Reply-To:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=I8rrmrFH+uXey+s0ZlJEnhUABIPDAMrDiWSjcgDI8MA=; b=j
+ eZvnSFuba9UBIGbn2ndAQR65kJeTYYqk8aVq9PYPMZjvxGjNuUt15QAuY7VrvLgnRyXDGsa8/FWzT
+ 7diGxt3GuzdlhEm0BgLe1pTK/w+KG5SVnLv8acyD7JTS5y+CReSUzwojT/sC2RB9exYfvc9eRl+5k
+ 8QtnQ5hyPTu81oAI=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ h=References:In-Reply-To:Subject:Cc:To:From:Message-Id:Date:Sender:Reply-To
+ :MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=FWb8/mrYJXv/R6D0lAXIbPI3N9eRQEPxvJl5Ljkci9Q=; b=SVO9Ptz3LxFkB2IOcZIJbXsjPx
- 6hePNRpIMoclkthBgu7pQ7F5bgGcPTaeVWwPIZXBsBCCQ9i6f97Y/ru8OsNz+nKOltTT+IIfM+T/0
- cvtztyAL1xkktfQe7U9eQYBA7taeaTDiDz4Celd/rSa7j/WE105e48eq45wmHkcjsaa4=;
-Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=I8rrmrFH+uXey+s0ZlJEnhUABIPDAMrDiWSjcgDI8MA=; b=R6Wt1hUUV4fcxo/DGariYWikYc
+ cwlWrhl9CWg48neaXnyUI9so7Tz2leycGCZ9b090cXLxXk0iCOVo1OZEh+YRmwrkXoR5EjBqgW6Q3
+ +HT3dlGZpxBwQsDmuTbg7OlgaTW6DLC1o6wYF+Uk0ml0u42+28GK4Tu8u8f+Xxsyyj0I=;
+Received: from chekov.greenie.muc.de ([193.149.48.178])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXhzd-000000003RD-2XqI for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 16:43:15 +0000
-Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6ATGh6gZ012353
- for <openvpn-devel@lists.sourceforge.net>; Sun, 29 Nov 2026 17:43:06 +0100
+ id 1xXiBr-000000004Ho-3fvv for openvpn-devel@lists.sourceforge.net;
+ Sun, 29 Nov 2026 16:55:52 +0000
+Received: from chekov.greenie.muc.de (localhost [IPv6:0:0:0:0:0:0:0:1])
+ by chekov.greenie.muc.de (8.18.2/8.18.1) with ESMTP id 6ATGtjvL092373;
+ Sun, 29 Nov 2026 17:55:45 +0100 (CET)
+ (envelope-from gert@chekov.greenie.muc.de)
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6ATGh6YZ012352
- for openvpn-devel@lists.sourceforge.net; Sun, 29 Nov 2026 17:43:06 +0100
+ by chekov.greenie.muc.de (8.18.2/8.18.1/Submit) id 6ATGti8x092372;
+ Sun, 29 Nov 2026 17:55:44 +0100 (CET) (envelope-from gert)
+Date: Sun, 29 Nov 2026 17:55:44 +0100 (CET)
+Message-Id: <202611291655.6ATGti8x092372@chekov.greenie.muc.de>
 From: Gert Doering <gert@greenie.muc.de>
-To: openvpn-devel@lists.sourceforge.net
-Date: Sun, 29 Nov 2026 17:43:00 +0100
-Message-ID: <20261129164306.12327-1-gert@greenie.muc.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1795961159000.I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12@gerrit.openvpn.net>
-References: <gerrit.1795961159000.I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12@gerrit.openvpn.net>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xXhzd-000000003RD-2XqI
-Subject: [Openvpn-devel] [PATCH v2] Remove the no-op
- VALGRIND_MAKE_READABLE() macro
+To: Razvan Cojocaru <razvanc@mailbox.org>
+X-Patchwork-State: Accepted
+In-Reply-To: <20261127181255.25132-1-gert@greenie.muc.de>
+References: <20261127181255.25132-1-gert@greenie.muc.de>
+X-Spam-Score: 0.0 (/)
+X-Headers-End: 1xXiBr-000000004Ho-3fvv
+Subject: [Openvpn-devel] [PATCH applied] Re: openvpnmsica: don't reuse the
+ freed adapter address list
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,112 +80,50 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
+Cc: openvpn-devel@lists.sourceforge.net
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Razvan Cojocaru <razvanc@mailbox.org>
+Well spotted...  I'm not sure how realistic that error branch is
+(GetAdaptersAddress() tells us on the first round how big the buffer
+should be, so hopefully that is sufficient on the next call... - but
+of course there might be a race with a new adapter created in between),
+but still, if we already know we haven't succeeded we shouldn't keep
+using that pointer :-)
 
-Valgrind 3.3.0 removed the VALGRIND_MAKE_READABLE() client request [1].
-memdbg.h has defined it as an empty macro in both the USE_VALGRIND and
-the default branch since commit 7c51fe16 ("Fixed a bug in plugin.c that
-caused openvpn_plugin_client_destructor_v1 to not be called ..."), so
-the calls emit no code. Drop it, its callers and the memdbg.h comment
-describing it.
+It's a bug, so the patch goes to 2.7.  Compile-tested with mingw
+(testing via GHA is integer-broken right now, sorry for that).
 
-[1] https://valgrind.org/docs/manual/dist.news.older.html
+Your patch has been applied to the master and release/2.7 branch.
 
-Change-Id: I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12
-Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
-Acked-by: Gert Doering <gert@greenie.muc.de>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2366
----
+commit 189fc28e7c86cc4620746b1e95bad5119fb3cb55
+commit 810b87a28ad9467188386c81eb61c52f54b51bcd (release/2.7)
+Author: Razvan Cojocaru
+Date:   Fri Nov 27 19:12:50 2026 +0100
 
-This change was reviewed on Gerrit and approved by at least one
-developer. I request to merge it to master.
+     openvpnmsica: don't reuse the freed adapter address list
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2366
-This mail reflects revision 2 of this Change.
+     Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
+     Acked-by: Frank Lichtenheld <frank@lichtenheld.com>
+     Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2361
+     Message-Id: <20261127181255.25132-1-gert@greenie.muc.de>
+     URL: https://www.mail-archive.com/openvpn-devel@lists.sourceforge.net/msg42095.html
+     Signed-off-by: Gert Doering <gert@greenie.muc.de>
 
-Acked-by according to Gerrit (reflected above):
-Gert Doering <gert@greenie.muc.de>
 
-        
-diff --git a/src/openvpn/memdbg.h b/src/openvpn/memdbg.h
-index 62c75ec..0f2c5ec 100644
---- a/src/openvpn/memdbg.h
-+++ b/src/openvpn/memdbg.h
-@@ -28,12 +28,6 @@
-  *
-  * Valgrind is a great tool for debugging memory issues.
-  *
-- * Grep for VALGRIND_MAKE_READABLE in the OpenVPN source.
-- * Because valgrind thinks that some of the data passed from
-- * OpenSSL back to OpenVPN is tainted due to being sourced
-- * from uninitialized data, we need to untaint it before use --
-- * otherwise we will get a lot of useless warnings.
-- *
-  *   valgrind --tool=memcheck --error-limit=no --gen-suppressions=yes ./openvpn ...
-  */
- 
-@@ -41,8 +35,6 @@
- #include <valgrind/memcheck.h>
- #endif
- 
--#define VALGRIND_MAKE_READABLE(addr, len)
--
- /*
-  * Force buffers to be zeroed after allocation.
-  * For debugging only.
-diff --git a/src/openvpn/ssl.c b/src/openvpn/ssl.c
-index 7793c0a..acdc7e5 100644
---- a/src/openvpn/ssl.c
-+++ b/src/openvpn/ssl.c
-@@ -1323,10 +1323,6 @@
- {
-     struct gc_arena gc = gc_new();
- 
--    VALGRIND_MAKE_READABLE((void *)k->pre_master, sizeof(k->pre_master));
--    VALGRIND_MAKE_READABLE((void *)k->random1, sizeof(k->random1));
--    VALGRIND_MAKE_READABLE((void *)k->random2, sizeof(k->random2));
--
-     dmsg(D_SHOW_KEY_SOURCE, "%s pre_master: %s", prefix,
-          format_hex(k->pre_master, sizeof(k->pre_master), 0, &gc));
-     dmsg(D_SHOW_KEY_SOURCE, "%s random1: %s", prefix,
-@@ -1379,7 +1375,6 @@
-     buf_clear(&seed);
-     free_buf(&seed);
- 
--    VALGRIND_MAKE_READABLE((void *)output, output_len);
-     return ret;
- }
- 
-diff --git a/src/openvpn/ssl_openssl.c b/src/openvpn/ssl_openssl.c
-index 03e0279..88644c4 100644
---- a/src/openvpn/ssl_openssl.c
-+++ b/src/openvpn/ssl_openssl.c
-@@ -2158,8 +2158,6 @@
-      */
-     int i = BIO_read(bio, BPTR(buf), (int)BCAP(buf));
- 
--    VALGRIND_MAKE_READABLE((void *)&i, sizeof(i));
--
- #ifdef BIO_DEBUG
-     bio_debug_data("read", bio, BPTR(buf), i, desc);
- #endif
-@@ -2184,7 +2182,6 @@
-         dmsg(D_HANDSHAKE_VERBOSE, "BIO read %s %d bytes", desc, i);
-         buf->len = i;
-         ret = 1;
--        VALGRIND_MAKE_READABLE((void *)BPTR(buf), BLEN(buf));
-     }
-     return ret;
- }
+--
+kind regards,
+
+Gert Doering
+
 
 
 _______________________________________________
