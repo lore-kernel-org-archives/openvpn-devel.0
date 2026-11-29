@@ -1,139 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480C5606A325
-	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 21:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F874606A31C
+	for <openvpn-devel@archiver.kernel.org>; Sun, 29 Nov 2026 21:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=h2hKXeNB;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HQIhX0jO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=MJDrzo6A;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=cZ5BkZvS
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=XQ1JZhpg;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=YOuBCvuL;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=G2JgFYSf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rO94hT0f1mURv6+kIkmpxjTw8unz7E+HsrUZYxYB6s4=; b=h2hKXeNBbFvON51W+Hyf6HI6dh
-	ie6Ni1BgN8yYQ7qvmGwmKbxRvDsPdV7s0ntWgecYgHdCnFs/iCjf/HVmVSkJ6rKAn8H38mOdxqULb
-	4uHQK0gl8kvoQ//0fPf9o3DMIlLQmAsOL6CDDzy09Y9nM25m9s4zcQQYR/B4dFGYIHS0=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+cIGLwSN9ySX5oeK8gzmkslqNbxGDAdiyusEPkUQ0kY=; b=XQ1JZhpgnlPmyn
+	GbaisqLmUdK4rkPRSb/+xhutXFxDLO2qPYIWHsKxkoZY1+MjY8bXuw20T4OtjN73hqagsOikdJHKA
+	npzGwfOx69LeDnrDAZCc+ydc1a48w8PRkGU4Bfzw8y8T+NaqSqF0USP61DVna1au6rau3dq7F1yKa
+	ZXE=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xXmkR-000000003LI-46cN;
-	Sun, 29 Nov 2026 21:47:51 +0000
+	id 1xXmo2-000000008Ce-1oTX;
+	Sun, 29 Nov 2026 21:51:34 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xXmkQ-000000003LC-2qnh
- for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 21:47:50 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xXmo0-000000008CN-2S8W for openvpn-devel@lists.sourceforge.net;
+ Sun, 29 Nov 2026 21:51:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tu4EQgHm2CSodMGSuDNY5KrrunLtLReYZr8QsRSsJdU=; b=HQIhX0jO/hdiRfOMYvmC8UcvqT
- zRtH73sYYjT63BFWHZ0jSwgvIhQW1CPL5tUMYuRnB7ST7Wq9MXOuaanWeGVsp7ZLGIQSFQVDxD7ap
- BBwT8pPJlYcEmM/tP1A0GbYGkD2wfzu0Snqh1OnzcLXppl2PpdLRToJJeBZDGcl23w60=;
+ bh=PLGUuGqWRZFE/R5qCOok1qgV7j1USRBzvY5scKhV9Os=; b=YOuBCvuLDR1yr9TlCWpRIpTbcv
+ ZqVPl+Erq3AqKpSE0hL5yzw0rXCgHLm7M2GrxCUGjM59BW+eA4XyC1AA7PrGgR+aliHE6Z8V8boXG
+ RNuHlBRjhVopYpcdHTZivRCtbRqljELLEp30/Dq4JQYTBA4/FKUZi6EovebjUsG3XGro=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tu4EQgHm2CSodMGSuDNY5KrrunLtLReYZr8QsRSsJdU=; b=MJDrzo6AapZBxENMXgrpWMdDUS
- RbO++4a655ahIhmfMe8cC32796ffmb/i+MrPgPwvXleBtobZpoJvUEFysl8TaMC0caUq/yxhElmUd
- mC2+1qYx7Vt3aoc1EwMaUy4wzZdvMkm5UIa/PLAP3RcRW56coD85J++p9xpaOckIRDzY=;
-Received: from mail-wm1-f54.google.com ([209.85.128.54])
+ bh=PLGUuGqWRZFE/R5qCOok1qgV7j1USRBzvY5scKhV9Os=; b=G2JgFYSf7sh7YGfDutQJnl+4MM
+ NN9hwplL2o0fT2MdEXlYleHmz4Crg0snCtbfYjS/c0pjI6P/9vgTOPaUkx7vzw7diy1s+2v8zXAIx
+ DhntLeakCSS22mHZJ5TzxMaG6zhHkbSLI0qDBMPn5VvhaRpXvrbXLDpGdR00bDtmrhVg=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xXmkP-000000000pQ-1Dcn for openvpn-devel@lists.sourceforge.net;
- Sun, 29 Nov 2026 21:47:50 +0000
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4ac95761c85so75604235e9.2
- for <openvpn-devel@lists.sourceforge.net>;
- Sun, 29 Nov 2026 13:47:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1795988863; x=1796593663; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=tu4EQgHm2CSodMGSuDNY5KrrunLtLReYZr8QsRSsJdU=;
- b=cZ5BkZvS3IefrrA2+iUw8aLNQbCxQ4h6guVALBUikNEr19Pzx9X6hBQWxbnjoVgKDm
- zNcP2YdXFQUNO04maZp717nIotyUoCCjLCBIDvdpAgo74lKY70+QSbYzhiPTvLdKexRp
- fTTHt1d7wnetgXDdszWes2/621cwOX7ZvpSqjt8jLxeclbNTiPUCTLDdCfA755RC2JCT
- cLUbZJh5VYC9D1Th6MrkI4P4d4Xg9Ktc5kKnX2rUFrPBS9t7A9wqGMYM/WtxHAjMj+LF
- ctJ4a45gQ43pzqi/6+WYpW5fnCqXTAkvJDSnXZKr4tbnemNrFd6uToS8+KdmR+Q6huSt
- GVlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795988863; x=1796593663;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=tu4EQgHm2CSodMGSuDNY5KrrunLtLReYZr8QsRSsJdU=;
- b=hrUFY7u2Ed756/O3TRt0xXwShbcw06V2q2tCRHLKMaKBrFZhI/e+BUj/h7yNBy9DLb
- KoxdVYWXmUVDBNzoCX4H7tWaqG1dMhpG6iqQ0At4kxJDhEj01ViCZyfocuYRapFEdakK
- V8sJMO28YtRGcySvS+usRgnDFZHW0dv4BELABoAVOCwMrb4ejqzNa3hfZ1Wq5Z9gyYdL
- Ro6kFFowVnwUKP/gj5DGxskj3ukiBizaHFjx2s/VSQL1Urj5Ki7SoPQ9R6Hs15jYrf/s
- E+ZoTG7tw+aNq6+tAbURsho1I+ZU9/f56hE3IWwUp3E8jktPkj3JcCbLOxTIF0GfTOoj
- LQng==
-X-Forwarded-Encrypted: i=1;
- AL+hErFReWxxIPuqeiSZR12qJiNssIRS55ylvmyqwXk+Ogfi9xJbfeY8lP+BQzyLACu9xOgEOOExkxX1lI5KDXBc@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z9KMlAsV5zG+Q6V+FeVpW05g3T/Ej6sLr42LeUdngOMJfk5/NfU
- utXuJ0SSARGlpkccAtBvrzrOsMekw73fIMme6sVlnCzZrDycr5mOBSQdvZ6XuWb0U9iYnVtKzpS
- SCP1w7RvVF4pbtsp6awwEzCeCRlYZg2DhmxahUgOQ3w73B6B6FHkQiCNyD3gQ3Fv+ym0KsbzfrL
- w/IqWNWg==
-X-Gm-Gg: AZFdTZcAgoZiqW1JsXYdR2WqN+wKOlvQ6oPqHwN+07CeUJVhF33B8oYE9r9lh4ofYP1
- B8nGO4xJlD8b158zMqdWIzi1OuFRZKRJwbopNJq2tQrCJEU8RLwK1W05893647qdlX/WBXfjFb9
- 8I34gAFx0pAs5gNY3WtaDa38uyDj+W5gFhehfQb0lQ2HiBwjFP1EyDWZX6IuOzk34ndsY3ROz3/
- UUFwbi45sLsUnCl71Pam105vWFGdh57/kEVb/NzsAP8XBN6h7DDoBsOB4JnP8GfFvSZfPyO6+cc
- tz/1VIYXVnZxr1ZMn5LFmNzQG3TyRgOg45GHOLmgnf+HWyHtMBDDMhXvUBeAzHK0HMmpCKCuhFy
- k+Ufj/BRZ91tDvXCgW25+jV+gni+Ryv+6yhEXYLQlLt4xiQBZC48XrYPpyWJR7YYGwX/5po8KJJ
- 45QdosRGWT+L3C1vGeSwkxLFAFEeLlX/3PQDUF7hTljqRuGrLNi8RHnTrbHyebySA+CoMLNZ4eb
- pvrGPnjHmA+3yNFg44OP9Jitx/SCUztEbeAyQdq/DlsDpFLgYl61L14EFpy+44xKRvDgKjQkSGY
- YoHixTWr9sR+XNuydC5JwDUBbsa8Dux8wpj7Ay2jbhysWQnFpyg/KMkdgujZ2eqv3xt+Up2qJ4s
- EGxGtoQxInjE9mPOF94TO8rGhxmMC+R8Vly2A0nUsqkJevwVE13yTu00d9KsfW4LtyLKumbhwYo
- hZ8WCWcqAPIwCZfGIRXDjljcfTuN122e0AFIAC
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id
- 5b1f17b1804b1-4bb88807909mr702369965e9.5.1795988862607; 
- Sun, 29 Nov 2026 13:47:42 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853a9687sm980304085e9.10.2026.11.29.13.47.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 13:47:42 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sun, 29 Nov 2026 21:47:42 +0000
-To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: merged
-X-Gerrit-PatchSet: 3
-X-Gerrit-Change-Id: I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12
-X-Gerrit-Change-Number: 2366
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2366?usp=email>
-X-Gerrit-Commit: bdec6144f9aebb745d02951a156d034b981b8c37
-In-Reply-To: <gerrit.1795961159000.I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12@gerrit.openvpn.net>
-References: <gerrit.1795961159000.I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk1OTYxMTU5MDAwLkk2YWY5YjI3YjVmZDQ3YWFmNGEwOTk4MjMxMThiZDRkMWJlOWRmZDEyQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <93918da193f1fb9bf9b2af30847c0e8948705ade-HTML@gerrit.openvpn.net>
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xXmny-0000000010r-32Mo for openvpn-devel@lists.sourceforge.net;
+ Sun, 29 Nov 2026 21:51:32 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6ATLpNsZ011283
+ for <openvpn-devel@lists.sourceforge.net>; Sun, 29 Nov 2026 22:51:23 +0100
+Received: (from gert@localhost)
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6ATLpNCQ011282
+ for openvpn-devel@lists.sourceforge.net; Sun, 29 Nov 2026 22:51:23 +0100
+From: Gert Doering <gert@greenie.muc.de>
+To: openvpn-devel@lists.sourceforge.net
+Date: Sun, 29 Nov 2026 22:51:18 +0100
+Message-ID: <20261129215123.11267-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <gerrit.1795675637000.Ie0d772af38b66799499b1b5729915ed77c438441@gerrit.openvpn.net>
+References: <gerrit.1795675637000.Ie0d772af38b66799499b1b5729915ed77c438441@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xXmkP-000000000pQ-1Dcn
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: Remove the no-op
- VALGRIND_MAKE_READABLE() macro
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xXmny-0000000010r-32Mo
+Subject: [Openvpn-devel] [PATCH v3] dns: pass dns vars to the updown runner
+ via pipe
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -143,337 +80,598 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
-Content-Type: multipart/mixed; boundary="===============5245799429557961359=="
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5245799429557961359==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="qX0QZxrTwuk="; charset=UTF-8
+From: Heiko Hund <heiko@ist.eigentlich.net>
 
---qX0QZxrTwuk=
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+The privileged runner had the script source a temp file written by
+the unprivileged process and unlinked its path unchecked, so another
+process running as the --user could run code as root.
 
-Gert Doering has submitted this change=2E ( https://gerrit=2Eopenvpn=2Enet/=
-c/openvpn/+/2366?usp=3Demail )
+Send the vars over the pipe instead. The dns scripts no longer source
+a vars file.
 
-Change subject: Remove the no-op VALGRIND_M=
-AKE_READABLE() macro
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E
+Reported-by: Paul Jenkins <Paul@northit.co.uk>
+Reported-by: Deri Haerudi <abcderyscreenprinting@gmail.com>
+Reported-by: Bhabani Sankar Das <007bsd@proton.me>
+Change-Id: Ie0d772af38b66799499b1b5729915ed77c438441
+Signed-off-by: Heiko Hund <heiko@ist.eigentlich.net>
+Acked-by: Razvan Cojocaru <razvanc@mailbox.org>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2348
 
-Remove the no-op VALGRIND_MAKE_READABLE() macro
 
-Valgrind 3=2E3=2E0=
- removed the VALGRIND_MAKE_READABLE() client request [1]=2E
-memdbg=2Eh has =
-defined it as an empty macro in both the USE_VALGRIND and
-the default branc=
-h since commit 7c51fe16 ("Fixed a bug in plugin=2Ec that
-caused openvpn_plu=
-gin_client_destructor_v1 to not be called =2E=2E=2E"), so
-the calls emit no=
- code=2E Drop it, its callers and the memdbg=2Eh comment
-describing it=2E
 
-=
-[1] https://valgrind=2Eorg/docs/manual/dist=2Enews=2Eolder=2Ehtml
 
-Change-I=
-d: I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12
-Signed-off-by: Razvan Cojocaru=
- <razvanc@mailbox=2Eorg>
-Acked-by: Gert Doering <gert@greenie=2Emuc=2Ede>
-G=
-errit URL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2366
-Message-Id: <202=
-61129164306=2E12327-1-gert@greenie=2Emuc=2Ede>
-URL: https://www=2Email-arch=
-ive=2Ecom/openvpn-devel@lists=2Esourceforge=2Enet/msg42152=2Ehtml
-Signed-of=
-f-by: Gert Doering <gert@greenie=2Emuc=2Ede>
+
+
+
+
+
 ---
-M src/openvpn/memdbg=2Eh
-M=
- src/openvpn/ssl=2Ec
-M src/openvpn/ssl_openssl=2Ec
-3 files changed, 0 inser=
-tions(+), 16 deletions(-)
 
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to master.
 
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2348
+This mail reflects revision 3 of this Change.
 
+Acked-by according to Gerrit (reflected above):
+Razvan Cojocaru <razvanc@mailbox.org>
 
-diff --git a/src/openvpn/memdbg=2Eh b/src/ope=
-nvpn/memdbg=2Eh
-index 62c75ec=2E=2E0f2c5ec 100644
---- a/src/openvpn/memdbg=
-=2Eh
-+++ b/src/openvpn/memdbg=2Eh
-@@ -28,12 +28,6 @@
-  *
-  * Valgrind is a =
-great tool for debugging memory issues=2E
-  *
-- * Grep for VALGRIND_MAKE_RE=
-ADABLE in the OpenVPN source=2E
-- * Because valgrind thinks that some of th=
-e data passed from
-- * OpenSSL back to OpenVPN is tainted due to being sour=
-ced
-- * from uninitialized data, we need to untaint it before use --
-- * ot=
-herwise we will get a lot of useless warnings=2E
-- *
-  *   valgrind --tool=
-=3Dmemcheck --error-limit=3Dno --gen-suppressions=3Dyes =2E/openvpn =2E=2E=
-=2E
-  */
+        
+diff --git a/Changes.md b/Changes.md
+index 5d5697f0..8d10d1e 100644
+--- a/Changes.md
++++ b/Changes.md
+@@ -48,6 +48,15 @@
+   `--pkcs11-providers provider.dll`, need to be given with their full path,
+   unless they are located in one of the directories listed above.
  
-@@ -41,8 +35,6 @@
- #include <valgrind/memcheck=2Eh>
- #endif
++* **`--dns-updown` commands no longer get a `dns_vars_file`**
++
++  When running with `--user`, OpenVPN used to pass the DNS settings to the
++  `--dns-updown` command in a temporary file named in the `dns_vars_file`
++  environment variable. The settings are now always passed as environment
++  variables, the same way as without `--user`. If your own `--dns-updown`
++  command sources `dns_vars_file`, you can remove that, the variable is no
++  longer set.
++
+ ## Maintainer-visible changes
  
--#=
-define VALGRIND_MAKE_READABLE(addr, len)
+ - The configure-time option `--enable-debug` is no longer  available
+diff --git a/distro/dns-scripts/haikuos_file-dns-updown.sh b/distro/dns-scripts/haikuos_file-dns-updown.sh
+index 04e9e26..d8bf577 100644
+--- a/distro/dns-scripts/haikuos_file-dns-updown.sh
++++ b/distro/dns-scripts/haikuos_file-dns-updown.sh
+@@ -7,10 +7,6 @@
+ #
+ # Example env from openvpn (most are not applied):
+ #
+-#   dns_vars_file /tmp/openvpn_dvf_58b95c0c97b2db43afb5d745f986c53c.tmp
+-#
+-#      or
+-#
+ #   dev tun0
+ #   script_type dns-up
+ #   dns_search_domain_1 mycorp.in
+@@ -43,7 +39,6 @@
+ 
+ conf=/boot/system/settings/network/resolv.conf
+ test -e "$conf" || exit 1
+-test -z "${dns_vars_file}" || . "${dns_vars_file}"
+ case "${script_type}" in
+ dns-up)
+     n=1
+diff --git a/distro/dns-scripts/macos-dns-updown.sh b/distro/dns-scripts/macos-dns-updown.sh
+index fccc6b5..b6b93f8 100644
+--- a/distro/dns-scripts/macos-dns-updown.sh
++++ b/distro/dns-scripts/macos-dns-updown.sh
+@@ -8,10 +8,6 @@
+ #
+ # Example env from openvpn (most are not applied):
+ #
+-#   dns_vars_file /tmp/openvpn_dvf_58b95c0c97b2db43afb5d745f986c53c.tmp
+-#
+-#      or
+-#
+ #   dev utun0
+ #   script_type dns-up
+ #   dns_search_domain_1 mycorp.in
+@@ -43,8 +39,6 @@
+ done
+ trap "/bin/rm -f ${lockfile}" EXIT
+ 
+-[ -z "${dns_vars_file}" ] || . "${dns_vars_file}"
 -
- /*
-  * Force buffers to be zero=
-ed after allocation=2E
-  * For debugging only=2E
-diff --git a/src/openvpn/s=
-sl=2Ec b/src/openvpn/ssl=2Ec
-index 7793c0a=2E=2Eacdc7e5 100644
---- a/src/op=
-envpn/ssl=2Ec
-+++ b/src/openvpn/ssl=2Ec
-@@ -1323,10 +1323,6 @@
+ itf_dns_key="State:/Network/Service/openvpn-${dev}/DNS"
+ 
+ function primary_dns_key {
+diff --git a/distro/dns-scripts/openresolv-dns-updown.sh b/distro/dns-scripts/openresolv-dns-updown.sh
+index 4aca99f..4865031 100644
+--- a/distro/dns-scripts/openresolv-dns-updown.sh
++++ b/distro/dns-scripts/openresolv-dns-updown.sh
+@@ -8,10 +8,6 @@
+ #
+ # Example env from openvpn (most are not applied):
+ #
+-#   dns_vars_file /tmp/openvpn_dvf_58b95c0c97b2db43afb5d745f986c53c.tmp
+-#
+-#      or
+-#
+ #   dev tun0
+ #   script_type dns-up
+ #   dns_search_domain_1 mycorp.in
+@@ -42,7 +38,6 @@
+     done
+ }
+ 
+-[ -z "${dns_vars_file}" ] || . "${dns_vars_file}"
+ : ${script_type:=dns-down}
+ case "${script_type}" in
+ dns-up)
+diff --git a/distro/dns-scripts/resolvconf_file-dns-updown.sh b/distro/dns-scripts/resolvconf_file-dns-updown.sh
+index 78bf9d3..d68c00d 100644
+--- a/distro/dns-scripts/resolvconf_file-dns-updown.sh
++++ b/distro/dns-scripts/resolvconf_file-dns-updown.sh
+@@ -7,10 +7,6 @@
+ #
+ # Example env from openvpn (most are not applied):
+ #
+-#   dns_vars_file /tmp/openvpn_dvf_58b95c0c97b2db43afb5d745f986c53c.tmp
+-#
+-#      or
+-#
+ #   dev tun0
+ #   script_type dns-up
+ #   dns_search_domain_1 mycorp.in
+@@ -43,7 +39,6 @@
+ 
+ conf=/etc/resolv.conf
+ test -e "$conf" || exit 1
+-test -z "${dns_vars_file}" || . "${dns_vars_file}"
+ case "${script_type}" in
+ dns-up)
+     n=1
+diff --git a/distro/dns-scripts/systemd-dns-updown.sh b/distro/dns-scripts/systemd-dns-updown.sh
+index 3bdaa4b..ff6f982 100644
+--- a/distro/dns-scripts/systemd-dns-updown.sh
++++ b/distro/dns-scripts/systemd-dns-updown.sh
+@@ -15,10 +15,6 @@
+ #
+ # Example env from openvpn (not all are always applied):
+ #
+-#   dns_vars_file /tmp/openvpn_dvf_58b95c0c97b2db43afb5d745f986c53c.tmp
+-#
+-#      or
+-#
+ #   dev tun0
+ #   script_type dns-up
+ #   dns_search_domain_1 mycorp.in
+@@ -34,8 +30,6 @@
+ #   dns_server_1_sni dns.mycorp.in
+ #
+ 
+-[ -z "${dns_vars_file}" ] || . "${dns_vars_file}"
+-
+ function do_resolved_servers {
+     local sni=""
+     local transport_var=dns_server_${n}_transport
+diff --git a/src/openvpn/dns.c b/src/openvpn/dns.c
+index e2cb981..1bd6c85 100644
+--- a/src/openvpn/dns.c
++++ b/src/openvpn/dns.c
+@@ -587,23 +587,113 @@
+     setenv_dns_options(o, es);
+ }
+ 
+-static int
+-do_run_up_down_command(bool up, const char *vars_file, const struct dns_options *o,
+-                       const struct tuntap *tt)
++/** Maximum size in bytes of the dns vars sent to the updown runner */
++#define DNS_VARS_MAX_SIZE (64 * 1024)
++
++/**
++ * Add dns vars received by the updown runner to an env set
++ *
++ * Every var must be a name=value pair. If anything is invalid, the vars
++ * are rejected as a whole.
++ *
++ * @param  vars     NUL terminated name=value strings, modified in place
++ * @param  size     size of @p vars in bytes
++ * @param  es       env set to add the vars to
++ *
++ * @return bool to indicate success or failure
++ */
++static bool
++dns_vars_setenv(char *vars, size_t size, struct env_set *es)
  {
-     stru=
-ct gc_arena gc =3D gc_new();
- 
--    VALGRIND_MAKE_READABLE((void *)k->pre_m=
-aster, sizeof(k->pre_master));
--    VALGRIND_MAKE_READABLE((void *)k->rando=
-m1, sizeof(k->random1));
--    VALGRIND_MAKE_READABLE((void *)k->random2, si=
-zeof(k->random2));
+-    struct gc_arena gc = gc_new();
++    if (size > 0 && vars[size - 1] != '\0')
++    {
++        return false;
++    }
++
++    const char *const end = vars + size;
++    char *var = vars;
++    while (var < end)
++    {
++        const size_t var_size = strlen(var);
++        char *next = var + var_size + 1;
++        char *eq = memchr(var, '=', var_size);
++        if (!eq)
++        {
++            return false;
++        }
++
++        *eq = '\0';
++        setenv_str(es, var, eq + 1);
++        var = next;
++    }
++
++    return true;
++}
++
++/**
++ * Read from a pipe until the requested amount of data has arrived
++ *
++ * @param  fd       file descriptor to read from
++ * @param  data     buffer to read into
++ * @param  size     number of bytes to read
++ *
++ * @return bool to indicate success or failure
++ */
++static bool
++read_pipe(int fd, void *data, size_t size)
++{
++    uint8_t *p = data;
++    while (size > 0)
++    {
++        const ssize_t len = read(fd, p, size);
++        if (len == -1 && errno == EINTR)
++        {
++            continue;
++        }
++        if (len < 1)
++        {
++            return false;
++        }
++        p += len;
++        size -= (size_t)len;
++    }
++    return true;
++}
++
++/**
++ * Write to a pipe until all data has been written
++ *
++ * @param  fd       file descriptor to write to
++ * @param  data     data to write
++ * @param  size     number of bytes to write
++ *
++ * @return bool to indicate success or failure
++ */
++static bool
++write_pipe(int fd, const void *data, size_t size)
++{
++    const uint8_t *p = data;
++    while (size > 0)
++    {
++        const ssize_t len = write(fd, p, size);
++        if (len == -1 && errno == EINTR)
++        {
++            continue;
++        }
++        if (len < 1)
++        {
++            return false;
++        }
++        p += len;
++        size -= (size_t)len;
++    }
++    return true;
++}
++
++static int
++do_run_up_down_command(const struct dns_options *o, const struct env_set *es)
++{
+     struct argv argv = argv_new();
+-    struct env_set *es = env_set_create(&gc);
 -
-     dmsg(D_SHOW_KEY_SOURCE, "%s pre_master: %s", pref=
-ix,
-          format_hex(k->pre_master, sizeof(k->pre_master), 0, &gc));
-  =
-   dmsg(D_SHOW_KEY_SOURCE, "%s random1: %s", prefix,
-@@ -1379,7 +1375,6 @@
-=
-     buf_clear(&seed);
-     free_buf(&seed);
- 
--    VALGRIND_MAKE_READABLE(=
-(void *)output, output_len);
-     return ret;
- }
- 
-diff --git a/src/openvpn=
-/ssl_openssl=2Ec b/src/openvpn/ssl_openssl=2Ec
-index 03e0279=2E=2E88644c4 1=
-00644
---- a/src/openvpn/ssl_openssl=2Ec
-+++ b/src/openvpn/ssl_openssl=2Ec
-@=
-@ -2158,8 +2158,6 @@
-      */
-     int i =3D BIO_read(bio, BPTR(buf), (int)=
-BCAP(buf));
- 
--    VALGRIND_MAKE_READABLE((void *)&i, sizeof(i));
+-    if (vars_file)
+-    {
+-        setenv_str(es, "dns_vars_file", vars_file);
+-    }
+-    else
+-    {
+-        updown_env_set(up, o, tt, es);
+-    }
 -
- #ifdef=
- BIO_DEBUG
-     bio_debug_data("read", bio, BPTR(buf), i, desc);
- #endif
-@@=
- -2184,7 +2182,6 @@
-         dmsg(D_HANDSHAKE_VERBOSE, "BIO read %s %d byte=
-s", desc, i);
-         buf->len =3D i;
-         ret =3D 1;
--        VALGRIN=
-D_MAKE_READABLE((void *)BPTR(buf), BLEN(buf));
+     argv_printf(&argv, "%s", o->updown);
+     argv_msg(M_INFO, &argv);
+     int res;
+@@ -616,13 +706,11 @@
+         res = openvpn_execve_check(&argv, es, S_EXITCODE, "WARNING: Failed running dns updown");
      }
-     return ret;
+     argv_free(&argv);
+-    gc_free(&gc);
+     return res;
  }
+ 
+ static bool
+-run_updown_runner(bool up, struct options *o, const struct tuntap *tt,
+-                  struct dns_updown_runner_info *updown_runner)
++run_updown_runner(struct options *o, struct dns_updown_runner_info *updown_runner)
+ {
+     int dns_pipe_fd[2];
+     int ack_pipe_fd[2];
+@@ -675,56 +763,58 @@
+         signal(SIGUSR2, SIG_IGN);
+         signal(SIGPIPE, SIG_IGN);
+ 
++        char *vars = malloc(DNS_VARS_MAX_SIZE);
++        check_malloc_return(vars);
++
+         while (1)
+         {
+-            char path[PATH_MAX];
++            uint32_t vars_size;
+ 
+-            /* Block here until parent sends a path */
+-            ssize_t rlen = read(dns_pipe_fd[0], &path, sizeof(path));
+-            if (rlen < 1)
++            /* Block here until parent sends the dns vars */
++            if (!read_pipe(dns_pipe_fd[0], &vars_size, sizeof(vars_size)))
+             {
+-                if (rlen == -1 && errno == EINTR)
+-                {
+-                    continue;
+-                }
+-                close(dns_pipe_fd[0]);
+-                close(ack_pipe_fd[1]);
+-                exit(0);
++                break;
++            }
++            if (vars_size > DNS_VARS_MAX_SIZE)
++            {
++                msg(M_WARN, "dns updown: received dns vars are too large");
++                break;
++            }
++            if (!read_pipe(dns_pipe_fd[0], vars, vars_size))
++            {
++                break;
+             }
+ 
+-            path[sizeof(path) - 1] = '\0';
+-            int res = do_run_up_down_command(up, path, &o->dns_options, tt);
+-            platform_unlink(path);
++            int res = -1;
++            struct gc_arena gc = gc_new();
++            struct env_set *es = env_set_create(&gc);
++            if (dns_vars_setenv(vars, vars_size, es))
++            {
++                res = do_run_up_down_command(&o->dns_options, es);
++            }
++            else
++            {
++                msg(M_WARN, "dns updown: received invalid dns vars");
++            }
++            gc_free(&gc);
+ 
+             /* Unblock parent process */
+-            while (1)
++            if (!write_pipe(ack_pipe_fd[1], &res, sizeof(res)))
+             {
+-                ssize_t wlen = write(ack_pipe_fd[1], &res, sizeof(res));
+-                if ((wlen == -1 && errno != EINTR) || wlen < (ssize_t)sizeof(res))
+-                {
+-                    /* Not much we can do about errors but exit */
+-                    close(dns_pipe_fd[0]);
+-                    close(ack_pipe_fd[1]);
+-                    exit(0);
+-                }
+-                else if (wlen == sizeof(res))
+-                {
+-                    break;
+-                }
++                break;
+             }
+-
+-            up = !up; /* do the opposite next time */
+         }
++
++        /* Not much we can do about errors but exit */
++        free(vars);
++        close(dns_pipe_fd[0]);
++        close(ack_pipe_fd[1]);
++        exit(0);
+     }
+ 
+     return true;
+ }
+ 
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic push
+-#pragma GCC diagnostic ignored "-Wsign-conversion"
+-#endif
+-
+ static void
+ run_up_down_command(bool up, struct options *o, const struct tuntap *tt,
+                     struct dns_updown_runner_info *updown_runner)
+@@ -736,77 +826,46 @@
+     }
+ 
+     int status = -1;
++    struct gc_arena gc = gc_new();
++    struct env_set *es = env_set_create(&gc);
++    updown_env_set(up, dns, tt, es);
+ 
+     if (!updown_runner->required)
+     {
+         /* Run dns updown directly */
+-        status = do_run_up_down_command(up, NULL, dns, tt);
++        status = do_run_up_down_command(dns, es);
+     }
+     else
+     {
+-        if (updown_runner->pid < 1)
++        /* Need to set up privilege preserving child first */
++        if (updown_runner->pid < 1 && !run_updown_runner(o, updown_runner))
+         {
+-            /* Need to set up privilege preserving child first */
+-            if (!run_updown_runner(up, o, tt, updown_runner))
+-            {
+-                return;
+-            }
++            gc_free(&gc);
++            return;
+         }
+ 
+-        struct gc_arena gc = gc_new();
+-        const char *dvf = platform_create_temp_file(o->tmp_dir, "dvf", &gc);
+-        if (!dvf)
++        struct buffer vars = env_set_write_buffer(es, &gc);
++        const uint32_t vars_size = (uint32_t)BLEN(&vars);
++        if (BLEN(&vars) > DNS_VARS_MAX_SIZE)
+         {
+-            msg(M_ERR, "could not create dns vars file");
+-            goto out_free;
++            msg(M_WARN, "dns vars exceed the maximum size");
+         }
+-
+-        struct env_set *es = env_set_create(&gc);
+-        updown_env_set(up, &o->dns_options, tt, es);
+-        env_set_write_file(dvf, es);
+-
+-        int wfd = updown_runner->fds[1];
+-        ssize_t dvf_size = strlen(dvf) + 1;
+-        while (1)
++        else if (!write_pipe(updown_runner->fds[1], &vars_size, sizeof(vars_size))
++                 || !write_pipe(updown_runner->fds[1], BPTR(&vars), vars_size))
+         {
+-            ssize_t len = write(wfd, dvf, dvf_size);
+-            if (len < dvf_size)
+-            {
+-                if (len == -1 && errno == EINTR)
+-                {
+-                    continue;
+-                }
+-                msg(M_WARN | M_ERRNO, "could not send dns vars filename");
+-            }
+-            break;
++            msg(M_WARN | M_ERRNO, "could not send dns vars");
+         }
+-
+-        int rfd = updown_runner->fds[0];
+-        while (1)
++        else if (!read_pipe(updown_runner->fds[0], &status, sizeof(status)))
+         {
+-            ssize_t len = read(rfd, &status, sizeof(status));
+-            if (len < (ssize_t)sizeof(status))
+-            {
+-                if (len == -1 && errno == EINTR)
+-                {
+-                    continue;
+-                }
+-                msg(M_WARN | M_ERRNO, "could not receive dns updown status");
+-            }
+-            break;
++            msg(M_WARN | M_ERRNO, "could not receive dns updown status");
++            status = -1;
+         }
+-
+-out_free:
+-        gc_free(&gc);
+     }
+ 
++    gc_free(&gc);
+     msg(M_INFO, "dns %s command exited with status %d", up ? "up" : "down", status);
+ }
+ 
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic pop
+-#endif
+-
+ #endif /* _WIN32 */
+ 
+ void
+diff --git a/src/openvpn/env_set.c b/src/openvpn/env_set.c
+index 55190b8..9494851 100644
+--- a/src/openvpn/env_set.c
++++ b/src/openvpn/env_set.c
+@@ -232,28 +232,22 @@
+     }
+ }
+ 
+-void
+-env_set_write_file(const char *path, const struct env_set *es)
++struct buffer
++env_set_write_buffer(const struct env_set *es, struct gc_arena *gc)
+ {
+-    FILE *fp = platform_fopen(path, "w");
+-    if (!fp)
++    size_t size = 0;
++    for (const struct env_item *e = es ? es->list : NULL; e; e = e->next)
+     {
+-        msg(M_ERR, "could not write env set to '%s'", path);
+-        return;
++        size += strlen(e->string) + 1;
+     }
+ 
+-    if (es)
++    struct buffer buf = alloc_buf_gc(size, gc);
++    for (const struct env_item *e = es ? es->list : NULL; e; e = e->next)
+     {
+-        const struct env_item *item = es->list;
+-        while (item)
+-        {
+-            fputs(item->string, fp);
+-            fputc('\n', fp);
+-            item = item->next;
+-        }
++        ASSERT(buf_write(&buf, e->string, strlen(e->string) + 1));
+     }
+ 
+-    fclose(fp);
++    return buf;
+ }
+ 
+ void
+diff --git a/src/openvpn/env_set.h b/src/openvpn/env_set.h
+index fcfc3ca..24d3bde 100644
+--- a/src/openvpn/env_set.h
++++ b/src/openvpn/env_set.h
+@@ -88,12 +88,17 @@
+ void env_set_print(msglvl_t msglevel, const struct env_set *es);
+ 
+ /**
+- * Write a struct env_set to a file. Each item on one line.
++ * Write the items of an env set into a buffer
+  *
+- * @param path  The filepath to write to.
+- * @param es    Pointer to the env_set to write.
++ * The items are written as NUL terminated name=value strings, one after
++ * the other.
++ *
++ * @param  es       env set to write
++ * @param  gc       gc arena to allocate the buffer from
++ *
++ * @return struct buffer containing the items
+  */
+-void env_set_write_file(const char *path, const struct env_set *es);
++struct buffer env_set_write_buffer(const struct env_set *es, struct gc_arena *gc);
+ 
+ void env_set_inherit(struct env_set *es, const struct env_set *src);
+ 
 
-=
--- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2366?usp=3Dem=
-ail
-To unsubscribe, or for help writing mail filters, visit https://gerrit=
-=2Eopenvpn=2Enet/settings?usp=3Demail
-
-Gerrit-MessageType: merged
-Gerrit-Pr=
-oject: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: I6af9b27b5fd47aaf4a0=
-99823118bd4d1be9dfd12
-Gerrit-Change-Number: 2366
-Gerrit-PatchSet: 3
-Gerrit-=
-Owner: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-Reviewer: Arne S=
-chwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Gert Doering <gert@gre=
-enie=2Emuc=2Ede>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforg=
-e=2Enet>
-
---qX0QZxrTwuk=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>submitted</strong> this change=2E</p><p><a href=3D"https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2366?usp=3Demail">View Change</a></p><div style=3D"w=
-hite-space:pre-wrap"></div><pre class=3D"blocks" style=3D"font-family: mono=
-space,monospace; white-space: pre-wrap;">Remove the no-op VALGRIND_MAKE_REA=
-DABLE() macro<br><br>Valgrind 3=2E3=2E0 removed the VALGRIND_MAKE_READABLE(=
-) client request [1]=2E<br>memdbg=2Eh has defined it as an empty macro in b=
-oth the USE_VALGRIND and<br>the default branch since commit 7c51fe16 (&quot=
-;Fixed a bug in plugin=2Ec that<br>caused openvpn_plugin_client_destructor_=
-v1 to not be called =2E=2E=2E&quot;), so<br>the calls emit no code=2E Drop =
-it, its callers and the memdbg=2Eh comment<br>describing it=2E<br><br>[1] h=
-ttps://valgrind=2Eorg/docs/manual/dist=2Enews=2Eolder=2Ehtml<br><br>Change-=
-Id: I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12<br>Signed-off-by: Razvan Cojo=
-caru &lt;razvanc@mailbox=2Eorg&gt;<br>Acked-by: Gert Doering &lt;gert@green=
-ie=2Emuc=2Ede&gt;<br>Gerrit URL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+=
-/2366<br>Message-Id: &lt;20261129164306=2E12327-1-gert@greenie=2Emuc=2Ede&g=
-t;<br>URL: https://www=2Email-archive=2Ecom/openvpn-devel@lists=2Esourcefor=
-ge=2Enet/msg42152=2Ehtml<br>Signed-off-by: Gert Doering &lt;gert@greenie=2E=
-muc=2Ede&gt;<br>---<br>M src/openvpn/memdbg=2Eh<br>M src/openvpn/ssl=2Ec<br=
->M src/openvpn/ssl_openssl=2Ec<br>3 files changed, 0 insertions(+), 16 dele=
-tions(-)<br><br></pre>
-<pre style=3D"font-family: monospace,monospace; whit=
-e-space: pre-wrap;"><span>diff --git a/src/openvpn/memdbg=2Eh b/src/openvpn=
-/memdbg=2Eh</span><br><span>index 62c75ec=2E=2E0f2c5ec 100644</span><br><sp=
-an>--- a/src/openvpn/memdbg=2Eh</span><br><span>+++ b/src/openvpn/memdbg=2E=
-h</span><br><span>@@ -28,12 +28,6 @@</span><br><span>  *</span><br><span>  =
-* Valgrind is a great tool for debugging memory issues=2E</span><br><span> =
- *</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * Grep for VALGRIN=
-D_MAKE_READABLE in the OpenVPN source=2E</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">- * Because valgrind thinks that some of the data passed =
-from</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * OpenSSL back t=
-o OpenVPN is tainted due to being sourced</span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">- * from uninitialized data, we need to untaint it befor=
-e use --</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * otherwise =
-we will get a lot of useless warnings=2E</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">- *</span><br><span>  *   valgrind --tool=3Dmemcheck --er=
-ror-limit=3Dno --gen-suppressions=3Dyes =2E/openvpn =2E=2E=2E</span><br><sp=
-an>  */</span><br><span> </span><br><span>@@ -41,8 +35,6 @@</span><br><span=
-> #include &lt;valgrind/memcheck=2Eh&gt;</span><br><span> #endif</span><br>=
-<span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-#define VALGRI=
-ND_MAKE_READABLE(addr, len)</span><br><span style=3D"color: hsl(0, 100%, 40=
-%);">-</span><br><span> /*</span><br><span>  * Force buffers to be zeroed a=
-fter allocation=2E</span><br><span>  * For debugging only=2E</span><br><spa=
-n>diff --git a/src/openvpn/ssl=2Ec b/src/openvpn/ssl=2Ec</span><br><span>in=
-dex 7793c0a=2E=2Eacdc7e5 100644</span><br><span>--- a/src/openvpn/ssl=2Ec</=
-span><br><span>+++ b/src/openvpn/ssl=2Ec</span><br><span>@@ -1323,10 +1323,=
-6 @@</span><br><span> {</span><br><span>     struct gc_arena gc =3D gc_new(=
-);</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
-   VALGRIND_MAKE_READABLE((void *)k-&gt;pre_master, sizeof(k-&gt;pre_master=
-));</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    VALGRIND_MAKE_=
-READABLE((void *)k-&gt;random1, sizeof(k-&gt;random1));</span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">-    VALGRIND_MAKE_READABLE((void *)k-&gt;=
-random2, sizeof(k-&gt;random2));</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-</span><br><span>     dmsg(D_SHOW_KEY_SOURCE, &quot;%s pre_maste=
-r: %s&quot;, prefix,</span><br><span>          format_hex(k-&gt;pre_master,=
- sizeof(k-&gt;pre_master), 0, &amp;gc));</span><br><span>     dmsg(D_SHOW_K=
-EY_SOURCE, &quot;%s random1: %s&quot;, prefix,</span><br><span>@@ -1379,7 +=
-1375,6 @@</span><br><span>     buf_clear(&amp;seed);</span><br><span>     f=
-ree_buf(&amp;seed);</span><br><span> </span><br><span style=3D"color: hsl(0=
-, 100%, 40%);">-    VALGRIND_MAKE_READABLE((void *)output, output_len);</sp=
-an><br><span>     return ret;</span><br><span> }</span><br><span> </span><b=
-r><span>diff --git a/src/openvpn/ssl_openssl=2Ec b/src/openvpn/ssl_openssl=
-=2Ec</span><br><span>index 03e0279=2E=2E88644c4 100644</span><br><span>--- =
-a/src/openvpn/ssl_openssl=2Ec</span><br><span>+++ b/src/openvpn/ssl_openssl=
-=2Ec</span><br><span>@@ -2158,8 +2158,6 @@</span><br><span>      */</span><=
-br><span>     int i =3D BIO_read(bio, BPTR(buf), (int)BCAP(buf));</span><br=
-><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    VALGRIND_=
-MAKE_READABLE((void *)&amp;i, sizeof(i));</span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-</span><br><span> #ifdef BIO_DEBUG</span><br><span>    =
- bio_debug_data(&quot;read&quot;, bio, BPTR(buf), i, desc);</span><br><span=
-> #endif</span><br><span>@@ -2184,7 +2182,6 @@</span><br><span>         dms=
-g(D_HANDSHAKE_VERBOSE, &quot;BIO read %s %d bytes&quot;, desc, i);</span><b=
-r><span>         buf-&gt;len =3D i;</span><br><span>         ret =3D 1;</sp=
-an><br><span style=3D"color: hsl(0, 100%, 40%);">-        VALGRIND_MAKE_REA=
-DABLE((void *)BPTR(buf), BLEN(buf));</span><br><span>     }</span><br><span=
->     return ret;</span><br><span> }</span><br></pre><p>To view, visit <a h=
-ref=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2366?usp=3Demail">change =
-2366</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p=
-><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscop=
-e itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link ite=
-mprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2366?usp=
-=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
-
-<=
-div style=3D"display:none"> Gerrit-MessageType: merged </div>
-<div style=3D=
-"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:none">=
- Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id=
-: I6af9b27b5fd47aaf4a099823118bd4d1be9dfd12 </div>
-<div style=3D"display:no=
-ne"> Gerrit-Change-Number: 2366 </div>
-<div style=3D"display:none"> Gerrit-=
-PatchSet: 3 </div>
-<div style=3D"display:none"> Gerrit-Owner: R=C4=83zvan C=
-ojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> G=
-errit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div=
- style=3D"display:none"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Em=
-uc=2Ede&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &l=
-t;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-
-</body></html>
---qX0QZxrTwuk=--
-
-
---===============5245799429557961359==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-
---===============5245799429557961359==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
-
---===============5245799429557961359==--
-
