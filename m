@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE37606A320
-	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD43D606A31C
+	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 18:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PyozbNUy;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=AjX3cI8o;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FgVA4ogk;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=hER41vd8
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=N/PetG6v;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=AvdMVDGU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fD3mJX/4;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=fLqWifw5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c98o69khkBX7Iqo/26CH6E8VJuN0emle4uE0Z7cZnNA=; b=PyozbNUy1xbSAnsM7mvA//lJSa
-	l1TWfgvByaWLF1IaiTt/P4ydnwnXA6jTyIp18J5zqt1ZV3JGd68ssfsc/E36Z20/ebxM3zLoxfYRd
-	j9htebez+0ZqU7+3XzieO2x7ajUWmFgmCivYkGLx9EtIwHWsdtOJpL2vj9GpKwq4ZlxE=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=v2B9aXhvzaxLDLIDenmF2J+gt0/EACS9K8P7Frm+gGs=; b=N/PetG6vG8UFm8sq6mXBWt3IYY
+	yZGIsILH+PSxUnaZ+9RPwkslZYdFHj1TGsyK7bPKJKZksy40FgZzjRplJvqqglKUmwdDJCVkxcUrx
+	x7HgBI1QSSIhGmB6HALLgBLR4acFrcu/zHZdn0B2G4Mo9dIdnCDo7grpDMBwMuY/fa8Y=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xY5gD-000000000MD-0IIX;
-	Mon, 30 Nov 2026 18:00:45 +0000
+	id 1xY5tU-000000004Et-0zK9;
+	Mon, 30 Nov 2026 18:14:28 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xY5gB-000000000M6-3vSr
+ (envelope-from <gerrit@openvpn.net>) id 1xY5tS-000000004En-2vfK
  for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 18:00:43 +0000
+ Mon, 30 Nov 2026 18:14:26 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=2GiWa6owuX5H/0UKFF5NkiIIYyvdTXUswRdm3ejYE0g=; b=AjX3cI8oIVT0w5i4ehBzqST2aP
- dMQowvisxOIIw/SG33DbM7PTQ/unXe6WZS0sQKowk2Qy/is1jIp/hxqpBOuVg6+eaDyL/s026xSqm
- vwdJ6723N4taZZ1y7Rhg93vQHpkAYiO2mryshEu8MZN4paTew9QOyiMdgnhwzhGkOWYc=;
+ bh=XKdXNVMzccQJKHYZyVh5HU3GVlyqxUJDbOQiN7IU87I=; b=AvdMVDGUY+GgQOSlEKYAH0dxlt
+ zsspL5YjbZof5pGy6IsRLOPIq+umRLMhnaTqjUiycPpmZq4zD4N6nejfxOHZOy/R0Nb8CLbcuPE5u
+ fnFEEU7dOzD1F/nihpHiv6Sb8QE7WrgQdKycaaTbFTAcWgpsSh5FFjpBZQsvf0PrBeMk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,94 +45,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=2GiWa6owuX5H/0UKFF5NkiIIYyvdTXUswRdm3ejYE0g=; b=FgVA4ogkGZEq2JUzJLGSg7vRle
- KaroUujfpFTtJg28gPT4OAikKPWLrC1ZcwlUKnMppo8+pxgMxVu//ewNferNxegiH/BGn+PlZUhnP
- u3joDPNeRqLvc8IkuLnniHY2aj0ucO4BS6QOunF5Njj8i1/w8zPRRhNl0tBmjF+6DsUg=;
-Received: from mail-wr1-f43.google.com ([209.85.221.43])
+ bh=XKdXNVMzccQJKHYZyVh5HU3GVlyqxUJDbOQiN7IU87I=; b=fD3mJX/4z7ZqjilFu9zMttGNM1
+ M36tYPk7IrygJfCn0IJuiVLSY7hcxNubkee7IXz/DJFdMmL7+Bv+elMx2XKZnkEuPMxXw8fTw11p9
+ dhcoggfIl6x/M9MGDtAx02neQQt6SCkELB7yNE4VKab7/IjM03rw37lU7yJ/b0tNj5Bo=;
+Received: from mail-wm1-f49.google.com ([209.85.128.49])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xY5g8-000000006WK-1613 for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 18:00:43 +0000
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-4a358881793so5747629f8f.0
+ id 1xY5tQ-000000006qL-39nE for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 18:14:26 +0000
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4bb85e07aadso133601545e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 10:00:40 -0800 (PST)
+ Mon, 30 Nov 2026 10:14:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796061634; x=1796666434; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796062458; x=1796667258; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=2GiWa6owuX5H/0UKFF5NkiIIYyvdTXUswRdm3ejYE0g=;
- b=hER41vd8jznIfKjQ1B56QVJwTNknEw+ZAuR+yc2l0B4cP/8jN9wQhrFDEZyHkCEf0R
- jm+cbWR4//nDUrWOBfM71O0fO1vTc4Jz4n4S0/cjww/uMM0z5P5VVEcjFHeY9RAskrow
- 3UptVlLk7QbN2tFKqEr7+VJVhEEAZ8ZsmAmCOWfFml8rzjTkMeDfXd4UKN2Gb/K/jj6d
- HLeVygkptuS6HQRWe81TtNGJZoXJvd3khUSLaFSm0WdHVePeXjH0j3wppNcJhvzTk82n
- eJuF0ChbMSA8o6hmGDyiRte1LWMgbH3z2cq8Xg87YKAIAbH2313RsxB42QJ2TNroRSVU
- luzw==
+ bh=XKdXNVMzccQJKHYZyVh5HU3GVlyqxUJDbOQiN7IU87I=;
+ b=fLqWifw5ub9MAgOnLkXUp7jRzZtg13NaxQP0LX1L1zSvXhc5iM3Yyc6eFA+l1CKRSX
+ xcsJY6xC6QOxB/cxJzkT24X+gNW9YrfpmXpgDOf1gzHrXFpasmKZpoNPLNVrHpwyJrmz
+ ZjlFQnYw+cxxA5W6Z7i81KZBSztdoBcxblYspV/lW2DqvdIDOJ9GiD0Pz283zvPe7IaN
+ 93s65HaB8EeW5Qn2qbDqyXn1GmDvH6CQOQVXcWGXs1ne0br+eXlMj9ZYNDfq3UBJYHM/
+ x6LpkUzWu3ZvOgpBJHj+k4UFM/5vD9AypT5uRDGz+1diTMS7PQ9ofsh432XkAi7gkkzY
+ dR8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796061634; x=1796666434;
+ d=1e100.net; s=20260707; t=1796062458; x=1796667258;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=2GiWa6owuX5H/0UKFF5NkiIIYyvdTXUswRdm3ejYE0g=;
- b=Bi8crfi/9VYCoG3dM09LBjadlCsx7tYNAHMTLvkZTIZDDa6QU+0p6PniThgyJ267J3
- l2+kIKbgOUQjLS5ktEAXLJAjH6Cn18GAKvkYMQdleastfMZzf8RRnGIJnMA/y+9YFgnw
- in5TfgzwH8763hm536GS9vYzgaNFgEtRUXucLSWJf0Ritkt58CzdbGjxul2d3PaVmkO5
- z+ACClEkK6CcFmLdjJKxfhVgFGme1BKe7lXQZTaseZOri9a9zElOIrQ5rS9j5O+H69XY
- acYcI9e1jAN0m60NlnXGxA6Zz7V85RH3bRlZTy2Nydmj9jHXy6tpY1Pg8xHK0L+SGBkv
- A5Sg==
-X-Gm-Message-State: APuU4Z/5Np6ZOG15q02D+cbA7unqUW66q8IACpx/1mW+DDPPJgIhVY+l
- TJ7NFWVsZsat7S/orbpUMBwV64FTkTQ1FAHIjIvx6wMYfqPw49BQdGRA44hzqya9/DJKJ17WLDI
- doFWx1Ke+cFsr95tPHQz570txyjKTXzoT0U5SZfSeNWveUhHUmgB6fBWVCkw00O8TtRNA
-X-Gm-Gg: AZFdTZc0pxBBgSINBMOhgQw5puxiIFu8ykHmlang5Bbr8SnmyEL46fHIntk736KpnNt
- lEhrFWQAeR2gmQCLyW2+feavLLFdoXlCt9ugPS0kVVu6+4MAteh7Lh8BXSb2YPjs8fdH6FUrQg6
- GqsPXO4RjtWSDjhq8tkG0eUfkUtkrH1GuulNoUvyRqkKmftR6kbetpi8Zxyf5h6mvOQlxZfpWN9
- tx+3zbHjQapVLy8ITCcdzR6DvRBbkna0RSSXilD4mialYl3PQdlPwpc3qg7kPd3yQ6NxiQMFbjw
- 4+Z1KnbFb07j4N5mcXotAGNqfMhKFkDnWBZQ+THuNUPXxlm5Mf4xtOZXoU6BOAnWQgqFfB03nOG
- oxDKHIAXo4ZFz9mCvw/6Z1DdAYJY14W0VAPvhMIFkrs2Q42k7xQ/RLf2nurslGDhPzXT9pezDq3
- Qkmxc44rXqEsMLdIW63A77j4LLjLMgLn8AW9IRV1Y3tkPCgaEDNlWXIBMzoS8wD7YleOI5EauJ0
- jbQNIY4b0DOPW4eBtokM7EI4wZHbywD2K6p94l2MJd3Mgnb9kBFKeSmu5CfBl3spwQFgLS7UE4K
- 00CWm6UNjGDso4812lZ8s5omuA8XBCUVQ2t6kYAYF3DnpWuPl4qRncNHiY2TFAIsLCVQrnOeCVN
- uQfmkFMyvYsb9vR/6BjUsFxI99GyU1WBZ+2yZYwBWAqMRBWz/MuMC4CiePDmvglKyyf6RaZd3fr
- dqfhVtlGpFLZrIMMo=
-X-Received: by 2002:a5d:5f91:0:b0:48d:f4ea:49c9 with SMTP id
- ffacd0b85a97d-4abb84071c2mr65395582f8f.54.1796061632951; 
- Mon, 30 Nov 2026 10:00:32 -0800 (PST)
+ bh=XKdXNVMzccQJKHYZyVh5HU3GVlyqxUJDbOQiN7IU87I=;
+ b=I5QN6BXd2uecRNCpMYEIQIDmkCj5BpaW1jMhhlPtk8ujRGvguqfPRu7y/UTveMWbg1
+ RJqK17/juddXl9vpSOEiPcdyWgn2LdYkH1hAPFsypm1DX1+CPH3ziK157bPzackaw7Ht
+ OiMLkIZkOzFJX4l75DEH7kZxK96pbB0fpVAQFSex9nV4UTWeM1F8fFn0Q1r9CsyW8l45
+ f7vfa+iPAXp8FS1fQt7Ag5FSdzEq+snMRCABcmjV3+POlnFK51jDPJIlYS+vhIScKoyQ
+ qcI5G8vurogJlYjkf+10gjjXyQP30RMbKjtOR62zwgQXNgrzJZWVuhOvGmToj9M9hmpX
+ aysw==
+X-Gm-Message-State: APuU4Z8IjLT45rZOsmFuc8K/mGDK2L/qw6UayIh0q6s9PH75u7CtMC4I
+ JJosVjMyLTINsP7/CujCwvBml9plS9coKNmpfjODf+qPzHL+SzUfRy/AfksnJk5A6uVjJiFBrPu
+ 4o9ONnTalCUu+8+k5EZco2G10WXtbG9T9GSbJty7wz0FV+LLfEEH6PHGwRpAQ2TEQXllt
+X-Gm-Gg: AZFdTZeSlHR3p4IuIZRYK5kzvzzU1IYaAIvuLBW/scSMkOAVVTn5yt4MBYO/3DhuVVt
+ IfhL7NnI3tcYTREbjiwhbdRKmuyj58DgFdKG8OL17IK+oVZ2z285c/tDi4DdeWRSY3hckpnCawj
+ i/e5boZrAmIhwULdCnCp8cDrCRtyAeGdB3lDGL9A8XOIv8SgR4p91amf+3zg9wYPd+LW6yny0Sd
+ 63aTnDaXvzhJ7QUttzTuKoRAKZkdlmCNrehDc6wU+N6penin5gmSnRAzb9LeSrDbkFWjrJ8ITRP
+ RdidTu5yYx7YvZ+kZu1OwAiviQjyyMbSmSyfjy0l7f0PqayUpiAqLbd3oAi45Q4GJABj67ky6Zu
+ WuM1KAxo7c7toVg84nOApgQ7D3dq9LtG0NINmKLPulqogvIQMtgiL61q9kZpeLqVkT1bPl3K3FF
+ IxGSBKgsWzUF98VJG6Til+VOF/poOGibTQSjaP83RSahov+iedRaMeuoCtcrbfYxVGzarHJNtPA
+ HuA0XiQbybjeWNcu2/e1wN6hKv5TdJFNbF0/8cz5Pt1AUrS21YeZlwem9TawUIVR533uL/38e9e
+ zlf/VGvP9sxAqA7zLHvad3idriSEkLnty5fPAvC23hfkHlDPJaHqfIjADmmDCkbpqa++5jSFJ93
+ YjoRYi/Ai3Y/g7CsNqQeAeRVT3F92ILV7bVwsT96p4iZM/7ISkKOo4RH6DKCOcPJ2pnAr9oS0FB
+ icQfzxL5FkrEo2iMY=
+X-Received: by 2002:a05:600c:4e16:b0:4bb:69b2:d3df with SMTP id
+ 5b1f17b1804b1-4bb88813024mr695746705e9.25.1796062457889; 
+ Mon, 30 Nov 2026 10:14:17 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c4353d6sm63451256f8f.56.2026.11.30.10.00.31
+ 5b1f17b1804b1-4bb884911e3sm1168571885e9.6.2026.11.30.10.14.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 10:00:32 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
+ Mon, 30 Nov 2026 10:14:17 -0800 (PST)
+X-Google-Original-From: "Marco Baffo (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 30 Nov 2026 18:00:30 +0000
-To: Frank Lichtenheld <frank@lichtenheld.com>,
- =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
+Date: Mon, 30 Nov 2026 18:14:16 +0000
+To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
  Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 4
-X-Gerrit-Change-Id: I1f775940c13cf989cf804bf637d4a63c3fe5aaaf
-X-Gerrit-Change-Number: 2355
+X-Gerrit-PatchSet: 3
+X-Gerrit-Change-Id: Ib20f4965f25472f47b98981d54eaf4e2269d7408
+X-Gerrit-Change-Number: 2360
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2355?usp=email>
-X-Gerrit-Commit: 3f5d230af07f04f5a85b5c0dc0a8eb33ec87d1ae
-In-Reply-To: <gerrit.1795699206000.I1f775940c13cf989cf804bf637d4a63c3fe5aaaf@gerrit.openvpn.net>
-References: <gerrit.1795699206000.I1f775940c13cf989cf804bf637d4a63c3fe5aaaf@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk1Njk5MjA2MDAwLkkxZjc3NTk0MGMxM2NmOTg5Y2Y4MDRiZjYzN2Q0YTYzYzNmZTVhYWFmQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <7d9c1a56541b3a2db9911093046e6b1112891bf0-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2360?usp=email>
+X-Gerrit-Commit: d126bf6523147d534a5f6f4c31ff989476cd733b
+In-Reply-To: <gerrit.1795779011000.Ib20f4965f25472f47b98981d54eaf4e2269d7408@gerrit.openvpn.net>
+References: <gerrit.1795779011000.Ib20f4965f25472f47b98981d54eaf4e2269d7408@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk1Nzc5MDExMDAwLkliMjBmNDk2NWYyNTQ3MmY0N2I5ODk4MWQ1NGVhZjRlMjI2OWQ3NDA4QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <d49b5ea83d99480e6a1da2750754490cdba57a28-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xY5g8-000000006WK-1613
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: Cleaning up Windows
- error handling for sign conversion
+X-Headers-End: 1xY5tQ-000000006qL-39nE
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: options: preserve
+ local DNS across PUSH_UPDATE
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -142,13 +141,13 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
+From: "Marco Baffo \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net, frank@lichtenheld.com
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: marco@mandelbit.com, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
+ openvpn-devel@lists.sourceforge.net, heiko@ist.eigentlich.net
+Cc: "Marco Baffo \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8914530672034430741=="
+Content-Type: multipart/mixed; boundary="===============2847296673870725551=="
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -157,1530 +156,651 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8914530672034430741==
+--===============2847296673870725551==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="xFVeF7K1mjQ="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="yq6yYPB7peE="; charset=UTF-8
 
---xFVeF7K1mjQ=
+--yq6yYPB7peE=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Gert Doering has uploaded a new patch set (#4) to the change originally cre=
-ated by Frank Lichtenheld=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2=
-355?usp=3Demail )
+Attention is currently required from: Arne Schwabe, Marco Baffo, R=C4=83zva=
+n Cojocaru=2E
 
-The following approvals got outdated and were removed:
-C=
-ode-Review+2 by R=C4=83zvan Cojocaru
+Hello Arne Schwabe, R=C4=83zvan Cojocaru, 
+
+I'd like you to =
+reexamine a change=2E Please visit
+
+    https://gerrit=2Eopenvpn=2Enet/c/op=
+envpn/+/2360?usp=3Demail
+
+to look at the new patch set (#3)=2E
+
+The followi=
+ng approvals got outdated and were removed:
+Code-Review+2 by R=C4=83zvan Co=
+jocaru
+
+The change is no longer submittable: Code-Review and checks~ChecksS=
+ubmitRule are unsatisfied now=2E
 
 
-Change subject: Cleaning up Windows =
-error handling for sign conversion
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: options: preserve local =
+DNS across PUSH_UPDATE
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E
 
-Cleaning up Windows error handling for sign conversi=
-on
+options: preserve local DNS across PUSH_UPDATE
 
-This is a mess, generally=2E Most functions return errors
-as DWORD, but=
- the Reg* ones use LSTATUS which is signed=2E
+A DNS update cle=
+ars the client's local DNS configuration along with
+the previous pushed val=
+ues=2E It also clears --dns-updown, so the DNS
+script is skipped when the t=
+unnel reopens=2E
 
-Trying to untangle this a bi=
-t, but still requires copious
-casting=2E
+Parse the first dns directive in a PUSH_UPDATE into a cop=
+y of the
+pre-connect DNS configuration and install the copy on success=2E
+A=
+ccumulate subsequent dns directives in the same update sequence and
+use the=
+ regular pull merge rules=2E For -dns, restore the local DNS
+configuration=
+=2E
 
-Change-Id: I1f775940c13cf989cf804=
-bf637d4a63c3fe5aaaf
-Signed-off-by: Frank Lichtenheld <frank@lichtenheld=2Ec=
-om>
-Acked-by: Razvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit URL: https://g=
-errit=2Eopenvpn=2Enet/c/openvpn/+/2355
-Message-Id: <20261130152813=2E17724-=
-1-gert@greenie=2Emuc=2Ede>
-URL: https://lore=2Ekernel=2Eorg/openvpn-devel/2=
-0261130152813=2E17724-1-gert@greenie=2Emuc=2Ede
-Signed-off-by: Gert Doering=
- <gert@greenie=2Emuc=2Ede>
+Keep the active --dns-updown command and flags=2E Preserve from_dhcp
+a=
+cross dns updates so -dns can fall back to the current --dhcp-option
+DNS va=
+lues=2E Clear from_dhcp when DHCP options are replaced or removed=2E
+
+GitHu=
+b: OpenVPN/openvpn#1159
+
+Change-Id: Ib20f4965f25472f47b98981d54eaf4e2269d74=
+08
+Signed-off-by: Marco Baffo <marco@mandelbit=2Ecom>
 ---
-M include/openvpn-msg=2Eh
-M src/openvpn/erro=
-r=2Ec
-M src/openvpn/error=2Eh
-M src/openvpn/route=2Ec
-M src/openvpn/tun=2Ec=
-
-M src/openvpn/win32=2Ec
-M src/openvpnserv/common=2Ec
-M src/openvpnserv/int=
-eractive=2Ec
-8 files changed, 72 insertions(+), 94 deletions(-)
+M doc/management-=
+notes=2Etxt
+M src/openvpn/options=2Ec
+2 files changed, 58 insertions(+), 20=
+ deletions(-)
 
 
-  git pul=
-l ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/55/2355/4
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/=
+changes/60/2360/3
 
-diff -=
--git a/include/openvpn-msg=2Eh b/include/openvpn-msg=2Eh
-index dd20f7b=2E=
-=2E9f0c9ce 100644
---- a/include/openvpn-msg=2Eh
-+++ b/include/openvpn-msg=
-=2Eh
-@@ -157,7 +157,7 @@
- typedef struct
- {
-     message_header_t header;
--=
-    int error_number;
-+    DWORD error_number;
- } ack_message_t;
- 
- typedef=
- struct
-diff --git a/src/openvpn/error=2Ec b/src/openvpn/error=2Ec
-index a3=
-f7990=2E=2E18d0b57 100644
---- a/src/openvpn/error=2Ec
-+++ b/src/openvpn/err=
-or=2Ec
-@@ -219,18 +219,13 @@
-     va_end(arglist);
- }
- 
--#if defined(_WIN32=
-) && (defined(__GNUC__) || defined(__clang__))
--#pragma GCC diagnostic push=
-
--#pragma GCC diagnostic ignored "-Wsign-conversion"
--#endif
--
- static cons=
-t char *
- openvpn_strerror(int err, bool crt_error, struct gc_arena *gc)
- {=
-
- #ifdef _WIN32
-     if (!crt_error)
-     {
--        return strerror_win32(=
-err, gc);
-+        return strerror_win32((DWORD)err, gc);
-     }
- #endif
-  =
-   return strerror(err);
-@@ -694,10 +689,6 @@
-     }
- }
- 
--#if defined(_WIN=
-32) && (defined(__GNUC__) || defined(__clang__))
--#pragma GCC diagnostic po=
-p
--#endif
--
- /*
-  * In multiclient mode, put a client-specific prefix
-  * b=
-efore each message=2E
-diff --git a/src/openvpn/error=2Eh b/src/openvpn/erro=
-r=2Eh
-index 0056d05=2E=2E91d4ffe 100644
---- a/src/openvpn/error=2Eh
-+++ b/s=
-rc/openvpn/error=2Eh
-@@ -406,18 +406,13 @@
- }
- #endif
- 
--#if defined(_WIN32=
-) && (defined(__GNUC__) || defined(__clang__))
--#pragma GCC diagnostic push=
-
--#pragma GCC diagnostic ignored "-Wsign-conversion"
--#endif
--
- static inli=
-ne int
- openvpn_errno_maybe_crt(bool *crt_error)
- {
-     int err =3D 0;
- #i=
-fdef _WIN32
-     *crt_error =3D false;
--    err =3D GetLastError();
-+    er=
-r =3D (int)GetLastError();
-     if (err =3D=3D ERROR_SUCCESS)
-     {
-      =
-   /* error is likely C runtime */
-@@ -431,10 +426,6 @@
-     return err;
- }=
-
- 
--#if defined(_WIN32) && (defined(__GNUC__) || defined(__clang__))
--#prag=
-ma GCC diagnostic pop
--#endif
--
- #include "errlevel=2Eh"
- 
- #endif /* ifnde=
-f ERROR_H */
-diff --git a/src/openvpn/route=2Ec b/src/openvpn/route=2Ec
-ind=
-ex 82cb7f0=2E=2E0a1e65f 100644
---- a/src/openvpn/route=2Ec
-+++ b/src/openvp=
-n/route=2Ec
-@@ -2805,7 +2805,7 @@
-         ret =3D (ack=2Eerror_number =3D=
-=3D ERROR_OBJECT_ALREADY_EXISTS) ? RTA_EEXIST : RTA_ERROR;
-         if (ret=
- =3D=3D RTA_ERROR)
-         {
--            msg(M_WARN, "ERROR: route %s fai=
-led using service: %s [status=3D%d if_index=3D%lu]",
-+            msg(M_WAR=
-N, "ERROR: route %s failed using service: %s [status=3D%lu if_index=3D%lu]"=
-,
-                 (add ? "addition" : "deletion"), strerror_win32(ack=2Eer=
-ror_number, &gc),
-                 ack=2Eerror_number, rt->iface=2Eindex);
-=
-         }
-diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec
-index 65e=
-df73=2E=2E074fe20 100644
---- a/src/openvpn/tun=2Ec
-+++ b/src/openvpn/tun=2E=
-c
-@@ -157,7 +157,7 @@
- 
-     if (ack=2Eerror_number !=3D NO_ERROR)
-     {
--=
-        msg(M_WARN, "TUN: %s address failed using service: %s [status=3D%d =
-if_index=3D%lu]",
-+        msg(M_WARN, "TUN: %s address failed using servic=
-e: %s [status=3D%lu if_index=3D%lu]",
-             (add ? "adding" : "delet=
-ing"), strerror_win32(ack=2Eerror_number, &gc), ack=2Eerror_number,
-       =
-      addr=2Eiface=2Eindex);
-         goto out;
-@@ -228,7 +228,7 @@
- 
-     =
-if (ack=2Eerror_number !=3D NO_ERROR)
-     {
--        msg(M_WARN, "TUN: %s =
-DNS domains failed using service: %s [status=3D%d if_name=3D%s]",
-+        =
-msg(M_WARN, "TUN: %s DNS domains failed using service: %s [status=3D%lu if_=
-name=3D%s]",
-             (add ? "adding" : "deleting"), strerror_win32(ack=
-=2Eerror_number, &gc), ack=2Eerror_number,
-             dns=2Eiface=2Ename)=
-;
-         goto out;
-@@ -297,7 +297,7 @@
- 
-     if (ack=2Eerror_number !=3D=
- NO_ERROR)
-     {
--        msg(M_WARN, "TUN: %s %s dns failed using service=
-: %s [status=3D%d if_name=3D%s]",
-+        msg(M_WARN, "TUN: %s %s dns fail=
-ed using service: %s [status=3D%lu if_name=3D%s]",
-             (add ? "add=
-ing" : "deleting"), ip_proto_name, strerror_win32(ack=2Eerror_number, &gc),=
-
-             ack=2Eerror_number, dns=2Eiface=2Ename);
-         goto out;
-@=
-@ -353,7 +353,7 @@
- 
-     if (ack=2Eerror_number !=3D NO_ERROR)
-     {
--   =
-     msg(M_WARN, "TUN: %s WINS failed using service: %s [status=3D%d if_nam=
-e=3D%s]",
-+        msg(M_WARN, "TUN: %s WINS failed using service: %s [stat=
-us=3D%lu if_name=3D%s]",
-             (add ? "adding" : "deleting"), strerr=
-or_win32(ack=2Eerror_number, &gc),
-             ack=2Eerror_number, wins=2E=
-iface=2Ename);
-         goto out;
-@@ -391,7 +391,7 @@
- 
-     if (ack=2Eerro=
-r_number !=3D NO_ERROR)
-     {
--        msg(M_NONFATAL, "TUN: setting %s mt=
-u using service failed: %s [status=3D%d if_index=3D%lu]",
-+        msg(M_NO=
-NFATAL, "TUN: setting %s mtu using service failed: %s [status=3D%lu if_inde=
-x=3D%lu]",
-             family_name, strerror_win32(ack=2Eerror_number, &gc=
-), ack=2Eerror_number,
-             mtu_msg=2Eiface=2Eindex);
-     }
-@@ -46=
-9,7 +469,7 @@
- 
-     if (ack=2Eerror_number !=3D NO_ERROR)
-     {
--        =
-msg(M_NONFATAL, "TUN: creating %s adapter using service failed: %s [status=
-=3D%d]",
-+        msg(M_NONFATAL, "TUN: creating %s adapter using service f=
-ailed: %s [status=3D%lu]",
-             print_tun_backend_driver(driver_typ=
-e), strerror_win32(ack=2Eerror_number, &gc),
-             ack=2Eerror_numbe=
-r);
-     }
-@@ -5305,7 +5305,7 @@
- 
-     if (ack=2Eerror_number !=3D NO_ERRO=
-R)
-     {
--        msg(M_NONFATAL, "TUN: enabling dhcp using service failed=
-: %s [status=3D%d if_index=3D%lu]",
-+        msg(M_NONFATAL, "TUN: enabling=
- dhcp using service failed: %s [status=3D%lu if_index=3D%lu]",
-            =
- strerror_win32(ack=2Eerror_number, &gc), ack=2Eerror_number, dhcp=2Eiface=
-=2Eindex);
-     }
-     else
-@@ -5477,7 +5477,7 @@
- 
-     else if (ack=2Eerr=
-or_number !=3D NO_ERROR)
-     {
--        msg(M_WARN, "Register_dns failed u=
-sing service: %s [status=3D0x%x]",
-+        msg(M_WARN, "Register_dns faile=
-d using service: %s [status=3D0x%lx]",
-             strerror_win32(ack=2Eer=
-ror_number, &gc), ack=2Eerror_number);
-     }
- 
-diff --git a/src/openvpn/wi=
-n32=2Ec b/src/openvpn/win32=2Ec
-index 2415847=2E=2Ea4ed152 100644
---- a/src=
-/openvpn/win32=2Ec
-+++ b/src/openvpn/win32=2Ec
-@@ -1239,7 +1239,7 @@
-     i=
-f (ack=2Eerror_number !=3D NO_ERROR)
-     {
-         msg(M_WARN,
--         =
-   "WFP block: %s block filters using service failed: %s [status=3D0x%x if_=
-index=3D%lu]",
-+            "WFP block: %s block filters using service fail=
-ed: %s [status=3D0x%lx if_index=3D%lu]",
-             (add ? "adding" : "de=
-leting"), strerror_win32(ack=2Eerror_number, &gc), ack=2Eerror_number,
-    =
-         data=2Eiface=2Eindex);
-         goto out;
-diff --git a/src/openvpn=
-serv/common=2Ec b/src/openvpnserv/common=2Ec
-index ca4fc15=2E=2E6c1250b 100=
-644
---- a/src/openvpnserv/common=2Ec
-+++ b/src/openvpnserv/common=2Ec
-@@ -3=
-3,7 +33,7 @@
- static DWORD
- GetRegString(HKEY key, LPCWSTR value, LPWSTR da=
-ta, DWORD size, LPCWSTR default_value)
- {
--    LONG status =3D RegGetValue(=
-key, NULL, value, RRF_RT_REG_SZ, NULL, (LPBYTE)data, &size);
-+    LSTATUS s=
-tatus =3D RegGetValue(key, NULL, value, RRF_RT_REG_SZ, NULL, (LPBYTE)data, =
-&size);
- 
-     if (status =3D=3D ERROR_FILE_NOT_FOUND && default_value)
-   =
-  {
-@@ -46,7 +46,7 @@
- 
-     if (status !=3D ERROR_SUCCESS)
-     {
--       =
- SetLastError(status);
-+        SetLastError((DWORD)status);
-         retur=
-n MsgToEventLog(
-             M_SYSERR,
-             L"Error querying regis=
-try value: HKLM\\SOFTWARE\\" _L(PACKAGE_NAME) L"%ls\\%ls",
-@@ -86,19 +86,18=
- @@
- 
-     swprintf(reg_path, _countof(reg_path), L"SOFTWARE\\" _L(PACKAGE_=
-NAME) L"%ls", service_instance);
- 
--    LONG status =3D RegOpenKeyEx(HKEY_L=
-OCAL_MACHINE, reg_path, 0, KEY_READ, &key);
-+    LSTATUS status =3D RegOpen=
-KeyEx(HKEY_LOCAL_MACHINE, reg_path, 0, KEY_READ, &key);
-     if (status !=
-=3D ERROR_SUCCESS)
-     {
--        SetLastError(status);
-+        SetLastEr=
-ror((DWORD)status);
-         return MsgToEventLog(M_SYSERR, L"Could not ope=
-n Registry key HKLM\\%ls not found",
-                              reg_path=
-);
-     }
- 
-     /* The default value of REG_KEY is the install path */
--  =
-  status =3D GetRegString(key, NULL, install_path, sizeof(install_path), NU=
-LL);
--    if (status !=3D ERROR_SUCCESS)
-+    error =3D GetRegString(key, N=
-ULL, install_path, sizeof(install_path), NULL);
-+    if (error !=3D ERROR_S=
-UCCESS)
-     {
--        error =3D status;
-         goto out;
-     }
- 
-diff =
---git a/src/openvpnserv/interactive=2Ec b/src/openvpnserv/interactive=2Ec
-i=
-ndex 240aeaf=2E=2E4ef4e8b 100644
---- a/src/openvpnserv/interactive=2Ec
+diff --git a/doc/management-notes=2Etxt b/doc/management=
+-notes=2Etxt
+index a98b45f=2E=2Ea9f2b69 100644
+--- a/doc/management-notes=
+=2Etxt
++++ b/doc/management-notes=2Etxt
+@@ -1210,9 +1210,13 @@
+ The updatab=
+le options are: "block-ipv6", "block-outside-dns", "dhcp-option",
+ "dns", "=
+ifconfig", "ifconfig-ipv6", "redirect-gateway", "redirect-private",
+ "route=
+", "route-gateway", "route-ipv6", "route-metric", "topology",
+-"tun-mtu", "=
+keepalive"=2E When a valid option is pushed, the receiving client will
+-del=
+ete every previous value and set new value, so the update of the option wil=
+l
+-not be incremental even when theoretically possible (ex=2E with "redirec=
+t-gateway")=2E
++"tun-mtu", "keepalive"=2E When a valid option is pushed, th=
+e receiving client
++replaces its previous values as a group=2E This also ap=
+plies to options such as
++"redirect-gateway" that could otherwise be update=
+d incrementally=2E
++For "dns", the client combines the new pushed values wi=
+th its local "dns"
++configuration using the same rules as the initial pull=
+=2E An update with "-dns"
++removes the pushed values and restores the local=
+ "dns" configuration=2E
++
+ The '-' symbol in front of an option means the o=
+ption should be removed=2E
+ When an option is used with '-', it cannot take=
+ any parameter=2E
+ The '?' symbol in front of an option means the option's =
+update is optional
+diff --git a/src/openvpn/options=2Ec b/src/openvpn/optio=
+ns=2Ec
+index 1e0b4d8=2E=2Eae6f4d7 100644
+--- a/src/openvpn/options=2Ec
 +++ =
-b/src/openvpnserv/interactive=2Ec
-@@ -545,7 +545,7 @@
-     return sa_inet;
-=
+b/src/openvpn/options=2Ec
+@@ -2387,6 +2387,24 @@
+     o->pre_connect->comp =
+=3D o->comp;
  }
  
--static DWORD
-+static NETIO_STATUS
- InterfaceLuid(const char *iface_na=
-me, PNET_LUID luid)
++static struct dns_options
++clone_pre_connect_dns_options=
+(const struct options *options)
++{
++    const struct options_pre_connect *p=
+p =3D options->pre_connect;
++    /* The server parses outgoing updates with=
+ a temporary options struct=2E */
++    if (!pp)
++    {
++        return (str=
+uct dns_options){ =2Egc =3D gc_new() };
++    }
++
++    /* Pull preprocessing=
+ moves local servers to servers_prepull before saving=2E */
++    ASSERT(!op=
+tions->pull || !pp->dns_options=2Eservers);
++    struct gc_arena gc =3D gc_=
+new();
++    struct dns_options dns =3D clone_dns_options(&pp->dns_options, =
+&gc);
++    dns=2Egc =3D gc;
++    return dns;
++}
++
+ void
+ pre_connect_restor=
+e(struct options *o, struct gc_arena *gc)
  {
-     NETIO_STATUS convert_status;
-@@ -569,16 +569,10=
- @@
-     return memcmp(item, address, sizeof(MIB_UNICASTIPADDRESS_ROW)) =3D=
-=3D 0 ? TRUE : FALSE;
- }
+@@ -2427,9 +2445,7 @@
  
--static DWORD
--DeleteAddress(PMIB_UNICASTIPADDRE=
-SS_ROW addr_row)
--{
--    return DeleteUnicastIpAddressEntry(addr_row);
--}
--=
-
--static DWORD
-+static NETIO_STATUS
- HandleAddressMessage(address_message_t=
- *msg, undo_lists_t *lists)
- {
--    DWORD err;
-+    NETIO_STATUS err;
-     =
-PMIB_UNICASTIPADDRESS_ROW addr_row;
-     BOOL add =3D msg->header=2Etype =
-=3D=3D msg_add_address;
- 
-@@ -621,12 +615,12 @@
-         err =3D AddListIte=
-m(&(*lists)[address], addr_row);
-         if (err)
-         {
--            =
-DeleteAddress(addr_row);
-+            DeleteUnicastIpAddressEntry(addr_row)=
-;
-         }
-     }
-     else
-     {
--        err =3D DeleteAddress(addr_ro=
-w);
-+        err =3D DeleteUnicastIpAddressEntry(addr_row);
-         if (er=
-r)
-         {
-             goto out;
-@@ -1225,10 +1219,10 @@
-  *
-  * @retur=
-n NO_ERROR on success, or the Windows error code for the failure
-  */
--stat=
-ic DWORD
-+static NETIO_STATUS
- InterfaceIdString(PCSTR itf_name, PWSTR str,=
- size_t len)
- {
--    DWORD err;
-+    NETIO_STATUS err;
-     GUID guid;
-    =
- NET_LUID luid;
-     PWSTR iid_str =3D NULL;
-@@ -1784,10 +1778,10 @@
-  * Th=
-e gpol value is only valid if the function returns no error=2E In the error=
-
-  * case nothing is changed=2E
-  */
--static DWORD
-+static LSTATUS
- SetDnsS=
-earchDomains(PCSTR itf_name, PCSTR domains, PBOOL gpol, undo_lists_t *lists=
-)
- {
--    DWORD err =3D ERROR_OUTOFMEMORY;
-+    LSTATUS err =3D ERROR_OUTOF=
-MEMORY;
- 
-     HKEY list_key;
-     BOOL have_list =3D GetDnsSearchListKey(i=
-tf_name, gpol, &list_key);
-@@ -1882,12 +1876,12 @@
-  * @param family    int=
-ernet address family to set the servers for
-  * @param value     the value =
-to set the name servers to
-  *
-- * @return DWORD NO_ERROR on success, a Win=
-dows error code otherwise
-+ * @return NO_ERROR on success, a Windows error =
-code otherwise
-  */
--static DWORD
-+static LSTATUS
- SetNameServersValue(PCWS=
-TR itf_id, ADDRESS_FAMILY family, PCSTR value)
- {
--    DWORD err;
-+    LSTA=
-TUS err;
- 
-     HKEY itfs;
-     if (!GetInterfacesKey(family, &itfs))
-@@ -1=
-929,9 +1923,9 @@
-  * @param itf_id    the interface id to clear the servers=
- for
-  * @param family    internet address family to clear the servers for
-=
-  *
-- * @return DWORD NO_ERROR on success, a Windows error code otherwise
-+=
- * @return NO_ERROR on success, a Windows error code otherwise
-  */
--static=
- DWORD
-+static LSTATUS
- ResetNameServers(PCWSTR itf_id, ADDRESS_FAMILY fami=
-ly)
- {
-     return SetNameServersValue(itf_id, family, "");
-@@ -1940,7 +193=
-4,6 @@
- static DWORD
- HandleDNSConfigMessage(const dns_cfg_message_t *msg, =
-undo_lists_t *lists)
- {
--    DWORD err =3D 0;
-     undo_type_t undo_type =
-=3D (msg->family =3D=3D AF_INET6) ? undo_dns6 : undo_dns4;
-     unsigned in=
-t addr_len =3D msg->addr_len;
- 
-@@ -1965,10 +1958,10 @@
-     }
- 
-     WCHAR=
- iid[64];
--    err =3D InterfaceIdString(msg->iface=2Ename, iid, _countof(i=
-id));
--    if (err)
-+    DWORD iid_err =3D InterfaceIdString(msg->iface=2En=
-ame, iid, _countof(iid));
-+    if (iid_err)
-     {
--        return err;
-+  =
-      return iid_err;
-     }
- 
-     /* We delete all current addresses befo=
-re adding any
-@@ -1976,10 +1969,10 @@
-      */
-     if (addr_len > 0 || msg=
-->header=2Etype =3D=3D msg_del_dns_cfg)
-     {
--        err =3D ResetNameSe=
-rvers(iid, msg->family);
-+        LSTATUS err =3D ResetNameServers(iid, msg=
-->family);
-         if (err)
-         {
--            return err;
-+         =
-   return (DWORD)err;
-         }
-         free(RemoveListItem(&(*lists)[und=
-o_type], CmpAny, iid));
-     }
-@@ -1987,13 +1980,14 @@
-     if (msg->header=
-=2Etype =3D=3D msg_del_dns_cfg)
-     {
-         BOOL gpol =3D FALSE;
-+     =
-   LSTATUS err =3D 0;
-         if (msg->domains[0])
-         {
-            =
- /* setting an empty domain list removes any previous value */
-            =
- err =3D SetDnsSearchDomains(msg->iface=2Ename, NULL, &gpol, lists);
       =
-   }
-         ApplyDnsSettings(gpol);
--        return err; /* job done */
-+=
-        return (DWORD)err; /* job done */
-     }
+   /* Free DNS options and reset them to pre-pull state */
+         gc_free=
+(&o->dns_options=2Egc);
+-        struct gc_arena dns_gc =3D gc_new();
+-    =
+    o->dns_options =3D clone_dns_options(&pp->dns_options, &dns_gc);
+-     =
+   o->dns_options=2Egc =3D dns_gc;
++        o->dns_options =3D clone_pre_co=
+nnect_dns_options(o);
  
-     if (addr_len > 0)
-@=
-@ -2020,10 +2014,10 @@
-             offset =3D strlen(addrs);
-         }
- 
-=
--        err =3D SetNameServersValue(iid, msg->family, addrs);
-+        LST=
-ATUS err =3D SetNameServersValue(iid, msg->family, addrs);
-         if (err=
-)
+         if (pp->client_nat_defined)
          {
--            return err;
-+            return (DWORD)err;
-     =
-    }
+@@ =
+-3616,11 +3632,26 @@
+     env_set_del(es, "route_redirect_gateway_ipv6");
+ =
+}
  
-         wchar_t *tmp_iid =3D _wcsdup(iid);
-@@ -2036,13 +2030,14 @@=
-
-     }
- 
-     BOOL gpol =3D FALSE;
-+    LSTATUS domain_err =3D 0;
-     if =
-(msg->domains[0])
-     {
--        err =3D SetDnsSearchDomains(msg->iface=2E=
-name, msg->domains, &gpol, lists);
-+        domain_err =3D SetDnsSearchDoma=
-ins(msg->iface=2Ename, msg->domains, &gpol, lists);
-     }
-     ApplyDnsSet=
-tings(gpol);
- 
--    return err;
-+    return (DWORD)domain_err;
++/**
++ * @brief Install DNS options rebuilt from the pre-connect snapsh=
+ot=2E
++ *
++ * For a `dns` update, apply the first pushed directive to the s=
+napshot copy
++ * before calling=2E For `-dns`, pass the copy as-is=2E
++ *
++=
+ * @param options Options to update=2E Its current `--dns-updown` and
++ *  =
+              `--dhcp-option` values carry over=2E
++ * @param dns Replaceme=
+nt DNS options=2E This function takes ownership of `dns=2Egc`=2E
++ */
+ stat=
+ic void
+-reset_dns_options(struct options *options)
++replace_dns_options(st=
+ruct options *options, struct dns_options dns)
+ {
+-    gc_free(&options->dn=
+s_options=2Egc);
+-    CLEAR(options->dns_options);
++    struct dns_options =
+*current =3D &options->dns_options;
++
++    dns=2Eupdown =3D current->updown=
+;
++    dns=2Eupdown_flags =3D current->updown_flags;
++    dns=2Efrom_dhcp =
+=3D current->from_dhcp;
++    gc_free(&current->gc);
++    *current =3D dns;
+=
  }
  
- /**
-@@=
- -2076,7 +2071,7 @@
-  * @param itf_id        the VPN interface ID to set th=
-e name servers for
-  * @param addresses     the list of NRPT addresses
-  *
+ static void
+@@ -3646,7 +3677,6 @@
+     CLEAR(o->domain_search_list);
 =
-- * @return LSTATUS NO_ERROR in case of success, a Windows error code other=
-wise
-+ * @return NO_ERROR in case of success, a Windows error code otherwis=
-e
-  */
- static LSTATUS
- SetNameServerAddresses(PWSTR itf_id, const nrpt_add=
-ress_t *addresses)
-@@ -2147,7 +2142,7 @@
-  * @param  size       pointer to =
-the size of the buffer, contains the
-  *                    size of the add=
-resses on return
-  *
-- * @return LSTATUS NO_ERROR on success, a Windows err=
-or code otherwise
-+ * @return NO_ERROR on success, a Windows error code oth=
-erwise
-  */
- static LSTATUS
- GetItfDnsServersV4(HKEY itf_key, PSTR addrs, P=
-DWORD size)
-@@ -2193,7 +2188,7 @@
-  * @param  size       pointer to the siz=
-e of the buffer, contains the
-  *                    size of the addresses =
-on return
-  *
-- * @return LSTATUS NO_ERROR on success, a Windows error code=
- otherwise
-+ * @return NO_ERROR on success, a Windows error code otherwise
-=
-  */
- static LSTATUS
- GetItfDnsServersV6(HKEY itf_key, PSTR addrs, PDWORD s=
-ize)
-@@ -2309,7 +2304,7 @@
-  *                                the terminati=
-ng zeros or 0=2E
-  * @param[in]     capacity        capacity of the \p doma=
-ins buffer in bytes
-  *
-- * @return LSTATUS NO_ERROR if all domain suffix(e=
-s) were converted successfully,
-+ * @return NO_ERROR if all domain suffix(e=
-s) were converted successfully,
-  *         ERROR_FILE_NOT_FOUND if no doma=
-in was left after the conversion,
-  *         ERROR_MORE_DATA if not all co=
-nverted domains did fit into the buffer=2E
-  *         ERROR_OUTOFMEMORY if=
- the temporary buffer could not be allocated=2E
-@@ -2407,7 +2402,7 @@
-  *  =
-                       set to the size of the string returned, including
+     o->disable_nbt =3D 0;
+     o->dhcp_options =3D 0;
+-    CLEAR(options->=
+dns_options=2Efrom_dhcp);
+ 
+ #if defined(TARGET_ANDROID)
+     o->http_proxy=
+_port =3D 0;
+@@ -3655,6 +3685,7 @@
+ #else  /* if defined(_WIN32) || defined=
+(TARGET_ANDROID) */
+     delete_all_dhcp_fo(options, &es->list);
+ #endif /*=
+ if defined(_WIN32) || defined(TARGET_ANDROID) */
++    CLEAR(options->dns_o=
+ptions=2Efrom_dhcp);
+ }
+ 
+ void
+@@ -3712,7 +3743,7 @@
+     else if (streq(p=
+[0], "dns") && !p[1])
+     {
+         VERIFY_PERMISSION(OPT_P_DHCPDNS);
+-  =
+      reset_dns_options(options);
++        replace_dns_options(options, clo=
+ne_pre_connect_dns_options(options));
+     }
+     else if (streq(p[0], "top=
+ology") && !p[1])
+     {
+@@ -3806,12 +3837,11 @@
+ }
+ 
+ static bool
+-check_d=
+ns_option(struct options *options, char *p[], const msglvl_t msglevel, bool=
+ pull_mode)
++add_dns_option(struct dns_options *dns, char *p[], const msglv=
+l_t msglevel, bool pull_mode)
+ {
+     if (streq(p[1], "search-domains") && =
+p[2])
+     {
+-        if (!dns_domain_list_append(&options->dns_options=2Es=
+earch_domains, &p[2],
+-                                    &options->dns_op=
+tions=2Egc))
++        if (!dns_domain_list_append(&dns->search_domains, &p[=
+2], &dns->gc))
+         {
+             msg(msglevel, "--dns %s contain inva=
+lid characters", p[1]);
+             return false;
+@@ -3826,8 +3856,7 @@
   =
-*                         the terminating zeros or 0=2E
-  *
-- * @return LST=
-ATUS NO_ERROR if the domain suffix(es) were read successfully,
-+ * @return =
-NO_ERROR if the domain suffix(es) were read successfully,
-  *         ERROR=
-_FILE_NOT_FOUND if no domain was found for the interface,
-  *         ERROR=
-_MORE_DATA if the list did not fit into the buffer,
-  *         any other e=
-rror indicates an error while reading from the registry=2E
-@@ -2632,12 +262=
-7,12 @@
-  *
-  * @return NO_ERROR on success, or Windows error code
-  */
--st=
-atic DWORD
-+static LSTATUS
- SetNrptRule(HKEY nrpt_key, PCWSTR subkey, PCSTR=
- address, PCWSTR domains, DWORD dom_size,
-             BOOL dnssec)
- {
-    =
- /* Create rule subkey */
--    DWORD err =3D NO_ERROR;
-+    LSTATUS err =3D=
- NO_ERROR;
-     HKEY rule_key;
-     err =3D RegCreateKeyExW(nrpt_key, subke=
-y, 0, NULL, 0, KEY_ALL_ACCESS, NULL, &rule_key, NULL);
-     if (err)
-@@ -27=
-40,13 +2735,12 @@
-             break;
+           return false;
          }
  
--        DWORD err;
-    =
-     WCHAR subkey[48];
-         swprintf(subkey, _countof(subkey), L"OpenVP=
-NDNSRoutingX-%02x-%lu", ++n, ovpn_pid);
--        err =3D SetNrptRule(nrpt_k=
-ey, subkey, d->addresses, d->domains, d->domains_size, FALSE);
-+        LST=
-ATUS err =3D SetNrptRule(nrpt_key, subkey, d->addresses, d->domains, d->dom=
-ains_size, FALSE);
-         if (err)
+-        struct dns_server *server =
+=3D
+-            dns_server_get(&options->dns_options=2Eservers, priority, =
+&options->dns_options=2Egc);
++        struct dns_server *server =3D dns_ser=
+ver_get(&dns->servers, priority, &dns->gc);
+ 
+         if (streq(p[3], "add=
+ress"))
          {
--            MsgToEventLog(=
-M_ERR, L"%S: failed to set rule %s (%lu)", __func__, subkey, err);
-+       =
-     MsgToEventLog(M_ERR, L"%S: failed to set rule %s (%ld)", __func__, sub=
-key, err);
+@@ -3843,7 +3872,7 @@
          }
-     }
- }
-@@ -2763,11 +2757,11 @@
-  *
-  * @return NO_=
-ERROR on success, or a Windows error code
-  */
--static DWORD
-+static LSTATU=
-S
- SetNrptRules(HKEY nrpt_key, const nrpt_address_t *addresses, const char =
-*domains,
-              const char *search_domains, BOOL dnssec, DWORD ovpn=
-_pid)
- {
--    DWORD err =3D NO_ERROR;
-+    LSTATUS err =3D NO_ERROR;
-     P=
-WSTR wide_domains =3D L"=2E\0"; /* DNS route everything by default */
-     =
-DWORD dom_size =3D 6;
- 
-@@ -2826,7 +2820,7 @@
-         err =3D SetNrptRule(=
-nrpt_key, subkey, addr_list, wide_domains, dom_size, dnssec);
-         if (=
-err)
+         else if (streq=
+(p[3], "resolve-domains"))
          {
--            MsgToEventLog(M_ERR, L"%S: failed to set rule =
-%s (%lu)", __func__, subkey, err);
-+            MsgToEventLog(M_ERR, L"%S: =
-failed to set rule %s (%ld)", __func__, subkey, err);
-         }
-     }
- 
-@=
-@ -3044,14 +3038,15 @@
-     }
- 
-     HKEY key;
--    LSTATUS err =3D OpenNrp=
-tBaseKey(&key, &gpol_nrpt);
--    if (err)
-+    LSTATUS reg_err =3D OpenNrpt=
-BaseKey(&key, &gpol_nrpt);
-+    if (reg_err)
-     {
--        return err;
-+ =
-       return (DWORD)reg_err;
-     }
- 
-     /* Add undo information first i=
-n case there's no heap left */
-     PDWORD pid =3D malloc(sizeof(ovpn_pid))=
-;
-+    DWORD err =3D 0;
-     if (!pid)
-     {
-         err =3D ERROR_OUTOFM=
-EMORY;
-@@ -3067,10 +3062,11 @@
- 
-     /* Set NRPT rules */
-     BOOL dnssec=
- =3D (msg->flags & nrpt_dnssec) !=3D 0;
--    err =3D SetNrptRules(key, msg-=
->addresses, msg->resolve_domains, msg->search_domains, dnssec,
--           =
-            ovpn_pid);
--    if (err)
-+    reg_err =3D SetNrptRules(key, msg=
-->addresses, msg->resolve_domains, msg->search_domains, dnssec,
-+          =
-                 ovpn_pid);
-+    if (reg_err)
-     {
-+        err =3D (DWOR=
-D)reg_err;
-         goto out;
-     }
- 
-@@ -3082,9 +3078,10 @@
-      */
-    =
- if (msg->search_domains[0] || !msg->resolve_domains[0])
-     {
--        er=
-r =3D SetNameServerAddresses(iid, msg->addresses);
--        if (err)
-+     =
-   reg_err =3D SetNameServerAddresses(iid, msg->addresses);
-+        if (re=
-g_err)
-         {
-+            err =3D (DWORD)reg_err;
-             goto ou=
-t;
-         }
-     }
-@@ -3092,7 +3089,7 @@
-     /* Set search domains, if a=
-ny */
-     if (msg->search_domains[0])
-     {
--        err =3D SetDnsSearch=
-Domains(msg->iface=2Ename, msg->search_domains, &gpol_list, lists);
-+      =
-  err =3D (DWORD)SetDnsSearchDomains(msg->iface=2Ename, msg->search_domains=
-, &gpol_list, lists);
-     }
- 
-     ApplyDnsSettings(gpol_nrpt || gpol_list=
-);
-@@ -3400,7 +3397,7 @@
-             switch (type)
+-            if (!dns_domain_list_app=
+end(&server->domains, &p[4], &options->dns_options=2Egc))
++            if (=
+!dns_domain_list_append(&server->domains, &p[4], &dns->gc))
              {
-        =
-         case address:
--                    DeleteAddress(item->data);
-+   =
-                 DeleteUnicastIpAddressEntry(item->data);
-                 =
-    break;
- 
-                 case route:
-@@ -3810,7 +3807,7 @@
-     RPC_ST=
-ATUS rpc_stat =3D UuidCreate(&pipe_uuid);
-     if (rpc_stat !=3D RPC_S_OK)
 =
-     {
--        ReturnError(pipe, rpc_stat, L"UuidCreate", 1, &exit_event);=
+                 msg(msglevel, "--dns server %ld: %s contain invalid charac=
+ters", priority, p[3]);
+                 return false;
+@@ -3963,12 +3992,17=
+ @@
+         if (!(options->push_update_options_found & OPT_P_U_DNS))
+     =
+    {
+             VERIFY_PERMISSION(OPT_P_DHCPDNS);
+-            if (!chec=
+k_dns_option(options, p, msglevel, pull_mode))
++            /* Apply the fi=
+rst DNS option to the saved local configuration=2E */
++            struct d=
+ns_options dns =3D clone_pre_connect_dns_options(options);
++            if =
+(!add_dns_option(&dns, p, msglevel, pull_mode))
+             {
++           =
+     gc_free(&dns=2Egc);
+                 goto err;
+             }
+-       =
+     reset_dns_options(options);
++            replace_dns_options(options, =
+dns);
+             options->push_update_options_found |=3D OPT_P_U_DNS;
++  =
+          /* Skip add_option() to avoid adding this twice=2E */
++          =
+  return;
+         }
+     }
+     else if (streq(p[0], "dhcp-option") && p[1=
+] && !p[3])
+@@ -6409,7 +6443,7 @@
+     else if (streq(p[0], "dns") && p[1])=
 
-+        ReturnError(pipe, (DWORD)rpc_stat, L"UuidCreate", 1, &exit_event)=
+     {
+         VERIFY_PERMISSION(OPT_P_DHCPDNS);
+-        if (!check_dns_=
+option(options, p, msglevel, pull_mode))
++        if (!add_dns_option(&opti=
+ons->dns_options, p, msglevel, pull_mode))
+         {
+             goto err=
 ;
-         goto out;
-     }
- 
-@@ -3818,7 +3815,7 @@
-     rpc_stat =3D UuidT=
-oStringW(&pipe_uuid, &pipe_uuid_str);
-     if (rpc_stat !=3D RPC_S_OK)
-    =
- {
--        ReturnError(pipe, rpc_stat, L"UuidToString", 1, &exit_event);
-+=
-        ReturnError(pipe, (DWORD)rpc_stat, L"UuidToString", 1, &exit_event)=
-;
-         goto out;
-     }
-     swprintf(ovpn_pipe_name, _countof(ovpn_pip=
-e_name),
+         }
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/235=
-5?usp=3Demail
-To unsubscribe, or for help writing mail filters, visit https=
-://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+=
+/2360?usp=3Demail
+To unsubscribe, or for help writing mail filters, visit h=
+ttps://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newpatc=
-hset
+Gerrit-MessageType: new=
+patchset
 Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I1f775=
-940c13cf989cf804bf637d4a63c3fe5aaaf
-Gerrit-Change-Number: 2355
-Gerrit-Patch=
-Set: 4
-Gerrit-Owner: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Rev=
-iewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Frank Lic=
-htenheld <frank@lichtenheld=2Ecom>
-Gerrit-Reviewer: Gert Doering <gert@gree=
-nie=2Emuc=2Ede>
-Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eor=
-g>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Change-Id: Ib=
+20f4965f25472f47b98981d54eaf4e2269d7408
+Gerrit-Change-Number: 2360
+Gerrit-P=
+atchSet: 3
+Gerrit-Owner: Marco Baffo <marco@mandelbit=2Ecom>
+Gerrit-Reviewe=
+r: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Reviewer: R=C4=83zvan C=
+ojocaru <razvanc@mailbox=2Eorg>
+Gerrit-CC: Heiko Hund <heiko@ist=2Eeigentli=
+ch=2Enet>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet=
+>
+Gerrit-Attention: Marco Baffo <marco@mandelbit=2Ecom>
+Gerrit-Attention: R=
+=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-Attention: Arne Schwabe =
+<arne-openvpn@rfc2549=2Eorg>
 
---xFVeF7K1mjQ=
+--yq6yYPB7peE=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>uploaded patch set #4</strong> to the change originally created by Fran=
-k Lichtenheld=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
-+/2355?usp=3Demail">View Change</a></p><p>The following approvals got outda=
-ted and were removed:
-Code-Review+2 by R=C4=83zvan Cojocaru</p><pre class=
-=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-wra=
-p;">Cleaning up Windows error handling for sign conversion<br><br>This is a=
- mess, generally=2E Most functions return errors<br>as DWORD, but the Reg* =
-ones use LSTATUS which is signed=2E<br><br>Trying to untangle this a bit, b=
-ut still requires copious<br>casting=2E<br><br>Change-Id: I1f775940c13cf989=
-cf804bf637d4a63c3fe5aaaf<br>Signed-off-by: Frank Lichtenheld &lt;frank@lich=
-tenheld=2Ecom&gt;<br>Acked-by: Razvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt=
-;<br>Gerrit URL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2355<br>Message=
--Id: &lt;20261130152813=2E17724-1-gert@greenie=2Emuc=2Ede&gt;<br>URL: https=
-://lore=2Ekernel=2Eorg/openvpn-devel/20261130152813=2E17724-1-gert@greenie=
-=2Emuc=2Ede<br>Signed-off-by: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt;<=
-br>---<br>M include/openvpn-msg=2Eh<br>M src/openvpn/error=2Ec<br>M src/ope=
-nvpn/error=2Eh<br>M src/openvpn/route=2Ec<br>M src/openvpn/tun=2Ec<br>M src=
-/openvpn/win32=2Ec<br>M src/openvpnserv/common=2Ec<br>M src/openvpnserv/int=
-eractive=2Ec<br>8 files changed, 72 insertions(+), 94 deletions(-)<br><br><=
-/pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white=
--space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs=
-/changes/55/2355/4</pre><pre style=3D"font-family: monospace,monospace; whi=
-te-space: pre-wrap;"><span>diff --git a/include/openvpn-msg=2Eh b/include/o=
-penvpn-msg=2Eh</span><br><span>index dd20f7b=2E=2E9f0c9ce 100644</span><br>=
-<span>--- a/include/openvpn-msg=2Eh</span><br><span>+++ b/include/openvpn-m=
-sg=2Eh</span><br><span>@@ -157,7 +157,7 @@</span><br><span> typedef struct<=
-/span><br><span> {</span><br><span>     message_header_t header;</span><br>=
-<span style=3D"color: hsl(0, 100%, 40%);">-    int error_number;</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+    DWORD error_number;</span>=
-<br><span> } ack_message_t;</span><br><span> </span><br><span> typedef stru=
-ct</span><br><span>diff --git a/src/openvpn/error=2Ec b/src/openvpn/error=
-=2Ec</span><br><span>index a3f7990=2E=2E18d0b57 100644</span><br><span>--- =
-a/src/openvpn/error=2Ec</span><br><span>+++ b/src/openvpn/error=2Ec</span><=
-br><span>@@ -219,18 +219,13 @@</span><br><span>     va_end(arglist);</span>=
-<br><span> }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%,=
- 40%);">-#if defined(_WIN32) &amp;&amp; (defined(__GNUC__) || defined(__cla=
-ng__))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragma GCC dia=
-gnostic push</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragma G=
-CC diagnostic ignored &quot;-Wsign-conversion&quot;</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">-</span><br><span> static const char *</span><br><span> ope=
-nvpn_strerror(int err, bool crt_error, struct gc_arena *gc)</span><br><span=
-> {</span><br><span> #ifdef _WIN32</span><br><span>     if (!crt_error)</sp=
-an><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
-      return strerror_win32(err, gc);</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+        return strerror_win32((DWORD)err, gc);</span><br>=
-<span>     }</span><br><span> #endif</span><br><span>     return strerror(e=
-rr);</span><br><span>@@ -694,10 +689,6 @@</span><br><span>     }</span><br>=
-<span> }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-#if defined(_WIN32) &amp;&amp; (defined(__GNUC__) || defined(__clang__=
-))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragma GCC diagnos=
-tic pop</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#endif</span><=
-br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span> /*</span><b=
-r><span>  * In multiclient mode, put a client-specific prefix</span><br><sp=
-an>  * before each message=2E</span><br><span>diff --git a/src/openvpn/erro=
-r=2Eh b/src/openvpn/error=2Eh</span><br><span>index 0056d05=2E=2E91d4ffe 10=
-0644</span><br><span>--- a/src/openvpn/error=2Eh</span><br><span>+++ b/src/=
-openvpn/error=2Eh</span><br><span>@@ -406,18 +406,13 @@</span><br><span> }<=
-/span><br><span> #endif</span><br><span> </span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-#if defined(_WIN32) &amp;&amp; (defined(__GNUC__) || de=
-fined(__clang__))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pra=
-gma GCC diagnostic push</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-#pragma GCC diagnostic ignored &quot;-Wsign-conversion&quot;</span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"co=
-lor: hsl(0, 100%, 40%);">-</span><br><span> static inline int</span><br><sp=
-an> openvpn_errno_maybe_crt(bool *crt_error)</span><br><span> {</span><br><=
-span>     int err =3D 0;</span><br><span> #ifdef _WIN32</span><br><span>   =
-  *crt_error =3D false;</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-    err =3D GetLastError();</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    err =3D (int)GetLastError();</span><br><span>     if (err =3D=
-=3D ERROR_SUCCESS)</span><br><span>     {</span><br><span>         /* error=
- is likely C runtime */</span><br><span>@@ -431,10 +426,6 @@</span><br><spa=
-n>     return err;</span><br><span> }</span><br><span> </span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">-#if defined(_WIN32) &amp;&amp; (defined(_=
-_GNUC__) || defined(__clang__))</span><br><span style=3D"color: hsl(0, 100%=
-, 40%);">-#pragma GCC diagnostic pop</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-</span><br><span> #include &quot;errlevel=2Eh&quot;</span><br><span> </span=
-><br><span> #endif /* ifndef ERROR_H */</span><br><span>diff --git a/src/op=
-envpn/route=2Ec b/src/openvpn/route=2Ec</span><br><span>index 82cb7f0=2E=2E=
-0a1e65f 100644</span><br><span>--- a/src/openvpn/route=2Ec</span><br><span>=
-+++ b/src/openvpn/route=2Ec</span><br><span>@@ -2805,7 +2805,7 @@</span><br=
-><span>         ret =3D (ack=2Eerror_number =3D=3D ERROR_OBJECT_ALREADY_EXI=
-STS) ? RTA_EEXIST : RTA_ERROR;</span><br><span>         if (ret =3D=3D RTA_=
-ERROR)</span><br><span>         {</span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">-            msg(M_WARN, &quot;ERROR: route %s failed using serv=
-ice: %s [status=3D%d if_index=3D%lu]&quot;,</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+            msg(M_WARN, &quot;ERROR: route %s faile=
-d using service: %s [status=3D%lu if_index=3D%lu]&quot;,</span><br><span>  =
-               (add ? &quot;addition&quot; : &quot;deletion&quot;), strerro=
-r_win32(ack=2Eerror_number, &amp;gc),</span><br><span>                 ack=
-=2Eerror_number, rt-&gt;iface=2Eindex);</span><br><span>         }</span><b=
-r><span>diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec</span><br><s=
-pan>index 65edf73=2E=2E074fe20 100644</span><br><span>--- a/src/openvpn/tun=
-=2Ec</span><br><span>+++ b/src/openvpn/tun=2Ec</span><br><span>@@ -157,7 +1=
-57,7 @@</span><br><span> </span><br><span>     if (ack=2Eerror_number !=3D =
-NO_ERROR)</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-        msg(M_WARN, &quot;TUN: %s address failed using service: =
-%s [status=3D%d if_index=3D%lu]&quot;,</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+        msg(M_WARN, &quot;TUN: %s address failed using s=
-ervice: %s [status=3D%lu if_index=3D%lu]&quot;,</span><br><span>           =
-  (add ? &quot;adding&quot; : &quot;deleting&quot;), strerror_win32(ack=2Ee=
-rror_number, &amp;gc), ack=2Eerror_number,</span><br><span>             add=
-r=2Eiface=2Eindex);</span><br><span>         goto out;</span><br><span>@@ -=
-228,7 +228,7 @@</span><br><span> </span><br><span>     if (ack=2Eerror_numb=
-er !=3D NO_ERROR)</span><br><span>     {</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-        msg(M_WARN, &quot;TUN: %s DNS domains failed usi=
-ng service: %s [status=3D%d if_name=3D%s]&quot;,</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+        msg(M_WARN, &quot;TUN: %s DNS domains =
-failed using service: %s [status=3D%lu if_name=3D%s]&quot;,</span><br><span=
->             (add ? &quot;adding&quot; : &quot;deleting&quot;), strerror_w=
-in32(ack=2Eerror_number, &amp;gc), ack=2Eerror_number,</span><br><span>    =
-         dns=2Eiface=2Ename);</span><br><span>         goto out;</span><br>=
-<span>@@ -297,7 +297,7 @@</span><br><span> </span><br><span>     if (ack=2E=
-error_number !=3D NO_ERROR)</span><br><span>     {</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-        msg(M_WARN, &quot;TUN: %s %s dns faile=
-d using service: %s [status=3D%d if_name=3D%s]&quot;,</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+        msg(M_WARN, &quot;TUN: %s %s dns =
-failed using service: %s [status=3D%lu if_name=3D%s]&quot;,</span><br><span=
->             (add ? &quot;adding&quot; : &quot;deleting&quot;), ip_proto_n=
-ame, strerror_win32(ack=2Eerror_number, &amp;gc),</span><br><span>         =
-    ack=2Eerror_number, dns=2Eiface=2Ename);</span><br><span>         goto =
-out;</span><br><span>@@ -353,7 +353,7 @@</span><br><span> </span><br><span>=
-     if (ack=2Eerror_number !=3D NO_ERROR)</span><br><span>     {</span><br=
-><span style=3D"color: hsl(0, 100%, 40%);">-        msg(M_WARN, &quot;TUN: =
-%s WINS failed using service: %s [status=3D%d if_name=3D%s]&quot;,</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+        msg(M_WARN, &quot;TU=
-N: %s WINS failed using service: %s [status=3D%lu if_name=3D%s]&quot;,</spa=
-n><br><span>             (add ? &quot;adding&quot; : &quot;deleting&quot;),=
- strerror_win32(ack=2Eerror_number, &amp;gc),</span><br><span>             =
-ack=2Eerror_number, wins=2Eiface=2Ename);</span><br><span>         goto out=
-;</span><br><span>@@ -391,7 +391,7 @@</span><br><span> </span><br><span>   =
-  if (ack=2Eerror_number !=3D NO_ERROR)</span><br><span>     {</span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-        msg(M_NONFATAL, &quot;TUN:=
- setting %s mtu using service failed: %s [status=3D%d if_index=3D%lu]&quot;=
-,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        msg(M_NONF=
-ATAL, &quot;TUN: setting %s mtu using service failed: %s [status=3D%lu if_i=
-ndex=3D%lu]&quot;,</span><br><span>             family_name, strerror_win32=
-(ack=2Eerror_number, &amp;gc), ack=2Eerror_number,</span><br><span>        =
-     mtu_msg=2Eiface=2Eindex);</span><br><span>     }</span><br><span>@@ -4=
-69,7 +469,7 @@</span><br><span> </span><br><span>     if (ack=2Eerror_numbe=
-r !=3D NO_ERROR)</span><br><span>     {</span><br><span style=3D"color: hsl=
-(0, 100%, 40%);">-        msg(M_NONFATAL, &quot;TUN: creating %s adapter us=
-ing service failed: %s [status=3D%d]&quot;,</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+        msg(M_NONFATAL, &quot;TUN: creating %s adap=
-ter using service failed: %s [status=3D%lu]&quot;,</span><br><span>        =
-     print_tun_backend_driver(driver_type), strerror_win32(ack=2Eerror_numb=
-er, &amp;gc),</span><br><span>             ack=2Eerror_number);</span><br><=
-span>     }</span><br><span>@@ -5305,7 +5305,7 @@</span><br><span> </span><=
-br><span>     if (ack=2Eerror_number !=3D NO_ERROR)</span><br><span>     {<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-        msg(M_NONFATAL=
-, &quot;TUN: enabling dhcp using service failed: %s [status=3D%d if_index=
-=3D%lu]&quot;,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-   msg(M_NONFATAL, &quot;TUN: enabling dhcp using service failed: %s [statu=
-s=3D%lu if_index=3D%lu]&quot;,</span><br><span>             strerror_win32(=
-ack=2Eerror_number, &amp;gc), ack=2Eerror_number, dhcp=2Eiface=2Eindex);</s=
-pan><br><span>     }</span><br><span>     else</span><br><span>@@ -5477,7 +=
-5477,7 @@</span><br><span> </span><br><span>     else if (ack=2Eerror_numbe=
-r !=3D NO_ERROR)</span><br><span>     {</span><br><span style=3D"color: hsl=
-(0, 100%, 40%);">-        msg(M_WARN, &quot;Register_dns failed using servi=
-ce: %s [status=3D0x%x]&quot;,</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        msg(M_WARN, &quot;Register_dns failed using service: %s [=
-status=3D0x%lx]&quot;,</span><br><span>             strerror_win32(ack=2Eer=
-ror_number, &amp;gc), ack=2Eerror_number);</span><br><span>     }</span><br=
-><span> </span><br><span>diff --git a/src/openvpn/win32=2Ec b/src/openvpn/w=
-in32=2Ec</span><br><span>index 2415847=2E=2Ea4ed152 100644</span><br><span>=
---- a/src/openvpn/win32=2Ec</span><br><span>+++ b/src/openvpn/win32=2Ec</sp=
-an><br><span>@@ -1239,7 +1239,7 @@</span><br><span>     if (ack=2Eerror_num=
-ber !=3D NO_ERROR)</span><br><span>     {</span><br><span>         msg(M_WA=
-RN,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            &quot;=
-WFP block: %s block filters using service failed: %s [status=3D0x%x if_inde=
-x=3D%lu]&quot;,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-        &quot;WFP block: %s block filters using service failed: %s [status=
-=3D0x%lx if_index=3D%lu]&quot;,</span><br><span>             (add ? &quot;a=
-dding&quot; : &quot;deleting&quot;), strerror_win32(ack=2Eerror_number, &am=
-p;gc), ack=2Eerror_number,</span><br><span>             data=2Eiface=2Einde=
-x);</span><br><span>         goto out;</span><br><span>diff --git a/src/ope=
-nvpnserv/common=2Ec b/src/openvpnserv/common=2Ec</span><br><span>index ca4f=
-c15=2E=2E6c1250b 100644</span><br><span>--- a/src/openvpnserv/common=2Ec</s=
-pan><br><span>+++ b/src/openvpnserv/common=2Ec</span><br><span>@@ -33,7 +33=
-,7 @@</span><br><span> static DWORD</span><br><span> GetRegString(HKEY key,=
- LPCWSTR value, LPWSTR data, DWORD size, LPCWSTR default_value)</span><br><=
-span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    LONG statu=
-s =3D RegGetValue(key, NULL, value, RRF_RT_REG_SZ, NULL, (LPBYTE)data, &amp=
-;size);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    LSTATUS =
-status =3D RegGetValue(key, NULL, value, RRF_RT_REG_SZ, NULL, (LPBYTE)data,=
- &amp;size);</span><br><span> </span><br><span>     if (status =3D=3D ERROR=
-_FILE_NOT_FOUND &amp;&amp; default_value)</span><br><span>     {</span><br>=
-<span>@@ -46,7 +46,7 @@</span><br><span> </span><br><span>     if (status !=
-=3D ERROR_SUCCESS)</span><br><span>     {</span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-        SetLastError(status);</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+        SetLastError((DWORD)status);</span><b=
-r><span>         return MsgToEventLog(</span><br><span>             M_SYSER=
-R,</span><br><span>             L&quot;Error querying registry value: HKLM\=
-\SOFTWARE\\&quot; _L(PACKAGE_NAME) L&quot;%ls\\%ls&quot;,</span><br><span>@=
-@ -86,19 +86,18 @@</span><br><span> </span><br><span>     swprintf(reg_path=
-, _countof(reg_path), L&quot;SOFTWARE\\&quot; _L(PACKAGE_NAME) L&quot;%ls&q=
-uot;, service_instance);</span><br><span> </span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-    LONG status =3D RegOpenKeyEx(HKEY_LOCAL_MACHINE, r=
-eg_path, 0, KEY_READ, &amp;key);</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    LSTATUS status =3D RegOpenKeyEx(HKEY_LOCAL_MACHINE, reg_pa=
-th, 0, KEY_READ, &amp;key);</span><br><span>     if (status !=3D ERROR_SUCC=
-ESS)</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, 40=
-%);">-        SetLastError(status);</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+        SetLastError((DWORD)status);</span><br><span>      =
-   return MsgToEventLog(M_SYSERR, L&quot;Could not open Registry key HKLM\\=
-%ls not found&quot;,</span><br><span>                              reg_path=
-);</span><br><span>     }</span><br><span> </span><br><span>     /* The def=
-ault value of REG_KEY is the install path */</span><br><span style=3D"color=
-: hsl(0, 100%, 40%);">-    status =3D GetRegString(key, NULL, install_path,=
- sizeof(install_path), NULL);</span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-    if (status !=3D ERROR_SUCCESS)</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+    error =3D GetRegString(key, NULL, install_path, =
-sizeof(install_path), NULL);</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+    if (error !=3D ERROR_SUCCESS)</span><br><span>     {</span><br=
-><span style=3D"color: hsl(0, 100%, 40%);">-        error =3D status;</span=
-><br><span>         goto out;</span><br><span>     }</span><br><span> </spa=
-n><br><span>diff --git a/src/openvpnserv/interactive=2Ec b/src/openvpnserv/=
-interactive=2Ec</span><br><span>index 240aeaf=2E=2E4ef4e8b 100644</span><br=
-><span>--- a/src/openvpnserv/interactive=2Ec</span><br><span>+++ b/src/open=
-vpnserv/interactive=2Ec</span><br><span>@@ -545,7 +545,7 @@</span><br><span=
->     return sa_inet;</span><br><span> }</span><br><span> </span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+static NETIO_STATUS</span><br><span> Interfac=
-eLuid(const char *iface_name, PNET_LUID luid)</span><br><span> {</span><br>=
-<span>     NETIO_STATUS convert_status;</span><br><span>@@ -569,16 +569,10 =
-@@</span><br><span>     return memcmp(item, address, sizeof(MIB_UNICASTIPAD=
-DRESS_ROW)) =3D=3D 0 ? TRUE : FALSE;</span><br><span> }</span><br><span> </=
-span><br><span style=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><br>=
-<span style=3D"color: hsl(0, 100%, 40%);">-DeleteAddress(PMIB_UNICASTIPADDR=
-ESS_ROW addr_row)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-    return DeleteUnicast=
-IpAddressEntry(addr_row);</span><br><span style=3D"color: hsl(0, 100%, 40%)=
-;">-}</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span=
- style=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+static NETIO_STATUS</span><br><span> HandleA=
-ddressMessage(address_message_t *msg, undo_lists_t *lists)</span><br><span>=
- {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    DWORD err;</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    NETIO_STATUS err;</s=
-pan><br><span>     PMIB_UNICASTIPADDRESS_ROW addr_row;</span><br><span>    =
- BOOL add =3D msg-&gt;header=2Etype =3D=3D msg_add_address;</span><br><span=
-> </span><br><span>@@ -621,12 +615,12 @@</span><br><span>         err =3D A=
-ddListItem(&amp;(*lists)[address], addr_row);</span><br><span>         if (=
-err)</span><br><span>         {</span><br><span style=3D"color: hsl(0, 100%=
-, 40%);">-            DeleteAddress(addr_row);</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+            DeleteUnicastIpAddressEntry(addr_row=
-);</span><br><span>         }</span><br><span>     }</span><br><span>     e=
-lse</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-        err =3D DeleteAddress(addr_row);</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+        err =3D DeleteUnicastIpAddressEntry(addr_=
-row);</span><br><span>         if (err)</span><br><span>         {</span><b=
-r><span>             goto out;</span><br><span>@@ -1225,10 +1219,10 @@</spa=
-n><br><span>  *</span><br><span>  * @return NO_ERROR on success, or the Win=
-dows error code for the failure</span><br><span>  */</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+static NETIO_STATUS</span><br><span> InterfaceIdSt=
-ring(PCSTR itf_name, PWSTR str, size_t len)</span><br><span> {</span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-    DWORD err;</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    NETIO_STATUS err;</span><br><span> =
-    GUID guid;</span><br><span>     NET_LUID luid;</span><br><span>     PWS=
-TR iid_str =3D NULL;</span><br><span>@@ -1784,10 +1778,10 @@</span><br><spa=
-n>  * The gpol value is only valid if the function returns no error=2E In t=
-he error</span><br><span>  * case nothing is changed=2E</span><br><span>  *=
-/</span><br><span style=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+static LSTATUS</span><br><s=
-pan> SetDnsSearchDomains(PCSTR itf_name, PCSTR domains, PBOOL gpol, undo_li=
-sts_t *lists)</span><br><span> {</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-    DWORD err =3D ERROR_OUTOFMEMORY;</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    LSTATUS err =3D ERROR_OUTOFMEMORY;</span><b=
-r><span> </span><br><span>     HKEY list_key;</span><br><span>     BOOL hav=
-e_list =3D GetDnsSearchListKey(itf_name, gpol, &amp;list_key);</span><br><s=
-pan>@@ -1882,12 +1876,12 @@</span><br><span>  * @param family    internet a=
-ddress family to set the servers for</span><br><span>  * @param value     t=
-he value to set the name servers to</span><br><span>  *</span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">- * @return DWORD NO_ERROR on success, a W=
-indows error code otherwise</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+ * @return NO_ERROR on success, a Windows error code otherwise</spa=
-n><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-stati=
-c DWORD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static LSTAT=
-US</span><br><span> SetNameServersValue(PCWSTR itf_id, ADDRESS_FAMILY famil=
-y, PCSTR value)</span><br><span> {</span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-    DWORD err;</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+    LSTATUS err;</span><br><span> </span><br><span>     HKEY itfs;<=
-/span><br><span>     if (!GetInterfacesKey(family, &amp;itfs))</span><br><s=
-pan>@@ -1929,9 +1923,9 @@</span><br><span>  * @param itf_id    the interfac=
-e id to clear the servers for</span><br><span>  * @param family    internet=
- address family to clear the servers for</span><br><span>  *</span><br><spa=
-n style=3D"color: hsl(0, 100%, 40%);">- * @return DWORD NO_ERROR on success=
-, a Windows error code otherwise</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+ * @return NO_ERROR on success, a Windows error code otherwise=
-</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-static DWORD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static =
-LSTATUS</span><br><span> ResetNameServers(PCWSTR itf_id, ADDRESS_FAMILY fam=
-ily)</span><br><span> {</span><br><span>     return SetNameServersValue(itf=
-_id, family, &quot;&quot;);</span><br><span>@@ -1940,7 +1934,6 @@</span><br=
-><span> static DWORD</span><br><span> HandleDNSConfigMessage(const dns_cfg_=
-message_t *msg, undo_lists_t *lists)</span><br><span> {</span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">-    DWORD err =3D 0;</span><br><span>    =
- undo_type_t undo_type =3D (msg-&gt;family =3D=3D AF_INET6) ? undo_dns6 : u=
-ndo_dns4;</span><br><span>     unsigned int addr_len =3D msg-&gt;addr_len;<=
-/span><br><span> </span><br><span>@@ -1965,10 +1958,10 @@</span><br><span> =
-    }</span><br><span> </span><br><span>     WCHAR iid[64];</span><br><span=
- style=3D"color: hsl(0, 100%, 40%);">-    err =3D InterfaceIdString(msg-&gt=
-;iface=2Ename, iid, _countof(iid));</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-    if (err)</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    DWORD iid_err =3D InterfaceIdString(msg-&gt;iface=2Ename, iid, _=
-countof(iid));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    i=
-f (iid_err)</span><br><span>     {</span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-        return err;</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+        return iid_err;</span><br><span>     }</span><br><span=
-> </span><br><span>     /* We delete all current addresses before adding an=
-y</span><br><span>@@ -1976,10 +1969,10 @@</span><br><span>      */</span><b=
-r><span>     if (addr_len &gt; 0 || msg-&gt;header=2Etype =3D=3D msg_del_dn=
-s_cfg)</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-        err =3D ResetNameServers(iid, msg-&gt;family);</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+        LSTATUS err =3D ResetNam=
-eServers(iid, msg-&gt;family);</span><br><span>         if (err)</span><br>=
-<span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
-       return err;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-           return (DWORD)err;</span><br><span>         }</span><br><span>  =
-       free(RemoveListItem(&amp;(*lists)[undo_type], CmpAny, iid));</span><=
-br><span>     }</span><br><span>@@ -1987,13 +1980,14 @@</span><br><span>   =
-  if (msg-&gt;header=2Etype =3D=3D msg_del_dns_cfg)</span><br><span>     {<=
-/span><br><span>         BOOL gpol =3D FALSE;</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+        LSTATUS err =3D 0;</span><br><span>      =
-   if (msg-&gt;domains[0])</span><br><span>         {</span><br><span>     =
-        /* setting an empty domain list removes any previous value */</span=
-><br><span>             err =3D SetDnsSearchDomains(msg-&gt;iface=2Ename, N=
-ULL, &amp;gpol, lists);</span><br><span>         }</span><br><span>        =
- ApplyDnsSettings(gpol);</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">-        return err; /* job done */</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+        return (DWORD)err; /* job done */</span><br><span=
->     }</span><br><span> </span><br><span>     if (addr_len &gt; 0)</span><=
-br><span>@@ -2020,10 +2014,10 @@</span><br><span>             offset =3D st=
-rlen(addrs);</span><br><span>         }</span><br><span> </span><br><span s=
-tyle=3D"color: hsl(0, 100%, 40%);">-        err =3D SetNameServersValue(iid=
-, msg-&gt;family, addrs);</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        LSTATUS err =3D SetNameServersValue(iid, msg-&gt;family, addr=
-s);</span><br><span>         if (err)</span><br><span>         {</span><br>=
-<span style=3D"color: hsl(0, 100%, 40%);">-            return err;</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+            return (DWORD)er=
-r;</span><br><span>         }</span><br><span> </span><br><span>         wc=
-har_t *tmp_iid =3D _wcsdup(iid);</span><br><span>@@ -2036,13 +2030,14 @@</s=
-pan><br><span>     }</span><br><span> </span><br><span>     BOOL gpol =3D F=
-ALSE;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    LSTATUS do=
-main_err =3D 0;</span><br><span>     if (msg-&gt;domains[0])</span><br><spa=
-n>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        err =
-=3D SetDnsSearchDomains(msg-&gt;iface=2Ename, msg-&gt;domains, &amp;gpol, l=
-ists);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        domai=
-n_err =3D SetDnsSearchDomains(msg-&gt;iface=2Ename, msg-&gt;domains, &amp;g=
-pol, lists);</span><br><span>     }</span><br><span>     ApplyDnsSettings(g=
-pol);</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-    return err;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  return (DWORD)domain_err;</span><br><span> }</span><br><span> </span><br>=
-<span> /**</span><br><span>@@ -2076,7 +2071,7 @@</span><br><span>  * @param=
- itf_id        the VPN interface ID to set the name servers for</span><br><=
-span>  * @param addresses     the list of NRPT addresses</span><br><span>  =
-*</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * @return LSTATUS N=
-O_ERROR in case of success, a Windows error code otherwise</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+ * @return NO_ERROR in case of succe=
-ss, a Windows error code otherwise</span><br><span>  */</span><br><span> st=
-atic LSTATUS</span><br><span> SetNameServerAddresses(PWSTR itf_id, const nr=
-pt_address_t *addresses)</span><br><span>@@ -2147,7 +2142,7 @@</span><br><s=
-pan>  * @param  size       pointer to the size of the buffer, contains the<=
-/span><br><span>  *                    size of the addresses on return</spa=
-n><br><span>  *</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * @re=
-turn LSTATUS NO_ERROR on success, a Windows error code otherwise</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+ * @return NO_ERROR on success=
-, a Windows error code otherwise</span><br><span>  */</span><br><span> stat=
-ic LSTATUS</span><br><span> GetItfDnsServersV4(HKEY itf_key, PSTR addrs, PD=
-WORD size)</span><br><span>@@ -2193,7 +2188,7 @@</span><br><span>  * @param=
-  size       pointer to the size of the buffer, contains the</span><br><spa=
-n>  *                    size of the addresses on return</span><br><span>  =
-*</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * @return LSTATUS N=
-O_ERROR on success, a Windows error code otherwise</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+ * @return NO_ERROR on success, a Windows er=
-ror code otherwise</span><br><span>  */</span><br><span> static LSTATUS</sp=
-an><br><span> GetItfDnsServersV6(HKEY itf_key, PSTR addrs, PDWORD size)</sp=
-an><br><span>@@ -2309,7 +2304,7 @@</span><br><span>  *                     =
-           the terminating zeros or 0=2E</span><br><span>  * @param[in]    =
- capacity        capacity of the \p domains buffer in bytes</span><br><span=
->  *</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * @return LSTATU=
-S NO_ERROR if all domain suffix(es) were converted successfully,</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+ * @return NO_ERROR if all dom=
-ain suffix(es) were converted successfully,</span><br><span>  *         ERR=
-OR_FILE_NOT_FOUND if no domain was left after the conversion,</span><br><sp=
-an>  *         ERROR_MORE_DATA if not all converted domains did fit into th=
-e buffer=2E</span><br><span>  *         ERROR_OUTOFMEMORY if the temporary =
-buffer could not be allocated=2E</span><br><span>@@ -2407,7 +2402,7 @@</spa=
-n><br><span>  *                         set to the size of the string retur=
-ned, including</span><br><span>  *                         the terminating =
-zeros or 0=2E</span><br><span>  *</span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">- * @return LSTATUS NO_ERROR if the domain suffix(es) were read =
-successfully,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @re=
-turn NO_ERROR if the domain suffix(es) were read successfully,</span><br><s=
-pan>  *         ERROR_FILE_NOT_FOUND if no domain was found for the interfa=
-ce,</span><br><span>  *         ERROR_MORE_DATA if the list did not fit int=
-o the buffer,</span><br><span>  *         any other error indicates an erro=
-r while reading from the registry=2E</span><br><span>@@ -2632,12 +2627,12 @=
-@</span><br><span>  *</span><br><span>  * @return NO_ERROR on success, or W=
-indows error code</span><br><span>  */</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">-static DWORD</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+static LSTATUS</span><br><span> SetNrptRule(HKEY nrpt_key, PCWSTR=
- subkey, PCSTR address, PCWSTR domains, DWORD dom_size,</span><br><span>   =
-          BOOL dnssec)</span><br><span> {</span><br><span>     /* Create ru=
-le subkey */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    DWORD=
- err =3D NO_ERROR;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-   LSTATUS err =3D NO_ERROR;</span><br><span>     HKEY rule_key;</span><br>=
-<span>     err =3D RegCreateKeyExW(nrpt_key, subkey, 0, NULL, 0, KEY_ALL_AC=
-CESS, NULL, &amp;rule_key, NULL);</span><br><span>     if (err)</span><br><=
-span>@@ -2740,13 +2735,12 @@</span><br><span>             break;</span><br>=
-<span>         }</span><br><span> </span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-        DWORD err;</span><br><span>         WCHAR subkey[48];<=
-/span><br><span>         swprintf(subkey, _countof(subkey), L&quot;OpenVPND=
-NSRoutingX-%02x-%lu&quot;, ++n, ovpn_pid);</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-        err =3D SetNrptRule(nrpt_key, subkey, d-&gt;ad=
-dresses, d-&gt;domains, d-&gt;domains_size, FALSE);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+        LSTATUS err =3D SetNrptRule(nrpt_=
-key, subkey, d-&gt;addresses, d-&gt;domains, d-&gt;domains_size, FALSE);</s=
-pan><br><span>         if (err)</span><br><span>         {</span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-            MsgToEventLog(M_ERR, L&quo=
-t;%S: failed to set rule %s (%lu)&quot;, __func__, subkey, err);</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+            MsgToEventLog(M_ER=
-R, L&quot;%S: failed to set rule %s (%ld)&quot;, __func__, subkey, err);</s=
-pan><br><span>         }</span><br><span>     }</span><br><span> }</span><b=
-r><span>@@ -2763,11 +2757,11 @@</span><br><span>  *</span><br><span>  * @re=
-turn NO_ERROR on success, or a Windows error code</span><br><span>  */</spa=
-n><br><span style=3D"color: hsl(0, 100%, 40%);">-static DWORD</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+static LSTATUS</span><br><span> S=
-etNrptRules(HKEY nrpt_key, const nrpt_address_t *addresses, const char *dom=
-ains,</span><br><span>              const char *search_domains, BOOL dnssec=
-, DWORD ovpn_pid)</span><br><span> {</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-    DWORD err =3D NO_ERROR;</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+    LSTATUS err =3D NO_ERROR;</span><br><span>     P=
-WSTR wide_domains =3D L&quot;=2E\0&quot;; /* DNS route everything by defaul=
-t */</span><br><span>     DWORD dom_size =3D 6;</span><br><span> </span><br=
-><span>@@ -2826,7 +2820,7 @@</span><br><span>         err =3D SetNrptRule(n=
-rpt_key, subkey, addr_list, wide_domains, dom_size, dnssec);</span><br><spa=
-n>         if (err)</span><br><span>         {</span><br><span style=3D"col=
-or: hsl(0, 100%, 40%);">-            MsgToEventLog(M_ERR, L&quot;%S: failed=
- to set rule %s (%lu)&quot;, __func__, subkey, err);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+            MsgToEventLog(M_ERR, L&quot;%=
-S: failed to set rule %s (%ld)&quot;, __func__, subkey, err);</span><br><sp=
-an>         }</span><br><span>     }</span><br><span> </span><br><span>@@ -=
-3044,14 +3038,15 @@</span><br><span>     }</span><br><span> </span><br><spa=
-n>     HKEY key;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    L=
-STATUS err =3D OpenNrptBaseKey(&amp;key, &amp;gpol_nrpt);</span><br><span s=
-tyle=3D"color: hsl(0, 100%, 40%);">-    if (err)</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    LSTATUS reg_err =3D OpenNrptBaseKey(&amp;k=
-ey, &amp;gpol_nrpt);</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    if (reg_err)</span><br><span>     {</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-        return err;</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+        return (DWORD)reg_err;</span><br><span>     }</s=
-pan><br><span> </span><br><span>     /* Add undo information first in case =
-there&#39;s no heap left */</span><br><span>     PDWORD pid =3D malloc(size=
-of(ovpn_pid));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    D=
-WORD err =3D 0;</span><br><span>     if (!pid)</span><br><span>     {</span=
-><br><span>         err =3D ERROR_OUTOFMEMORY;</span><br><span>@@ -3067,10 =
-+3062,11 @@</span><br><span> </span><br><span>     /* Set NRPT rules */</sp=
-an><br><span>     BOOL dnssec =3D (msg-&gt;flags &amp; nrpt_dnssec) !=3D 0;=
-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    err =3D SetNrptRu=
-les(key, msg-&gt;addresses, msg-&gt;resolve_domains, msg-&gt;search_domains=
-, dnssec,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            =
-           ovpn_pid);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-    if (err)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    reg=
-_err =3D SetNrptRules(key, msg-&gt;addresses, msg-&gt;resolve_domains, msg-=
-&gt;search_domains, dnssec,</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+                           ovpn_pid);</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    if (reg_err)</span><br><span>     {</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+        err =3D (DWORD)reg_er=
-r;</span><br><span>         goto out;</span><br><span>     }</span><br><spa=
-n> </span><br><span>@@ -3082,9 +3078,10 @@</span><br><span>      */</span><=
-br><span>     if (msg-&gt;search_domains[0] || !msg-&gt;resolve_domains[0])=
-</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-        err =3D SetNameServerAddresses(iid, msg-&gt;addresses);</span><br=
-><span style=3D"color: hsl(0, 100%, 40%);">-        if (err)</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+        reg_err =3D SetNameServerA=
-ddresses(iid, msg-&gt;addresses);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+        if (reg_err)</span><br><span>         {</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+            err =3D (DWORD)reg_er=
-r;</span><br><span>             goto out;</span><br><span>         }</span>=
-<br><span>     }</span><br><span>@@ -3092,7 +3089,7 @@</span><br><span>    =
- /* Set search domains, if any */</span><br><span>     if (msg-&gt;search_d=
-omains[0])</span><br><span>     {</span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">-        err =3D SetDnsSearchDomains(msg-&gt;iface=2Ename, msg-&=
-gt;search_domains, &amp;gpol_list, lists);</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+        err =3D (DWORD)SetDnsSearchDomains(msg-&gt;i=
-face=2Ename, msg-&gt;search_domains, &amp;gpol_list, lists);</span><br><spa=
-n>     }</span><br><span> </span><br><span>     ApplyDnsSettings(gpol_nrpt =
-|| gpol_list);</span><br><span>@@ -3400,7 +3397,7 @@</span><br><span>      =
-       switch (type)</span><br><span>             {</span><br><span>       =
-          case address:</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-                    DeleteAddress(item-&gt;data);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+                    DeleteUnicastIpAddres=
-sEntry(item-&gt;data);</span><br><span>                     break;</span><b=
-r><span> </span><br><span>                 case route:</span><br><span>@@ -=
-3810,7 +3807,7 @@</span><br><span>     RPC_STATUS rpc_stat =3D UuidCreate(&=
-amp;pipe_uuid);</span><br><span>     if (rpc_stat !=3D RPC_S_OK)</span><br>=
-<span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        R=
-eturnError(pipe, rpc_stat, L&quot;UuidCreate&quot;, 1, &amp;exit_event);</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        ReturnError(pi=
-pe, (DWORD)rpc_stat, L&quot;UuidCreate&quot;, 1, &amp;exit_event);</span><b=
-r><span>         goto out;</span><br><span>     }</span><br><span> </span><=
-br><span>@@ -3818,7 +3815,7 @@</span><br><span>     rpc_stat =3D UuidToStri=
-ngW(&amp;pipe_uuid, &amp;pipe_uuid_str);</span><br><span>     if (rpc_stat =
-!=3D RPC_S_OK)</span><br><span>     {</span><br><span style=3D"color: hsl(0=
-, 100%, 40%);">-        ReturnError(pipe, rpc_stat, L&quot;UuidToString&quo=
-t;, 1, &amp;exit_event);</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+        ReturnError(pipe, (DWORD)rpc_stat, L&quot;UuidToString&quot;, =
-1, &amp;exit_event);</span><br><span>         goto out;</span><br><span>   =
-  }</span><br><span>     swprintf(ovpn_pipe_name, _countof(ovpn_pipe_name),=
-</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Ene=
-t/c/openvpn/+/2355?usp=3Demail">change 2355</a>=2E To unsubscribe, or for h=
-elp writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/s=
-ettings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://s=
-chema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"ht=
-tp://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=
-=2Eopenvpn=2Enet/c/openvpn/+/2355?usp=3Demail"/><meta itemprop=3D"name" con=
-tent=3D"View Change"/></div></div>
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe, Marco Baffo, R=C4=83zvan Cojocaru=2E </=
+p>
+<p>Marco Baffo <strong>uploaded patch set #3</strong> to this change=2E<=
+/p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2360?usp=3Demai=
+l">View Change</a></p><p>The following approvals got outdated and were remo=
+ved:
+Code-Review+2 by R=C4=83zvan Cojocaru</p><p>The change is no longer su=
+bmittable: Code-Review and checks~ChecksSubmitRule are unsatisfied now=2E</=
+p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-sp=
+ace: pre-wrap;">options: preserve local DNS across PUSH_UPDATE<br><br>A DNS=
+ update clears the client&#39;s local DNS configuration along with<br>the p=
+revious pushed values=2E It also clears --dns-updown, so the DNS<br>script =
+is skipped when the tunnel reopens=2E<br><br>Parse the first dns directive =
+in a PUSH_UPDATE into a copy of the<br>pre-connect DNS configuration and in=
+stall the copy on success=2E<br>Accumulate subsequent dns directives in the=
+ same update sequence and<br>use the regular pull merge rules=2E For -dns, =
+restore the local DNS<br>configuration=2E<br><br>Keep the active --dns-updo=
+wn command and flags=2E Preserve from_dhcp<br>across dns updates so -dns ca=
+n fall back to the current --dhcp-option<br>DNS values=2E Clear from_dhcp w=
+hen DHCP options are replaced or removed=2E<br><br>GitHub: OpenVPN/openvpn#=
+1159<br><br>Change-Id: Ib20f4965f25472f47b98981d54eaf4e2269d7408<br>Signed-=
+off-by: Marco Baffo &lt;marco@mandelbit=2Ecom&gt;<br>---<br>M doc/managemen=
+t-notes=2Etxt<br>M src/openvpn/options=2Ec<br>2 files changed, 58 insertion=
+s(+), 20 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-fami=
+ly: monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eop=
+envpn=2Enet:29418/openvpn refs/changes/60/2360/3</pre><pre style=3D"font-fa=
+mily: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/doc/m=
+anagement-notes=2Etxt b/doc/management-notes=2Etxt</span><br><span>index a9=
+8b45f=2E=2Ea9f2b69 100644</span><br><span>--- a/doc/management-notes=2Etxt<=
+/span><br><span>+++ b/doc/management-notes=2Etxt</span><br><span>@@ -1210,9=
+ +1210,13 @@</span><br><span> The updatable options are: &quot;block-ipv6&q=
+uot;, &quot;block-outside-dns&quot;, &quot;dhcp-option&quot;,</span><br><sp=
+an> &quot;dns&quot;, &quot;ifconfig&quot;, &quot;ifconfig-ipv6&quot;, &quot=
+;redirect-gateway&quot;, &quot;redirect-private&quot;,</span><br><span> &qu=
+ot;route&quot;, &quot;route-gateway&quot;, &quot;route-ipv6&quot;, &quot;ro=
+ute-metric&quot;, &quot;topology&quot;,</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-&quot;tun-mtu&quot;, &quot;keepalive&quot;=2E When a vali=
+d option is pushed, the receiving client will</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-delete every previous value and set new value, so t=
+he update of the option will</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-not be incremental even when theoretically possible (ex=2E with &quo=
+t;redirect-gateway&quot;)=2E</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+&quot;tun-mtu&quot;, &quot;keepalive&quot;=2E When a valid option =
+is pushed, the receiving client</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+replaces its previous values as a group=2E This also applies to=
+ options such as</span><br><span style=3D"color: hsl(120, 100%, 40%);">+&qu=
+ot;redirect-gateway&quot; that could otherwise be updated incrementally=2E<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+For &quot;dns&quot;,=
+ the client combines the new pushed values with its local &quot;dns&quot;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+configuration using t=
+he same rules as the initial pull=2E An update with &quot;-dns&quot;</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+removes the pushed values =
+and restores the local &quot;dns&quot; configuration=2E</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+</span><br><span> The &#39;-&#39; symbo=
+l in front of an option means the option should be removed=2E</span><br><sp=
+an> When an option is used with &#39;-&#39;, it cannot take any parameter=
+=2E</span><br><span> The &#39;?&#39; symbol in front of an option means the=
+ option&#39;s update is optional</span><br><span>diff --git a/src/openvpn/o=
+ptions=2Ec b/src/openvpn/options=2Ec</span><br><span>index 1e0b4d8=2E=2Eae6=
+f4d7 100644</span><br><span>--- a/src/openvpn/options=2Ec</span><br><span>+=
+++ b/src/openvpn/options=2Ec</span><br><span>@@ -2387,6 +2387,24 @@</span><=
+br><span>     o-&gt;pre_connect-&gt;comp =3D o-&gt;comp;</span><br><span> }=
+</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+s=
+tatic struct dns_options</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+clone_pre_connect_dns_options(const struct options *options)</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    const struct options_pre_connect *pp =3D op=
+tions-&gt;pre_connect;</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    /* The server parses outgoing updates with a temporary options struc=
+t=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!pp)=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        return (struct dns_option=
+s){ =2Egc =3D gc_new() };</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    /* Pull preprocessing m=
+oves local servers to servers_prepull before saving=2E */</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+    ASSERT(!options-&gt;pull || !pp-&=
+gt;dns_options=2Eservers);</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    struct gc_arena gc =3D gc_new();</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+    struct dns_options dns =3D clone_dns_options(&a=
+mp;pp-&gt;dns_options, &amp;gc);</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    dns=2Egc =3D gc;</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    return dns;</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
+br><span> void</span><br><span> pre_connect_restore(struct options *o, stru=
+ct gc_arena *gc)</span><br><span> {</span><br><span>@@ -2427,9 +2445,7 @@</=
+span><br><span> </span><br><span>         /* Free DNS options and reset the=
+m to pre-pull state */</span><br><span>         gc_free(&amp;o-&gt;dns_opti=
+ons=2Egc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        str=
+uct gc_arena dns_gc =3D gc_new();</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-        o-&gt;dns_options =3D clone_dns_options(&amp;pp-&gt;dns=
+_options, &amp;dns_gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-        o-&gt;dns_options=2Egc =3D dns_gc;</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        o-&gt;dns_options =3D clone_pre_connect_dn=
+s_options(o);</span><br><span> </span><br><span>         if (pp-&gt;client_=
+nat_defined)</span><br><span>         {</span><br><span>@@ -3616,11 +3632,2=
+6 @@</span><br><span>     env_set_del(es, &quot;route_redirect_gateway_ipv6=
+&quot;);</span><br><span> }</span><br><span> </span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+/**</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+ * @brief Install DNS options rebuilt from the pre-connect snapsh=
+ot=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+ * For a `dns` update, apply th=
+e first pushed directive to the snapshot copy</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+ * before calling=2E For `-dns`, pass the copy as=
+-is=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+ * @param options Options to u=
+pdate=2E Its current `--dns-updown` and</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+ *                `--dhcp-option` values carry over=2E<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param dns Replac=
+ement DNS options=2E This function takes ownership of `dns=2Egc`=2E</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+ */</span><br><span> static=
+ void</span><br><span style=3D"color: hsl(0, 100%, 40%);">-reset_dns_option=
+s(struct options *options)</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+replace_dns_options(struct options *options, struct dns_options dns)=
+</span><br><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+  gc_free(&amp;options-&gt;dns_options=2Egc);</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-    CLEAR(options-&gt;dns_options);</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    struct dns_options *current =3D=
+ &amp;options-&gt;dns_options;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    dns=
+=2Eupdown =3D current-&gt;updown;</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    dns=2Eupdown_flags =3D current-&gt;updown_flags;</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    dns=2Efrom_dhcp =3D curr=
+ent-&gt;from_dhcp;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   gc_free(&amp;current-&gt;gc);</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    *current =3D dns;</span><br><span> }</span><br><span> </sp=
+an><br><span> static void</span><br><span>@@ -3646,7 +3677,6 @@</span><br><=
+span>     CLEAR(o-&gt;domain_search_list);</span><br><span>     o-&gt;disab=
+le_nbt =3D 0;</span><br><span>     o-&gt;dhcp_options =3D 0;</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-    CLEAR(options-&gt;dns_options=2E=
+from_dhcp);</span><br><span> </span><br><span> #if defined(TARGET_ANDROID)<=
+/span><br><span>     o-&gt;http_proxy_port =3D 0;</span><br><span>@@ -3655,=
+6 +3685,7 @@</span><br><span> #else  /* if defined(_WIN32) || defined(TARGE=
+T_ANDROID) */</span><br><span>     delete_all_dhcp_fo(options, &amp;es-&gt;=
+list);</span><br><span> #endif /* if defined(_WIN32) || defined(TARGET_ANDR=
+OID) */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    CLEAR(op=
+tions-&gt;dns_options=2Efrom_dhcp);</span><br><span> }</span><br><span> </s=
+pan><br><span> void</span><br><span>@@ -3712,7 +3743,7 @@</span><br><span> =
+    else if (streq(p[0], &quot;dns&quot;) &amp;&amp; !p[1])</span><br><span=
+>     {</span><br><span>         VERIFY_PERMISSION(OPT_P_DHCPDNS);</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-        reset_dns_options(opti=
+ons);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        replac=
+e_dns_options(options, clone_pre_connect_dns_options(options));</span><br><=
+span>     }</span><br><span>     else if (streq(p[0], &quot;topology&quot;)=
+ &amp;&amp; !p[1])</span><br><span>     {</span><br><span>@@ -3806,12 +3837=
+,11 @@</span><br><span> }</span><br><span> </span><br><span> static bool</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-check_dns_option(struct =
+options *options, char *p[], const msglvl_t msglevel, bool pull_mode)</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+add_dns_option(struct dns=
+_options *dns, char *p[], const msglvl_t msglevel, bool pull_mode)</span><b=
+r><span> {</span><br><span>     if (streq(p[1], &quot;search-domains&quot;)=
+ &amp;&amp; p[2])</span><br><span>     {</span><br><span style=3D"color: hs=
+l(0, 100%, 40%);">-        if (!dns_domain_list_append(&amp;options-&gt;dns=
+_options=2Esearch_domains, &amp;p[2],</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-                                    &amp;options-&gt;dns_op=
+tions=2Egc))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+ if (!dns_domain_list_append(&amp;dns-&gt;search_domains, &amp;p[2], &amp;d=
+ns-&gt;gc))</span><br><span>         {</span><br><span>             msg(msg=
+level, &quot;--dns %s contain invalid characters&quot;, p[1]);</span><br><s=
+pan>             return false;</span><br><span>@@ -3826,8 +3856,7 @@</span>=
+<br><span>             return false;</span><br><span>         }</span><br><=
+span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-        struct =
+dns_server *server =3D</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-            dns_server_get(&amp;options-&gt;dns_options=2Eservers, priorit=
+y, &amp;options-&gt;dns_options=2Egc);</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+        struct dns_server *server =3D dns_server_get(&am=
+p;dns-&gt;servers, priority, &amp;dns-&gt;gc);</span><br><span> </span><br>=
+<span>         if (streq(p[3], &quot;address&quot;))</span><br><span>      =
+   {</span><br><span>@@ -3843,7 +3872,7 @@</span><br><span>         }</span=
+><br><span>         else if (streq(p[3], &quot;resolve-domains&quot;))</spa=
+n><br><span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-            if (!dns_domain_list_append(&amp;server-&gt;domains, &amp;p[4]=
+, &amp;options-&gt;dns_options=2Egc))</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+            if (!dns_domain_list_append(&amp;server-&gt;d=
+omains, &amp;p[4], &amp;dns-&gt;gc))</span><br><span>             {</span><=
+br><span>                 msg(msglevel, &quot;--dns server %ld: %s contain =
+invalid characters&quot;, priority, p[3]);</span><br><span>                =
+ return false;</span><br><span>@@ -3963,12 +3992,17 @@</span><br><span>    =
+     if (!(options-&gt;push_update_options_found &amp; OPT_P_U_DNS))</span>=
+<br><span>         {</span><br><span>             VERIFY_PERMISSION(OPT_P_D=
+HCPDNS);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            i=
+f (!check_dns_option(options, p, msglevel, pull_mode))</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+            /* Apply the first DNS optio=
+n to the saved local configuration=2E */</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+            struct dns_options dns =3D clone_pre_conne=
+ct_dns_options(options);</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+            if (!add_dns_option(&amp;dns, p, msglevel, pull_mode))</sp=
+an><br><span>             {</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+                gc_free(&amp;dns=2Egc);</span><br><span>           =
+      goto err;</span><br><span>             }</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-            reset_dns_options(options);</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+            replace_dns_option=
+s(options, dns);</span><br><span>             options-&gt;push_update_optio=
+ns_found |=3D OPT_P_U_DNS;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+            /* Skip add_option() to avoid adding this twice=2E */</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+            return;</s=
+pan><br><span>         }</span><br><span>     }</span><br><span>     else i=
+f (streq(p[0], &quot;dhcp-option&quot;) &amp;&amp; p[1] &amp;&amp; !p[3])</=
+span><br><span>@@ -6409,7 +6443,7 @@</span><br><span>     else if (streq(p[=
+0], &quot;dns&quot;) &amp;&amp; p[1])</span><br><span>     {</span><br><spa=
+n>         VERIFY_PERMISSION(OPT_P_DHCPDNS);</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-        if (!check_dns_option(options, p, msglevel, =
+pull_mode))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+if (!add_dns_option(&amp;options-&gt;dns_options, p, msglevel, pull_mode))<=
+/span><br><span>         {</span><br><span>             goto err;</span><br=
+><span>         }</span><br></pre><p>To view, visit <a href=3D"https://gerr=
+it=2Eopenvpn=2Enet/c/openvpn/+/2360?usp=3Demail">change 2360</a>=2E To unsu=
+bscribe, or for help writing mail filters, visit <a href=3D"https://gerrit=
+=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope it=
+emtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"acti=
+on" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=
+=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2360?usp=3Demail"/><meta ite=
+mprop=3D"name" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-Mes=
-sageType: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Project: o=
-penvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<di=
-v style=3D"display:none"> Gerrit-Change-Id: I1f775940c13cf989cf804bf637d4a6=
-3c3fe5aaaf </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2355 <=
-/div>
-<div style=3D"display:none"> Gerrit-PatchSet: 4 </div>
-<div style=3D"=
-display:none"> Gerrit-Owner: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&=
-gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;a=
-rne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Re=
-viewer: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
-<div style=
-=3D"display:none"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ed=
-e&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojo=
-caru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerr=
-it-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>=
+<div style=3D"display=
+:none"> Gerrit-MessageType: newpatchset </div>
+<div style=3D"display:none">=
+ Gerrit-Project: openvpn </div>
+<div style=3D"display:none"> Gerrit-Branch:=
+ master </div>
+<div style=3D"display:none"> Gerrit-Change-Id: Ib20f4965f254=
+72f47b98981d54eaf4e2269d7408 </div>
+<div style=3D"display:none"> Gerrit-Cha=
+nge-Number: 2360 </div>
+<div style=3D"display:none"> Gerrit-PatchSet: 3 </d=
+iv>
+<div style=3D"display:none"> Gerrit-Owner: Marco Baffo &lt;marco@mandel=
+bit=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Sch=
+wabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none">=
+ Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>=
 
+<div style=3D"display:none"> Gerrit-CC: Heiko Hund &lt;heiko@ist=2Eeigentl=
+ich=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel =
+&lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"displa=
+y:none"> Gerrit-Attention: Marco Baffo &lt;marco@mandelbit=2Ecom&gt; </div>=
+
+<div style=3D"display:none"> Gerrit-Attention: R=C4=83zvan Cojocaru &lt;ra=
+zvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Attentio=
+n: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
 </body></html>
---xFVeF7K1mjQ=--
+--yq6yYPB7peE=--
 
 
---===============8914530672034430741==
+--===============2847296673870725551==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8914530672034430741==
+--===============2847296673870725551==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1691,5 +811,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8914530672034430741==--
+--===============2847296673870725551==--
 
