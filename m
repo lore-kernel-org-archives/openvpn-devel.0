@@ -1,139 +1,137 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423C4606A31A
-	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A200F606A31A
+	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 22:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=B9hdE0P+;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=IDKL8/b7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=j6wRnCaL;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=IDhUe1Tz
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=kwX4NM4R;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FiBx06ob;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=N7KsWDVG;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=anITk5/2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2WyG8MlQCaJLbuGcIywuI05RQrCr3fAocbXQX2wvEyw=; b=B9hdE0P+4MbHC/iBr1g1x0CCDa
-	RagsvQhmzdCzMt8aaGDpre8qNNL6L75wM2N6vTe1JAVm2bD6PkDODnHMvuASYgpDQ5vjdAdzK174N
-	NEvbJGW/eHu8mleC5PwdnEj5YhAu82jWGA5svMf48mCPz+XwtEZ8aEJHpcJkBIRkiU3g=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=HOhV16wFNsXmOLM2fYGQS8iFvCLxagb14ZbLuEoJEG0=; b=kwX4NM4R1UWflKI/tf7mvwJgeJ
+	W++EqNJlDsa0uVSpW391BIjnSRv5l6+sNWr3mLFuuFeqhdUZk+8I5f366E5ORbIUkbR7ZFyrM7Ht5
+	giLY3uc2LPeUZDQmclIGJyIuI+ZBOt7nR7DXb2Unw3IEHGP+buxO/eT6SbYIEg80YgnE=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xY9RP-000000002Yp-3wWN;
-	Mon, 30 Nov 2026 22:01:43 +0000
+	id 1xY9TK-000000000fj-1ld1;
+	Mon, 30 Nov 2026 22:03:42 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xY9RO-000000002Yc-3wnC
+ (envelope-from <gerrit@openvpn.net>) id 1xY9TI-000000000fc-2APA
  for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 22:01:42 +0000
+ Mon, 30 Nov 2026 22:03:40 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Pz2EFKabAWV7VydIWCRlA+RzjSqsEIV1y0kIx1x7OJU=; b=IDKL8/b77O8Bdwpv7e4KgpzZ9k
- emNeY2iIHJINhRb1AUNSG2A4VWBepbZnbnTFJ91qIPdKyT06GDWolTrT2+KR2312Ny2DQF/xuIJDT
- PBawWzLXRZFAFJQmu54Q8qSw5tjiOneHsIZj0kPtsuBUYEW6qRg1QKurFkW4VZsDYDfg=;
+ bh=6P1LFMwL+t6vlbff9RddronxnwoNnEiMFR37IY9g8Eo=; b=FiBx06obUlGP+5JbXNJjmdZPGf
+ IAm6Jqr7sp2oxGcPgy23Ph/s7HGiNkIj3YZypoGMUef1ZYLSKI9cTPb5FARuRRT91cnaLDIBfCxK4
+ U3OxoUZ03ynEtOvpxxHx91V9rNvo4yXvN6lgJQyF+y47C/SvejHk1Nf4P5niNfgLnzqw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:Date:From:Sender:
+ To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Pz2EFKabAWV7VydIWCRlA+RzjSqsEIV1y0kIx1x7OJU=; b=j6wRnCaLbJV7VorIxcercAalhK
- 7ESbvXIH68fdvN8mHS4lmnwF0SpKg8wBwYFOynOddMUSmZuKNpVjcsOdE48yPGnLmpo2OPLbvfQg/
- rbdTwk8bwxdm3SVcDOM8sLOWHvVoGRaofxDnbaqtaOoujoWPz6liGiswIQulhDOxFpc0=;
-Received: from mail-wr1-f53.google.com ([209.85.221.53])
+ bh=6P1LFMwL+t6vlbff9RddronxnwoNnEiMFR37IY9g8Eo=; b=N7KsWDVGB+yo3J49RtcZzpUFq2
+ lQoTGrOIo9BpFI07n7B/H5Oh/1zuTIbFQ6rajzOMYAkg2w5rv/FKwDsJUtJuQ8AslK7CewoQV6jkJ
+ ZnOpVnVK28vbd16fjlwmlZZf/XRragKK9Md6u5EiBbqFTcWVbEVvbEDYJrszaxD4qYZM=;
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xY9RK-0000000045S-2Yu8 for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 22:01:42 +0000
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4acb44dcd7bso9805056f8f.0
+ id 1xY9TG-0000000048X-0mC4 for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 22:03:40 +0000
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4a3517554f7so99791475e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 14:01:38 -0800 (PST)
+ Mon, 30 Nov 2026 14:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796076092; x=1796680892; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796076211; x=1796681011; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=Pz2EFKabAWV7VydIWCRlA+RzjSqsEIV1y0kIx1x7OJU=;
- b=IDhUe1TzmxXBQs9Rb0BQ45M43AVE7unvrLXaAJidXkLU3EoKFN+kezsrNlRALvcA2C
- ksVtYxTqTM9N0mdORG/GSwC1GLFQW7KnbnsCR2kjQN59a3zdBp3e0q8lbTu0yccNHCHo
- 37B8XeEZ1nIrkvpeHUR2bxmC2NZo4ONpA+Oon6WiwP8nJ6ALhPSoR2vufhLgOZvQxHzk
- m8skFuknzSes7giVEaSeHO3nbSisDcG9MvvSYbhIT15lzQSvGcHHNnPrhR5zh89/FdKZ
- GgMItrF9MIsnuW40txFBDT2Ba+GRpRO0YE/o5EyMq8pCJDKBkBkDm42xoYxzELFTEBnd
- qmlQ==
+ bh=6P1LFMwL+t6vlbff9RddronxnwoNnEiMFR37IY9g8Eo=;
+ b=anITk5/20mmUmACPN4XIPGo6VNsQS/i4XImYqtoG1SlKR2LtmADwv5rHltNi2kLoIw
+ OBnRQzphnrFeJmK/pQrWjqy+LRCOZlZLpYCJuYLIiYQ7KZoOf48gjXHnaMPWjEfgQFck
+ u4IycJ0PZu9XZUZfVT2ZuKcHfKstlnvxpMQplZrUMu396OlemZTVhRwij0/DqmEubovi
+ GY0OA5/plSpvFW0IfcuuYSVgzKiGGWKMHui/x+v6VfshEW7uScyffFJoWslo2Oyp8uiE
+ cesdBA0YICDtzqEeVPFPxdNpg0P4TruZgs3xXRpPxsGtxuu+Qp8YGAhk0kpQiggtvwhv
+ xGDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796076092; x=1796680892;
+ d=1e100.net; s=20260707; t=1796076211; x=1796681011;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Pz2EFKabAWV7VydIWCRlA+RzjSqsEIV1y0kIx1x7OJU=;
- b=SVjNLb7Idht84oqVahFc05M+QLQoDqpDwMgYwmTBwuDRWJtzFs119HOzjEdkJn7Vjv
- ++IGujj29aphU3pgkgWl7HmBWKH8cRrZjGO4oNTFUz83BVKlxZKVufUNlQr43MTr7tJC
- xAPDgbu9WJuCT1pwYh1igXcozrNdFnU9R54uh1B/RMwj8+C+d6CaGY71DN1qOZcTGDR9
- WtKckHTAQXsYtLIJXwOb6BCQESItB5O7+rlLTPzSvRPHb6QNcqyYIckje++yzzqt53d8
- MKkyFAUTEGMOim7ePDa3Wre3ZAnZP9UgWtf3JxOT24pt/uGXobbMpmHhz+9ZfSzWx0cW
- 74RQ==
-X-Gm-Message-State: APuU4Z/HvjvnHPSvTIaNAWwcq1XYX+I2t/9FjlSLz4aTwqC5x0r5NUtn
- 0qb/IE4F5bocL/ZLsNOeiiFxInKoi5slXi/vVKdkhMxnZTnFYwF6XfO3II2V1TnE9OvwYHvyI//
- LEKG4erIGLWLAKNQviNHi2QtrpzC6ScSPpQR2W7WtoUdrzGw6qOK3WOUINCGdn3skimGC5b84/W
- KMNRDXPQ==
-X-Gm-Gg: AZFdTZeYNDtc48+NrABvGuT8GwkZq8oprU8J9uICz3uSSnIJfcI0Unpctckc/wgrveh
- iaFCEXtSSkAp4efno3SDm80G0Bf6NLyY32Sj/KO2U+V7Dswa9/WRkOqIas0NyanQNI3c454qQwF
- VwF94OaM0oglkIlDULC4UuF7zvtqo71Caox/TpD8zl3VwlgB/qVQcHczRFACzw6NtsPBpUUEXnv
- 5GOrEyM/g6AL5jGS4C5WI92S/95ixHwKHDQ9dldBlXntPjC99suciaB7MxKpkxGXEIHC9qt37mc
- 4Du/fgkWQWMJoUpvnlIYq58VnMBJAzHt6pZkHt9FYP2IVw9gBR8rUtlC71teRVDIM7lg7HF9QNM
- I0cVKL1A4mxBg9ZzcQR0pGT6/s1TMzmhPAS6OLJUytnWXywmfTGZnrx0Afv56HZUPyzuS7kpKzS
- xz0VREB3wY+JNDHVv19u7lkaS3dWKppPxIDhu2lhTemUiHFXr39kl0CLZxjBAPLwR87JrF2tosp
- FDtmLS/qpNPApyCb7/ncai9YZ9+lY4xogsoSHURZ4k1j50DhLeCUkT+aguSlaGEgUj4MQZhxu6r
- CEH9her74QhcMhaffp8GAcCAEpgS6eiE6acNvvlN/aNif/n3ZFAQ3Llddyu7stjtmGGEvwlFilu
- 7rEiS778U9BvQCk9rd2lIeaufqMne39PNDhoXjvbwVy5i2gnSO5AouXJCgdjHqrDAmBs1JXPJwN
- HGDiatsm0jCOp9Sk0=
-X-Received: by 2002:a05:6000:4617:b0:48e:2bdc:5e5e with SMTP id
- ffacd0b85a97d-4abb30b83aamr67494582f8f.29.1796076091601; 
- Mon, 30 Nov 2026 14:01:31 -0800 (PST)
+ :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=6P1LFMwL+t6vlbff9RddronxnwoNnEiMFR37IY9g8Eo=;
+ b=jvd4l4OiW4iPuAf673fCJGWDepy5/ZjPpRdMUUTDQYvmwc7Rz0fUvmMZ2NPJ5/G/jv
+ VT1E47UqNYXYW8Sw07Krf48oKkr5pRGYSqMpOlcW0jNm66HV5OUG2VtJ7P+KXToKymvX
+ OBtBeRxm9HNjXO3vh4YYedIcWybSCTUsCW27eke6TRwC4JWY084o1MVVNlo+ldhtWwFD
+ czp1k9rB5fhoTfCMocAGj58nl6rptlnp1RB2IxcpmFCGTuUFVWk/9kUBGfwkE40jJHNj
+ Lc6ngEjlzmb/7GXsJQFLerHzU+A+1hls3sxkPNX96g3cdaa14EsP2Fzdkricltpo5Svn
+ jGuQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEH2HVV17QVHRLUkShjlIFT1uuNA0kfiBEn/K2Ztwg1PW0PCxc9ErfggHaNQLkvpc53c/lUZdI1rn2CnVkQ@lists.sourceforge.net
+X-Gm-Message-State: APuU4Z8paCl1g97ZeEWe9ryRFkwOFIF8NQB/EEHSEsvKIMzbkfwRdquH
+ j+ZuNiMdY3DT1YE0On05S9Q5lFQUSc6PDD7ReH6DYBXOPlDm98PTXySVEr/xjRFqNP6vubfFW1m
+ ACs8anm4ad/g+ube9QZvpV410fhQkXM+5SuaRSHO2UKlnBGjI671pVOrxutLtaBAq0sSz
+X-Gm-Gg: AZFdTZcGAo1eQByNHLEJNC3W+jlf0p021rB/wqZKR4mzFcSb3TakfYBBlyEFIqlsN2x
+ y5KCy+CwYiu6fjlUj+jUEORiVadkrgpNNC3lYXHklyKXrHLMQaEdk5w9TzhwpEpSSL+7Rh1mktQ
+ nZzDKaNZ1/FE+BE1VAFdO6wWbadx/5/4Bc4LgCjkbwtBfWlH5LkZEFzi3Ewmo+kqxuaTf77j4gO
+ Ha05rura7JSEat4w5Y1q/Sho3RKx6oFgJo75BuJSEbmsdBECktYE4dPcSGuynWuwFmBjKjoOeQw
+ DvzHIy1hbGkN4Vwvz4ZpFMB9aPJGzGSggYPObWuz+EyCEtEMQsbmApZ7VgSW4ADo7IhLCsEB6z1
+ sv824DkhSb16apV0KFzmidevhx8FN9bYN7+XK1ryVItgPEzMy/tuVJpgW3nUXfkZ9pI1oaDY+cg
+ X961sluvKjYzHidlF2kkk6i5y6J8XsLCzbu+cWaheRGYLyBeLe0IHGgpuwbUfBhLGZeI11WulqG
+ jo8n5Ku6kEZCbXlmMXtM/4tnS6opCDfDHR0U2lpIvSCJalkJlbdgg5clsGt16VY9gZuTfQBl1UG
+ 7VohXXugt8fuCJ1YbsnaxBaZ4DRE13P7MwiD8/X/cEqBsvJZX2qtqUBaECn+y2bZ+d4lAS38/ob
+ L1AN1Ip7btNK9PVjvCqWiJ5igPlVMBa8QLhw0r9su3z4Ml9PEYszYs2pJEcDqeqszc3w4eljpet
+ +rnrkgJz5ZOtKjbuQyfW0WjPgBiwSaqHLdf29A1g==
+X-Received: by 2002:a05:600c:45d4:b0:4bb:6994:abf0 with SMTP id
+ 5b1f17b1804b1-4bb88817d91mr728520385e9.23.1796076211408; 
+ Mon, 30 Nov 2026 14:03:31 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a68048esm70298786f8f.29.2026.11.30.14.01.30
+ 5b1f17b1804b1-4bb853c9170sm1016849495e9.14.2026.11.30.14.03.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 14:01:31 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
+ Mon, 30 Nov 2026 14:03:31 -0800 (PST)
+X-Google-Original-From: "buildbot (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 30 Nov 2026 22:01:30 +0000
-To: Frank Lichtenheld <frank@lichtenheld.com>,
- =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Mon, 30 Nov 2026 22:03:30 +0000
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 2
-X-Gerrit-Change-Id: Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f
-X-Gerrit-Change-Number: 2380
+X-Gerrit-MessageType: combinedCheckStateUpdate
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: Id44ac5881f57088ae75aa40dcfc72aba0dc94f4e
+X-Gerrit-Change-Number: 2382
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2380?usp=email>
-X-Gerrit-Commit: 7c82173ecba2d3d71c285c55aaa23af7dda822ae
-In-Reply-To: <gerrit.1796058651000.Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f@gerrit.openvpn.net>
-References: <gerrit.1796058651000.Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2MDU4NjUxMDAwLklhMjNjZGZjMjczNmMyZWYxYmVmMDQ0YjZjMWFkMzFlNTY2MDljYThmQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <5ac401a6275b296c15972921529ebc5807acb660-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2382?usp=email>
+X-Gerrit-Commit: e530205086e4926692463998f9cc2bdfc475048c
+In-Reply-To: <gerrit.1796071877000.Id44ac5881f57088ae75aa40dcfc72aba0dc94f4e@gerrit.openvpn.net>
+References: <gerrit.1796071877000.Id44ac5881f57088ae75aa40dcfc72aba0dc94f4e@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk2MDcxODc3MDAwLklkNDRhYzU4ODFmNTcwODhhZTc1YWE0MGRjZmM3MmFiYTBkYzk0ZjRlQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <bb0ee73c34cc65ec0e1596db04f968236cd1fd0d-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xY9RK-0000000045S-2Yu8
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: tapctl: Various code
- cleanups
+X-Spam-Score: 2.0 (++)
+X-Headers-End: 1xY9TG-0000000048X-0mC4
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: domain_helper: split
+ out the letter and digit check
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -143,621 +141,597 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
+From: "buildbot \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net, frank@lichtenheld.com
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============2400527198298925290=="
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: yura.darnobyt@openvpn.net, arne-openvpn@rfc2549.org,
+ razvanc@mailbox.org, openvpn-devel@lists.sourceforge.net,
+ heiko@ist.eigentlich.net
+Cc: "buildbot \(Code Review\)" <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============7551968433174646989=="
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,
-	WEIRD_PORT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MIME_HTML_MOSTLY,MISSING_HEADERS,
+	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,WEIRD_PORT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+Message-ID: <20261130220330.zI3kdonqK5G0MMrFEdZFHYTSAS0SX-rP2GmsooUr4Co@z>
 
---===============2400527198298925290==
+--===============7551968433174646989==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="B3WrYeSIZ7k="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="k+QyuGBgbiY="; charset=UTF-8
 
---B3WrYeSIZ7k=
+--k+QyuGBgbiY=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Gert Doering has uploaded a new patch set (#2) to the change originally cre=
-ated by Frank Lichtenheld=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2=
-380?usp=3Demail )
-
-The following approvals got outdated and were removed:
-C=
-ode-Review+2 by R=C4=83zvan Cojocaru
-
-
-Change subject: tapctl: Various code=
- cleanups
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
-
-t=
-apctl: Various code cleanups
-
-- Switch to msglvl_t for x_msg() argument to =
-make
-  code more in sync with main openvpn source=2E
-  Fixes one sign conve=
-rsion warning=2E
-- Remove exessive comments about error handling for Reg*
--=
- Remove remaining #ifndef UNICODE handling=2E UNICODE is
-  always enforced =
-(see basic=2Eh)=2E
-- Remove unnecessary casts for malloc return value=2E
-
-C=
-hange-Id: Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f
-Signed-off-by: Frank Li=
-chtenheld <frank@lichtenheld=2Ecom>
-Acked-by: Razvan Cojocaru <razvanc@mail=
-box=2Eorg>
-Gerrit URL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2380
-Mess=
-age-Id: <20261130174451=2E31979-1-gert@greenie=2Emuc=2Ede>
-URL: https://www=
-=2Email-archive=2Ecom/openvpn-devel@lists=2Esourceforge=2Enet/msg42234=2Eht=
-ml
-Signed-off-by: Gert Doering <gert@greenie=2Emuc=2Ede>
----
-M src/tapctl/e=
-rror=2Eh
-M src/tapctl/tap=2Ec
-2 files changed, 23 insertions(+), 38 deletio=
-ns(-)
-
-
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/=
-80/2380/2
-
-diff --git a/src/tapctl/error=2Eh b/src/tapctl/error=2Eh
-index 4=
-424f56=2E=2Ef1848b6 100644
---- a/src/tapctl/error=2Eh
-+++ b/src/tapctl/erro=
-r=2Eh
-@@ -25,11 +25,13 @@
- #include <stdbool=2Eh>
- #include <stdlib=2Eh>
- 
-=
-+typedef unsigned int msglvl_t;
-+
- /*
-  * These globals should not be acces=
-sed directly,
-  * but rather through macros or inline functions defined bel=
-ow=2E
-  */
--extern unsigned int x_debug_level;
-+extern msglvl_t x_debug_lev=
-el;
- extern int x_msg_line_num;
- 
- /* msg() flags */
-@@ -58,7 +60,7 @@
- 
- 
-=
- /** Check muting filter */
--bool dont_mute(unsigned int flags);
-+bool dont=
-_mute(msglvl_t flags);
- 
- /* Macro to ensure (and teach static analysis too=
-ls) we exit on fatal errors */
- #ifdef _MSC_VER
-@@ -84,9 +86,9 @@
-         =
-EXIT_FATAL(flags);               \
-     } while (false)
- 
--void x_msg(const=
- unsigned int flags, const char *format, =2E=2E=2E); /* should be called vi=
-a msg above */
-+void x_msg(const msglvl_t flags, const char *format, =2E=2E=
-=2E); /* should be called via msg above */
- 
--void x_msg_va(const unsigned =
-int flags, const char *format, va_list arglist);
-+void x_msg_va(const msglv=
-l_t flags, const char *format, va_list arglist);
- 
- /* Inline functions */
-=
- 
-@@ -98,7 +100,7 @@
- 
- /** Return true if flags represent */
- static inlin=
-e bool
--msg_test(unsigned int flags)
-+msg_test(msglvl_t flags)
- {
-     retu=
-rn check_debug_level(flags);
- }
-diff --git a/src/tapctl/tap=2Ec b/src/tapct=
-l/tap=2Ec
-index a3d83e9=2E=2E76ec569 100644
---- a/src/tapctl/tap=2Ec
-+++ b/=
-src/tapctl/tap=2Ec
-@@ -394,8 +394,9 @@
-     DWORD dwResult =3D RegQueryValu=
-eEx(hKey, szName, NULL, &dwValueType, NULL, &dwSize);
-     if (dwResult !=
-=3D ERROR_SUCCESS)
-     {
--        SetLastError(dwResult); /* MSDN does not=
- mention RegQueryValueEx() to set GetLastError()=2E
--                      =
-             But we do have an error code=2E Set last error manually=2E */
-=
-+        /* MSDN does not mention RegQueryValueEx() to set GetLastError()=
-=2E But
-+           we do have an error code=2E Set last error manually=2E =
-*/
-+        SetLastError(dwResult);
-         msg(M_NONFATAL | M_ERRNO, "%s:=
- enumerating \"%ls\" registry value failed", __FUNCTION__,
-             szN=
-ame);
-         return dwResult;
-@@ -407,7 +408,7 @@
-         case REG_EXPAN=
-D_SZ:
-         {
-             /* Read value=2E */
--            LPWSTR szVal=
-ue =3D (LPWSTR)malloc(dwSize);
-+            LPWSTR szValue =3D malloc(dwSiz=
-e);
-             if (szValue =3D=3D NULL)
-             {
-                 m=
-sg(M_FATAL, "%s: malloc(%u) failed", __FUNCTION__, dwSize);
-@@ -417,9 +418,=
-7 @@
-             dwResult =3D RegQueryValueEx(hKey, szName, NULL, NULL, (L=
-PBYTE)szValue, &dwSize);
-             if (dwResult !=3D ERROR_SUCCESS)
-    =
-         {
--                SetLastError(
--                    dwResult); /=
-* MSDN does not mention RegQueryValueEx() to set GetLastError()=2E But
--   =
-                               we do have an error code=2E Set last error m=
-anually=2E */
-+                SetLastError(dwResult);
-                 msg=
-(M_NONFATAL | M_ERRNO, "%s: reading \"%ls\" registry value failed", __FUNCT=
-ION__,
-                     szName);
-                 free(szValue);
-@@ -42=
-9,15 +428,9 @@
-             if (dwValueType =3D=3D REG_EXPAND_SZ)
-         =
-    {
-                 /* Expand the environment strings=2E */
--           =
-     DWORD
--                dwSizeExp =3D dwSize * 2, dwCountExp =3D
--#ifde=
-f UNICODE
--                                            dwSizeExp / sizeof(W=
-CHAR);
--#else
--                                            dwSizeExp / size=
-of(WCHAR)
--                                            - 1; /* Note: ANSI v=
-ersion requires one extra char=2E */
--#endif
--                LPWSTR szValu=
-eExp =3D (LPWSTR)malloc(dwSizeExp);
-+                DWORD dwSizeExp =3D dw=
-Size * 2;
-+                DWORD dwCountExp =3D dwSizeExp / sizeof(WCHAR);
-=
-+                LPWSTR szValueExp =3D malloc(dwSizeExp);
-                 =
-if (szValueExp =3D=3D NULL)
-                 {
-                     free(sz=
-Value);
-@@ -465,14 +458,9 @@
-                 {
-                     /* Ret=
-ry with a bigger buffer=2E */
-                     free(szValueExp);
--#ifde=
-f UNICODE
-                     dwSizeExp =3D dwCountExpResult * sizeof(WCHA=
-R);
--#else
--                    /* Note: ANSI version requires one extra ch=
-ar=2E */
--                    dwSizeExp =3D (dwCountExpResult + 1) * sizeof=
-(WCHAR);
--#endif
-                     dwCountExp =3D dwCountExpResult;
--   =
-                 szValueExp =3D (LPWSTR)malloc(dwSizeExp);
-+               =
-     szValueExp =3D malloc(dwSizeExp);
-                     if (szValueExp =
-=3D=3D NULL)
-                     {
-                         free(szValue);=
-
-@@ -555,9 +543,7 @@
-                 continue;
-             }
- 
--         =
-   SetLastError(
--                dwResult); /* MSDN does not mention RegQu=
-eryValueEx() to set GetLastError()=2E But we
--                             =
- do have an error code=2E Set last error manually=2E */
-+            SetLas=
-tError(dwResult);
-             msg(M_NONFATAL | M_ERRNO, "%s: querying \"Ne=
-tCfgInstanceId\" registry value failed",
-                 __FUNCTION__);
-  =
-           break;
-@@ -973,7 +959,7 @@
- tap_set_adapter_name(_In_ LPCGUID pg=
-uidAdapter, _In_ LPCWSTR szName, _In_ BOOL bSilent)
- {
-     DWORD dwResult;=
-
--    int msg_flag =3D bSilent ? M_WARN : M_NONFATAL;
-+    msglvl_t msg_fla=
-g =3D bSilent ? M_WARN : M_NONFATAL;
-     msg_flag |=3D M_ERRNO;
- 
-     if =
-(pguidAdapter =3D=3D NULL || szName =3D=3D NULL)
-@@ -999,8 +985,7 @@
-     d=
-wResult =3D RegOpenKeyEx(HKEY_LOCAL_MACHINE, szRegKey, 0, KEY_QUERY_VALUE, =
-&hKey);
-     if (dwResult !=3D ERROR_SUCCESS)
-     {
--        SetLastError(=
-dwResult); /* MSDN does not mention RegOpenKeyEx() to set GetLastError()=2E=
- But
--                                   we do have an error code=2E Set la=
-st error manually=2E */
-+        SetLastError(dwResult);
-         msg(msg_f=
-lag, "%s: RegOpenKeyEx(HKLM, \"%ls\") failed", __FUNCTION__, szRegKey);
-   =
-      goto cleanup_szAdapterId;
-     }
-@@ -1167,8 +1152,7 @@
-         dwRes=
-ult =3D RegOpenKeyEx(HKEY_LOCAL_MACHINE, szRegKey, 0, KEY_READ, &hKey);
-   =
-      if (dwResult !=3D ERROR_SUCCESS)
-         {
--            SetLastError=
-(dwResult); /* MSDN does not mention RegOpenKeyEx() to set GetLastError()=
+The combined check state has been updated to SUCCESSFUL for patch set 1 of =
+this change ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2382?usp=3Demail )=
 =2E
--                                       But we do have an error code=2E=
- Set last error manually=2E */
-+            SetLastError(dwResult);
-       =
-      msg(M_WARN | M_ERRNO, "%s: RegOpenKeyEx(HKLM, \"%ls\") failed", __FUN=
-CTION__, szRegKey);
-             goto cleanup_szAdapterId;
-         }
-@@ -1=
-187,12 +1171,11 @@
-         /* Append to the list=2E */
-         size_t hwi=
-d_size =3D (wcszlen(szzDeviceHardwareIDs) + 1) * sizeof(WCHAR);
-         si=
-ze_t name_size =3D (wcslen(szName) + 1) * sizeof(WCHAR);
--        struct ta=
-p_adapter_node *node =3D (struct tap_adapter_node *)malloc(
--            si=
-zeof(struct tap_adapter_node) + hwid_size + name_size);
-+        size_t all=
-oc_size =3D sizeof(struct tap_adapter_node) + hwid_size + name_size;
-+     =
-   struct tap_adapter_node *node =3D malloc(alloc_size);
-         if (node =
-=3D=3D NULL)
-         {
--            msg(M_FATAL, "%s: malloc(%u) failed", =
-__FUNCTION__,
--                sizeof(struct tap_adapter_node) + hwid_size =
-+ name_size);
-+            msg(M_FATAL, "%s: malloc(%zu) failed", __FUNCTIO=
-N__, alloc_size);
-             dwResult =3D ERROR_OUTOFMEMORY;
-            =
- goto cleanup_szName;
-         }
 
+All checks:
+Successful: Code Format Check, alpine-factory--disable-lz4=
+, alpine-factory--disable-lzo, alpine-factory--disable-lzo--disable-lz4--en=
+able-comp-stub, alpine-factory--disable-lzo--disable-management, alpine-fac=
+tory--disable-management, alpine-factory--enable-developer-debug, alpine-fa=
+ctory--enable-small, alpine-factory-mbedtls4, alpine-factory-openssl, arch-=
+factory--disable-lz4, arch-factory--disable-lzo, arch-factory--disable-lzo-=
+-disable-lz4--enable-comp-stub, arch-factory--disable-lzo--disable-manageme=
+nt, arch-factory--disable-management, arch-factory--enable-developer-debug,=
+ arch-factory--enable-small, arch-factory-mbedtls4, arch-factory-openssl, c=
+ron2-fbsd14-factory--disable-lz4, cron2-fbsd14-factory--disable-lzo, cron2-=
+fbsd14-factory--disable-lzo--disable-lz4--enable-comp-stub, cron2-fbsd14-fa=
+ctory--disable-lzo--disable-management, cron2-fbsd14-factory--disable-manag=
+ement, cron2-fbsd14-factory--enable-developer-debug, cron2-fbsd14-factory--=
+enable-small, cron2-fbsd14-factory-openssl, cron2-fbsd15-factory--disable-l=
+z4, cron2-fbsd15-factory--disable-lzo, cron2-fbsd15-factory--disable-lzo--d=
+isable-lz4--enable-comp-stub, cron2-fbsd15-factory--disable-lzo--disable-ma=
+nagement, cron2-fbsd15-factory--disable-management, cron2-fbsd15-factory--e=
+nable-developer-debug, cron2-fbsd15-factory--enable-small, cron2-fbsd15-fac=
+tory-openssl, cron2-fbsd15-smoketest, cron2-nbsd10-factory--disable-lz4, cr=
+on2-nbsd10-factory--disable-lzo, cron2-nbsd10-factory--disable-lzo--disable=
+-lz4--enable-comp-stub, cron2-nbsd10-factory--disable-lzo--disable-manageme=
+nt, cron2-nbsd10-factory--disable-management, cron2-nbsd10-factory--enable-=
+developer-debug, cron2-nbsd10-factory--enable-small, cron2-nbsd10-factory-m=
+bedtls4, cron2-nbsd10-factory-openssl, cron2-obsd-factory--disable-lz4, cro=
+n2-obsd-factory--disable-lzo, cron2-obsd-factory--disable-lzo--disable-lz4-=
+-enable-comp-stub, cron2-obsd-factory--disable-lzo--disable-management, cro=
+n2-obsd-factory--disable-management, cron2-obsd-factory--enable-developer-d=
+ebug, cron2-obsd-factory--enable-small, cron2-obsd-factory-mbedtls4, cron2-=
+obsd-factory-openssl, cron2-obsd75-factory--disable-lz4, cron2-obsd75-facto=
+ry--disable-lzo, cron2-obsd75-factory--disable-lzo--disable-lz4--enable-com=
+p-stub, cron2-obsd75-factory--disable-lzo--disable-management, cron2-obsd75=
+-factory--disable-management, cron2-obsd75-factory--enable-developer-debug,=
+ cron2-obsd75-factory--enable-small, cron2-obsd75-factory-openssl, cron2-oi=
+2024-factory--disable-lz4, cron2-oi2024-factory--disable-lzo, cron2-oi2024-=
+factory--disable-lzo--disable-lz4--enable-comp-stub, cron2-oi2024-factory--=
+disable-lzo--disable-management, cron2-oi2024-factory--disable-management, =
+cron2-oi2024-factory--enable-developer-debug, cron2-oi2024-factory--enable-=
+small, cron2-oi2024-factory-openssl, debian-12-factory--disable-lz4, debian=
+-12-factory--disable-lzo, debian-12-factory--disable-lzo--disable-lz4--enab=
+le-comp-stub, debian-12-factory--disable-lzo--disable-management, debian-12=
+-factory--disable-management, debian-12-factory--enable-developer-debug, de=
+bian-12-factory--enable-small, debian-12-factory-openssl, debian-12-factory=
+-package, debian-12-openvpn-legacy-factory-openssl, debian-13-factory--disa=
+ble-lz4, debian-13-factory--disable-lzo, debian-13-factory--disable-lzo--di=
+sable-lz4--enable-comp-stub, debian-13-factory--disable-lzo--disable-manage=
+ment, debian-13-factory--disable-management, debian-13-factory--enable-deve=
+loper-debug, debian-13-factory--enable-small, debian-13-factory-openssl, de=
+bian-13-factory-package, debian-13-static-factory-openssl, debian-unstable-=
+cppcheck, debian-unstable-factory--disable-lz4, debian-unstable-factory--di=
+sable-lzo, debian-unstable-factory--disable-lzo--disable-lz4--enable-comp-s=
+tub, debian-unstable-factory--disable-lzo--disable-management, debian-unsta=
+ble-factory--disable-management, debian-unstable-factory--enable-developer-=
+debug, debian-unstable-factory--enable-small, debian-unstable-factory-opens=
+sl, debian-unstable-factory-package, fedora-45-arm64-factory--disable-lz4, =
+fedora-45-arm64-factory--disable-lzo, fedora-45-arm64-factory--disable-lzo-=
+-disable-lz4--enable-comp-stub, fedora-45-arm64-factory--disable-lzo--disab=
+le-management, fedora-45-arm64-factory--disable-management, fedora-45-arm64=
+-factory--enable-developer-debug, fedora-45-arm64-factory--enable-small, fe=
+dora-45-arm64-factory-openssl, fedora-45-factory--disable-lz4, fedora-45-fa=
+ctory--disable-lzo, fedora-45-factory--disable-lzo--disable-lz4--enable-com=
+p-stub, fedora-45-factory--disable-lzo--disable-management, fedora-45-facto=
+ry--disable-management, fedora-45-factory--enable-developer-debug, fedora-4=
+5-factory--enable-small, fedora-45-factory-openssl, macos-m1-cmake, macos-m=
+1-factory--disable-lz4, macos-m1-factory--disable-lzo, macos-m1-factory--di=
+sable-lzo--disable-lz4--enable-comp-stub, macos-m1-factory--disable-lzo--di=
+sable-management, macos-m1-factory--disable-management, macos-m1-factory--e=
+nable-developer-debug, macos-m1-factory--enable-small, macos-m1-factory-mbe=
+dtls4, macos-m1-factory-openssl, opensuse-leap-16-factory--disable-lz4, ope=
+nsuse-leap-16-factory--disable-lzo, opensuse-leap-16-factory--disable-lzo--=
+disable-lz4--enable-comp-stub, opensuse-leap-16-factory--disable-lzo--disab=
+le-management, opensuse-leap-16-factory--disable-management, opensuse-leap-=
+16-factory--enable-developer-debug, opensuse-leap-16-factory--enable-small,=
+ opensuse-leap-16-factory-openssl, t-server-factory-tserver, ubuntu-2204-fa=
+ctory--disable-lz4, ubuntu-2204-factory--disable-lzo, ubuntu-2204-factory--=
+disable-lzo--disable-lz4--enable-comp-stub, ubuntu-2204-factory--disable-lz=
+o--disable-management, ubuntu-2204-factory--disable-management, ubuntu-2204=
+-factory--enable-developer-debug, ubuntu-2204-factory--enable-small, ubuntu=
+-2204-factory-openssl, ubuntu-2204-factory-package, ubuntu-2404-android, ub=
+untu-2404-arm64-factory--disable-lz4, ubuntu-2404-arm64-factory--disable-lz=
+o, ubuntu-2404-arm64-factory--disable-lzo--disable-lz4--enable-comp-stub, u=
+buntu-2404-arm64-factory--disable-lzo--disable-management, ubuntu-2404-arm6=
+4-factory--disable-management, ubuntu-2404-arm64-factory--enable-developer-=
+debug, ubuntu-2404-arm64-factory--enable-small, ubuntu-2404-arm64-factory-o=
+penssl, ubuntu-2404-arm64-factory-package, ubuntu-2404-cmake, ubuntu-2404-d=
+oxygen, ubuntu-2404-factory--disable-lz4, ubuntu-2404-factory--disable-lzo,=
+ ubuntu-2404-factory--disable-lzo--disable-lz4--enable-comp-stub, ubuntu-24=
+04-factory--disable-lzo--disable-management, ubuntu-2404-factory--disable-m=
+anagement, ubuntu-2404-factory--enable-developer-debug, ubuntu-2404-factory=
+--enable-small, ubuntu-2404-factory-openssl, ubuntu-2404-factory-package, u=
+buntu-2404-mingw, ubuntu-2404-smoketest, ubuntu-2404-static-factory-openssl=
+, ubuntu-2604-clang-factory--disable-lz4, ubuntu-2604-clang-factory--disabl=
+e-lzo, ubuntu-2604-clang-factory--disable-lzo--disable-lz4--enable-comp-stu=
+b, ubuntu-2604-clang-factory--disable-lzo--disable-management, ubuntu-2604-=
+clang-factory--disable-management, ubuntu-2604-clang-factory--enable-develo=
+per-debug, ubuntu-2604-clang-factory--enable-small, ubuntu-2604-clang-facto=
+ry-openssl, ubuntu-2604-cmake, ubuntu-2604-factory--disable-lz4, ubuntu-260=
+4-factory--disable-lzo, ubuntu-2604-factory--disable-lzo--disable-lz4--enab=
+le-comp-stub, ubuntu-2604-factory--disable-lzo--disable-management, ubuntu-=
+2604-factory--disable-management, ubuntu-2604-factory--enable-developer-deb=
+ug, ubuntu-2604-factory--enable-small, ubuntu-2604-factory-openssl, ubuntu-=
+2604-factory-package, ubuntu-2610-cmake, ubuntu-2610-factory--disable-lz4, =
+ubuntu-2610-factory--disable-lzo, ubuntu-2610-factory--disable-lzo--disable=
+-lz4--enable-comp-stub, ubuntu-2610-factory--disable-lzo--disable-managemen=
+t, ubuntu-2610-factory--disable-management, ubuntu-2610-factory--enable-dev=
+eloper-debug, ubuntu-2610-factory--enable-small, ubuntu-2610-factory-openss=
+l, ubuntu-2610-factory-package, windows-server-2025-latent-ec2-msbuild-amd6=
+4, windows-server-2025-latent-ec2-msbuild-amd64-clang, windows-server-2025-=
+latent-ec2-msbuild-arm64, windows-server-2025-latent-ec2-msbuild-x86, windo=
+ws-server-2025-latent-ec2-msbuild-x86-clang
+
+Change subject: domain_helper:=
+ split out the letter and digit check
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E
 -- 
-To view, visit https://gerrit=2Eopenv=
-pn=2Enet/c/openvpn/+/2380?usp=3Demail
-To unsubscribe, or for help writing m=
-ail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/=
+c/openvpn/+/2382?usp=3Demail
+To unsubscribe, or for help writing mail filte=
+rs, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Ger=
-rit-MessageType: newpatchset
+Gerrit-Messa=
+geType: combinedCheckStateUpdate
 Gerrit-Project: openvpn
-Gerrit-Branch: master
-=
-Gerrit-Change-Id: Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f
-Gerrit-Change-N=
-umber: 2380
-Gerrit-PatchSet: 2
-Gerrit-Owner: Frank Lichtenheld <frank@licht=
-enheld=2Ecom>
+Gerrit-Branch: mas=
+ter
+Gerrit-Change-Id: Id44ac5881f57088ae75aa40dcfc72aba0dc94f4e
+Gerrit-Chan=
+ge-Number: 2382
+Gerrit-PatchSet: 1
+Gerrit-Owner: Heiko Hund <heiko@ist=2Eei=
+gentlich=2Enet>
 Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Ge=
-rrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-CC: open=
-vpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+=
+Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-CC: op=
+envpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
 
---B3WrYeSIZ7k=
+--k+QyuGBgbiY=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>uploaded patch set #2</strong> to the change originally created by Fran=
-k Lichtenheld=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
-+/2380?usp=3Demail">View Change</a></p><p>The following approvals got outda=
-ted and were removed:
-Code-Review+2 by R=C4=83zvan Cojocaru</p><pre class=
-=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-wra=
-p;">tapctl: Various code cleanups<br><br>- Switch to msglvl_t for x_msg() a=
-rgument to make<br>  code more in sync with main openvpn source=2E<br>  Fix=
-es one sign conversion warning=2E<br>- Remove exessive comments about error=
- handling for Reg*<br>- Remove remaining #ifndef UNICODE handling=2E UNICOD=
-E is<br>  always enforced (see basic=2Eh)=2E<br>- Remove unnecessary casts =
-for malloc return value=2E<br><br>Change-Id: Ia23cdfc2736c2ef1bef044b6c1ad3=
-1e56609ca8f<br>Signed-off-by: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom=
-&gt;<br>Acked-by: Razvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;<br>Gerrit U=
-RL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2380<br>Message-Id: &lt;2026=
-1130174451=2E31979-1-gert@greenie=2Emuc=2Ede&gt;<br>URL: https://www=2Email=
--archive=2Ecom/openvpn-devel@lists=2Esourceforge=2Enet/msg42234=2Ehtml<br>S=
-igned-off-by: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt;<br>---<br>M src/=
-tapctl/error=2Eh<br>M src/tapctl/tap=2Ec<br>2 files changed, 23 insertions(=
-+), 38 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family=
-: monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopen=
-vpn=2Enet:29418/openvpn refs/changes/80/2380/2</pre><pre style=3D"font-fami=
-ly: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/src/tap=
-ctl/error=2Eh b/src/tapctl/error=2Eh</span><br><span>index 4424f56=2E=2Ef18=
-48b6 100644</span><br><span>--- a/src/tapctl/error=2Eh</span><br><span>+++ =
-b/src/tapctl/error=2Eh</span><br><span>@@ -25,11 +25,13 @@</span><br><span>=
- #include &lt;stdbool=2Eh&gt;</span><br><span> #include &lt;stdlib=2Eh&gt;<=
-/span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+ty=
-pedef unsigned int msglvl_t;</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+</span><br><span> /*</span><br><span>  * These globals should not =
-be accessed directly,</span><br><span>  * but rather through macros or inli=
-ne functions defined below=2E</span><br><span>  */</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-extern unsigned int x_debug_level;</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+extern msglvl_t x_debug_level;<=
-/span><br><span> extern int x_msg_line_num;</span><br><span> </span><br><sp=
-an> /* msg() flags */</span><br><span>@@ -58,7 +60,7 @@</span><br><span> </=
-span><br><span> </span><br><span> /** Check muting filter */</span><br><spa=
-n style=3D"color: hsl(0, 100%, 40%);">-bool dont_mute(unsigned int flags);<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool dont_mute(msglv=
-l_t flags);</span><br><span> </span><br><span> /* Macro to ensure (and teac=
-h static analysis tools) we exit on fatal errors */</span><br><span> #ifdef=
- _MSC_VER</span><br><span>@@ -84,9 +86,9 @@</span><br><span>         EXIT_F=
-ATAL(flags);               \</span><br><span>     } while (false)</span><br=
-><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-void x_msg(co=
-nst unsigned int flags, const char *format, =2E=2E=2E); /* should be called=
- via msg above */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+vo=
-id x_msg(const msglvl_t flags, const char *format, =2E=2E=2E); /* should be=
- called via msg above */</span><br><span> </span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-void x_msg_va(const unsigned int flags, const char *fo=
-rmat, va_list arglist);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+void x_msg_va(const msglvl_t flags, const char *format, va_list arglist=
-);</span><br><span> </span><br><span> /* Inline functions */</span><br><spa=
-n> </span><br><span>@@ -98,7 +100,7 @@</span><br><span> </span><br><span> /=
-** Return true if flags represent */</span><br><span> static inline bool</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-msg_test(unsigned int fl=
-ags)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+msg_test(msglvl=
-_t flags)</span><br><span> {</span><br><span>     return check_debug_level(=
-flags);</span><br><span> }</span><br><span>diff --git a/src/tapctl/tap=2Ec =
-b/src/tapctl/tap=2Ec</span><br><span>index a3d83e9=2E=2E76ec569 100644</spa=
-n><br><span>--- a/src/tapctl/tap=2Ec</span><br><span>+++ b/src/tapctl/tap=
-=2Ec</span><br><span>@@ -394,8 +394,9 @@</span><br><span>     DWORD dwResul=
-t =3D RegQueryValueEx(hKey, szName, NULL, &amp;dwValueType, NULL, &amp;dwSi=
-ze);</span><br><span>     if (dwResult !=3D ERROR_SUCCESS)</span><br><span>=
-     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        SetLast=
-Error(dwResult); /* MSDN does not mention RegQueryValueEx() to set GetLastE=
-rror()=2E</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            =
-                       But we do have an error code=2E Set last error manua=
-lly=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        /*=
- MSDN does not mention RegQueryValueEx() to set GetLastError()=2E But</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+           we do have an =
-error code=2E Set last error manually=2E */</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+        SetLastError(dwResult);</span><br><span>   =
-      msg(M_NONFATAL | M_ERRNO, &quot;%s: enumerating \&quot;%ls\&quot; reg=
-istry value failed&quot;, __FUNCTION__,</span><br><span>             szName=
-);</span><br><span>         return dwResult;</span><br><span>@@ -407,7 +408=
-,7 @@</span><br><span>         case REG_EXPAND_SZ:</span><br><span>        =
- {</span><br><span>             /* Read value=2E */</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-            LPWSTR szValue =3D (LPWSTR)mall=
-oc(dwSize);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
-    LPWSTR szValue =3D malloc(dwSize);</span><br><span>             if (szV=
-alue =3D=3D NULL)</span><br><span>             {</span><br><span>          =
-       msg(M_FATAL, &quot;%s: malloc(%u) failed&quot;, __FUNCTION__, dwSize=
-);</span><br><span>@@ -417,9 +418,7 @@</span><br><span>             dwResul=
-t =3D RegQueryValueEx(hKey, szName, NULL, NULL, (LPBYTE)szValue, &amp;dwSiz=
-e);</span><br><span>             if (dwResult !=3D ERROR_SUCCESS)</span><br=
-><span>             {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-                SetLastError(</span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-                    dwResult); /* MSDN does not mention RegQueryVal=
-ueEx() to set GetLastError()=2E But</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-                                  we do have an error code=2E=
- Set last error manually=2E */</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+                SetLastError(dwResult);</span><br><span>        =
-         msg(M_NONFATAL | M_ERRNO, &quot;%s: reading \&quot;%ls\&quot; regi=
-stry value failed&quot;, __FUNCTION__,</span><br><span>                    =
- szName);</span><br><span>                 free(szValue);</span><br><span>@=
-@ -429,15 +428,9 @@</span><br><span>             if (dwValueType =3D=3D REG=
-_EXPAND_SZ)</span><br><span>             {</span><br><span>                =
- /* Expand the environment strings=2E */</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-                DWORD</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-                dwSizeExp =3D dwSize * 2, dwCountExp =3D=
-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#ifdef UNICODE</span>=
-<br><span style=3D"color: hsl(0, 100%, 40%);">-                            =
-                dwSizeExp / sizeof(WCHAR);</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-#else</span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-                                            dwSizeExp / sizeof(WCHAR)<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-                      =
-                      - 1; /* Note: ANSI version requires one extra char=2E=
- */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><=
-span style=3D"color: hsl(0, 100%, 40%);">-                LPWSTR szValueExp=
- =3D (LPWSTR)malloc(dwSizeExp);</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+                DWORD dwSizeExp =3D dwSize * 2;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+                DWORD dwCountExp =
-=3D dwSizeExp / sizeof(WCHAR);</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+                LPWSTR szValueExp =3D malloc(dwSizeExp);</span><=
-br><span>                 if (szValueExp =3D=3D NULL)</span><br><span>     =
-            {</span><br><span>                     free(szValue);</span><br=
-><span>@@ -465,14 +458,9 @@</span><br><span>                 {</span><br><s=
-pan>                     /* Retry with a bigger buffer=2E */</span><br><spa=
-n>                     free(szValueExp);</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-#ifdef UNICODE</span><br><span>                     dwSi=
-zeExp =3D dwCountExpResult * sizeof(WCHAR);</span><br><span style=3D"color:=
- hsl(0, 100%, 40%);">-#else</span><br><span style=3D"color: hsl(0, 100%, 40=
-%);">-                    /* Note: ANSI version requires one extra char=2E =
-*/</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                   =
- dwSizeExp =3D (dwCountExpResult + 1) * sizeof(WCHAR);</span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span>                   =
-  dwCountExp =3D dwCountExpResult;</span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-                    szValueExp =3D (LPWSTR)malloc(dwSizeExp);<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+                    =
-szValueExp =3D malloc(dwSizeExp);</span><br><span>                     if (=
-szValueExp =3D=3D NULL)</span><br><span>                     {</span><br><s=
-pan>                         free(szValue);</span><br><span>@@ -555,9 +543,=
-7 @@</span><br><span>                 continue;</span><br><span>           =
-  }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-            SetLastError(</span><br><span style=3D"color: hsl(0, 100%, 40%)=
-;">-                dwResult); /* MSDN does not mention RegQueryValueEx() t=
-o set GetLastError()=2E But we</span><br><span style=3D"color: hsl(0, 100%,=
- 40%);">-                              do have an error code=2E Set last er=
-ror manually=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-           SetLastError(dwResult);</span><br><span>             msg(M_NONFA=
-TAL | M_ERRNO, &quot;%s: querying \&quot;NetCfgInstanceId\&quot; registry v=
-alue failed&quot;,</span><br><span>                 __FUNCTION__);</span><b=
-r><span>             break;</span><br><span>@@ -973,7 +959,7 @@</span><br><=
-span> tap_set_adapter_name(_In_ LPCGUID pguidAdapter, _In_ LPCWSTR szName, =
-_In_ BOOL bSilent)</span><br><span> {</span><br><span>     DWORD dwResult;<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    int msg_flag =3D b=
-Silent ? M_WARN : M_NONFATAL;</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    msglvl_t msg_flag =3D bSilent ? M_WARN : M_NONFATAL;</span><b=
-r><span>     msg_flag |=3D M_ERRNO;</span><br><span> </span><br><span>     =
-if (pguidAdapter =3D=3D NULL || szName =3D=3D NULL)</span><br><span>@@ -999=
-,8 +985,7 @@</span><br><span>     dwResult =3D RegOpenKeyEx(HKEY_LOCAL_MACH=
-INE, szRegKey, 0, KEY_QUERY_VALUE, &amp;hKey);</span><br><span>     if (dwR=
-esult !=3D ERROR_SUCCESS)</span><br><span>     {</span><br><span style=3D"c=
-olor: hsl(0, 100%, 40%);">-        SetLastError(dwResult); /* MSDN does not=
- mention RegOpenKeyEx() to set GetLastError()=2E But</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-                                   we do ha=
-ve an error code=2E Set last error manually=2E */</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+        SetLastError(dwResult);</span><br><sp=
-an>         msg(msg_flag, &quot;%s: RegOpenKeyEx(HKLM, \&quot;%ls\&quot;) f=
-ailed&quot;, __FUNCTION__, szRegKey);</span><br><span>         goto cleanup=
-_szAdapterId;</span><br><span>     }</span><br><span>@@ -1167,8 +1152,7 @@<=
-/span><br><span>         dwResult =3D RegOpenKeyEx(HKEY_LOCAL_MACHINE, szRe=
-gKey, 0, KEY_READ, &amp;hKey);</span><br><span>         if (dwResult !=3D E=
-RROR_SUCCESS)</span><br><span>         {</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-            SetLastError(dwResult); /* MSDN does not men=
-tion RegOpenKeyEx() to set GetLastError()=2E</span><br><span style=3D"color=
-: hsl(0, 100%, 40%);">-                                       But we do hav=
-e an error code=2E Set last error manually=2E */</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+            SetLastError(dwResult);</span><br>=
-<span>             msg(M_WARN | M_ERRNO, &quot;%s: RegOpenKeyEx(HKLM, \&quo=
-t;%ls\&quot;) failed&quot;, __FUNCTION__, szRegKey);</span><br><span>      =
-       goto cleanup_szAdapterId;</span><br><span>         }</span><br><span=
->@@ -1187,12 +1171,11 @@</span><br><span>         /* Append to the list=2E =
-*/</span><br><span>         size_t hwid_size =3D (wcszlen(szzDeviceHardware=
-IDs) + 1) * sizeof(WCHAR);</span><br><span>         size_t name_size =3D (w=
-cslen(szName) + 1) * sizeof(WCHAR);</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-        struct tap_adapter_node *node =3D (struct tap_adapter=
-_node *)malloc(</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
-      sizeof(struct tap_adapter_node) + hwid_size + name_size);</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+        size_t alloc_size =3D s=
-izeof(struct tap_adapter_node) + hwid_size + name_size;</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+        struct tap_adapter_node *node =
-=3D malloc(alloc_size);</span><br><span>         if (node =3D=3D NULL)</spa=
-n><br><span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--            msg(M_FATAL, &quot;%s: malloc(%u) failed&quot;, __FUNCTION__,<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-                sizeof=
-(struct tap_adapter_node) + hwid_size + name_size);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+            msg(M_FATAL, &quot;%s: malloc=
-(%zu) failed&quot;, __FUNCTION__, alloc_size);</span><br><span>            =
- dwResult =3D ERROR_OUTOFMEMORY;</span><br><span>             goto cleanup_=
-szName;</span><br><span>         }</span><br></pre><p>To view, visit <a hre=
-f=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2380?usp=3Demail">change 23=
-80</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p=
-><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscop=
-e itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link ite=
-mprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2380?usp=
-=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+<!DOCTYPE html><html><head><style></style></head><body><p>The combined chec=
+k state has been updated to <strong>SUCCESSFUL</strong> for patch set 1 of =
+this <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2382?usp=3Demail=
+">change</a>=2E</p><p><u><strong>All checks:</strong></u><br><strong>Succes=
+sful:</strong> <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:=
+8010/#/builders/1/builds/6171">Code Format Check</a>, <a href=3D"http://bui=
+ldbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/188/builds/6369">alp=
+ine-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/226/builds/6304">alpine-factory--disable-lz=
+o</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/b=
+uilders/183/builds/6282">alpine-factory--disable-lzo--disable-lz4--enable-c=
+omp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8=
+010/#/builders/178/builds/6258">alpine-factory--disable-lzo--disable-manage=
+ment</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/=
+#/builders/238/builds/6239">alpine-factory--disable-management</a>, <a href=
+=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/679/bu=
+ilds/479">alpine-factory--enable-developer-debug</a>, <a href=3D"http://bui=
+ldbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/136/builds/6221">alp=
+ine-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/786/builds/137">alpine-factory-mbedtls4</a>=
+, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builde=
+rs/763/builds/131">alpine-factory-openssl</a>, <a href=3D"http://buildbot=
+=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/141/builds/6342">arch-fac=
+tory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenv=
+pn=2Ein:8010/#/builders/164/builds/6279">arch-factory--disable-lzo</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/38=
+/builds/6263">arch-factory--disable-lzo--disable-lz4--enable-comp-stub</a>,=
+ <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builder=
+s/112/builds/6235">arch-factory--disable-lzo--disable-management</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/84/b=
+uilds/6217">arch-factory--disable-management</a>, <a href=3D"http://buildbo=
+t=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/665/builds/478">arch-fac=
+tory--enable-developer-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/13/builds/6207">arch-factory--enable-sma=
+ll</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/=
+builders/801/builds/134">arch-factory-mbedtls4</a>, <a href=3D"http://build=
+bot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/790/builds/130">arch-f=
+actory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/275/builds/6083">cron2-fbsd14-factory--disable-lz4</a=
+>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/build=
+ers/270/builds/6032">cron2-fbsd14-factory--disable-lzo</a>, <a href=3D"http=
+://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/277/builds/599=
+7">cron2-fbsd14-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, <a=
+ href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/2=
+73/builds/5988">cron2-fbsd14-factory--disable-lzo--disable-management</a>, =
+<a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders=
+/278/builds/5963">cron2-fbsd14-factory--disable-management</a>, <a href=3D"=
+http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/678/builds=
+/459">cron2-fbsd14-factory--enable-developer-debug</a>, <a href=3D"http://b=
+uildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/272/builds/5939">c=
+ron2-fbsd14-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecommuni=
+ty=2Eaws=2Eopenvpn=2Ein:8010/#/builders/783/builds/142">cron2-fbsd14-factor=
+y-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:=
+8010/#/builders/610/builds/1575">cron2-fbsd15-factory--disable-lz4</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/60=
+6/builds/1560">cron2-fbsd15-factory--disable-lzo</a>, <a href=3D"http://bui=
+ldbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/614/builds/1552">cro=
+n2-fbsd15-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, <a href=
+=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/615/bu=
+ilds/1546">cron2-fbsd15-factory--disable-lzo--disable-management</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/611/=
+builds/1539">cron2-fbsd15-factory--disable-management</a>, <a href=3D"http:=
+//buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/677/builds/441"=
+>cron2-fbsd15-factory--enable-developer-debug</a>, <a href=3D"http://buildb=
+ot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/613/builds/1531">cron2-=
+fbsd15-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/751/builds/142">cron2-fbsd15-factory-ope=
+nssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/=
+#/builders/612/builds/1751">cron2-fbsd15-smoketest</a>, <a href=3D"http://b=
+uildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/524/builds/3360">c=
+ron2-nbsd10-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunit=
+y=2Eaws=2Eopenvpn=2Ein:8010/#/builders/518/builds/3346">cron2-nbsd10-factor=
+y--disable-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/526/builds/3329">cron2-nbsd10-factory--disable-lzo--d=
+isable-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/520/builds/3312">cron2-nbsd10-factory--d=
+isable-lzo--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/519/builds/3293">cron2-nbsd10-factory=
+--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eop=
+envpn=2Ein:8010/#/builders/668/builds/451">cron2-nbsd10-factory--enable-dev=
+eloper-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2E=
+in:8010/#/builders/523/builds/3279">cron2-nbsd10-factory--enable-small</a>,=
+ <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builder=
+s/782/builds/128">cron2-nbsd10-factory-mbedtls4</a>, <a href=3D"http://buil=
+dbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/799/builds/124">cron2=
+-nbsd10-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/636/builds/800">cron2-obsd-factory--disable=
+-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/=
+#/builders/635/builds/792">cron2-obsd-factory--disable-lzo</a>, <a href=3D"=
+http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/640/builds=
+/788">cron2-obsd-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, <=
+a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/=
+634/builds/781">cron2-obsd-factory--disable-lzo--disable-management</a>, <a=
+ href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/6=
+39/builds/775">cron2-obsd-factory--disable-management</a>, <a href=3D"http:=
+//buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/676/builds/447"=
+>cron2-obsd-factory--enable-developer-debug</a>, <a href=3D"http://buildbot=
+=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/633/builds/762">cron2-obs=
+d-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/779/builds/126">cron2-obsd-factory-mbedtls4=
+</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/bu=
+ilders/752/builds/120">cron2-obsd-factory-openssl</a>, <a href=3D"http://bu=
+ildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/285/builds/6004">cr=
+on2-obsd75-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/279/builds/5957">cron2-obsd75-factory=
+--disable-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/284/builds/5922">cron2-obsd75-factory--disable-lzo--d=
+isable-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/287/builds/5890">cron2-obsd75-factory--d=
+isable-lzo--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/283/builds/5839">cron2-obsd75-factory=
+--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eop=
+envpn=2Ein:8010/#/builders/661/builds/448">cron2-obsd75-factory--enable-dev=
+eloper-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2E=
+in:8010/#/builders/282/builds/5798">cron2-obsd75-factory--enable-small</a>,=
+ <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builder=
+s/787/builds/136">cron2-obsd75-factory-openssl</a>, <a href=3D"http://build=
+bot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/293/builds/6028">cron2=
+-oi2024-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/292/builds/5969">cron2-oi2024-factory--d=
+isable-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein=
+:8010/#/builders/291/builds/5944">cron2-oi2024-factory--disable-lzo--disabl=
+e-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/289/builds/5920">cron2-oi2024-factory--disa=
+ble-lzo--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Ea=
+ws=2Eopenvpn=2Ein:8010/#/builders/290/builds/5883">cron2-oi2024-factory--di=
+sable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvp=
+n=2Ein:8010/#/builders/667/builds/450">cron2-oi2024-factory--enable-develop=
+er-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8=
+010/#/builders/296/builds/5846">cron2-oi2024-factory--enable-small</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/77=
+2/builds/137">cron2-oi2024-factory-openssl</a>, <a href=3D"http://buildbot=
+=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/242/builds/6330">debian-1=
+2-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2E=
+openvpn=2Ein:8010/#/builders/54/builds/6269">debian-12-factory--disable-lzo=
+</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/bu=
+ilders/196/builds/6236">debian-12-factory--disable-lzo--disable-lz4--enable=
+-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein=
+:8010/#/builders/55/builds/6212">debian-12-factory--disable-lzo--disable-ma=
+nagement</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8=
+010/#/builders/163/builds/6203">debian-12-factory--disable-management</a>, =
+<a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders=
+/662/builds/467">debian-12-factory--enable-developer-debug</a>, <a href=3D"=
+http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/4/builds/6=
+203">debian-12-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecomm=
+unity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/794/builds/144">debian-12-factor=
+y-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:=
+8010/#/builders/63/builds/6159">debian-12-factory-package</a>, <a href=3D"h=
+ttp://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/760/builds/=
+144">debian-12-openvpn-legacy-factory-openssl</a>, <a href=3D"http://buildb=
+ot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/438/builds/4298">debian=
+-13-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/436/builds/4236">debian-13-factory--disable=
+-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/=
+#/builders/441/builds/4212">debian-13-factory--disable-lzo--disable-lz4--en=
+able-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/440/builds/4194">debian-13-factory--disable-lzo--disa=
+ble-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/437/builds/4180">debian-13-factory--disable-managemen=
+t</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/b=
+uilders/681/builds/465">debian-13-factory--enable-developer-debug</a>, <a h=
+ref=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/435=
+/builds/4173">debian-13-factory--enable-small</a>, <a href=3D"http://buildb=
+ot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/756/builds/140">debian-=
+13-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopen=
+vpn=2Ein:8010/#/builders/445/builds/4152">debian-13-factory-package</a>, <a=
+ href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/7=
+44/builds/142">debian-13-static-factory-openssl</a>, <a href=3D"http://buil=
+dbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/630/builds/858">debia=
+n-unstable-cppcheck</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eope=
+nvpn=2Ein:8010/#/builders/28/builds/6294">debian-unstable-factory--disable-=
+lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#=
+/builders/104/builds/6234">debian-unstable-factory--disable-lzo</a>, <a hre=
+f=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/80/bu=
+ilds/6194">debian-unstable-factory--disable-lzo--disable-lz4--enable-comp-s=
+tub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#=
+/builders/36/builds/6176">debian-unstable-factory--disable-lzo--disable-man=
+agement</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:80=
+10/#/builders/75/builds/6155">debian-unstable-factory--disable-management</=
+a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/buil=
+ders/666/builds/446">debian-unstable-factory--enable-developer-debug</a>, <=
+a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/=
+76/builds/6134">debian-unstable-factory--enable-small</a>, <a href=3D"http:=
+//buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/771/builds/140"=
+>debian-unstable-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunit=
+y=2Eaws=2Eopenvpn=2Ein:8010/#/builders/37/builds/6114">debian-unstable-fact=
+ory-package</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ei=
+n:8010/#/builders/669/builds/489">fedora-45-arm64-factory--disable-lz4</a>,=
+ <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builder=
+s/673/builds/485">fedora-45-arm64-factory--disable-lzo</a>, <a href=3D"http=
+://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/659/builds/480=
+">fedora-45-arm64-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, =
+<a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders=
+/654/builds/477">fedora-45-arm64-factory--disable-lzo--disable-management</=
+a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/buil=
+ders/675/builds/468">fedora-45-arm64-factory--disable-management</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/664/=
+builds/418">fedora-45-arm64-factory--enable-developer-debug</a>, <a href=3D=
+"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/652/build=
+s/455">fedora-45-arm64-factory--enable-small</a>, <a href=3D"http://buildbo=
+t=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/750/builds/138">fedora-4=
+5-arm64-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/648/builds/557">fedora-45-factory--disable-=
+lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#=
+/builders/644/builds/552">fedora-45-factory--disable-lzo</a>, <a href=3D"ht=
+tp://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/651/builds/5=
+47">fedora-45-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, <a h=
+ref=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/641=
+/builds/542">fedora-45-factory--disable-lzo--disable-management</a>, <a hre=
+f=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/650/b=
+uilds/539">fedora-45-factory--disable-management</a>, <a href=3D"http://bui=
+ldbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/663/builds/474">fedo=
+ra-45-factory--enable-developer-debug</a>, <a href=3D"http://buildbot=2Ecom=
+munity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/643/builds/537">fedora-45-facto=
+ry--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvp=
+n=2Ein:8010/#/builders/778/builds/139">fedora-45-factory-openssl</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/365/=
+builds/5636">macos-m1-cmake</a>, <a href=3D"http://buildbot=2Ecommunity=2Ea=
+ws=2Eopenvpn=2Ein:8010/#/builders/190/builds/6284">macos-m1-factory--disabl=
+e-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010=
+/#/builders/179/builds/6245">macos-m1-factory--disable-lzo</a>, <a href=3D"=
+http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/90/builds/=
+6219">macos-m1-factory--disable-lzo--disable-lz4--enable-comp-stub</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/6/=
+builds/6222">macos-m1-factory--disable-lzo--disable-management</a>, <a href=
+=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/160/bu=
+ilds/6181">macos-m1-factory--disable-management</a>, <a href=3D"http://buil=
+dbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/660/builds/454">macos=
+-m1-factory--enable-developer-debug</a>, <a href=3D"http://buildbot=2Ecommu=
+nity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/191/builds/6163">macos-m1-factory=
+--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/788/builds/136">macos-m1-factory-mbedtls4</a>, <a hre=
+f=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/796/b=
+uilds/130">macos-m1-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommu=
+nity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/507/builds/3666">opensuse-leap-16=
+-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eo=
+penvpn=2Ein:8010/#/builders/496/builds/3626">opensuse-leap-16-factory--disa=
+ble-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:80=
+10/#/builders/514/builds/3607">opensuse-leap-16-factory--disable-lzo--disab=
+le-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/516/builds/3604">opensuse-leap-16-factory--=
+disable-lzo--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/506/builds/3593">opensuse-leap-16-fac=
+tory--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/671/builds/474">opensuse-leap-16-factory--e=
+nable-developer-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eo=
+penvpn=2Ein:8010/#/builders/501/builds/3586">opensuse-leap-16-factory--enab=
+le-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8=
+010/#/builders/759/builds/139">opensuse-leap-16-factory-openssl</a>, <a hre=
+f=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/592/b=
+uilds/2058">t-server-factory-tserver</a>, <a href=3D"http://buildbot=2Ecomm=
+unity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/129/builds/6314">ubuntu-2204-fac=
+tory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenv=
+pn=2Ein:8010/#/builders/151/builds/6238">ubuntu-2204-factory--disable-lzo</=
+a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/buil=
+ders/130/builds/6208">ubuntu-2204-factory--disable-lzo--disable-lz4--enable=
+-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein=
+:8010/#/builders/230/builds/6191">ubuntu-2204-factory--disable-lzo--disable=
+-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ei=
+n:8010/#/builders/12/builds/6174">ubuntu-2204-factory--disable-management</=
+a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/buil=
+ders/653/builds/463">ubuntu-2204-factory--enable-developer-debug</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/194/=
+builds/6150">ubuntu-2204-factory--enable-small</a>, <a href=3D"http://build=
+bot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/785/builds/143">ubuntu=
+-2204-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eo=
+penvpn=2Ein:8010/#/builders/202/builds/6137">ubuntu-2204-factory-package</a=
+>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/build=
+ers/367/builds/4860">ubuntu-2404-android</a>, <a href=3D"http://buildbot=2E=
+community=2Eaws=2Eopenvpn=2Ein:8010/#/builders/587/builds/2336">ubuntu-2404=
+-arm64-factory--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Ea=
+ws=2Eopenvpn=2Ein:8010/#/builders/565/builds/2311">ubuntu-2404-arm64-factor=
+y--disable-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/568/builds/2293">ubuntu-2404-arm64-factory--disable-l=
+zo--disable-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommuni=
+ty=2Eaws=2Eopenvpn=2Ein:8010/#/builders/570/builds/2288">ubuntu-2404-arm64-=
+factory--disable-lzo--disable-management</a>, <a href=3D"http://buildbot=2E=
+community=2Eaws=2Eopenvpn=2Ein:8010/#/builders/588/builds/2273">ubuntu-2404=
+-arm64-factory--disable-management</a>, <a href=3D"http://buildbot=2Ecommun=
+ity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/682/builds/413">ubuntu-2404-arm64-=
+factory--enable-developer-debug</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/571/builds/2272">ubuntu-2404-arm64-fa=
+ctory--enable-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eope=
+nvpn=2Ein:8010/#/builders/802/builds/140">ubuntu-2404-arm64-factory-openssl=
+</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/bu=
+ilders/583/builds/2265">ubuntu-2404-arm64-factory-package</a>, <a href=3D"h=
+ttp://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/364/builds/=
+5525">ubuntu-2404-cmake</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/412/builds/4311">ubuntu-2404-doxygen</a>, <=
+a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/=
+253/builds/5956">ubuntu-2404-factory--disable-lz4</a>, <a href=3D"http://bu=
+ildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/260/builds/5922">ub=
+untu-2404-factory--disable-lzo</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/256/builds/5906">ubuntu-2404-factory-=
+-disable-lzo--disable-lz4--enable-comp-stub</a>, <a href=3D"http://buildbot=
+=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/258/builds/5900">ubuntu-2=
+404-factory--disable-lzo--disable-management</a>, <a href=3D"http://buildbo=
+t=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/268/builds/5880">ubuntu-=
+2404-factory--disable-management</a>, <a href=3D"http://buildbot=2Ecommunit=
+y=2Eaws=2Eopenvpn=2Ein:8010/#/builders/655/builds/446">ubuntu-2404-factory-=
+-enable-developer-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=
+=2Eopenvpn=2Ein:8010/#/builders/269/builds/5864">ubuntu-2404-factory--enabl=
+e-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:80=
+10/#/builders/774/builds/143">ubuntu-2404-factory-openssl</a>, <a href=3D"h=
+ttp://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/254/builds/=
+5844">ubuntu-2404-factory-package</a>, <a href=3D"http://buildbot=2Ecommuni=
+ty=2Eaws=2Eopenvpn=2Ein:8010/#/builders/363/builds/5332">ubuntu-2404-mingw<=
+/a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/bui=
+lders/582/builds/2693">ubuntu-2404-smoketest</a>, <a href=3D"http://buildbo=
+t=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/753/builds/143">ubuntu-2=
+404-static-factory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaw=
+s=2Eopenvpn=2Ein:8010/#/builders/605/builds/2008">ubuntu-2604-clang-factory=
+--disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/604/builds/2000">ubuntu-2604-clang-factory--disable-l=
+zo</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/=
+builders/600/builds/1994">ubuntu-2604-clang-factory--disable-lzo--disable-l=
+z4--enable-comp-stub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eop=
+envpn=2Ein:8010/#/builders/598/builds/1990">ubuntu-2604-clang-factory--disa=
+ble-lzo--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Ea=
+ws=2Eopenvpn=2Ein:8010/#/builders/593/builds/1986">ubuntu-2604-clang-factor=
+y--disable-management</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eo=
+penvpn=2Ein:8010/#/builders/674/builds/475">ubuntu-2604-clang-factory--enab=
+le-developer-debug</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopen=
+vpn=2Ein:8010/#/builders/594/builds/1984">ubuntu-2604-clang-factory--enable=
+-small</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:801=
+0/#/builders/800/builds/138">ubuntu-2604-clang-factory-openssl</a>, <a href=
+=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/551/bu=
+ilds/2759">ubuntu-2604-cmake</a>, <a href=3D"http://buildbot=2Ecommunity=2E=
+aws=2Eopenvpn=2Ein:8010/#/builders/548/builds/2714">ubuntu-2604-factory--di=
+sable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:=
+8010/#/builders/537/builds/2702">ubuntu-2604-factory--disable-lzo</a>, <a h=
+ref=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/547=
+/builds/2697">ubuntu-2604-factory--disable-lzo--disable-lz4--enable-comp-st=
+ub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/=
+builders/543/builds/2688">ubuntu-2604-factory--disable-lzo--disable-managem=
+ent</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#=
+/builders/542/builds/2682">ubuntu-2604-factory--disable-management</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/68=
+0/builds/462">ubuntu-2604-factory--enable-developer-debug</a>, <a href=3D"h=
+ttp://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/550/builds/=
+2673">ubuntu-2604-factory--enable-small</a>, <a href=3D"http://buildbot=2Ec=
+ommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/745/builds/139">ubuntu-2604-f=
+actory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/538/builds/2648">ubuntu-2604-factory-package</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/63=
+1/builds/973">ubuntu-2610-cmake</a>, <a href=3D"http://buildbot=2Ecommunity=
+=2Eaws=2Eopenvpn=2Ein:8010/#/builders/624/builds/960">ubuntu-2610-factory--=
+disable-lz4</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ei=
+n:8010/#/builders/620/builds/952">ubuntu-2610-factory--disable-lzo</a>, <a =
+href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/62=
+1/builds/947">ubuntu-2610-factory--disable-lzo--disable-lz4--enable-comp-st=
+ub</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/=
+builders/618/builds/942">ubuntu-2610-factory--disable-lzo--disable-manageme=
+nt</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/=
+builders/629/builds/939">ubuntu-2610-factory--disable-management</a>, <a hr=
+ef=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/657/=
+builds/459">ubuntu-2610-factory--enable-developer-debug</a>, <a href=3D"htt=
+p://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/622/builds/93=
+8">ubuntu-2610-factory--enable-small</a>, <a href=3D"http://buildbot=2Ecomm=
+unity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/748/builds/139">ubuntu-2610-fact=
+ory-openssl</a>, <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ei=
+n:8010/#/builders/628/builds/926">ubuntu-2610-factory-package</a>, <a href=
+=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/398/bu=
+ilds/4673">windows-server-2025-latent-ec2-msbuild-amd64</a>, <a href=3D"htt=
+p://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/396/builds/43=
+65">windows-server-2025-latent-ec2-msbuild-amd64-clang</a>, <a href=3D"http=
+://buildbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/395/builds/446=
+8">windows-server-2025-latent-ec2-msbuild-arm64</a>, <a href=3D"http://buil=
+dbot=2Ecommunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/397/builds/4422">wind=
+ows-server-2025-latent-ec2-msbuild-x86</a>, <a href=3D"http://buildbot=2Eco=
+mmunity=2Eaws=2Eopenvpn=2Ein:8010/#/builders/399/builds/4242">windows-serve=
+r-2025-latent-ec2-msbuild-x86-clang</a><br></p><p><a href=3D"https://gerrit=
+=2Eopenvpn=2Enet/c/openvpn/+/2382?usp=3Demail">View Change</a></p><p>To vie=
+w, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2382?usp=3De=
+mail">change 2382</a>=2E To unsubscribe, or for help writing mail filters, =
+visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">setti=
+ngs</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage">=
+<div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewActi=
+on"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn=
+/+/2382?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></di=
+v></div>
 
-<=
-div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
-<div sty=
-le=3D"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:n=
-one"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Chan=
-ge-Id: Ia23cdfc2736c2ef1bef044b6c1ad31e56609ca8f </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Change-Number: 2380 </div>
-<div style=3D"display:none"> Ge=
-rrit-PatchSet: 2 </div>
-<div style=3D"display:none"> Gerrit-Owner: Frank Li=
-chtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
-<div style=3D"display:none=
-"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-=
-<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;razv=
-anc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvp=
-n-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: combinedCheckSta=
+teUpdate </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>=
 
-</body></ht=
-ml>
---B3WrYeSIZ7k=--
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"di=
+splay:none"> Gerrit-Change-Id: Id44ac5881f57088ae75aa40dcfc72aba0dc94f4e </=
+div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2382 </div>
+<div st=
+yle=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"=
+> Gerrit-Owner: Heiko Hund &lt;heiko@ist=2Eeigentlich=2Enet&gt; </div>
+<div=
+ style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc=
+2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83=
+zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"display:no=
+ne"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&g=
+t; </div>
+
+</body></html>
+--k+QyuGBgbiY=--
 
 
---===============2400527198298925290==
+--===============7551968433174646989==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============2400527198298925290==
+--===============7551968433174646989==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -768,5 +742,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============2400527198298925290==--
+--===============7551968433174646989==--
 
