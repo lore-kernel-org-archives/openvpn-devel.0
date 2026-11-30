@@ -1,76 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C27A606A31C
-	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:43:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E277B606A327
+	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:46:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Mf7f28Su;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JgsGUZvR;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VZS5bScU
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=kPpWJ1RE;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kj+koMK/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=B7xrV9rk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:References:In-Reply-To:To:From:Message-Id:
+	Date:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CHCt07mrSNyWmFIMHDDWJBiNIynv0yjpC5EhkoVnXFg=; b=Mf7f28Suy6Lwvh
-	wqu42I42etTk1q+Pf9oWP9sRluwxwWKq4s/zDj9n7g+VVXKKoJcN28gXz65nPgnRd49puiQixdZyZ
-	pFFILDWfCWfxn58iHKN9iwPpgHDKlPvGCMxr++qPM18qbk/JSrD99iyG5VZbd/H3MCAr3DmSVqglf
-	fDo=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=4sC7yqrXLt+fr+e78P8Di25aKeExiJ7V3LZ0EIoXd9g=; b=kPpWJ1REscrkhv
+	6RorkSJ9tcbNsd6Bb7ZCZoyZ3i+wog+0bn9QulXQ9dvRxRIy1sQsfj4fiB8QbQr+zkMvzN0ehnp/V
+	WXdDyrhN1skgPOhHtAjJfKbUgghhpQDM+Yi2gHaBKn0ncekx5Zi+y2s2ok2/UmUngNWrgdwXQc7hf
+	1B0=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xXyr2-000000001kq-3cpJ;
-	Mon, 30 Nov 2026 10:43:28 +0000
+	id 1xXytc-000000008Cl-1LaQ;
+	Mon, 30 Nov 2026 10:46:08 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xXyr1-000000001kf-3ggS for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 10:43:27 +0000
+ (envelope-from <gert@chekov.greenie.muc.de>)
+ id 1xXyta-000000008Cf-2DkM for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 10:46:06 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=50Z9/YAjrhcUE4u9RAoRgL3ZWVgzty98LTXiRBEht/s=; b=JgsGUZvRaO/6rU3ZluJo6F+2Gv
- opZ+TW4zU03Zunn5Zrto3K0SMcPSMSBWauGjfvwSzoOJI/5SoBa9teugcJFK02Q9SK3I5dferkz51
- WyB8Lyklpk2HaznRLEou3bi05PR5sT29dcCpVZMpTqbLWzfshx5bljn0MEZvDfsa+Gd8=;
+ d=sourceforge.net; s=x; h=References:In-Reply-To:Subject:Cc:To:From:
+ Message-Id:Date:Sender:Reply-To:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=8r6ocbHYXt+KdHPZdoQnDOJ1uK9XCO8vo8mgFBUPsvg=; b=k
+ j+koMK/TzKElauP+24YoanDrBwLfXLAGJnX245jToXBKfDC6p3EHy3lwDtph5jzhI3kS5o4IRqGsT
+ DskBOTKbok8dQcI2uWgnF5NckdZNk0N/LwXrTz4buv4dUPbuRz52Q1zG/RzqfyS0TtqS2ukH0zB1N
+ EBxWJXvw08NZBYNE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ h=References:In-Reply-To:Subject:Cc:To:From:Message-Id:Date:Sender:Reply-To
+ :MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=50Z9/YAjrhcUE4u9RAoRgL3ZWVgzty98LTXiRBEht/s=; b=VZS5bScUPhv3ldGau0i39I9RdZ
- nGrr7PQWqbGds9FLx0F+P9wO0K6RG+fEMgNj9FNP80VrZUQHSK3Aob/8Yu+VuHfHKhN6Oxeq24jo3
- fi+PQowCV2ZBrzzt12AoJAlxlkISMafKXO0d72SQuXfVhaRlogshdK/MKtPxM1XGS6dM=;
-Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ bh=8r6ocbHYXt+KdHPZdoQnDOJ1uK9XCO8vo8mgFBUPsvg=; b=B7xrV9rkoybhvBX/ym6Wnxiq66
+ ZHmIeedDVxbM1O2HdMLXb3PSaVcE0c16jp99Sx5W9VFx1i6Wes89Qczzbrz5RRln65Ofvs/IW/WzB
+ DuOg8p49zupKjcHRXwGviIpyeYnod7LGfVSeL2Nc7XHKIT+V6aCohr/rxs0VscWN2C2A=;
+Received: from chekov.greenie.muc.de ([193.149.48.178])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xXyqz-000000002TW-427m for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 10:43:27 +0000
-Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6AUAhJqe021439
- for <openvpn-devel@lists.sourceforge.net>; Mon, 30 Nov 2026 11:43:19 +0100
+ id 1xXytY-000000002Xc-27JC for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 10:46:06 +0000
+Received: from chekov.greenie.muc.de (localhost [IPv6:0:0:0:0:0:0:0:1])
+ by chekov.greenie.muc.de (8.18.2/8.18.1) with ESMTP id 6AUAjv4E011457;
+ Mon, 30 Nov 2026 11:45:57 +0100 (CET)
+ (envelope-from gert@chekov.greenie.muc.de)
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6AUAhJBG021438
- for openvpn-devel@lists.sourceforge.net; Mon, 30 Nov 2026 11:43:19 +0100
+ by chekov.greenie.muc.de (8.18.2/8.18.1/Submit) id 6AUAjv2A011456;
+ Mon, 30 Nov 2026 11:45:57 +0100 (CET) (envelope-from gert)
+Date: Mon, 30 Nov 2026 11:45:57 +0100 (CET)
+Message-Id: <202611301045.6AUAjv2A011456@chekov.greenie.muc.de>
 From: Gert Doering <gert@greenie.muc.de>
-To: openvpn-devel@lists.sourceforge.net
-Date: Mon, 30 Nov 2026 11:43:13 +0100
-Message-ID: <20261130104318.21428-1-gert@greenie.muc.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1795979787000.Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835@gerrit.openvpn.net>
-References: <gerrit.1795979787000.Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835@gerrit.openvpn.net>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xXyqz-000000002TW-427m
-Subject: [Openvpn-devel] [PATCH v2] t_client: don't abort the script on a
- stuck tentative state
+To: Razvan Cojocaru <razvanc@mailbox.org>
+X-Patchwork-State: Accepted
+In-Reply-To: <20261129171625.15648-1-gert@greenie.muc.de>
+References: <20261129171625.15648-1-gert@greenie.muc.de>
+X-Spam-Score: 0.0 (/)
+X-Headers-End: 1xXytY-000000002Xc-27JC
+Subject: [Openvpn-devel] [PATCH applied] Re: clinat: locate the TCP/UDP
+ header via the IP header length
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,92 +80,52 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
+Cc: openvpn-devel@lists.sourceforge.net
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Razvan Cojocaru <razvanc@mailbox.org>
+I'm not sure how relevant this bug is in practice ("nobody uses IP options")
+but nevertheless it improves code readability by using proper tcp/udp 
+structure pointers - and it's undoubtedly more correct this way.
 
-Fail only the affected test run instead of exiting the script. Before
-openvpn starts, skip the run and clean up. While it runs, record the
-failure and carry on. Drop the post-openvpn check: anything left over
-from openvpn already fails the pre/post comparison.
+I've been told that users actually use client NAT in OpenVPN, so maybe
+someone has been really hit by this and application to 2.7 makes sense
+- it's very localized, so for anyone not using this, it makes no
+difference.  Won't harm.
 
-Github: closes OpenVPN/openvpn#1161
-Change-Id: Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835
-Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
-Acked-by: Gert Doering <gert@greenie.muc.de>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2372
----
+Tested master on FreeBSD and 2.7 on a linux t_client, with a new 
+test case built for client-nat snat+dnat.
 
-This change was reviewed on Gerrit and approved by at least one
-developer. I request to merge it to master.
+Your patch has been applied to the master and release/2.7 branch.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2372
-This mail reflects revision 2 of this Change.
+commit d3eadb7af670e3f200bae3ba9c3befc35b643b2e
+commit c4e41eac49906fef85b17ad832a77babfebb4f2d (release/2.7)
+Author: Razvan Cojocaru
+Date:   Sun Nov 29 18:16:19 2026 +0100
 
-Acked-by according to Gerrit (reflected above):
-Gert Doering <gert@greenie.muc.de>
+     clinat: locate the TCP/UDP header via the IP header length
 
-        
-diff --git a/tests/t_client.sh.in b/tests/t_client.sh.in
-index d81cef0..4037d5a 100755
---- a/tests/t_client.sh.in
-+++ b/tests/t_client.sh.in
-@@ -265,7 +265,7 @@
- 
- # ----------------------------------------------------------
- # check ifconfig output on whether some address is in "tentative" state
--# repeats calling get_ifconfig_route until it does not
-+# repeats calling get_ifconfig_route until it does not, fails after 30s
- #  arg1: log file
- check_tentative_state()
- {
-@@ -414,8 +414,15 @@
-     output "save pre-openvpn ifconfig + route"
-     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route_pre.txt
-     if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route_pre.txt; then
-+        output "skip rest of sub-tests for test run $SUF."
-+        SUMMARY_FAIL="$SUMMARY_FAIL $SUF"
-+        exit_code=30
-         printf "$outbuf"
--        exit 1
-+        if [ -n "$test_cleanup" ]; then
-+            echo "cleaning up: '$test_cleanup'"
-+            eval $test_cleanup
-+        fi
-+        continue
-     fi
- 
-     output "\nrun pre-openvpn ping tests - targets must not be reachable..."
-@@ -523,10 +530,7 @@
-     # compare whether anything changed in ifconfig/route setup?
-     output "save ifconfig+route"
-     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route.txt
--    if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route.txt; then
--        printf "$outbuf"
--        exit 1
--    fi
-+    check_tentative_state $LOGDIR/$SUF:ifconfig_route.txt
- 
-     if [ "$expect_ifconfig4" = "-" ]; then
-         output "skip ifconfig+route check"
-@@ -564,10 +568,6 @@
- 
-     output "\nsave post-openvpn ifconfig + route..."
-     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route_post.txt
--    if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route_post.txt; then
--        printf "$outbuf"
--        exit 1
--    fi
- 
-     output -n "compare pre- and post-openvpn ifconfig + route..."
-     if diff $LOGDIR/$SUF:ifconfig_route_pre.txt \
+     Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
+     Acked-by: Antonio Quartulli <antonio@mandelbit.com>
+     Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2208
+     Message-Id: <20261129171625.15648-1-gert@greenie.muc.de>
+     URL: https://www.mail-archive.com/openvpn-devel@lists.sourceforge.net/msg42161.html
+     Signed-off-by: Gert Doering <gert@greenie.muc.de>
+
+
+--
+kind regards,
+
+Gert Doering
+
 
 
 _______________________________________________
