@@ -1,139 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96E2606A320
-	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C27A606A31C
+	for <openvpn-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dXEFxMlm;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=d49SUTX2;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=meAWswtT;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=DayMUIYL
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Mf7f28Su;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=JgsGUZvR;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VZS5bScU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fvZ3AX5y0A/fGEKraaB3MQzzo13my73BTPmqIl+wQA0=; b=dXEFxMlmtr07XNLcLJa+l/NPMv
-	QCjHQ7ChJnBK90E6nMTqus/SdT4SATsnDZLQ5aVnGbhLOIN7hCoFpNCWwG15EPlTv2qJKVvBNsA+7
-	8+ioFP9xQgRQV70x5M3riEIreE5qRYkXubO/uTjE9gbbVteiaEMmP9tbTFAXZl6r77Jc=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CHCt07mrSNyWmFIMHDDWJBiNIynv0yjpC5EhkoVnXFg=; b=Mf7f28Suy6Lwvh
+	wqu42I42etTk1q+Pf9oWP9sRluwxwWKq4s/zDj9n7g+VVXKKoJcN28gXz65nPgnRd49puiQixdZyZ
+	pFFILDWfCWfxn58iHKN9iwPpgHDKlPvGCMxr++qPM18qbk/JSrD99iyG5VZbd/H3MCAr3DmSVqglf
+	fDo=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xXyqn-000000002eu-3jQ6;
-	Mon, 30 Nov 2026 10:43:13 +0000
+	id 1xXyr2-000000001kq-3cpJ;
+	Mon, 30 Nov 2026 10:43:28 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xXyqm-000000002en-0xgu
- for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 10:43:12 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xXyr1-000000001kf-3ggS for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 10:43:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=+SNCxmcP/m55MFZL8kNpXCatFjre/wktlWRzuLO8O+A=; b=d49SUTX20mfQt1UEpQc0hOr/UZ
- Nh2OjGvieRealrmE0P1LgusS9E/SAWB2zS+RuyJnYFmVQZ9tsJmgGhE+0yIsX8/OayolorQ00kGUN
- plhGV5hbiCtMQwYlbHUnUZ6dVkjsxP5GJ7MVFvQRH7gB/KA5xsVkvI80TVHFXH36MXV4=;
+ bh=50Z9/YAjrhcUE4u9RAoRgL3ZWVgzty98LTXiRBEht/s=; b=JgsGUZvRaO/6rU3ZluJo6F+2Gv
+ opZ+TW4zU03Zunn5Zrto3K0SMcPSMSBWauGjfvwSzoOJI/5SoBa9teugcJFK02Q9SK3I5dferkz51
+ WyB8Lyklpk2HaznRLEou3bi05PR5sT29dcCpVZMpTqbLWzfshx5bljn0MEZvDfsa+Gd8=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=+SNCxmcP/m55MFZL8kNpXCatFjre/wktlWRzuLO8O+A=; b=meAWswtTk5pknYhlJDFMaNJbq7
- VdHoJwq/PvcXEI+dU5mN8m6F7sMY+LMcOeUyMu0DWow9MSWYrBDYAjtv5uAzk8LOYudYDN8XWrYVV
- qDPMHRz1B1P9DOvk/TSycLijXCafmTEYXEqwGZ9RjbWVRgf6OiEhTYHdh20MMqRxgOnA=;
-Received: from mail-wr1-f45.google.com ([209.85.221.45])
+ bh=50Z9/YAjrhcUE4u9RAoRgL3ZWVgzty98LTXiRBEht/s=; b=VZS5bScUPhv3ldGau0i39I9RdZ
+ nGrr7PQWqbGds9FLx0F+P9wO0K6RG+fEMgNj9FNP80VrZUQHSK3Aob/8Yu+VuHfHKhN6Oxeq24jo3
+ fi+PQowCV2ZBrzzt12AoJAlxlkISMafKXO0d72SQuXfVhaRlogshdK/MKtPxM1XGS6dM=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xXyqk-000000002T9-1HvX for openvpn-devel@lists.sourceforge.net;
- Mon, 30 Nov 2026 10:43:12 +0000
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-4a2f4ca0dcfso5960586f8f.1
- for <openvpn-devel@lists.sourceforge.net>;
- Mon, 30 Nov 2026 02:43:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796035384; x=1796640184; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=+SNCxmcP/m55MFZL8kNpXCatFjre/wktlWRzuLO8O+A=;
- b=DayMUIYLlxHgJf+grRT+pUQQqIgef9biB8F9oF++ooD315J07SbgN9HJz+pSVsmVQs
- vm98oTja5wdwAAZDnc7zQEh/9DmzHZhCiorhbKyHw/nJpOmDvLvwVg8QOfVt+pI2UCD1
- tivV550dQny2oC/486OGmY4Ui5JtrUKoMfnO2Bot4rCUpBybaiU1tsDsOH0YNfPBh3AF
- UFsrl6JL9mj+Ao8F3QF+ZKh91W0HH81TrXjSnoxBxVq1KiG8hq0udlFA2vPPVVYmPVn9
- GWwr4T/MXM889LgV8GIfugjty1AAOPQWAI8vU/jctRHWccZ9Xt/K3cj5FbTvQBZXgcNX
- spDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796035384; x=1796640184;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=+SNCxmcP/m55MFZL8kNpXCatFjre/wktlWRzuLO8O+A=;
- b=w2TwWwCnPlyweVbxbEYVU6tlXz2EJ3B4lW/N9hn/Yaw8KMjqyZNs7kBxGUXoI/QJZp
- KGxsKJvcQ1LZFYhMAwv0rPbN39WhQEZlMavfjzJnQZtPRT80hLJhYKUKJK2BJsGgCyS/
- yUu46zTz7H64JRodV3Xx1GnhfhanOIeXGWz02RBNANUMZuJXFiIPTXN/URa/BcoR2g03
- Z6unkE4yWCqMkdKk6dXLbBWZY4/TMkoFtZbpy0xCByMAPvv8x3BtGAcXZdvnHavO24mv
- rT4YB6CdDUZnkHqbsCu9Qh+QlRh8gnvU15ZrjFP6A0qOtiXQ16yONq25VC2p3zrXsnD9
- 7lSw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGMNOlrs5HslVchkeRf53UYBxkv955QsVVGGQOpO+mvy0ie/9s21zxX8gxwaGtzWqvupYaXY9eD6OtvgrbQ@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z+T+H2iI1eRSAQv5rIhQwcMMB4bLGYy6LVqWueGBkzQjNlcxm7i
- To5tgXfFYpBwu7y/Nr1aN7Vuw+L6MjzlW6W3fOd4PlE4OsVD/RqWBKqoqpRe3FQ1VKTarfALE7Q
- sOeMimbvDbPeB9JQSVk3rk0vFUDPSBUuEjlZXTwyfS0DRGUi8K+I/iP6zQcq7WrZ9X/MV
-X-Gm-Gg: AZFdTZfyqLkkyUTfaWNWngP2+csUIikf+mJxUACdRrsBM06LmEIeXYyhrx+LJvRjqkK
- Cp8euOA0fdMb7UtCuYD3ixk9V3FOne508sRIhYGhUIzjA1Zy6DtAYA2pTUVVDAWvwIT2cK+NCbr
- 95FqN6RyAAQh7KgVaU038TYaZg6Oj2KTk1ZhlB+Li1NfDJw++pT5/9+za2tENG57G8AdcJD6kyH
- 33Ih4SIxX0qlUtDV0J64bVsWRhW/zM7uWRVUPQc8NC4u76uPa3pEQeKrwg1giuc0/ye2d9K1lmC
- k+tnnm8mVwIxXoMCPKf/IhwK1SfbgDADqzuSFlLERqFVdP1rNdZD9TRtQzskn+d7kxAAyVr20Ud
- grBKdQpfGzBgr6+XtEHvTDBPSFaRHmxnMO3Lk3SWuhqHk7nyp2KKp/pHAndeWI0FJP5d/sDx9Kx
- uMTlqPrQSbcI92bYBNlWnLtO0ahaq6DwzZBQn08ncTKmQmZIq1cSgVV6NULjPxUpEEysx+D1Zsy
- itoHabb5HtnsMxLYOwua2nvJ/o17VDFZZONqe9bGTmN2N3ssLOTpjtjfv2Ocbq226+Fry3SAC2A
- u5frG7moxroSquN/3QbP+ihYUBHu0Z6X9iiFx/V1Rx+Z7ct/4yOucYsFhIZnyh9/Hbd4HWdnU1z
- kBJxkW3G2VdFfrQExbMMguYSdtpug260cnNfrfe5ItO2D6Dpp4/vXinLa2K3XbK1Varz0w34r90
- fzn6KhTHDWTGecKok=
-X-Received: by 2002:a5d:5d88:0:b0:4b4:510c:51da with SMTP id
- ffacd0b85a97d-4b4510c553amr50000990f8f.11.1796035383532; 
- Mon, 30 Nov 2026 02:43:03 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2d1bsm65998694f8f.8.2026.11.30.02.43.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 02:43:03 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 30 Nov 2026 10:43:01 +0000
-To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 2
-X-Gerrit-Change-Id: Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835
-X-Gerrit-Change-Number: 2372
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2372?usp=email>
-X-Gerrit-Commit: b31c3815de535b14747aa401bbb02acd91a63ee0
-X-Gerrit-Comment-Date: Mon, 30 Nov 2026 10:43:01 +0000
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xXyqz-000000002TW-427m for openvpn-devel@lists.sourceforge.net;
+ Mon, 30 Nov 2026 10:43:27 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6AUAhJqe021439
+ for <openvpn-devel@lists.sourceforge.net>; Mon, 30 Nov 2026 11:43:19 +0100
+Received: (from gert@localhost)
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6AUAhJBG021438
+ for openvpn-devel@lists.sourceforge.net; Mon, 30 Nov 2026 11:43:19 +0100
+From: Gert Doering <gert@greenie.muc.de>
+To: openvpn-devel@lists.sourceforge.net
+Date: Mon, 30 Nov 2026 11:43:13 +0100
+Message-ID: <20261130104318.21428-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
 In-Reply-To: <gerrit.1795979787000.Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835@gerrit.openvpn.net>
 References: <gerrit.1795979787000.Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk1OTc5Nzg3MDAwLkllNjIyMjFlYjgyNTZhNjY5MWU0ZmNjYWVmMmUxZWIwZThmNDljODM1QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <f933c9c4fc8f9016cccd60c2b886d91eabe30324-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xXyqk-000000002T9-1HvX
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: t_client: don't
- abort the script on a stuck tentative state
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xXyqz-000000002TW-427m
+Subject: [Openvpn-devel] [PATCH v2] t_client: don't abort the script on a
+ stuck tentative state
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -143,183 +80,95 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
-Content-Type: multipart/mixed; boundary="===============4476911550953740684=="
-X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	MAILING_LIST_MULTI,PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4476911550953740684==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="Pj8jf0VmE04="; charset=UTF-8
+From: Razvan Cojocaru <razvanc@mailbox.org>
 
---Pj8jf0VmE04=
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Fail only the affected test run instead of exiting the script. Before
+openvpn starts, skip the run and clean up. While it runs, record the
+failure and carry on. Drop the post-openvpn check: anything left over
+from openvpn already fails the pre/post comparison.
 
-Attention is currently required from: Arne Schwabe, R=C4=83zvan Cojocaru=2E=
+Github: closes OpenVPN/openvpn#1161
+Change-Id: Ie62221eb8256a6691e4fccaef2e1eb0e8f49c835
+Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
+Acked-by: Gert Doering <gert@greenie.muc.de>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2372
+---
 
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to master.
 
-Gert Doering has posted comments on this change by R=C4=83zvan Cojocaru=
-=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2372?usp=3Demail )
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2372
+This mail reflects revision 2 of this Change.
 
-Change=
- subject: t_client: don't abort the script on a stuck tentative state
-=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+Acked-by according to Gerrit (reflected above):
+Gert Doering <gert@greenie.muc.de>
 
-
-Patch Set 2: Co=
-de-Review+2
-
-(1 comment)
-
-File tests/t_client=2Esh=2Ein:
-
-https://gerrit=2E=
-openvpn=2Enet/c/openvpn/+/2372/comment/5e302860_f7e642d5?usp=3Demail :
-PS1,=
- Line 576:     fi
-> Dropped the post-openvpn check entirely=2E
-*like*
-
-
-
---=
+        
+diff --git a/tests/t_client.sh.in b/tests/t_client.sh.in
+index d81cef0..4037d5a 100755
+--- a/tests/t_client.sh.in
++++ b/tests/t_client.sh.in
+@@ -265,7 +265,7 @@
  
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2372?usp=3Demai=
-l
-To unsubscribe, or for help writing mail filters, visit https://gerrit=2E=
-openvpn=2Enet/settings?usp=3Demail
+ # ----------------------------------------------------------
+ # check ifconfig output on whether some address is in "tentative" state
+-# repeats calling get_ifconfig_route until it does not
++# repeats calling get_ifconfig_route until it does not, fails after 30s
+ #  arg1: log file
+ check_tentative_state()
+ {
+@@ -414,8 +414,15 @@
+     output "save pre-openvpn ifconfig + route"
+     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route_pre.txt
+     if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route_pre.txt; then
++        output "skip rest of sub-tests for test run $SUF."
++        SUMMARY_FAIL="$SUMMARY_FAIL $SUF"
++        exit_code=30
+         printf "$outbuf"
+-        exit 1
++        if [ -n "$test_cleanup" ]; then
++            echo "cleaning up: '$test_cleanup'"
++            eval $test_cleanup
++        fi
++        continue
+     fi
+ 
+     output "\nrun pre-openvpn ping tests - targets must not be reachable..."
+@@ -523,10 +530,7 @@
+     # compare whether anything changed in ifconfig/route setup?
+     output "save ifconfig+route"
+     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route.txt
+-    if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route.txt; then
+-        printf "$outbuf"
+-        exit 1
+-    fi
++    check_tentative_state $LOGDIR/$SUF:ifconfig_route.txt
+ 
+     if [ "$expect_ifconfig4" = "-" ]; then
+         output "skip ifconfig+route check"
+@@ -564,10 +568,6 @@
+ 
+     output "\nsave post-openvpn ifconfig + route..."
+     get_ifconfig_route >$LOGDIR/$SUF:ifconfig_route_post.txt
+-    if ! check_tentative_state $LOGDIR/$SUF:ifconfig_route_post.txt; then
+-        printf "$outbuf"
+-        exit 1
+-    fi
+ 
+     output -n "compare pre- and post-openvpn ifconfig + route..."
+     if diff $LOGDIR/$SUF:ifconfig_route_pre.txt \
 
-Gerrit-MessageType: comment
-Gerrit-Proj=
-ect: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Ie62221eb8256a6691e4fc=
-caef2e1eb0e8f49c835
-Gerrit-Change-Number: 2372
-Gerrit-PatchSet: 2
-Gerrit-Ow=
-ner: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-Reviewer: Arne Sch=
-wabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Gert Doering <gert@green=
-ie=2Emuc=2Ede>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=
-=2Enet>
-Gerrit-Attention: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerr=
-it-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Comment-Date=
-: Mon, 30 Nov 2026 10:43:01 +0000
-Gerrit-HasComments: Yes
-Gerrit-Has-Labels=
-: Yes
-Comment-In-Reply-To: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Com=
-ment-In-Reply-To: Gert Doering <gert@greenie=2Emuc=2Ede>
-
---Pj8jf0VmE04=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, R=C4=83zvan Cojocaru=2E </p>
-<p>Gert Do=
-ering has posted comments on this change by R=C4=83zvan Cojocaru=2E</p><p>P=
-atch set 2:<span style=3D"border-radius: 3px; display: inline-block; margin=
-: 0 2px; padding: 4px;background-color: #d4ffd4;">Code-Review +2</span></p>=
-<p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2372?usp=3Demail">=
-View Change</a></p><p>1 comment:</p><ul style=3D"list-style: none; padding:=
- 0;"><li style=3D"margin: 0; padding: 0;"><p>File tests/t_client=2Esh=2Ein:=
-</p><ul style=3D"list-style: none; padding: 0;"><li style=3D"margin: 0; pad=
-ding: 0 0 0 16px;"><p style=3D"margin-bottom: 4px;"><a href=3D"https://gerr=
-it=2Eopenvpn=2Enet/c/openvpn/+/2372/comment/5e302860_f7e642d5?usp=3Demail">=
-Patch Set #1, Line 576:</a> <code style=3D"font-family:monospace,monospace"=
->    fi</code></p><p><blockquote style=3D"border-left: 1px solid #aaa; marg=
-in: 10px 0; padding: 0 10px;">Dropped the post-openvpn check entirely=2E</b=
-lockquote></p><p class=3D"blocks" style=3D"white-space: pre-wrap; word-wrap=
-: break-word;">*like*</p></li></ul></li></ul><p>To view, visit <a href=3D"h=
-ttps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2372?usp=3Demail">change 2372</a>=
-=2E To unsubscribe, or for help writing mail filters, visit <a href=3D"http=
-s://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div it=
-emscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itempr=
-op=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D=
-"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2372?usp=3Demail"/=
-><meta itemprop=3D"name" content=3D"View Change"/></div></div>
-
-<div style=
-=3D"display:none"> Gerrit-MessageType: comment </div>
-<div style=3D"display=
-:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-=
-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id: Ie6222=
-1eb8256a6691e4fccaef2e1eb0e8f49c835 </div>
-<div style=3D"display:none"> Ger=
-rit-Change-Number: 2372 </div>
-<div style=3D"display:none"> Gerrit-PatchSet=
-: 2 </div>
-<div style=3D"display:none"> Gerrit-Owner: R=C4=83zvan Cojocaru =
-&lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Re=
-viewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=
-=3D"display:none"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ed=
-e&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;open=
-vpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none">=
- Gerrit-Attention: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div=
->
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-open=
-vpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Comment-Da=
-te: Mon, 30 Nov 2026 10:43:01 +0000 </div>
-<div style=3D"display:none"> Ger=
-rit-HasComments: Yes </div>
-<div style=3D"display:none"> Gerrit-Has-Labels:=
- Yes </div>
-<div style=3D"display:none"> Comment-In-Reply-To: R=C4=83zvan C=
-ojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> C=
-omment-In-Reply-To: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
-
-</=
-body></html>
---Pj8jf0VmE04=--
-
-
---===============4476911550953740684==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-
---===============4476911550953740684==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
-
---===============4476911550953740684==--
-
