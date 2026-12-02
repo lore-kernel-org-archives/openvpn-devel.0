@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3BE606A325
-	for <openvpn-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A430606A327
+	for <openvpn-devel@archiver.kernel.org>; Wed,  2 Dec 2026 15:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=MLVB161J;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=KutEorMa;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Vxgs3Ca0;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=JF6q1+QA
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Q34QKrEi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kdBBXUY+;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=V+HVoK00;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=VLBfN8xI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8f0iKDr5IoQM7B+PI42nNAc9onFgTKD5seBNZtPTEpc=; b=MLVB161JczdsK7XY5/kuITd+f+
-	RPhZcdSyOlRfCD79cEMdQAFSB+wmY4/g333U7E+RQL6KByFEscpXIkNssX3hnqPfVtIHmuGPA5RAt
-	r3r531+TN532Fdl2+0hFiPVhmjbsTyY3+xGqPl8UtSRZYVtsvXmSxvp18Kq6EV5Gyyik=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=GeJYOPAMyjQHJLe5dBFjLCvCTDDXp4YcwWyHvDjx5Yw=; b=Q34QKrEiyuyk3lN6v+KlYZWUJ7
+	f3Tx6zL3WXxVX2iDnYFxV1SU7NRHO+o4JYgHgoI6LzqvoT4cIp7iHXpx/aUZPwrSvzymteTbll4kT
+	iSZwv4ZgUMnJdL/0yoMnrv8j6P4Tgg0izzoFmnaMV1I5L3RlE1+ncBbIKHhkaTCWcpBI=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xYlou-000000007yp-2QCg;
+	id 1xYlou-000000001us-3f5y;
 	Wed, 02 Dec 2026 15:00:32 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xYlos-000000007yi-1ZlG
+ (envelope-from <gerrit@openvpn.net>) id 1xYlot-000000001uf-3kqp
  for openvpn-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 15:00:30 +0000
+ Wed, 02 Dec 2026 15:00:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=a0hDCkPnE3gao3AQsUyQFkW1XACx/D3sYWO+wjxqgkM=; b=KutEorMay2OFzkg/Dek1ovc4NZ
- 8rDMotP6r4BgaDyjrwZFGxWYCfLN0eTtRQqtOffMQvE+y2RjaleKLiKIvgfOLwyk1OV5cyyWAglyr
- 1rNXAy7mM2YJAM6Ud09PuC3Ko+oQz8dH4rIm1kdvLWMuh0NWR5X+jyLD33cR4jDs7SIY=;
+ bh=5HnRaXo9AHRxvcluG3aCNjuwXMa3Cvo7JqKQZRTTawo=; b=kdBBXUY+dqKd/jJDBbhcpjwKym
+ OymKuy8jWP/XaajE9AMed/2EeEg1l/t8XYZweJqD2e+v2GjWxgOf8fpDytxf8N0HH2+pMRLjIeEao
+ K4jBqFNrDiEPI97H6kr/0JToMlT0v45N47In8rVH5rpnN8G4sBt/oYRTBxZywfexWD/k=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=a0hDCkPnE3gao3AQsUyQFkW1XACx/D3sYWO+wjxqgkM=; b=Vxgs3Ca0hCPdSPWV+c9DBzKrrc
- 296jHX9U7vjJq39qZJod/YuiYp/Pg93+3SEFdoH6T/jtJgOrXo5bN8W8mYZizBAbQ9J8BWl4LQVqo
- 0RaqeN7AuGUu8LNKwqAass0bcyAZb/lnWWCkk00d3Hvi2eoXXnYLVb8OWWRqgzRIbpn0=;
-Received: from mail-wm1-f50.google.com ([209.85.128.50])
+ bh=5HnRaXo9AHRxvcluG3aCNjuwXMa3Cvo7JqKQZRTTawo=; b=V+HVoK00dIff/KOE+T3t2kO2mX
+ 8geSfMmJlxBl/7yp7qG3USrS1Xvn9YFmaS65yRBRCN7ISB1U1wF+tIiOz8X/SjXdCqhk6Va21w7tV
+ L/ggx7ECUtl5KMKha+xX/0jFo0Ei99OiAb3Jc1vG4xOjUROIAdpHOiKvuMASboXTBrwc=;
+Received: from mail-wm1-f52.google.com ([209.85.128.52])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xYloq-000000000YU-37Gs for openvpn-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 15:00:30 +0000
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bb702a7548so120674135e9.1
+ id 1xYlos-000000000Yf-1m0Z for openvpn-devel@lists.sourceforge.net;
+ Wed, 02 Dec 2026 15:00:31 +0000
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4a5b2be99a8so102518255e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 02 Dec 2026 07:00:28 -0800 (PST)
+ Wed, 02 Dec 2026 07:00:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796223622; x=1796828422; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796223624; x=1796828424; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=a0hDCkPnE3gao3AQsUyQFkW1XACx/D3sYWO+wjxqgkM=;
- b=JF6q1+QAE2lIMFHEewPUwSfZkOLGub0Lf143k2K0jLSYDsJH8EVLaclzKf+jK1yNLo
- MdG8xcNrKDL1oEVQbEaxewkc1boO+Wm8olKwb74LJODyNTqEnI7WHyjVeSn/C6Alc/s2
- X5BxCUFXpF2uhC8s3PaH+2k9rW4AYKm+2NVQ09Hx5NpiNuH/xIpPzgubR5G6dp/qns+U
- UByFwGkMn1wNgezgZO3Co+/rB83Q+B+2UOuT0KKVIbaNindi1RhIMSQyv0UCkcH/TOzN
- 0i8+P95KnO4uzLVpgDNrH5MMdwvgqYFChgoVv+Ly2764BjKzgDGntWEJbX7x+5865Xqm
- 9iaw==
+ :content-type; bh=5HnRaXo9AHRxvcluG3aCNjuwXMa3Cvo7JqKQZRTTawo=;
+ b=VLBfN8xIj7yyDmR3PC/+etjgF90S3rkqrfM5LH0Faqa0eBD9CUxpagvw6sevn5FSIQ
+ w7obrEc+gpbeU/5j8vXK+vGA3/WbLs3lB5lJdFAbmMz9bpUB8nkX40hO8LhAypIyJzoH
+ qZgUt0vqzEYqMVZVCeUblAkxswjAcHGKKhqLl30x3QgvqGTjeWt3G55iH+uhBHTYTXzd
+ fw0/6DwBiaNuIyS0+nai+r8f2KGDd8K2cf9bAp9FckEOM1XjUJml0oJeyYZuZrI1ANLX
+ XVjob/f6jh5uR+H5eIDYJ9WkG8fCcRY9UZCPuW2TDJuQDwjcBQaa1CeShXggfzyvZB+G
+ r/rQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796223622; x=1796828422;
+ d=1e100.net; s=20260707; t=1796223624; x=1796828424;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=a0hDCkPnE3gao3AQsUyQFkW1XACx/D3sYWO+wjxqgkM=;
- b=1e4mW2SsTIGHDXyX7I/eb1cGd5CBXdLlG+0mezQqNHFV+RHV/0so/bjsSkPlXp7lJo
- ZZvQYoEYw+28bR5NM+u1Sxc4TvNiKPpOJz5N9kX3HUFMiZy/c+Ti3l+ueYus7ziJ38l3
- Wq3fvDsSZ8zRIEjtfgv/Iig1M2gcMSm/XEgYaR69tI7rV7DDKCEtWbGl68L8VTlHFoDQ
- mFKQlIUuT+5HE7ms++wYLfXrL14Y3UB6KspaukhXyukzZnQ9lTMLwtVcJeoKVxMUZiUI
- lxloIkG/ni+6D0Fo7dc76Vayy9o/99iSL+yD2NWi1LlW89RJk+w7wM3KPy/mTZVEKXbf
- z1KA==
-X-Gm-Message-State: APuU4Z+4RLYR4ymULiSl+lXktELsLlVnTn54xhR3ax22M/bX6L63+8fd
- bkee0RSR8m82e+/UB0c79bHHDsr8Yip5/dAR6jMTvd6VD9vGCQxCP9yBolC727QwEhZuasC9uL4
- EbfmtowcWeTtow7J2nYG0ti3sBrhfuaG6+yPrQ2+ZJ5n9S4TQ3CC5VOFjfub/aEPlW8vxWVNnF6
- 36qXAa1A==
-X-Gm-Gg: AZFdTZc4ubGDh0FqUIxf3/uvazhX9sHZwo0KUBlXt4BCzmqS457RO/MJc+1nee3oL05
- 5CuM6zk8q5FmMYYbvaaP2XCnP7UlMHajjYSEoueJ5fvTs184WEr2/Wk+utU2wPrNDl3rDotJ+Dy
- 4WyXIvWKcOJSUM+vm765PiNI4qEGzHFOOv8+Tn6+knNqYiEnjDU7quKbj/+OXA97xEZoTcFKb6E
- AVpC3qshFtwEvM9n9RnEvIMcdhQg2s/ZJHa0/8Ks2FPHYUG8YTJGwJL45G1e40jpkqnhS/xylT+
- IM4M0k/zVyUQVOpjPgOyJWpP/HgXp9ftSerYPnhaE/fRz7PC5mYk8gg1Jbvg1TRjC6omeHF/gjk
- 0+pyP3/mG2RVFpAqwA549H7E1UPVQ6hHMI7oNcOWLP5GagM7s7KwoiEZKl6fp6gLD0yKyk9t+5B
- 73ZwNPA+7S7iG1soVBWpnxN3gruDHh6E7zKz/KD0gQ2PmSFqWP4HCsOVvVGZw9XRxao1Cc1FUS5
- TCRadEwA4C8/zZpkPp4hqVubgnsZ3u9Sg27XF2dDI2sS1bbWybpFXfzfntaMadxBGa0Eit5RDtJ
- VRwY9QB0NZ0ThHV4Y1ls1iji0D4O+N+cE28R72PHa+xoo3by1V6dISfP1Xh4qdAQg07m+8csOXy
- YHUuSb7d/WCB0z4Rl/NavzAOX6a5gINjwAbZ6m6U3eJjMdMzNA4qc7xowSMT6Ymy/0dcPdv+biI
- F6wu35nrOjOHtiBg==
-X-Received: by 2002:a05:600c:a0b:b0:4b7:6a8b:9df2 with SMTP id
- 5b1f17b1804b1-4bb8882432bmr794843385e9.25.1796223621984; 
- Wed, 02 Dec 2026 07:00:21 -0800 (PST)
+ bh=5HnRaXo9AHRxvcluG3aCNjuwXMa3Cvo7JqKQZRTTawo=;
+ b=W0lVztSI57hkMarOIgHSn7+/tmp+xSaEztXUZ+RAoR+CLDZ7IKl7c/vkxxuI1MNZ0t
+ n/f54+ThwVafgqtpX2J/cyaVPHf4+hcAyl1+1ClKcy74syhnvMcrVqMR1CcCqncabAnd
+ HHJxLXEOSOf2oFCaydPJPD0jyExpY7f5u7bTsCdWxSsFa/5Q75Ul55IWDUCO5kb7myeK
+ H0kEsir7dDS69n1Jm1okUb4lJ/2K0kJ6SGwu6jv4bxCPItEDBfpwD+ApZZHwyPHyeCcQ
+ GA4d+R6zOvPcr97Qt8sylKeBeXXFPNtSnYXUj8nD6ye9zuEU8P1gc2MnP9jD9h2CnZIq
+ Cg+w==
+X-Gm-Message-State: APuU4Z8dNwHy9Zx3/GxXZA3mAbK3o55Jmzs4mmrC4ylkH4RdhYWt5xVV
+ ljvuudWE0e1lsVveBW9ot8CqVW321cviVqstP/bI3RylGgmFVNmm4daQSQVssHwtbrdctMeroCh
+ i9oMl6BIN6LaR47rSUUR2BLvT9ejd4a3NAw7M2/gllw+Vc8/vwqfSGKGRk8EnjNn9D1ZckiIYz5
+ ek0zpa5A==
+X-Gm-Gg: AZFdTZdNxDV1m+Bma8rPqH4iRE5iqC1bsEeDj+qTdjbXHFoVh+CRQTWMCaRBbZDb6ie
+ 1/ilrI4m+Ksex5unOQFZhSH2VGxR+AFjoAV7tBcAnvoxkaxq8aKZl+LAyPpI+9CL78mCntTAiGO
+ mXLDB65liP39vR5IrOcQdzgj/vxF/nAWVlkRzGb0iaj+M49GdadPqTsGNYePORFeoA7BzdRxNAC
+ RXGw68g1fusiyszH4iHV6LzG279eM/5I08vRg3asi0wkOHLe6SYhFUojbbmiP3WgQ/x7k8HEGun
+ x+jkG7wonlHu2YuVY4JtYhxFKjiXmTvQr9TV1QaZXLCCifSTqay7FV25KinmTeIT/10BThZoi68
+ RFI0oT9X7051Zp4I2+habkq4wpHYHDlIwI9xOgaO1pr4/Xobr6mZGmu4uTig1Y4ZeXtwJZnjLQ5
+ XI7/CGdnTzvwbVWBCFtAUYQHTPMM7Aw6zXE72J+V4cTu3jghV9Mp78bTCzM4H7N+SuFpstMCRxw
+ WqHC1SA2Tko2bZS1yBbxBd2QSFnmpyAROVVhEfxQji6t8F/zRxK8QecCl7ZONXEz15Ejx7haXga
+ KqxR4mxh+X6lvJ9gJ2A8L6U65DrQBmIizhJkCROwlSM94DSWAGvhRW1h3RmJvjm/UMldD+NXb8Y
+ /Cr/+bie+pgJjUxuLJZn+g6FpBeimly7yRiFV6x98llZqMH+swh/My4x3DharHWRwbVb+XCNYpf
+ SzIg3mKLUE+3kalQ==
+X-Received: by 2002:a05:600c:4e87:b0:4a3:59c9:a758 with SMTP id
+ 5b1f17b1804b1-4bb88922c81mr798410775e9.32.1796223622915; 
+ Wed, 02 Dec 2026 07:00:22 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2c8csm78958258f8f.2.2026.12.02.07.00.21
+ 5b1f17b1804b1-4bb884911e3sm1359356085e9.6.2026.12.02.07.00.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 07:00:21 -0800 (PST)
+ Wed, 02 Dec 2026 07:00:22 -0800 (PST)
 X-Google-Original-From: "Frank Lichtenheld (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 2 Dec 2026 15:00:21 +0000
+Date: Wed, 2 Dec 2026 15:00:22 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: Id7bb50f7cdced3a73b930b124381405e59dbfbad
-X-Gerrit-Change-Number: 2391
+X-Gerrit-Change-Id: I950417b78593c5a04d94112e22cae21419bdc425
+X-Gerrit-Change-Number: 2392
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2391?usp=email>
-X-Gerrit-Commit: b243c51398bebd1619ccb6c09601b43c07dfb8d0
-References: <gerrit.1796223614000.Id7bb50f7cdced3a73b930b124381405e59dbfbad@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2MjIzNjE0MDAwLklkN2JiNTBmN2NkY2VkM2E3M2I5MzBiMTI0MzgxNDA1ZTU5ZGJmYmFkQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <ab2c99896cd78180225e0e1cc6f00c0cc6175d86-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2392?usp=email>
+X-Gerrit-Commit: efe8c1c9cb397225018c41715edf141fac8a7e21
+References: <gerrit.1796223614000.I950417b78593c5a04d94112e22cae21419bdc425@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk2MjIzNjE0MDAwLkk5NTA0MTdiNzg1OTNjNWEwNGQ5NDExMmUyMmNhZTIxNDE5YmRjNDI1QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <d2843b525e07ec9a314918de912abd6ff20652b0-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xYloq-000000000YU-37Gs
-Subject: [Openvpn-devel] [XS] Change in openvpn[master]: test_pkcs11: Avoid
- sign conversion warnings with OpenSSL forks
+X-Headers-End: 1xYlos-000000000Yf-1m0Z
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: event: clean up
+ function po_wait
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +145,7 @@ Reply-To: frank@lichtenheld.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============0205558673953514568=="
+Content-Type: multipart/mixed; boundary="===============1201240091720558240=="
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -154,12 +154,12 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0205558673953514568==
+--===============1201240091720558240==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="1j5uXYYdVjQ="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="ZHxgyfeWTuI="; charset=UTF-8
 
---1j5uXYYdVjQ=
+--ZHxgyfeWTuI=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,117 +172,194 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2391?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2392?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: test_pkcs11: Avoid sign conversion warnings with OpenSSL =
-forks
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: event: clean up function po_wait
+=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-test_pk=
-cs11: Avoid sign conversion warnings with OpenSSL forks
+event: clean up function po_wait
 
-- Use openssl_err_=
-t=2E For printf just use a big type that should
-  cover all the variants in=
-stead of adding a dedicated format
-  define=2E
-- Cast return value of EVP_M=
-D_size like we do everwhere else
-  already=2E
+- A=
+dd early return to remove one level of indentation
+- Fix various cast issue=
+s, adding required ones and
+  removing superfluous ones
 
-Change-Id: Id7bb50f7cdced3a7=
-3b930b124381405e59dbfbad
-Signed-off-by: Frank Lichtenheld <frank@lichtenhel=
-d=2Ecom>
+Change-Id: I950417=
+b78593c5a04d94112e22cae21419bdc425
+Signed-off-by: Frank Lichtenheld <frank@=
+lichtenheld=2Ecom>
 ---
-M tests/unit_tests/openvpn/test_pkcs11=2Ec
-1 file changed, 4 i=
-nsertions(+), 3 deletions(-)
+M src/openvpn/event=2Ec
+1 file changed, 36 insertion=
+s(+), 37 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:294=
-18/openvpn refs/changes/91/2391/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/open=
+vpn refs/changes/92/2392/1
 
-diff --git a/tests/unit_tests/openvpn/te=
-st_pkcs11=2Ec b/tests/unit_tests/openvpn/test_pkcs11=2Ec
-index 3351eac=2E=
-=2Ec6b02807 100644
---- a/tests/unit_tests/openvpn/test_pkcs11=2Ec
-+++ b/tes=
-ts/unit_tests/openvpn/test_pkcs11=2Ec
-@@ -33,6 +33,7 @@
- #include "cert_dat=
-a=2Eh"
- #include "pkcs11=2Eh"
- #include "ssl=2Eh"
-+#include "openssl_compat=
-=2Eh"
+diff --git a/src/openvpn/event=2Ec b/src/openvp=
+n/event=2Ec
+index 06df285=2E=2Ed083085 100644
+--- a/src/openvpn/event=2Ec
++=
+++ b/src/openvpn/event=2Ec
+@@ -835,47 +835,46 @@
+ po_wait(struct event_set =
+*es, const struct timeval *tv, struct event_set_return *out, int outlen)
+ {=
+
+     struct po_set *pos =3D (struct po_set *)es;
+-    int stat;
  
- #include <setjmp=2Eh>
- #include <cmocka=2Eh>
-@@ -50,10 +51,10 @@
- =
-void
- crypto_print_openssl_errors(const unsigned int flags)
- {
--    unsigne=
-d long e;
-+    openssl_err_t e;
-     while ((e =3D ERR_get_error()))
-     {=
-
--        msg(flags, "OpenSSL error %lu: %s", e, ERR_error_string(e, NULL))=
-;
-+        msg(flags, "OpenSSL error %zu: %s", (size_t)e, ERR_error_string(=
-e, NULL));
+-    sta=
+t =3D poll(pos->events, pos->n_events, tv_to_ms_timeout(tv));
+-
++    ASSERT=
+(pos->n_events >=3D 0);
++    int stat =3D poll(pos->events, (nfds_t)pos->n_=
+events, tv_to_ms_timeout(tv));
+     ASSERT(stat <=3D pos->n_events);
+-
+-   =
+ if (stat > 0)
++    if (stat < 0)
+     {
+-        int i, j =3D 0;
+-        =
+const struct pollfd *pfdp =3D pos->events;
+-        for (i =3D 0; i < pos->=
+n_events && j < outlen; ++i)
+-        {
+-            if (pfdp->revents & (P=
+OLLIN | POLLPRI | POLLERR | POLLHUP | POLLOUT))
+-            {
+-           =
+     out->rwflags =3D 0;
+-                if (pfdp->revents & (POLLIN | POL=
+LPRI | POLLERR | POLLHUP))
+-                {
+-                    out->rwf=
+lags |=3D EVENT_READ;
+-                }
+-                if (pfdp->revents=
+ & POLLOUT)
+-                {
+-                    out->rwflags |=3D EVENT=
+_WRITE;
+-                }
+-                out->arg =3D pos->args[i];
+-   =
+             dmsg(D_EVENT_WAIT,
+-                     "PO_WAIT[%d,%d] fd=3D=
+%d rev=3D0x%08x rwflags=3D0x%04x arg=3D" ptr_format " %s", i, j,
+-         =
+            pfdp->fd, pfdp->revents, out->rwflags, (ptr_type)out->arg,
+-   =
+                  pos->fast ? "" : "[scalable]");
+-                ++out;
+-=
+                ++j;
+-            }
+-            else if (pfdp->revents)
+- =
+           {
+-                msg(D_EVENT_ERRORS, "Error: poll: unknown rev=
+ents=3D0x%04x for fd=3D%d",
+-                    (unsigned int)pfdp->revent=
+s, pfdp->fd);
+-            }
+-            ++pfdp;
+-        }
+-        retur=
+n j;
++        return stat;
      }
- }
- #endif
-@@ -183,7 +184,7 @@
- static void
- sha1_fingerp=
-rint(X509 *x509, uint8_t *hash, int capacity)
- {
--    assert_true(capacity =
->=3D EVP_MD_size(EVP_sha1()));
-+    assert_true(capacity >=3D (int)EVP_MD_s=
-ize(EVP_sha1()));
-     assert_int_equal(X509_digest(x509, EVP_sha1(), hash,=
- NULL), 1);
+-    return stat;
++
++    int j =3D 0;
++  =
+  const struct pollfd *pfdp =3D pos->events;
++    for (int i =3D 0; i < pos=
+->n_events && j < outlen; ++i)
++    {
++        if (pfdp->revents & (POLLIN =
+| POLLPRI | POLLERR | POLLHUP | POLLOUT))
++        {
++            out->rwfl=
+ags =3D 0;
++            if (pfdp->revents & (POLLIN | POLLPRI | POLLERR | P=
+OLLHUP))
++            {
++                out->rwflags |=3D EVENT_READ;
++   =
+         }
++            if (pfdp->revents & POLLOUT)
++            {
++      =
+          out->rwflags |=3D EVENT_WRITE;
++            }
++            out->a=
+rg =3D pos->args[i];
++            dmsg(D_EVENT_WAIT,
++                 "PO_=
+WAIT[%d,%d] fd=3D%d rev=3D0x%08x rwflags=3D0x%04x arg=3D" ptr_format " %s",=
+ i, j,
++                 pfdp->fd, pfdp->revents, out->rwflags, (ptr_type)o=
+ut->arg,
++                 pos->fast ? "" : "[scalable]");
++            ++o=
+ut;
++            ++j;
++        }
++        else if (pfdp->revents)
++        =
+{
++            msg(D_EVENT_ERRORS, "Error: poll: unknown revents=3D0x%04x f=
+or fd=3D%d",
++                pfdp->revents, pfdp->fd);
++        }
++       =
+ ++pfdp;
++    }
++    return j;
  }
  
+ static struct event_set *
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openv=
-pn/+/2391?usp=3Demail
-To unsubscribe, or for help writing mail filters, vis=
-it https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view=
+, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2392?usp=3Demail
+To unsu=
+bscribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=
+=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType:=
- newchange
-Gerrit-Project: openvpn
+Gerrit-MessageType: newchange
+Gerrit-Project: =
+openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: =
-Id7bb50f7cdced3a73b930b124381405e59dbfbad
-Gerrit-Change-Number: 2391
-Gerrit=
--PatchSet: 1
-Gerrit-Owner: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Gerr=
-it-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-d=
-evel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwa=
-be <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Change-Id: I950417b78593c5a04d94112e22=
+cae21419bdc425
+Gerrit-Change-Number: 2392
+Gerrit-PatchSet: 1
+Gerrit-Owner: =
+Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <=
+arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=
+=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=
+=2Eorg>
 
---1j5uXYYdVjQ=
+--ZHxgyfeWTuI=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -291,87 +368,159 @@ rently required from: Arne Schwabe=2E </p>
 <p>Frank Lichtenheld would like =
 Arne Schwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2391?usp=3Demail">View Change</a><=
+tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2392?usp=3Demail">View Change</a><=
 /p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-s=
-pace: pre-wrap;">test_pkcs11: Avoid sign conversion warnings with OpenSSL f=
-orks<br><br>- Use openssl_err_t=2E For printf just use a big type that shou=
-ld<br>  cover all the variants instead of adding a dedicated format<br>  de=
-fine=2E<br>- Cast return value of EVP_MD_size like we do everwhere else<br>=
-  already=2E<br><br>Change-Id: Id7bb50f7cdced3a73b930b124381405e59dbfbad<br=
->Signed-off-by: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt;<br>---<br=
->M tests/unit_tests/openvpn/test_pkcs11=2Ec<br>1 file changed, 4 insertions=
-(+), 3 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family=
-: monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopen=
-vpn=2Enet:29418/openvpn refs/changes/91/2391/1</pre><pre style=3D"font-fami=
-ly: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/tests/u=
-nit_tests/openvpn/test_pkcs11=2Ec b/tests/unit_tests/openvpn/test_pkcs11=2E=
-c</span><br><span>index 3351eac=2E=2Ec6b02807 100644</span><br><span>--- a/=
-tests/unit_tests/openvpn/test_pkcs11=2Ec</span><br><span>+++ b/tests/unit_t=
-ests/openvpn/test_pkcs11=2Ec</span><br><span>@@ -33,6 +33,7 @@</span><br><s=
-pan> #include &quot;cert_data=2Eh&quot;</span><br><span> #include &quot;pkc=
-s11=2Eh&quot;</span><br><span> #include &quot;ssl=2Eh&quot;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+#include &quot;openssl_compat=2Eh&q=
-uot;</span><br><span> </span><br><span> #include &lt;setjmp=2Eh&gt;</span><=
-br><span> #include &lt;cmocka=2Eh&gt;</span><br><span>@@ -50,10 +51,10 @@</=
-span><br><span> void</span><br><span> crypto_print_openssl_errors(const uns=
-igned int flags)</span><br><span> {</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-    unsigned long e;</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    openssl_err_t e;</span><br><span>     while ((e =3D ERR_=
-get_error()))</span><br><span>     {</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-        msg(flags, &quot;OpenSSL error %lu: %s&quot;, e, ERR=
-_error_string(e, NULL));</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+        msg(flags, &quot;OpenSSL error %zu: %s&quot;, (size_t)e, ERR_e=
-rror_string(e, NULL));</span><br><span>     }</span><br><span> }</span><br>=
-<span> #endif</span><br><span>@@ -183,7 +184,7 @@</span><br><span> static v=
-oid</span><br><span> sha1_fingerprint(X509 *x509, uint8_t *hash, int capaci=
-ty)</span><br><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--    assert_true(capacity &gt;=3D EVP_MD_size(EVP_sha1()));</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    assert_true(capacity &gt;=3D (i=
-nt)EVP_MD_size(EVP_sha1()));</span><br><span>     assert_int_equal(X509_dig=
-est(x509, EVP_sha1(), hash, NULL), 1);</span><br><span> }</span><br></pre><=
-p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2391=
-?usp=3Demail">change 2391</a>=2E To unsubscribe, or for help writing mail f=
-ilters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demai=
-l">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailM=
-essage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/=
-ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c=
-/openvpn/+/2391?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Chang=
-e"/></div></div>
+pace: pre-wrap;">event: clean up function po_wait<br><br>- Add early return=
+ to remove one level of indentation<br>- Fix various cast issues, adding re=
+quired ones and<br>  removing superfluous ones<br><br>Change-Id: I950417b78=
+593c5a04d94112e22cae21419bdc425<br>Signed-off-by: Frank Lichtenheld &lt;fra=
+nk@lichtenheld=2Ecom&gt;<br>---<br>M src/openvpn/event=2Ec<br>1 file change=
+d, 36 insertions(+), 37 deletions(-)<br><br></pre><pre class=3D"blocks" sty=
+le=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pull ss=
+h://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/92/2392/1</pre><pre s=
+tyle=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>dif=
+f --git a/src/openvpn/event=2Ec b/src/openvpn/event=2Ec</span><br><span>ind=
+ex 06df285=2E=2Ed083085 100644</span><br><span>--- a/src/openvpn/event=2Ec<=
+/span><br><span>+++ b/src/openvpn/event=2Ec</span><br><span>@@ -835,47 +835=
+,46 @@</span><br><span> po_wait(struct event_set *es, const struct timeval =
+*tv, struct event_set_return *out, int outlen)</span><br><span> {</span><br=
+><span>     struct po_set *pos =3D (struct po_set *)es;</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    int stat;</span><br><span> </span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    stat =3D poll(pos-&gt;event=
+s, pos-&gt;n_events, tv_to_ms_timeout(tv));</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    ASSERT(pos-&gt;n_events &gt;=3D 0);</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    int stat =3D poll(pos-&gt;events, (nfds_t)pos-&g=
+t;n_events, tv_to_ms_timeout(tv));</span><br><span>     ASSERT(stat &lt;=3D=
+ pos-&gt;n_events);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (stat &gt; 0)</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (stat &lt; 0)</=
+span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+        int i, j =3D 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-        const struct pollfd *pfdp =3D pos-&gt;events;</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-        for (i =3D 0; i &lt; pos-&gt;n_ev=
+ents &amp;&amp; j &lt; outlen; ++i)</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-            if (pfdp-&gt;revents &amp; (POLLIN | POLLPRI | POLLERR | POLL=
+HUP | POLLOUT))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+      {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-              =
+  out-&gt;rwflags =3D 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-                if (pfdp-&gt;revents &amp; (POLLIN | POLLPRI | POLLERR |=
+ POLLHUP))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-           =
+     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-               =
+     out-&gt;rwflags |=3D EVENT_READ;</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-                }</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-                if (pfdp-&gt;revents &amp; POLLOUT)</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-                {</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-                    out-&gt;rwflags |=
+=3D EVENT_WRITE;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
+           }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-         =
+       out-&gt;arg =3D pos-&gt;args[i];</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-                dmsg(D_EVENT_WAIT,</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                     &quot;PO_WAIT[%d,%d] f=
+d=3D%d rev=3D0x%08x rwflags=3D0x%04x arg=3D&quot; ptr_format &quot; %s&quot=
+;, i, j,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-             =
+        pfdp-&gt;fd, pfdp-&gt;revents, out-&gt;rwflags, (ptr_type)out-&gt;a=
+rg,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                  =
+   pos-&gt;fast ? &quot;&quot; : &quot;[scalable]&quot;);</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-                ++out;</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                ++j;</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-            }</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-            else if (pfdp-&gt;revents)</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-            {</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-                msg(D_EVENT_ERRORS, &q=
+uot;Error: poll: unknown revents=3D0x%04x for fd=3D%d&quot;,</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-                    (unsigned int)pf=
+dp-&gt;revents, pfdp-&gt;fd);</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-            }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+            ++pfdp;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+      }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        return=
+ j;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return s=
+tat;</span><br><span>     }</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-    return stat;</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    int j =3D 0;=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const struct po=
+llfd *pfdp =3D pos-&gt;events;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    for (int i =3D 0; i &lt; pos-&gt;n_events &amp;&amp; j &lt; =
+outlen; ++i)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (pfdp-&gt;=
+revents &amp; (POLLIN | POLLPRI | POLLERR | POLLHUP | POLLOUT))</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            out-&gt;rwflags =3D 0;</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+            if (pfdp-&gt;r=
+events &amp; (POLLIN | POLLPRI | POLLERR | POLLHUP))</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+                out-&gt;rwflags |=3D EVENT_READ=
+;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+            if (pfdp-&gt=
+;revents &amp; POLLOUT)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+            {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+              out-&gt;rwflags |=3D EVENT_WRITE;</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+            }</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+            out-&gt;arg =3D pos-&gt;args[i];</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+            dmsg(D_EVENT_WAI=
+T,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+                 =
+&quot;PO_WAIT[%d,%d] fd=3D%d rev=3D0x%08x rwflags=3D0x%04x arg=3D&quot; ptr=
+_format &quot; %s&quot;, i, j,</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+                 pfdp-&gt;fd, pfdp-&gt;revents, out-&gt;rwflags,=
+ (ptr_type)out-&gt;arg,</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+                 pos-&gt;fast ? &quot;&quot; : &quot;[scalable]&quot;);=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            ++out;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+            ++j;</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        else if (pfdp-&gt;revents=
+)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+            msg(D_EVENT_ERRO=
+RS, &quot;Error: poll: unknown revents=3D0x%04x for fd=3D%d&quot;,</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+                pfdp-&gt;rev=
+ents, pfdp-&gt;fd);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        ++=
+pfdp;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    return j;</span><br><spa=
+n> }</span><br><span> </span><br><span> static struct event_set *</span><br=
+></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvp=
+n/+/2392?usp=3Demail">change 2392</a>=2E To unsubscribe, or for help writin=
+g mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?us=
+p=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eor=
+g/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schem=
+a=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2392?usp=3Demail"/><meta itemprop=3D"name" content=3D"Vi=
+ew Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newchang=
-e </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:none"> Gerrit-MessageType: =
+newchange </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div=
+>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Change-Id: I950417b78593c5a04d94112e22cae21419bdc425 <=
+/div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2392 </div>
 <div s=
-tyle=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"display:n=
-one"> Gerrit-Change-Id: Id7bb50f7cdced3a73b930b124381405e59dbfbad </div>
-<d=
-iv style=3D"display:none"> Gerrit-Change-Number: 2391 </div>
-<div style=3D"=
-display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none"> Gerri=
-t-Owner: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
-<div styl=
-e=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=
-=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt=
-;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:n=
-one"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </d=
-iv>
+tyle=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none=
+"> Gerrit-Owner: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
+<=
+div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@=
+rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-de=
+vel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"di=
+splay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&=
+gt; </div>
 
 </body></html>
---1j5uXYYdVjQ=--
+--ZHxgyfeWTuI=--
 
 
---===============0205558673953514568==
+--===============1201240091720558240==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============0205558673953514568==
+--===============1201240091720558240==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -382,5 +531,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============0205558673953514568==--
+--===============1201240091720558240==--
 
