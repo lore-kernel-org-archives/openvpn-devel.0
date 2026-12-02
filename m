@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EB0606A329
-	for <openvpn-devel@archiver.kernel.org>; Wed,  2 Dec 2026 12:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E2B606A31A
+	for <openvpn-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IMpVKygh;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Pbzkr6NH;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iqgjthFn;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=dGlaijBq
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=cGob/SNK;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FNjFedf8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=G2Sh/7rb;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=dzC8mwFV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oS8+vzggHJIPqICm/hzDMUdttSKtDuyq3QmhrWy6ohE=; b=IMpVKygh7f9LQ0RItX048nc754
-	zwXvYBgFENHQofjOD90ubiPs1liCLSXRKU7rnjg1KDlS7DhqUpr1+Q2RUJ/ol4sST2RqgYySIekb5
-	nQXcLcWhEtVFzMMgHTke4NE7a9d3n4xBcvnBWCuJ7VUxZGcADaFNjuHHoQVG7zrZaMjk=;
+	bh=J5OdlJKM70wBVH//xgcnh8nLHmolpQou7vn9u/3piLA=; b=cGob/SNKgldHbij5qh2Wk1nX/d
+	6i7nPeuOOp8k4KW3BuisvhJyjWUBXESTZnqEHe/Sz7wywnHHPj+sTroFKHMaxb/ZKu6wsBeAPvi7R
+	wpK8VL1KCefSPlqex5Bawu4q+e3jxZkpKOEV+HguQ5M7hnb1Zz746b0pM8F1BI5+wsjA=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xYjpj-00000000763-2ArL;
-	Wed, 02 Dec 2026 12:53:15 +0000
+	id 1xYjwt-000000007H7-13sj;
+	Wed, 02 Dec 2026 13:00:39 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xYjpi-0000000075w-0qIj
+ (envelope-from <gerrit@openvpn.net>) id 1xYjws-000000007H1-2Bc4
  for openvpn-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 12:53:14 +0000
+ Wed, 02 Dec 2026 13:00:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5mmchAEaMD8wTRZEVfE/LkEbyBhhPJ4OeWdhsr+tmVg=; b=Pbzkr6NHLsnHHqUeQ3sfTFMtmD
- r/9Hk9bdd/yARXTeUQlq/AuLyhrNn1vF03RTbnajveXap41Z9eMIf1gV4oYJ1Cp8TYur7QSy5EEkr
- LTVYiHTUvCXojFtEfUxZB9GXKV6+W4sF691i7TGiNCEs8I1+yr6Tm1rPNzsvpjBBDaCc=;
+ bh=Y/rvlgdGSX4PwrWO1KdJFMemlTkXbrxsUFOMursMKag=; b=FNjFedf8Qv2TrOPjY1QdV278Em
+ 3kXf+mywBhKYC44X3Tum6MSw9eY/jycHUEYId6/qP5a2qiuj3wrpsx/2F4NZFpy4Irj+gHFjK0ruL
+ Vj7hMPcacvblVs+NdirmbzjjYrqGl9M1PFicGMA9LbLArqCZdpdxUulsWfjSDPDiBgRQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,96 +45,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5mmchAEaMD8wTRZEVfE/LkEbyBhhPJ4OeWdhsr+tmVg=; b=iqgjthFnqfGH87+H2rFzC4VOKi
- pd5v1r4rR5xFwM+OC9hMkcjLge0qLTnyIxN1tAtdKT0YlPMus61fiFfVLJUAvZ6pubgXI34nMWZU0
- TFBKMThs7dkb7pjzJd3pOGPoQR1Ym2M1IylzRb5DJO2TM+pqwaxTfR0a3/qo97uEP84Y=;
-Received: from mail-wr1-f49.google.com ([209.85.221.49])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=Y/rvlgdGSX4PwrWO1KdJFMemlTkXbrxsUFOMursMKag=; b=G2Sh/7rbVf4j3Rl8NWC6X/+9Xv
+ DOYeFOF6Tmlm38IVSeD36PEGA+C5IJICpazX4e2TcJaCK5mV3w9jqmFcJjknnb6gqNRHUcJAVSfWR
+ AfQmtM/LHBLyCaHdgQiki89UZEak6XolVeIOF/fE3IjGtzT9cMMuhv6v/GaXuxbr8jOg=;
+Received: from mail-wr1-f47.google.com ([209.85.221.47])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xYjpf-000000001zj-0fMu for openvpn-devel@lists.sourceforge.net;
- Wed, 02 Dec 2026 12:53:14 +0000
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-492690dd5daso10084870f8f.1
+ id 1xYjwq-000000007rT-2tFV for openvpn-devel@lists.sourceforge.net;
+ Wed, 02 Dec 2026 13:00:38 +0000
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-491971ac844so11348182f8f.2
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 02 Dec 2026 04:53:11 -0800 (PST)
+ Wed, 02 Dec 2026 05:00:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796215984; x=1796820784; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796216430; x=1796821230; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=5mmchAEaMD8wTRZEVfE/LkEbyBhhPJ4OeWdhsr+tmVg=;
- b=dGlaijBqL6S5j5ytuz3axBlrWeY9rJfsd9qb8v4CRXhIb3HVE9yCD4dhVPo8TZ4ivi
- YvlrXHs8IIskV3lzkWOsW/a2DX8orQjwAJPPmSrT90THGa0gMBC3yQdQKIJXxCakMDT0
- EAImF3ggIFOZYSMMtHcWwhIGqGUHgPFuL1XAQl+Otxnz4+V8KdtGs7OhXRTzkGlNTUqm
- 1tAa+fTlun1+nFiXAfb3Gs0pNjc9UGPXFfqj05x5Wy7Vdk1vOOZrZ1k/Kd0EuC94CT40
- zdjdezG532pgOqJd7dKZqYwHyqzPrQblYho7t/iB9nRLHRtkCRcKzq9kA3uIlL1T9Nwl
- sUeA==
+ bh=Y/rvlgdGSX4PwrWO1KdJFMemlTkXbrxsUFOMursMKag=;
+ b=dzC8mwFVYir5nobOOU1SoNa9ohb1+uRfV1Q6p30uo/N7uNT/XGwZ6LjEplY2hzWPfk
+ Pxbtg21xVNxPVdGSj9tI7yHtkwtB2Q1ddJ/rVsjiP8nqe8n70nirt4S9idpJWaDEeHd4
+ Lg41/2OFQ9W37mKMJnJr3I7vsBiMEjIHU1wgYElgAiH3phC8Xv3uOLFC3cXjdbcPRhOW
+ LPoFPY3Dzyk9RvpGLeMpajiRdH/CCnX2Ef1AEJ0OlPo7LIdwBNCCT1eVpAOBUbotpeSG
+ tFOQpXHjBEAc3vKk6L0by5zAxt7QyJJrYaaNbbJKva2uX7ToK38nlu+GLIy1ZokvmidU
+ wyvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796215984; x=1796820784;
+ d=1e100.net; s=20260707; t=1796216430; x=1796821230;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=5mmchAEaMD8wTRZEVfE/LkEbyBhhPJ4OeWdhsr+tmVg=;
- b=UE7a6haHmHqQVJlDfCGGdDG7JHp8Hd3SyMbrlPPCEi0opqKxOSBJ9VxkCbPhEi4THP
- HQnfJHWhKOwBIXAd6F5SUQKueMqIlj4GATYt0pQN2NSNx4xtVgr+79Fis1AXwEHpVzik
- ZugGO1pYmrA4HIsgaw6NGCirVaqhkpd77P19XgdDkkJXUGFQr2KHnKAiDSemRGkO/mMS
- PjwzIH9xlUJ1imuOteMMW+6110y7zo8NYeN2MJbnvqtxSYxVOLLSsoV2DIadBLklmuZ2
- /rXut8a7gmEtK91iJH5t/ANoAWkzgCSt3xCYxxtsVe//jf8+sAXyNI2lSP0VJElV5Qk0
- +DvA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHEObok/kF8EhDgoNhLyp2/5GK0Nb17wC0B2ytTTWWBwYpAWY9Vy8oQOqqAOSXrCJvyvUMQiH0XtKBqnoDj@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z8ZZEiA4dEHoweEXC3TY5Yb6oINRe8ldaHFmkd07WOEPp9BZzvS
- Xzl80r8oCXTlsm/Kgvttba6m1PD50C/4v9zwFujS3tr19NEIt9ZI3vvmk1px2zmqd6UigXTkw+f
- VK++RNc2N4bSeRahGwdN44Z6iTebXo7GuLpGKkq9G5LC4ZqIDJTIY221TTI7YJU136zLPzFNjzN
- gu05JE2g==
-X-Gm-Gg: AZFdTZe6+aszwOSYgkdHji9t2Nk3AHwFuacSL3VxQDT1GZMdNSegjLwaXEN/klpss4O
- nYfabOQ96QtLyj2oMD4f/iMfaJA2MhSaXHdiIWDUj9Cm+h4FJwTO7KvLDYtE/apOpme2eOm3ZKd
- wSPm/5BrEP75ZRmwf3DjbKvPIXA0m3pMNFrl9fF5JpJv03MMotu3nJ8iivmor5lD9gMhfqN/P+s
- x/h3jHCA8fjHroCnzi4PIcxsLpArNRTcp73CMOXhe765j54dIoA8uJ7nHEvs+rzdV/8w3QvDtRR
- vbQ8cX1AzfXsPHkCH1Bkod1M1tUrfgug0W84Uk5TLvDjRXScgMX1ICLTHmsndGSQv3Bt6MD2S59
- NyF2g+fbo+YUBMfGLd8iBvSJikJNWro8kODY26LZpgROcsKYk9RVzjAp0L7tUodNQIksl9ph/XH
- tehx36Mqpi0f5WcsFI31CAbzFaBwu5r3AMnOCwwl15+7rojKIbg2LcB+dlnL0A6blLkuoWXHlcG
- X8oqPe0yXDFaQbqHVrUTBHZ2Q33kezV2LbxR7JyWs1M6daNf/VY1Owl/MwZefQR0Ak/hQUEGQZd
- EPRk6ydmh0S1jIGDMJmWRTP2NCoEJgQ8/yQTzfDX3bM7BnMLRjhas2ZThi8GS5tIeg3RWziH44Z
- A6L///yihSGuV5xMKcFYhjq9fgSfr1+pxqz61656lGW2wIuASa3lu7UTkgLKClbyQzlX/zMeN50
- Ep/daH/AjsHJQnjw==
-X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id
- ffacd0b85a97d-4abb400a6bbmr63822120f8f.38.1796215983897; 
- Wed, 02 Dec 2026 04:53:03 -0800 (PST)
+ bh=Y/rvlgdGSX4PwrWO1KdJFMemlTkXbrxsUFOMursMKag=;
+ b=KvsVOqX18u7O6khDm207NUwt598gEmsBcxC3vSspV/YiJ0l2KvloYvkor6M1erYd3b
+ JCz28aR0soNs4C2DAkZTg2cq8pttqa1FiMIN8mwP1mS0nSIqweI+fhEz+oPDD0m7Yetg
+ qrwkY5ZWXLIfBkCprne1S+MfdKRbqAr9vyVIGHCD8sdR8BxSNQhQ3UF9USiypIXydMcD
+ Gsaui0k2YjtFd4zqZnD28ZLwJiwVT6khy6XAHNGZsCrfldvAOMMkvIQ3kCS5/BNGMoLq
+ qchBvGTNnO+BH/Fo8dlJq0BswX0yywpsPP0H62NxiA11asDlD+WXdil7sILONnyVFaPW
+ Hpyw==
+X-Gm-Message-State: APuU4Z/I1j1POUAFxk5ym3pAOgaxf8c7Gw0oAjMTMvsRxSvdTm5BknF6
+ tvlhABwiqY28OT+YOF32ZAJDeDqCzoMPAz2I51MrsISHOGncOUIR7CblUptTFL8vwYPkm99rxiP
+ ImgnmttUPE9+azzIuja6eIA5Ix4fnsKhW8G88fuXL4hjp0M3W/n5AN17j0eKaCHWSPgk/RJvWY5
+ H0Whpjew==
+X-Gm-Gg: AZFdTZcCrHk6ugLCAkQAZ+h+HNlIZQhhw02/8qShosDoTERBXpujUED7xSIQYhhBDMp
+ hNuC3XQ9Z6gO+tPL1g7OFu+XNpuK7JeWqdxx31rghFVORgphFEijCGQdN4NyEYO24Mga7+iB18d
+ RT0w3Mx2ELRcCEahmde3NJGkEGmTk8ezCQ+4yflQBcQq9uVcCE9UBkpYfD8XxpRGPxqQWMgmVwV
+ FuAckLIEkPI7MwKslUTE5rgehVuh81NNf4BdhidyEBvnBe0mCYqi32r1RNBoeIC3huOTCIXKHZt
+ B1lw0BtXhRj3/N+SJAvQAjs1Rtl8b8wlcG7/a/bRnzYniwuh8HNuBxOZCIRhxhIH/NyzNaJ4v+h
+ ETBTn2KcTgbP6mCkOQN6M4Oj2SOiEvc/Z+8tnvfJSTCRqDwh5ToaXj81wMEC2e+/QEEnU8AgNxD
+ T2dec+F/z+mU+9b4uPU98FS+b/uLKYib939LscWxMiSBZsrADJ7S6JRD3q31Uh2vH5l7YD/yOgQ
+ zpZ1u6OVSU+4qf1SI+zBgq1XTS37qsdDZMuqkNf3ncEdixz2igu6fMyMtPIjt0nglL9gPcjTaN+
+ RDwQWuLav+MDcC6sgGZNX9+SCOaFtBUmynIZ7s/cJYx9TXTygPbL8pTgugRxQkooXbAZsf/c7Hr
+ bmbMOYQFGklJ05mhpDA01JZsOg88/4+epueRApEvXOFWH/0IRtWkvrg6vtCI/na0wmXJBayUWkX
+ mOLZWO94BZbx2zUx4=
+X-Received: by 2002:a05:600c:3f0a:b0:4a5:75d2:c104 with SMTP id
+ 5b1f17b1804b1-4bb8880cde7mr795058425e9.22.1796216429574; 
+ Wed, 02 Dec 2026 05:00:29 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab658e2c8csm78258706f8f.2.2026.12.02.04.53.03
+ 5b1f17b1804b1-4bb884b8429sm1727930175e9.14.2026.12.02.05.00.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 04:53:03 -0800 (PST)
-X-Google-Original-From: "Arne Schwabe (Code Review)"
+ Wed, 02 Dec 2026 05:00:29 -0800 (PST)
+X-Google-Original-From: "Lev Stipakov (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 2 Dec 2026 12:53:02 +0000
-To: Lev Stipakov <lstipakov@gmail.com>
+Date: Wed, 2 Dec 2026 13:00:26 +0000
+To: Ralf Lici <ralf@mandelbit.com>, Arne Schwabe <arne-openvpn@rfc2549.org>,
+ Frank Lichtenheld <frank@lichtenheld.com>
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 27
-X-Gerrit-Change-Id: Iafa9efc1c156974ad9f5752e9de810a8c2f68c30
-X-Gerrit-Change-Number: 1742
+X-Gerrit-MessageType: newpatchset
+X-Gerrit-PatchSet: 22
+X-Gerrit-Change-Id: If04ce09d4c353f5384c0c48f48f63e05869a373f
+X-Gerrit-Change-Number: 1745
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1742?usp=email>
-X-Gerrit-Commit: 23ccdfa593bb7c0810c842f8d4387c664a1fd49b
-X-Gerrit-Comment-Date: Wed, 2 Dec 2026 12:53:02 +0000
-In-Reply-To: <gerrit.1782719911000.Iafa9efc1c156974ad9f5752e9de810a8c2f68c30@gerrit.openvpn.net>
-References: <gerrit.1782719911000.Iafa9efc1c156974ad9f5752e9de810a8c2f68c30@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLklhZmE5ZWZjMWMxNTY5NzRhZDlmNTc1MmU5ZGU4MTBhOGMyZjY4YzMwQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <968d99c1131ce2a7cc5bf13d5fd58d3b94cbacf9-EmailReviewComments-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1745?usp=email>
+X-Gerrit-Commit: a295d8778cbaf30453e91ce7454ee0e20d686ab5
+In-Reply-To: <gerrit.1782719911000.If04ce09d4c353f5384c0c48f48f63e05869a373f@gerrit.openvpn.net>
+References: <gerrit.1782719911000.If04ce09d4c353f5384c0c48f48f63e05869a373f@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLklmMDRjZTA5ZDRjMzUzZjUzODRjMGM0OGY0OGY2M2UwNTg2OWEzNzNmQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <1ca43006f81cd5ddb54dd4185c5f9d4eb1b26c36-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xYjpf-000000001zj-0fMu
-Subject: [Openvpn-devel] [L] Change in openvpn[master]: probe: Add probe
- request lookup and the probe-reply decision
+X-Headers-End: 1xYjwq-000000007rT-2tFV
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: probe: Add client
+ probe reply parser
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -144,146 +142,703 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
+From: "Lev Stipakov \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net,
- ralf@mandelbit.com, frank@lichtenheld.com, lstipakov@gmail.com
-Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: lstipakov@gmail.com, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net, ralf@mandelbit.com, frank@lichtenheld.com
+Cc: "Lev Stipakov \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3054496951616510928=="
-X-Spam-Status: No, score=-2.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============6643604353601076631=="
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	MAILING_LIST_MULTI,PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
+	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,
+	WEIRD_PORT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3054496951616510928==
+--===============6643604353601076631==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="GowY+JVnhNU="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="pYsPpnJX0cM="; charset=UTF-8
 
---GowY+JVnhNU=
+--pYsPpnJX0cM=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Frank Lichtenheld, Ralf Lici=2E
+Attention is currently required from: Arne Schwabe, Frank Lichtenheld, Lev =
+Stipakov, Ralf Lici=2E
 
-Arne=
- Schwabe has posted comments on this change by Lev Stipakov=2E ( https://ge=
-rrit=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Demail )
+Hello Arne Schwabe, Frank Lichtenheld, Ralf Lici, 
+=
 
-Change subject: probe:=
- Add probe request lookup and the probe-reply decision
-=2E=2E=2E=2E=2E=2E=
+I'd like you to reexamine a change=2E Please visit
+
+    https://gerrit=2Eo=
+penvpn=2Enet/c/openvpn/+/1745?usp=3Demail
+
+to look at the new patch set (#2=
+2)=2E
+
+
+Change subject: probe: Add client probe reply parser
+=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+
+probe: Add client probe r=
+eply parser
+
+Add probe_reply_find(), the client-side counterpart of
+probe_r=
+equest_find(): it scans a received P_CONTROL_V2 message for the
+probe reply=
+ TLV, skipping other and future TLV types that are marked
+optional=2E The r=
+eply's request_id names the probe it answers, with which
+the client matches=
+ the reply to its probe=2E
+
+Exercised by unit tests; the client probe path =
+calls it in a follow-up=2E
+
+Change-Id: If04ce09d4c353f5384c0c48f48f63e05869=
+a373f
+Signed-off-by: Lev Stipakov <lev@openvpn=2Enet>
+---
+M src/openvpn/pro=
+be=2Ec
+M src/openvpn/probe=2Eh
+M tests/unit_tests/openvpn/test_pkt=2Ec
+M te=
+sts/unit_tests/openvpn/test_probe=2Ec
+M tests/unit_tests/openvpn/test_probe=
+=2Eh
+5 files changed, 147 insertions(+), 1 deletion(-)
 
 
-Patch Set 27: -Code-Review
+  git pull ssh://g=
+errit=2Eopenvpn=2Enet:29418/openvpn refs/changes/45/1745/22
 
+diff --git a/s=
+rc/openvpn/probe=2Ec b/src/openvpn/probe=2Ec
+index b59c654=2E=2E27de23a 100=
+644
+--- a/src/openvpn/probe=2Ec
++++ b/src/openvpn/probe=2Ec
+@@ -102,6 +102,=
+14 @@
+ }
+ 
+ bool
++probe_reply_find(struct buffer *payload, struct probe_rep=
+ly *reply)
++{
++    struct buffer value;
++    return ctrl_msg_find_tlv(paylo=
+ad, TLV_TYPE_PROBE_REPLY, &value)
++           && probe_reply_read(&value, r=
+eply);
++}
++
++bool
+ probe_timestamp_in_window(uint64_t probe_ts, uint64_t no=
+w, uint64_t window_secs)
+ {
+     /* both clocks are unsigned and either may=
+ be ahead, so subtract the
+diff --git a/src/openvpn/probe=2Eh b/src/openvpn=
+/probe=2Eh
+index f836416=2E=2E108ef58 100644
+--- a/src/openvpn/probe=2Eh
+++=
++ b/src/openvpn/probe=2Eh
+@@ -153,6 +153,20 @@
+ bool probe_request_find(str=
+uct buffer *payload, struct probe_request *req);
+ 
+ /**
++ * Find the probe =
+reply TLV in the payload of a received P_CONTROL_V2 message
++ * and parse i=
+t; the client-side counterpart of probe_request_find(), with the
++ * same h=
+andling of the other TLV types=2E
++ *
++ * The request_id of the reply names=
+ the probe it answers, which is how the
++ * client tells apart the replies =
+to the probes it has outstanding=2E
++ *
++ * @param payload  the message pay=
+load, positioned at the first TLV
++ * @param reply    filled with the probe=
+ reply on success
++ * @return true if the payload holds exactly one well-fo=
+rmed probe reply
++ */
++bool probe_reply_find(struct buffer *payload, struct=
+ probe_reply *reply);
++
++/**
+  * Is the timestamp of a probe request close =
+enough to our own clock?
+  *
+  * This is how a server bounds the age of the=
+ requests it answers, and with it
+diff --git a/tests/unit_tests/openvpn/tes=
+t_pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec
+index aecac00=2E=2E195873=
+6 100644
+--- a/tests/unit_tests/openvpn/test_pkt=2Ec
++++ b/tests/unit_tests=
+/openvpn/test_pkt=2Ec
+@@ -982,7 +982,12 @@
+         cmocka_unit_test(test_p=
+robe_timestamp_in_window),
+         cmocka_unit_test(test_probe_request_che=
+ck_valid),
+         cmocka_unit_test(test_probe_request_check_stale),
+-    =
+    cmocka_unit_test(test_probe_request_check_no_request)
++        cmocka_u=
+nit_test(test_probe_request_check_no_request),
++        cmocka_unit_test(te=
+st_probe_reply_find),
++        cmocka_unit_test(test_probe_reply_find_skips=
+_unknown),
++        cmocka_unit_test(test_probe_reply_find_rejects_unknown_=
+mandatory),
++        cmocka_unit_test(test_probe_reply_find_missing),
++    =
+    cmocka_unit_test(test_probe_reply_find_request_tlv)
+     };
+ 
+     retu=
+rn cmocka_run_group_tests_name("pkt tests", tests, NULL, NULL);
+diff --git =
+a/tests/unit_tests/openvpn/test_probe=2Ec b/tests/unit_tests/openvpn/test_p=
+robe=2Ec
+index 1c6d2c1=2E=2Ed1272117 100644
+--- a/tests/unit_tests/openvpn/=
+test_probe=2Ec
++++ b/tests/unit_tests/openvpn/test_probe=2Ec
+@@ -599,3 +599=
+,112 @@
+ 
+     gc_free(&gc);
+ }
++
++/* A payload of just a probe reply is fo=
+und by the client scan, with all
++ * fields surviving=2E */
++void
++test_pro=
+be_reply_find(void **state)
++{
++    struct gc_arena gc =3D gc_new();
++    s=
+truct buffer buf =3D alloc_buf_gc(128, &gc);
++
++    const struct probe_repl=
+y in =3D {
++        =2Erequest_id =3D 0xdeadbeefcafef00dULL,
++        =2Epr=
+iority =3D 5,
++        =2Eweight =3D 50,
++        =2Emax_latency_diff =3D 2=
+5,
++        =2Econnect_lifetime =3D 120,
++        =2Eflags =3D PROBE_REPLY_=
+FLAG_RESEND_WKC,
++    };
++    assert_true(probe_reply_write(&buf, &in));
++
+=
++    struct probe_reply out =3D { 0 };
++    assert_true(probe_reply_find(&b=
+uf, &out));
++    assert_true(out=2Erequest_id =3D=3D in=2Erequest_id);
++   =
+ assert_int_equal(out=2Epriority, in=2Epriority);
++    assert_int_equal(out=
+=2Eweight, in=2Eweight);
++    assert_int_equal(out=2Emax_latency_diff, in=
+=2Emax_latency_diff);
++    assert_int_equal(out=2Econnect_lifetime, in=2Eco=
+nnect_lifetime);
++    assert_int_equal(out=2Eflags, in=2Eflags);
++
++    gc_=
+free(&gc);
++}
++
++/* A TLV of another type that is marked optional is skippe=
+d, so the reply is
++ * still found behind one=2E */
++void
++test_probe_reply=
+_find_skips_unknown(void **state)
++{
++    struct gc_arena gc =3D gc_new();
+=
++    struct buffer buf =3D alloc_buf_gc(128, &gc);
++
++    assert_true(ctrl_=
+msg_tlv_write_header(&buf, 0x7ff, true, 4));
++    assert_true(buf_write_u32=
+(&buf, 0xabad1dea));
++    const struct probe_reply in =3D { =2Epriority =3D=
+ 7 };
++    assert_true(probe_reply_write(&buf, &in));
++
++    struct probe_r=
+eply out =3D { 0 };
++    assert_true(probe_reply_find(&buf, &out));
++    as=
+sert_int_equal(out=2Epriority, 7);
++
++    gc_free(&gc);
++}
++
++/* As on the =
+request side, a TLV we do not know that is not marked optional
++ * rejects =
+the message whether it comes before or after the reply=2E */
++void
++test_pr=
+obe_reply_find_rejects_unknown_mandatory(void **state)
++{
++    struct gc_ar=
+ena gc =3D gc_new();
++    const struct probe_reply in =3D { =2Epriority =3D=
+ 7 };
++
++    struct buffer before =3D alloc_buf_gc(128, &gc);
++    assert_t=
+rue(ctrl_msg_tlv_write_header(&before, 0x7ff, false, 4));
++    assert_true(=
+buf_write_u32(&before, 0xabad1dea));
++    assert_true(probe_reply_write(&be=
+fore, &in));
++
++    struct buffer after =3D alloc_buf_gc(128, &gc);
++    as=
+sert_true(probe_reply_write(&after, &in));
++    assert_true(ctrl_msg_tlv_wr=
+ite_header(&after, 0x7ff, false, 4));
++    assert_true(buf_write_u32(&after=
+, 0xabad1dea));
++
++    struct probe_reply out =3D { 0 };
++    assert_false(=
+probe_reply_find(&before, &out));
++    assert_false(probe_reply_find(&after=
+, &out));
++
++    gc_free(&gc);
++}
++
++/* A payload that holds no probe reply=
+ at all=2E */
++void
++test_probe_reply_find_missing(void **state)
++{
++    st=
+ruct gc_arena gc =3D gc_new();
++    struct buffer buf =3D alloc_buf_gc(128,=
+ &gc);
++
++    assert_true(ctrl_msg_tlv_write_header(&buf, 0x7ff, true, 4));=
 
--=
-- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Dema=
-il
-To unsubscribe, or for help writing mail filters, visit https://gerrit=
-=2Eopenvpn=2Enet/settings?usp=3Demail
++    assert_true(buf_write_u32(&buf, 0));
++
++    struct probe_reply out =
+=3D { 0 };
++    assert_false(probe_reply_find(&buf, &out));
++
++    gc_free(=
+&gc);
++}
++
++/* A probe request is not a probe reply: a client handed one mu=
+st not take it
++ * for an answer=2E The request TLV is mandatory, so it rej=
+ects the message
++ * rather than being skipped=2E */
++void
++test_probe_repl=
+y_find_request_tlv(void **state)
++{
++    struct gc_arena gc =3D gc_new();
++=
+    struct buffer buf =3D alloc_buf_gc(128, &gc);
++
++    const struct probe=
+_request in =3D { =2Erequest_id =3D 42 };
++    assert_true(probe_request_wr=
+ite(&buf, &in));
++
++    struct probe_reply out =3D { 0 };
++    assert_false=
+(probe_reply_find(&buf, &out));
++
++    gc_free(&gc);
++}
+diff --git a/tests/=
+unit_tests/openvpn/test_probe=2Eh b/tests/unit_tests/openvpn/test_probe=2Eh=
 
-Gerrit-MessageType: comment
-Gerrit-P=
-roject: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Iafa9efc1c156974ad9=
-f5752e9de810a8c2f68c30
-Gerrit-Change-Number: 1742
-Gerrit-PatchSet: 27
+index 941bf99=2E=2E52864cc 100644
+--- a/tests/unit_tests/openvpn/test_prob=
+e=2Eh
++++ b/tests/unit_tests/openvpn/test_probe=2Eh
+@@ -69,4 +69,14 @@
+ 
+ v=
+oid test_probe_request_check_no_request(void **state);
+ 
++void test_probe_r=
+eply_find(void **state);
++
++void test_probe_reply_find_skips_unknown(void *=
+*state);
++
++void test_probe_reply_find_rejects_unknown_mandatory(void **sta=
+te);
++
++void test_probe_reply_find_missing(void **state);
++
++void test_prob=
+e_reply_find_request_tlv(void **state);
++
+ #endif
+
+-- 
+To view, visit https=
+://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1745?usp=3Demail
+To unsubscribe, or f=
+or help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings=
+?usp=3Demail
+
+Gerrit-MessageType: newpatchset
+Gerrit-Project: openvpn
 Gerri=
-t-Owner: Lev Stipakov <lstipakov@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe=
- <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Frank Lichtenheld <frank@lic=
-htenheld=2Ecom>
-Gerrit-Reviewer: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-CC=
-: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention:=
- Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-Attention: Frank Lichtenheld <fran=
-k@lichtenheld=2Ecom>
-Gerrit-Comment-Date: Wed, 02 Dec 2026 12:53:02 +0000
-G=
-errit-HasComments: No
-Gerrit-Has-Labels: Yes
+t-Branch: master
+Gerrit-Change-Id: If04ce09d4c353f5384c0c48f48f63e05869a373=
+f
+Gerrit-Change-Number: 1745
+Gerrit-PatchSet: 22
+Gerrit-Owner: Lev Stipakov=
+ <lstipakov@gmail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc254=
+9=2Eorg>
+Gerrit-Reviewer: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Gerri=
+t-Reviewer: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-CC: openvpn-devel <open=
+vpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Ralf Lici <ralf@mand=
+elbit=2Ecom>
+Gerrit-Attention: Lev Stipakov <lstipakov@gmail=2Ecom>
+Gerrit-=
+Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Attention: Fran=
+k Lichtenheld <frank@lichtenheld=2Ecom>
 
---GowY+JVnhNU=
+--pYsPpnJX0cM=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Frank Lichtenheld, Ralf Lici=2E </p>
-<p>Arne Schwabe =
-has posted comments on this change by Lev Stipakov=2E</p><p>Patch set 27:<s=
-pan style=3D"border-radius: 3px; display: inline-block; margin: 0 2px; padd=
-ing: 4px;background-color: #ddd;">-Code-Review</span></p><p><a href=3D"http=
-s://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Demail">View Change</a></p=
-><ul style=3D"list-style: none; padding: 0;"></ul><p>To view, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Demail">change 174=
-2</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=3D=
-"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><d=
-iv itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope i=
-temprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link itempr=
-op=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Dem=
-ail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+rently required from: Arne Schwabe, Frank Lichtenheld, Lev Stipakov, Ralf L=
+ici=2E </p>
+<p>Lev Stipakov <strong>uploaded patch set #22</strong> to this=
+ change=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1745=
+?usp=3Demail">View Change</a></p><pre class=3D"blocks" style=3D"font-family=
+: monospace,monospace; white-space: pre-wrap;">probe: Add client probe repl=
+y parser<br><br>Add probe_reply_find(), the client-side counterpart of<br>p=
+robe_request_find(): it scans a received P_CONTROL_V2 message for the<br>pr=
+obe reply TLV, skipping other and future TLV types that are marked<br>optio=
+nal=2E The reply&#39;s request_id names the probe it answers, with which<br=
+>the client matches the reply to its probe=2E<br><br>Exercised by unit test=
+s; the client probe path calls it in a follow-up=2E<br><br>Change-Id: If04c=
+e09d4c353f5384c0c48f48f63e05869a373f<br>Signed-off-by: Lev Stipakov &lt;lev=
+@openvpn=2Enet&gt;<br>---<br>M src/openvpn/probe=2Ec<br>M src/openvpn/probe=
+=2Eh<br>M tests/unit_tests/openvpn/test_pkt=2Ec<br>M tests/unit_tests/openv=
+pn/test_probe=2Ec<br>M tests/unit_tests/openvpn/test_probe=2Eh<br>5 files c=
+hanged, 147 insertions(+), 1 deletion(-)<br><br></pre><pre class=3D"blocks"=
+ style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pul=
+l ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/45/1745/22</pre><=
+pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><spa=
+n>diff --git a/src/openvpn/probe=2Ec b/src/openvpn/probe=2Ec</span><br><spa=
+n>index b59c654=2E=2E27de23a 100644</span><br><span>--- a/src/openvpn/probe=
+=2Ec</span><br><span>+++ b/src/openvpn/probe=2Ec</span><br><span>@@ -102,6 =
++102,14 @@</span><br><span> }</span><br><span> </span><br><span> bool</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+probe_reply_find(struct b=
+uffer *payload, struct probe_reply *reply)</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+    struct buffer value;</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+    return ctrl_msg_find_tlv(payload, TLV_TYPE_PROBE_REPLY, &amp;=
+value)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           &a=
+mp;&amp; probe_reply_read(&amp;value, reply);</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span>=
+<br><span> probe_timestamp_in_window(uint64_t probe_ts, uint64_t now, uint6=
+4_t window_secs)</span><br><span> {</span><br><span>     /* both clocks are=
+ unsigned and either may be ahead, so subtract the</span><br><span>diff --g=
+it a/src/openvpn/probe=2Eh b/src/openvpn/probe=2Eh</span><br><span>index f8=
+36416=2E=2E108ef58 100644</span><br><span>--- a/src/openvpn/probe=2Eh</span=
+><br><span>+++ b/src/openvpn/probe=2Eh</span><br><span>@@ -153,6 +153,20 @@=
+</span><br><span> bool probe_request_find(struct buffer *payload, struct pr=
+obe_request *req);</span><br><span> </span><br><span> /**</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+ * Find the probe reply TLV in the pa=
+yload of a received P_CONTROL_V2 message</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+ * and parse it; the client-side counterpart of probe_=
+request_find(), with the</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+ * same handling of the other TLV types=2E</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+ * The request_id of the reply names the probe it answers, which=
+ is how the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * clien=
+t tells apart the replies to the probes it has outstanding=2E</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+ * @param payload  the message payload, positioned=
+ at the first TLV</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *=
+ @param reply    filled with the probe reply on success</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+ * @return true if the payload holds ex=
+actly one well-formed probe reply</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bo=
+ol probe_reply_find(struct buffer *payload, struct probe_reply *reply);</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span>  * Is the timestamp =
+of a probe request close enough to our own clock?</span><br><span>  *</span=
+><br><span>  * This is how a server bounds the age of the requests it answe=
+rs, and with it</span><br><span>diff --git a/tests/unit_tests/openvpn/test_=
+pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec</span><br><span>index aecac=
+00=2E=2E1958736 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_=
+pkt=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_pkt=2Ec</span><=
+br><span>@@ -982,7 +982,12 @@</span><br><span>         cmocka_unit_test(tes=
+t_probe_timestamp_in_window),</span><br><span>         cmocka_unit_test(tes=
+t_probe_request_check_valid),</span><br><span>         cmocka_unit_test(tes=
+t_probe_request_check_stale),</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-        cmocka_unit_test(test_probe_request_check_no_request)</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(=
+test_probe_request_check_no_request),</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+        cmocka_unit_test(test_probe_reply_find),</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(tes=
+t_probe_reply_find_skips_unknown),</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        cmocka_unit_test(test_probe_reply_find_rejects_unkno=
+wn_mandatory),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+   cmocka_unit_test(test_probe_reply_find_missing),</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(test_probe_reply=
+_find_request_tlv)</span><br><span>     };</span><br><span> </span><br><spa=
+n>     return cmocka_run_group_tests_name(&quot;pkt tests&quot;, tests, NUL=
+L, NULL);</span><br><span>diff --git a/tests/unit_tests/openvpn/test_probe=
+=2Ec b/tests/unit_tests/openvpn/test_probe=2Ec</span><br><span>index 1c6d2c=
+1=2E=2Ed1272117 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_=
+probe=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_probe=2Ec</sp=
+an><br><span>@@ -599,3 +599,112 @@</span><br><span> </span><br><span>     g=
+c_free(&amp;gc);</span><br><span> }</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* =
+A payload of just a probe reply is found by the client scan, with all</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+ * fields surviving=2E */=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+test_probe_reply_find(void **state=
+)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =3D gc_new();=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffer b=
+uf =3D alloc_buf_gc(128, &amp;gc);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+const struct probe_reply in =3D {</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+        =2Erequest_id =3D 0xdeadbeefcafef00dULL,</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+        =2Epriority =3D 5,</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2Eweight =3D 50,=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2Emax_late=
+ncy_diff =3D 25,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+     =2Econnect_lifetime =3D 120,</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+        =2Eflags =3D PROBE_REPLY_FLAG_RESEND_WKC,</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    };</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    assert_true(probe_reply_write(&amp;buf, =
+&amp;in));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    struct probe_reply out =
+=3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    asser=
+t_true(probe_reply_find(&amp;buf, &amp;out));</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    assert_true(out=2Erequest_id =3D=3D in=2Erequ=
+est_id);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_=
+int_equal(out=2Epriority, in=2Epriority);</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    assert_int_equal(out=2Eweight, in=2Eweight);</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(out=
+=2Emax_latency_diff, in=2Emax_latency_diff);</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+    assert_int_equal(out=2Econnect_lifetime, in=2E=
+connect_lifetime);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   assert_int_equal(out=2Eflags, in=2Eflags);</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+/* A TLV of another type tha=
+t is marked optional is skipped, so the reply is</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+ * still found behind one=2E */</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+test_probe_reply_find_skips_unknown(void **state)=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =3D gc_new();<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffer bu=
+f =3D alloc_buf_gc(128, &amp;gc);</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    a=
+ssert_true(ctrl_msg_tlv_write_header(&amp;buf, 0x7ff, true, 4));</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(buf_write_u32(=
+&amp;buf, 0xabad1dea));</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+    const struct probe_reply in =3D { =2Epriority =3D 7 };</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_reply_writ=
+e(&amp;buf, &amp;in));</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct probe=
+_reply out =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+    assert_true(probe_reply_find(&amp;buf, &amp;out));</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(out=2Epriority, 7=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+/* As on the request side, a TLV we do not know that is not marked opti=
+onal</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * rejects the =
+message whether it comes before or after the reply=2E */</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+test_probe_reply_find_rejects_unknown_mandatory(void =
+**state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =3D gc=
+_new();</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const st=
+ruct probe_reply in =3D { =2Epriority =3D 7 };</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    struct buffer before =3D alloc_buf_gc(128, &amp;gc);</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(ctrl_msg_tlv_w=
+rite_header(&amp;before, 0x7ff, false, 4));</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+    assert_true(buf_write_u32(&amp;before, 0xabad1d=
+ea));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_tru=
+e(probe_reply_write(&amp;before, &amp;in));</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+    struct buffer after =3D alloc_buf_gc(128, &amp;gc);</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_reply_write(=
+&amp;after, &amp;in));</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    assert_true(ctrl_msg_tlv_write_header(&amp;after, 0x7ff, false, 4));=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(buf=
+_write_u32(&amp;after, 0xabad1dea));</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  struct probe_reply out =3D { 0 };</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    assert_false(probe_reply_find(&amp;before, &amp;out));<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_false(pro=
+be_reply_find(&amp;after, &amp;out));</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   gc_free(&amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+/* A payload that holds no probe rep=
+ly at all=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_reply_fi=
+nd_missing(void **state)</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc=
+_arena gc =3D gc_new();</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+    struct buffer buf =3D alloc_buf_gc(128, &amp;gc);</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    assert_true(ctrl_msg_tlv_write_header(&amp;buf, 0x7f=
+f, true, 4));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    as=
+sert_true(buf_write_u32(&amp;buf, 0));</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    struct probe_reply out =3D { 0 };</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    assert_false(probe_reply_find(&amp;buf, &amp;out));</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+/* A probe request is not a probe reply: a client handed one must not take =
+it</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * for an answer=
+=2E The request TLV is mandatory, so it rejects the message</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+ * rather than being skipped=2E */<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+test_probe_reply_find_request_tlv(v=
+oid **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =
+=3D gc_new();</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    st=
+ruct buffer buf =3D alloc_buf_gc(128, &amp;gc);</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+    const struct probe_request in =3D { =2Erequest_id =3D 42 };</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_=
+request_write(&amp;buf, &amp;in));</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+struct probe_reply out =3D { 0 };</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    assert_false(probe_reply_find(&amp;buf, &amp;out));</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+}</span><br><span>diff --git a/tests/unit=
+_tests/openvpn/test_probe=2Eh b/tests/unit_tests/openvpn/test_probe=2Eh</sp=
+an><br><span>index 941bf99=2E=2E52864cc 100644</span><br><span>--- a/tests/=
+unit_tests/openvpn/test_probe=2Eh</span><br><span>+++ b/tests/unit_tests/op=
+envpn/test_probe=2Eh</span><br><span>@@ -69,4 +69,14 @@</span><br><span> </=
+span><br><span> void test_probe_request_check_no_request(void **state);</sp=
+an><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+void =
+test_probe_reply_find(void **state);</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+vo=
+id test_probe_reply_find_skips_unknown(void **state);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+void test_probe_reply_find_rejects_unknown_mandatory(void **=
+state);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+void test_probe_reply_find_miss=
+ing(void **state);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+void test_probe_repl=
+y_find_request_tlv(void **state);</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+</span><br><span> #endif</span><br></pre><p>To view, visit <a=
+ href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1745?usp=3Demail">chang=
+e 1745</a>=2E To unsubscribe, or for help writing mail filters, visit <a hr=
+ef=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E<=
+/p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemsc=
+ope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link i=
+temprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1745?usp=
+=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
 
-<div s=
-tyle=3D"display:none"> Gerrit-MessageType: comment </div>
-<div style=3D"dis=
-play:none"> Gerrit-Project: openvpn </div>
+<=
+div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
+<div sty=
+le=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:n=
+one"> Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Chan=
+ge-Id: If04ce09d4c353f5384c0c48f48f63e05869a373f </div>
+<div style=3D"displ=
+ay:none"> Gerrit-Change-Number: 1745 </div>
+<div style=3D"display:none"> Ge=
+rrit-PatchSet: 22 </div>
+<div style=3D"display:none"> Gerrit-Owner: Lev Sti=
+pakov &lt;lstipakov@gmail=2Ecom&gt; </div>
 <div style=3D"display:none"> Ger=
-rit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id: Ia=
-fa9efc1c156974ad9f5752e9de810a8c2f68c30 </div>
-<div style=3D"display:none">=
- Gerrit-Change-Number: 1742 </div>
-<div style=3D"display:none"> Gerrit-Patc=
-hSet: 27 </div>
-<div style=3D"display:none"> Gerrit-Owner: Lev Stipakov &lt=
-;lstipakov@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Revie=
-wer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"d=
-isplay:none"> Gerrit-Reviewer: Frank Lichtenheld &lt;frank@lichtenheld=2Eco=
-m&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Ralf Lici &lt;ra=
-lf@mandelbit=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openv=
-pn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=
-=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt;=
- </div>
-<div style=3D"display:none"> Gerrit-Attention: Frank Lichtenheld &l=
-t;frank@lichtenheld=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Co=
-mment-Date: Wed, 02 Dec 2026 12:53:02 +0000 </div>
-<div style=3D"display:no=
-ne"> Gerrit-HasComments: No </div>
-<div style=3D"display:none"> Gerrit-Has-=
-Labels: Yes </div>
+rit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Reviewer: Frank Lichtenheld &lt;frank@lichten=
+held=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Ralf Li=
+ci &lt;ralf@mandelbit=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-=
+CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<d=
+iv style=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=
+=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Lev Stipak=
+ov &lt;lstipakov@gmail=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit=
+-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div sty=
+le=3D"display:none"> Gerrit-Attention: Frank Lichtenheld &lt;frank@lichtenh=
+eld=2Ecom&gt; </div>
 
 </body></html>
---GowY+JVnhNU=--
+--pYsPpnJX0cM=--
 
 
---===============3054496951616510928==
+--===============6643604353601076631==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============3054496951616510928==
+--===============6643604353601076631==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -294,5 +849,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============3054496951616510928==--
+--===============6643604353601076631==--
 
