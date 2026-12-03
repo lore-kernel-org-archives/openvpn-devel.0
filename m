@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388C606A322
-	for <openvpn-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD9A606A322
+	for <openvpn-devel@archiver.kernel.org>; Thu,  3 Dec 2026 14:26:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=WDnxbSaQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=EbTJvMxU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ZtQD73S4
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Jx40lKvs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MsaMClbi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fn7iF95g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=so/2aGFibHIAcdFOb0Tt9ZWfDrwwAFTm+eAjJ0zyz04=; b=WDnxbSaQbXb8Z6
-	hroFjAsbQs05cFp4phGCiZMnTTodhydfeDG5qbjr5ezTf8PLwDz472qjqpT7HwzjvCRu1Bz70HUQT
-	ZDOjajtYHXS6ovkNuZtuCoXdD6c4WlWPtOx+UTEAEtLaVCp/pvFmBmbS/0HCUUHVL2JjcZdeSVp6p
-	Vn4=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=5Z5aaMlwEcazt4PaHs00kuK9Jg/8InryG+/jqkjaoPc=; b=Jx40lKvsUZijkG
+	oJYk9Z1LZEOzvuUahZOq6Xcrxkhg5KfV0lR07LFu5fXGsy/AtMmGBYoI9zWxW+eWS8waVBpF7eroB
+	ZXSxAm7D0O//n36NcJ5MjhCobdCXw9wmKPWLZiAQOzCIXjTSOR/zjYBF061HZR2P2p4FzNcjNYoKw
+	JcM=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZ7ff-000000007Ka-2OfS;
-	Thu, 03 Dec 2026 14:20:27 +0000
+	id 1xZ7lf-0000000044L-3dkd;
+	Thu, 03 Dec 2026 14:26:39 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
  (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xZ7fe-000000007KU-2tvJ for openvpn-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 14:20:26 +0000
+ id 1xZ7le-0000000044D-3WD0 for openvpn-devel@lists.sourceforge.net;
+ Thu, 03 Dec 2026 14:26:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BSMxC++Orucjxkvb43Hn75H1sNs413GeR01TO+WIsa4=; b=EbTJvMxU15w5NLlHHN19mHl2hw
- 8W5MeTGiscZST7X7+/mJ3xhozG0obs4nXRGtSk3iNfN9BZrMmSgNKTxPXvqK/aR7VK0S/1BVB++1l
- i5QUleLJ2c4OYH3PosdUTskfCeNSshPUQBiWP11EqGfygSeLaiexnE5O0xsPa1P1mQfY=;
+ bh=xoVgUPw+wnCkItL8X7TKGvMf+DtSRAxSD4PpAN2lZfA=; b=MsaMClbiCcVzBs+3tldiXQJcca
+ I1KAPFI5TQ4FllM2/ifYO1q1sg2/AY0EwrJ24pVJ2I77LeKiJ4qTXarZDY2oj+Cvmd4suMK5TTVpj
+ nxBIDLvezU2mpCt5FPwxTmTAq4Lt/DzOmtZVhz3k1zmsXB7JWIoXFGwnRJfrmUDr7fDw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -44,32 +44,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=BSMxC++Orucjxkvb43Hn75H1sNs413GeR01TO+WIsa4=; b=ZtQD73S4C2DK9fHwXoGYgPIzCk
- 5Oaos3/yexVKsdNobw0tqRoQBwfVuCf/5Zv7r0AbDSGH1GS1YpqnhT7v+oaMOdweD2XrNOvmdNyAm
- DjvxpWHNeGM5l+NjBIZtqFiY6V8ttMQVvU9dVS63rzdG5n4qou/TOIXAoiaxkZF4wL9o=;
+ bh=xoVgUPw+wnCkItL8X7TKGvMf+DtSRAxSD4PpAN2lZfA=; b=fn7iF95gv9oFGfiH3w83s0X3bm
+ vX+P/ZBPySngVQVzW+E3VqBoJb+3aKNzl/f1MnS0FibZwMGTs4Ryy3vlvq9IUfLmGk9GxImSTUr4l
+ h7uWb6QE2p7Yqp44tqAz6ldBv0wrSxw6OhKKhTgZ3SGCN4EuGTb5jvmY+7dDr6Lu/Agg=;
 Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xZ7fc-000000003II-3c6R for openvpn-devel@lists.sourceforge.net;
- Thu, 03 Dec 2026 14:20:26 +0000
+ id 1xZ7ld-000000000lE-3BtR for openvpn-devel@lists.sourceforge.net;
+ Thu, 03 Dec 2026 14:26:38 +0000
 Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B3EKIs5000613
- for <openvpn-devel@lists.sourceforge.net>; Thu, 3 Dec 2026 15:20:18 +0100
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B3EQU3k001259
+ for <openvpn-devel@lists.sourceforge.net>; Thu, 3 Dec 2026 15:26:30 +0100
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B3EKIpj000612
- for openvpn-devel@lists.sourceforge.net; Thu, 3 Dec 2026 15:20:18 +0100
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B3EQUrs001258
+ for openvpn-devel@lists.sourceforge.net; Thu, 3 Dec 2026 15:26:30 +0100
 From: Gert Doering <gert@greenie.muc.de>
 To: openvpn-devel@lists.sourceforge.net
-Date: Thu,  3 Dec 2026 15:20:13 +0100
-Message-ID: <20261203142017.602-1-gert@greenie.muc.de>
+Date: Thu,  3 Dec 2026 15:26:24 +0100
+Message-ID: <20261203142630.1244-1-gert@greenie.muc.de>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1796230718000.Ifaebb8f5e7245c505a29c87f917f92bf16fa8027@gerrit.openvpn.net>
-References: <gerrit.1796230718000.Ifaebb8f5e7245c505a29c87f917f92bf16fa8027@gerrit.openvpn.net>
+In-Reply-To: <gerrit.1788477047000.I10326c787cd8149e7617279e45166073d66b9101@gerrit.openvpn.net>
+References: <gerrit.1788477047000.I10326c787cd8149e7617279e45166073d66b9101@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xZ7fc-000000003II-3c6R
-Subject: [Openvpn-devel] [PATCH v4] unit_tests: Fix build with CMocka 2.0.3
+X-Headers-End: 1xZ7ld-000000000lE-3BtR
+Subject: [Openvpn-devel] [PATCH v2] dco_freebsd: close DCO fds when closing
+ the tun device
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -88,157 +89,107 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frank Lichtenheld <frank@lichtenheld.com>
+From: Antonio Quartulli <antonio@mandelbit.com>
 
-As seen in Fedora Rawhide builds.
+On FreeBSD close_tun_dco() is never called: its only call site lives in
+the Linux close_tun(), behind a TARGET_FREEBSD guard that can never be
+true there. As a result the DCO control socket and notification pipe
+leak every time the tun device is closed (e.g. on restart without
+--persist-tun).
 
-- mock_assert type for line argument changed, make sure
-  we avoid sign conversion errors.
-- fail_msg doesn't seem to work without and VA_ARGS anymore.
-  This might or might not be a bug (the documentation hasn't
-  changed, but work around it either way).
+Call close_tun_dco() from the FreeBSD close_tun() as well. Since that
+function already destroys the interface via "ifconfig destroy" (and
+keeps it when persistent_if is set), reduce close_tun_dco() to closing
+the fds and drop the now unused remove_interface().
 
-Change-Id: Ifaebb8f5e7245c505a29c87f917f92bf16fa8027
-Signed-off-by: Frank Lichtenheld <frank@lichtenheld.com>
+While at it, remove the dead TARGET_FREEBSD guard from the Linux
+close_tun().
+
+Change-Id: I10326c787cd8149e7617279e45166073d66b9101
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 Acked-by: Razvan Cojocaru <razvanc@mailbox.org>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2394
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1897
 ---
 
 This change was reviewed on Gerrit and approved by at least one
 developer. I request to merge it to master.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2394
-This mail reflects revision 4 of this Change.
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1897
+This mail reflects revision 2 of this Change.
 
 Acked-by according to Gerrit (reflected above):
 Razvan Cojocaru <razvanc@mailbox.org>
 
         
-diff --git a/dev-tools/openvpn-cppcheck-library.cfg b/dev-tools/openvpn-cppcheck-library.cfg
-index 37195d8..9ea9b80 100644
---- a/dev-tools/openvpn-cppcheck-library.cfg
-+++ b/dev-tools/openvpn-cppcheck-library.cfg
-@@ -32,6 +32,7 @@
-   <!-- work around macro confusion -->
-   <define name="CMSG_FIRSTHDR" value="cmsg_firsthdr" />
-   <define name="CMSG_NXTHDR" value="cmsg_nxthdr" />
-+  <define name="CM_VERSION_INT(a, b, c)" value="((a) &lt;&lt; 16 | (b) &lt;&lt; 8 | (c))" />
-   <!-- otherwise a lot of unused variables are shown for enable-small builds -->
-   <define name="DMSG_ALWAYS_AVAILABLE" value="1" />
-   <!-- cppcheck understands it directly in format string, but not
-diff --git a/tests/unit_tests/openvpn/mock_msg.c b/tests/unit_tests/openvpn/mock_msg.c
-index 3e73d19..456b859 100644
---- a/tests/unit_tests/openvpn/mock_msg.c
-+++ b/tests/unit_tests/openvpn/mock_msg.c
-@@ -25,19 +25,22 @@
- #endif
+diff --git a/src/openvpn/dco_freebsd.c b/src/openvpn/dco_freebsd.c
+index d933aaf..78b8daa 100644
+--- a/src/openvpn/dco_freebsd.c
++++ b/src/openvpn/dco_freebsd.c
+@@ -306,26 +306,6 @@
+     return 0;
+ }
  
- #include <stdarg.h>
--#include <stddef.h>
- #include <stdio.h>
- #include <stdlib.h>
--#include <setjmp.h>
--#include <stdint.h>
--#ifndef NO_CMOCKA
--#include <cmocka.h>
--#endif
- 
- #include "errlevel.h"
- #include "error.h"
- #include "mock_msg.h"
- 
-+#ifndef NO_CMOCKA
-+#include <stddef.h>
-+#include <setjmp.h>
-+#include <stdint.h>
-+#include <cmocka.h>
-+
-+#include "test_common.h"
-+#endif
-+
- msglvl_t x_debug_level = 0; /* Default to (almost) no debugging output */
- msglvl_t print_x_debug_level = 0;
- 
-@@ -115,7 +118,7 @@
- void
- assert_failed(const char *filename, int line, const char *condition)
+-static int
+-remove_interface(struct tuntap *tt)
+-{
+-    int ret;
+-    struct ifreq ifr;
+-
+-    CLEAR(ifr);
+-    snprintf(ifr.ifr_name, IFNAMSIZ, "%s", tt->dco.ifname);
+-
+-    ret = ioctl(tt->dco.fd, SIOCIFDESTROY, &ifr);
+-    if (ret)
+-    {
+-        msg(M_ERR, "Failed to remove interface %s", ifr.ifr_name);
+-    }
+-
+-    tt->dco.ifname[0] = 0;
+-
+-    return ret;
+-}
+-
+ int
+ open_tun_dco(struct tuntap *tt, openvpn_net_ctx_t *ctx, const char *dev)
  {
--    mock_assert(false, condition ? condition : "", filename, line);
-+    mock_assert(false, condition ? condition : "", filename, (ovpn_cmocka_line_t)line);
-     /* Keep compiler happy.  Should not happen, mock_assert() does not return */
-     exit(1);
+@@ -348,7 +328,7 @@
+ void
+ close_tun_dco(struct tuntap *tt, openvpn_net_ctx_t *ctx)
+ {
+-    remove_interface(tt);
++    /* the interface itself is destroyed by close_tun() via ifconfig */
+     close_fd(&tt->dco);
  }
-diff --git a/tests/unit_tests/openvpn/test_common.h b/tests/unit_tests/openvpn/test_common.h
-index 85e099f..e8bdf88 100644
---- a/tests/unit_tests/openvpn/test_common.h
-+++ b/tests/unit_tests/openvpn/test_common.h
-@@ -20,6 +20,9 @@
-  *  with this program; if not, see <https://www.gnu.org/licenses/>.
-  */
  
-+#ifndef TEST_COMMON_H
-+#define TEST_COMMON_H
-+
- #include <setjmp.h>
- #include <stdio.h>
- #include <stdlib.h>
-@@ -31,6 +34,7 @@
+diff --git a/src/openvpn/tun.c b/src/openvpn/tun.c
+index af48921..b793556 100644
+--- a/src/openvpn/tun.c
++++ b/src/openvpn/tun.c
+@@ -2240,12 +2240,10 @@
+ {
+     ASSERT(tt);
  
- /* Do we use cmocka < 2.0.0? */
- #ifndef HAVE_CMOCKA_VERSION_H
-+
- #define HAVE_OLD_CMOCKA_API 1
- /* compat with various versions of cmocka.h
-  * Older versions have LargestIntegralType. Newer
-@@ -50,6 +54,20 @@
- #define cast_ptr_to_cmocka_value(x)           (x)
- #define assert_int_in_range(value, min, max)  assert_in_range((value), (min), (max))
- #define assert_uint_in_range(value, min, max) assert_in_range((value), (min), (max))
-+
-+typedef int ovpn_cmocka_line_t;
-+
-+#else
-+
-+#include <cmocka_version.h>
-+
-+/* handle differences in different 2.x versions */
-+#if CMOCKA_VERSION_INT >= CM_VERSION_INT(2, 0, 3)
-+typedef size_t ovpn_cmocka_line_t;
-+#else
-+typedef int ovpn_cmocka_line_t;
-+#endif
-+
- #endif
- 
- /**
-@@ -97,3 +115,5 @@
- 
-     snprintf(buf, bufsize, "%s/%s", srcdir, filename);
+-#if defined(TARGET_LINUX) || defined(TARGET_FREEBSD)
+     if (tun_dco_enabled(tt))
+     {
+         close_tun_dco(tt, ctx);
+     }
+-#endif
+     close_tun_generic(tt);
+     free(tt);
  }
+@@ -2825,6 +2823,11 @@
+ {
+     ASSERT(tt);
+ 
++    if (tun_dco_enabled(tt))
++    {
++        close_tun_dco(tt, ctx);
++    }
 +
-+#endif
-diff --git a/tests/unit_tests/openvpn/test_provider.c b/tests/unit_tests/openvpn/test_provider.c
-index 5d31da3..c2c0a41 100644
---- a/tests/unit_tests/openvpn/test_provider.c
-+++ b/tests/unit_tests/openvpn/test_provider.c
-@@ -256,7 +256,7 @@
- 
-     if (!mctx || EVP_DigestSignInit_ex(mctx, &pctx, mdname, NULL, NULL, pkey, params) <= 0)
+     if (tt->persistent_if) /* keep pre-existing if around */
      {
--        fail_msg("Failed to initialize EVP_DigestSignInit_ex()");
-+        fail_msg("%s", "Failed to initialize EVP_DigestSignInit_ex()");
-         goto done;
-     }
- 
-@@ -266,7 +266,7 @@
- 
-     if ((sig = test_calloc(1, siglen)) == NULL)
-     {
--        fail_msg("Out of memory");
-+        fail_msg("%s", "Out of memory");
-     }
-     assert_int_equal(EVP_DigestSign(mctx, sig, &siglen, (uint8_t *)test_msg, strlen(test_msg)), 1);
- 
+         close_tun_generic(tt);
 
 
 _______________________________________________
