@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D22606A334
-	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 03:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B831606A330
+	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 03:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZIvY75dj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=A8CpvPrG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=IcbkBUdn;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Rzmy6EXt
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=WvxApMEk;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=aJK9xuFE;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=cTLTNwH4;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=OlfB5eBp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SM8uqhBQixJ+YipE4OpiSXxCLu+Rh0fOmGCIyafW14w=; b=ZIvY75djcjz7CG9orIhD7qxAQe
-	aHBnQmKFzW5Jn30Kin1bgsRh2RrBIYocACkgJG5+9h18SStfkDmbSi+DPromuOvKGVQdBlLn3iQDY
-	Bd3987vJppJ9as5CWB87/fXJMTACRTQCGD8vOu4BZfTigDpplsT7GyQ6nRUd/wXufOQs=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=rtXMz3bGa2DjkpFFXMW/4cUAHdhY/3rhhvSoO1mpRYY=; b=WvxApMEkWTW8LRNyppQY41De3m
+	SofnCV3kVPIu2tzIo7/jlHYBVAsoVWGv+jmzmGZmCsEa+TqHYDv4HdKgM/71/FhZqqQZe7vE3fFmn
+	0xjmCXS7wN4qPQInWbCkplmv2k9ZT7pLaU4sI6o486PrveHRGzbeNiQWqHAd1NpNMhBs=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZJg0-00000000781-3ueb;
-	Fri, 04 Dec 2026 03:09:36 +0000
+	id 1xZJg3-000000003Uc-1Q0b;
+	Fri, 04 Dec 2026 03:09:39 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xZJfz-0000000077t-3UNc
+ (envelope-from <gerrit@openvpn.net>) id 1xZJg1-000000003UK-0RDT
  for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 03:09:35 +0000
+ Fri, 04 Dec 2026 03:09:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=lZwKBE3jLNoBXFajunnXl/LHWMsAw39LIoCMXGg9DMw=; b=A8CpvPrGIM3EtSJRUYepGqKcmC
- 4RMv2p1bZ8Q0oUygUZv9oIRP4WHlWl3pdeiyizXAkh8Fso/Ya0ZjgO+ZrCiNiA4w+gRC13c4d9e5z
- ujNTDNzL673wLK51GY+yi0/A3bTh7T2YL5tVWH/79fg37DAmrdYpwL5bvUVLt+3J9NKg=;
+ bh=0MkzL8za6xv3gGoeouCMqs4ASyx9k5Py6V9QwivlGIU=; b=aJK9xuFEa//kHPPfHOK+N6dOM7
+ EIdEkISDPpwErHlf/MZWYnJ4eIl9OW6pDV9QqpsTWJlG5SmFiWmganyL3uI9cFPI4W/+Ok9GWBU9X
+ LS0h+/uzXtzDwCmCRJGo6yrZitbcHYp7sr+/CK7Y4HOLPZ2C3j4bqA4fCxrC0KO91fDc=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,69 +45,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=lZwKBE3jLNoBXFajunnXl/LHWMsAw39LIoCMXGg9DMw=; b=IcbkBUdnO9WYYWvEpE+EsmA8lj
- OzoajMdDLBRMSVIv5C0txjkqlCS/ik8EHSsx0DC2nTko2i0UlEwpvnftbTBZ3T2XCzDu0qIzpnc9Z
- 5iCY1F9dm/WKDUTEm+mAVsRWDuTXEn4tvv3QDUUCEafHK+YjVro6ndBzKEvUjyAtOwUQ=;
-Received: from mail-wr1-f50.google.com ([209.85.221.50])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=0MkzL8za6xv3gGoeouCMqs4ASyx9k5Py6V9QwivlGIU=; b=cTLTNwH4uXnemqq0eRIzTU8dx9
+ oAMrHKCWAUBh2uvUu55RGnZ07uFLpauQtzO9Zed6WVMrMPC9p2vGlu5hWQV8kKj87u0kwzSnYoZED
+ ziiZzMJKuLddXaq8yOPyCEmYpolPqChD88h5ve//rcxxwQ1I0xzzjafkq1yBpe5RNjxU=;
+Received: from mail-wm1-f47.google.com ([209.85.128.47])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xZJfy-0000000030k-18yC for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 03:09:35 +0000
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4a357b1c649so235389f8f.3
+ id 1xZJfz-000000001CT-1R2Y for openvpn-devel@lists.sourceforge.net;
+ Fri, 04 Dec 2026 03:09:37 +0000
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so2672345e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Thu, 03 Dec 2026 19:09:34 -0800 (PST)
+ Thu, 03 Dec 2026 19:09:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796353768; x=1796958568; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796353769; x=1796958569; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=lZwKBE3jLNoBXFajunnXl/LHWMsAw39LIoCMXGg9DMw=;
- b=Rzmy6EXtdAiER6JfHvDMqvby7Y50DDPNfN/AJ1remZJHddh7PCxzu0gLzZIPe/iJIa
- e5M6hsdBt7akuuUxUQc9bcekQnNgK8uaa9ir8nx+UPMcybp8FIsMS+jRxTPJTc4QL6Fu
- +gjuaM1ehWysqaLzLrzT+JYqKzHc0adkcOWKqOWd5py/FZ0KiTygZSHoz4slpGSbDmYd
- PjjIFvXDudxPIczncN7w9J5ZMxkgIQebSF6JyE0cbE7q3OGHdIg0zCj5A5zruI9p1kdy
- +YdP8LdIsKwO37dT6W8EE7FZQyu3HSDT7wytVhsiKwBFAosWjstq0qo7GtSwsz62265q
- cdSw==
+ bh=0MkzL8za6xv3gGoeouCMqs4ASyx9k5Py6V9QwivlGIU=;
+ b=OlfB5eBph9y6OSHvA3SYxrOQetzEVJPplTViXLwZSVsugvQ8H74iarlCcQMEjcjK36
+ z22He/aIsZoYRVRVMOlwvWwhlYVQCq/LALT0gF9ANYkKHyr29rPKAbH/eODdYksHGcRU
+ lzyGUdUzIQvUa5yqd9ZObzWnXHeLjc2tFgryiTEYiWYu1wm9TyfvLbs3uyJJaP4gjgBx
+ qia2CLXrqtRkM4aivy4I1DMYpdAJfS0CQZZG5VZDWdi+3HgjkRRtyzXC3s3wq8JZXlkS
+ 0zNE2rkL8Osv6SUlIDTisryL9f0zSKUEpEE7BFHybdYRhQTMbefn2Egat70N2CQQO55v
+ BmBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796353768; x=1796958568;
+ d=1e100.net; s=20260707; t=1796353769; x=1796958569;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=lZwKBE3jLNoBXFajunnXl/LHWMsAw39LIoCMXGg9DMw=;
- b=xjp8j4FL66H98MSemuZqcOvFTNz+RuMpdIXtrg7W829ZErS2x84aRkPE9crHs3u59h
- pdNNpMo4RvokWEu4GlUv7+yIT+W05RWGAnt9e7WR2lAoeoprKEPXQlvC1Z7/dY15GTgO
- 3rf/89qbUQpcAIs0wDck1J8lf7qy+pIXt8WNX60YZIOqv2vFOtZh+MAQWBrObX6bx8v7
- C/GnE9z6d6MFyDYyFJszPLJ7VqfCIkg2oVXt+JqM/bvzK1aMqWXy3nkp0VN7VFuHiONC
- e6rLmlgnEnt+QJ9/ei0ydxbYoBjQtD+qimTz1W5MMP9b+VZMf2pt2qrj+vABiuGOQKWy
- MouQ==
-X-Gm-Message-State: APuU4Z8Mle195C1z87tuewmg8yU30ttrm+hLCCjeHcX3+yiAVj/hZOyE
- n2K/dJYtgHW6Irn0sKux4GL9FvurQPdPwSokOBuwn/q6gt4fMnM3c6VmEu7b24sfxVINetzmtcY
- BPLmC+nA/Ei1jeCJrHADo5LDsJh8igtf0Mck4b+KPInBD7OsybDx960VZDEFcjhoj5I8W
-X-Gm-Gg: AZFdTZfyhMJ006YJa3dxMXgXtmUpot/wyCHUcTRWLb22gXhB8qqw4OFMs8pUcZhaDme
- uyCfCkEZXjgDMIGp87I98Ym8JZ7cQTg4KRkzHpnC3qmjIDc4CphSgeZOs7PXMD3vB0DRU+5o48k
- QyCZF4M/wTvCpS5tMREBndYONvtFNdX7ivQ2M0hUfQdoDmsl2njf9vyqPoKb6o28XmkFUDkUXA4
- 5MmABN6jS2nz23d9KLmM6O2T9zY0C1YjASoXmSBI9ecCXAcsQHhBjIBHpZNoepTSFfR0/PvjZ6T
- aOrhotgQCd3fHUM74/avItUqrwoBJ1Hj1jIsf9xNPMOGLT3wVyrT8K9VPWelMJMHH3ss1Z6YCuL
- zthIYb1okGrlu4xlQcLvV063AiSYil1Dospn17zldAtKCGQgGJINJMynxL2Hc5m+7fuYnUghL5t
- uYskCDgJ9JoqvWctOSSq+1uY7PwrMFzp939FuDRL6sOpMDpqq94gt9N8hmT454yTh19+CLJxo8w
- SpdZFvQRfYTcviMX75x4cfQ/D4EtFCaU95dwd1S05vFaHGiCtCJxKvNErHX7ugqpVQ1mPuPnoY+
- 7i2ngydh2Txm3PM40CKZe0zvJOLpum7jWaCismNy4kAcNGJa/o1LU8h5bjWx/s7R9T5YoAIqMnP
- qZG+b30h/OkCwrucJCaTYBsdJwNjTJkTXX6MERe+7eUszKxxUlEjlpRajv/0ppVwyXuKmfnZUT5
- vOtU8YMGV/GgwnVfY=
-X-Received: by 2002:a05:6000:2907:b0:491:fd47:5df3 with SMTP id
- ffacd0b85a97d-4d1e291c0ebmr1246088f8f.7.1796353767611; 
- Thu, 03 Dec 2026 19:09:27 -0800 (PST)
+ bh=0MkzL8za6xv3gGoeouCMqs4ASyx9k5Py6V9QwivlGIU=;
+ b=0/xgG3YFZ4eitjqugcBMaBLe+nEAdqlvwhOzhhjvvto5mk3RZXAU/amcUsqdUSfVtj
+ +OapIF0Dy8419wunUIAfhq7i1GX/rLBUUsO7LOrTLiRaWW+YY5kLbTc+24Y2j88kRt3G
+ IC/21O/a+KAv9DFADwneyVxlHsRMETQAwt+7C4zQEuFuuQrqEibqKbhqd8tX83kZHXZY
+ MtI22QJP1TaKKW72+XAxCmW2mRsTNVpvqZ+LnM7e/a2xonBaeWK/ORVQqhc/RIQkSR+k
+ IlHSJYPszddzp44XjVCuzqJwJNs05ArW5aysJxah1wT9bn111Zc10YcOvXdkvh8d6e6Y
+ h/kQ==
+X-Gm-Message-State: APuU4Z+fqJLUtvNXi37qwn5XVMZ4OAUC9hZB9BDd/Dvvyr7buCeMIE36
+ Us2g/SOXNwbuHnPEVU1Bkzp4JvBxga5zsbxtoDSXPTQLhfW2HeznQfExvQZ9hMwqeayVvAwDvA4
+ 4RqiX/Y1YgpgjsUcwBLGaSjWQ1QJ2Fd/gQaCfRtE/GDZMeZzwggh1lu6OwPoW6Slptmkt
+X-Gm-Gg: AZFdTZeUnY5QJkv0R1nDKpgfZWJSOzQ7U1xMg3R2pz+tDjyikMYYnWT1UxC6BkG8W2v
+ bP5xWzc+svp6IsnvWQGBKv90zfJHTIb0FFgxl7yU0hxmLPJKY1t05/oi3I2izo8Q3JMSIdXTSo8
+ AkTywS3Ng3cb2wglxY5S/mFoBQY4gILs6m6vaCsVubr1nkcfCN0hRa0MTSvbrUAoSZgspCXiv2E
+ fDMp7f2JXXGWp+62Fs1CVFIouS60RJJnZIbTC2YhBMwkdNAuotYzPy9LV/tPpTN+oMBREZlr5tS
+ n9fCZSeFVZTe1Uz9oAHvLCrppayUgXOs+UMn67Ik0ynqiaW60+xLPQYhggA1z3DyU9eKC/FQ9Nv
+ 0PJXy/NK+uFAwRa98bRsF3ZYpUTUe9np1FGh8TeR/0tOZQfeuoaOSnlVplZYfxSpZ1TwYoi1tHN
+ MVQu7y1M0SnQrGyyZvQjet5m16LEFg6r9u7hP7kJIR0ZDbPqf6afMWDvWjP3o3zpKXi1D37/IzK
+ NqNF0lcOeDscxctaOIbMCGoNq5+oFsSDZ6brFVOa685yS+T9XlhdGSAfMsD5lbVGqrPvSqW4e8S
+ 2jRZVVJVqMgaIsM2LXxcNr3cRMLQcvoFmDHw7CLBdmZfiVBVdhpWPRAp24E98W8tmFC/GdcDz4k
+ iCBt4O58hwlke9kC3IIny3kTZc3RKoLiITvij3BhEFQvm0wGPXYNXlYlCDnXQu4C4gZS9ThxnDM
+ 8K2Llbuk/Li5fkYg==
+X-Received: by 2002:a05:600c:4692:b0:4a1:825a:56fd with SMTP id
+ 5b1f17b1804b1-4bbeb8f783dmr8921915e9.32.1796353768598; 
+ Thu, 03 Dec 2026 19:09:28 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8aadsm2801825f8f.18.2026.12.03.19.09.27
+ 5b1f17b1804b1-4bbea2ac245sm18800875e9.13.2026.12.03.19.09.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 19:09:27 -0800 (PST)
+ Thu, 03 Dec 2026 19:09:28 -0800 (PST)
 X-Google-Original-From: "Gianmarco De Gregori (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
 Date: Fri, 4 Dec 2026 03:09:20 +0000
@@ -116,22 +116,22 @@ To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
 X-Gerrit-PatchSet: 4
-X-Gerrit-Change-Id: I4379a167419d464c000dca3c5c032aaebb6dac73
-X-Gerrit-Change-Number: 2050
+X-Gerrit-Change-Id: Ie755169bb32da856e941a214f43fbb243b768d75
+X-Gerrit-Change-Number: 2051
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2050?usp=email>
-X-Gerrit-Commit: bddd4c43482123ce3cadcabeeec2bcd83aa760dd
-In-Reply-To: <gerrit.1793094393000.I4379a167419d464c000dca3c5c032aaebb6dac73@gerrit.openvpn.net>
-References: <gerrit.1793094393000.I4379a167419d464c000dca3c5c032aaebb6dac73@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzkzMDk0MzkzMDAwLkk0Mzc5YTE2NzQxOWQ0NjRjMDAwZGNhM2M1YzAzMmFhZWJiNmRhYzczQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <37e3da713d0197989864f64f6340ea8eab7fdf4b-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2051?usp=email>
+X-Gerrit-Commit: 885c829cd785ea5a03bfeec50f7e4541d6da8b07
+In-Reply-To: <gerrit.1793094393000.Ie755169bb32da856e941a214f43fbb243b768d75@gerrit.openvpn.net>
+References: <gerrit.1793094393000.Ie755169bb32da856e941a214f43fbb243b768d75@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzkzMDk0MzkzMDAwLkllNzU1MTY5YmIzMmRhODU2ZTk0MWEyMTRmNDNmYmIyNDNiNzY4ZDc1QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <eb86c0ae57ac11b633e07baea6343326e68c6043-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xZJfy-0000000030k-18yC
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: multi_io: avoid
- redundant event_ctl() calls in multi_io_wait()
+X-Headers-End: 1xZJfz-000000001CT-1R2Y
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: multi: drop
+ MPP_CLOSE_ON_SIGNAL
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -147,414 +147,862 @@ Reply-To: gianmarco@mandelbit.com, arne-openvpn@rfc2549.org,
  razvanc@mailbox.org, openvpn-devel@lists.sourceforge.net
 Cc: "Gianmarco De Gregori \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1670574670465142862=="
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============4552251409961275644=="
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
 	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,
 	WEIRD_PORT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1670574670465142862==
+--===============4552251409961275644==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="8z+LEUzJOcA="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="YZdf0Yt2YpQ="; charset=UTF-8
 
---8z+LEUzJOcA=
+--YZdf0Yt2YpQ=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Gianmarco De Gregori, R=
-=C4=83zvan Cojocaru=2E
+Attention is currently required from: Arne Schwabe, Gianmarco De Gregori=2E=
+
 
 Hello Arne Schwabe, R=C4=83zvan Cojocaru, 
 
-I'd lik=
-e you to reexamine a change=2E Please visit
+I'd like you to reexamine a c=
+hange=2E Please visit
 
-    https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2050?usp=3Demail
+    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2051?=
+usp=3Demail
 
 to look at the new patch set (#4)=2E
 
+The change is no longer =
+submittable: checks~ChecksSubmitRule is unsatisfied now=2E
+
+
+Change subject=
+: multi: drop MPP_CLOSE_ON_SIGNAL
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E
+
+multi: drop MPP_CLOSE_ON_SIGNAL
+
+The UDP path, the l=
+ast user of MPP_CLOSE_ON_SIGNAL, now goes through
+multi_io_action(), which =
+closes the signalled instance itself=2E Without
+the flag multi_process_post=
+() always returns true, and the functions
+that only passed its result along=
+ return a value nobody reads=2E
+
+Drop the flag and make multi_process_post(=
+), the incoming and timeout
+processing functions and the static write funct=
+ions of multi_io=2Ec
+return void=2E The check of the multi_process_post() r=
+esult in
+multi_create_instance() could never fail and goes away as well=2E
 =
-The following approvals got outdated and were removed:
-Code-Review+2 by R=
-=C4=83zvan Cojocaru
 
-The change is no longer submittable: Code-Review and c=
-hecks~ChecksSubmitRule are unsatisfied now=2E
-
-
-Change subject: multi_io: a=
-void redundant event_ctl() calls in multi_io_wait()
-=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
-
-multi_io: avoid redundant event_ct=
-l() calls in multi_io_wait()
-
-multi_io_wait() registered each server UDP so=
-cket through
-multi_io_process_flags(), which calls socket_set() without a p=
-ersistent
-cache and tun_set() once more for every UDP socket, also without =
-a
-cache=2E Both ended up in an event_ctl() on every loop iteration even
-tho=
-ugh nothing changed=2E
-
-Now that the UDP sockets and the tun device are onl=
-y ever armed for
-reading, set them directly with EVENT_READ, caching the UD=
-P socket
-rwflags in the new link_socket=2Erwflags_persistent and the tun on=
-es in
-multi_io->tun_rwflags=2E
-
-On a server with two UDP and one TCP listen=
-er this removes the
-remaining epoll_ctl() calls from the loop (syscalls per=
- received
-packet 4=2E64 -> 3=2E36, UDP only 5=2E29 -> 3=2E77); at saturatio=
-n the
-server delivers 2-7% more traffic with UDP and uses 4-13% less CPU
-at=
- a fixed load=2E
-
-With --enable-async-push the inotify descriptor was also =
-registered on
-every iteration; register it once (1504 -> 12 epoll_ctl() wit=
-h
-deferred auth)=2E
-
-Change-Id: I4379a167419d464c000dca3c5c032aaebb6dac73
-S=
-igned-off-by: Gianmarco De Gregori <gianmarco@mandelbit=2Ecom>
+Change-Id: Ie755169bb32da856e941a214f43fbb243b768d75
+Signed-off-by: Gianma=
+rco De Gregori <gianmarco@mandelbit=2Ecom>
 ---
-M src/op=
-envpn/forward=2Eh
+M src/openvpn/multi=2Ec
+M sr=
+c/openvpn/multi=2Eh
 M src/openvpn/multi_io=2Ec
-M src/openvpn/multi_io=2Eh
-M s=
-rc/openvpn/socket=2Eh
-4 files changed, 12 insertions(+), 6 deletions(-)
+3 files changed, 26 insertio=
+ns(+), 74 deletions(-)
 
 
- =
- git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/50/2050/4=
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/open=
+vpn refs/changes/51/2051/4
 
-
-diff --git a/src/openvpn/forward=2Eh b/src/openvpn/forward=2Eh
-index 1a67=
-319=2E=2E3eb4c61 100644
---- a/src/openvpn/forward=2Eh
-+++ b/src/openvpn/for=
-ward=2Eh
-@@ -73,8 +73,7 @@
-  * Evaluates the current I/O state (`flags`) an=
-d context mode to determine
-  * which READ or WRITE events to register in t=
-he event loop=2E
-  *
-- * @note This function gets called from client instan=
-ces from @c io_wait()
-- * and from p2mp (Point-to-multipoint) instances in =
-@c multi_io_wait()=2E
-+ * @note This function gets called from @c io_wait()=
-=2E
-  *
-  * @param c      Pointer to the core context=2E
-  * @param es     =
-The event set where descriptors are registered=2E
-diff --git a/src/openvpn/=
-multi_io=2Ec b/src/openvpn/multi_io=2Ec
-index 33fab46=2E=2E656c2f8 100644
+diff --git a/src/openvpn/multi=2Ec b/src/openvp=
+n/multi=2Ec
+index 3cf1ab4=2E=2E86c25a5 100644
+--- a/src/openvpn/multi=2Ec
++=
+++ b/src/openvpn/multi=2Ec
+@@ -847,11 +847,7 @@
+     mi->inotify_watch =3D =
+-1;
+ #endif
+ 
+-    if (!multi_process_post(m, mi, MPP_PRE_SELECT))
+-    {
 -=
--- a/src/openvpn/multi_io=2Ec
-+++ b/src/openvpn/multi_io=2Ec
-@@ -145,7 +145=
-,6 @@
- multi_io_wait(struct multi_context *m)
- {
-     int status;
--    unsi=
-gned int *persistent =3D &m->multi_io->tun_rwflags;
+        msg(D_MULTI_ERRORS, "MULTI: signal occurred during client instance =
+initialization");
+-        goto err;
+-    }
++    multi_process_post(m, mi, =
+MPP_PRE_SELECT);
  
-     for (int i =3D 0=
-; i < m->top=2Ec1=2Elink_sockets_num; i++)
-     {
-@@ -153,7 +152,7 @@
- 
+     mi->ev_arg=2Etype =3D EVENT_ARG_MULTI_INSTANCE;
    =
-      if (proto_is_dgram(sock->info=2Eproto))
-         {
--            multi=
-_io_process_flags(&m->top, m->multi_io->es, sock, IOW_READ | IOW_WAIT_SIGNA=
-L);
-+            socket_set(sock, m->multi_io->es, EVENT_READ, &sock->ev_ar=
-g, &sock->rwflags_persistent);
+  mi->ev_arg=2Eu=2Emi =3D mi;
+@@ -3068,14 +3064,10 @@
+  * Figure instance-s=
+pecific timers, convert
+  * earliest to absolute time in mi->wakeup,
+  * ca=
+ll scheduler with our future wakeup time=2E
+- *
+- * Also close context on s=
+ignal=2E
+  */
+-bool
++void
+ multi_process_post(struct multi_context *m, stru=
+ct multi_instance *mi, const unsigned int flags)
+ {
+-    bool ret =3D true;=
+
+-
+     if (!IS_SIG(&mi->context)
+         && ((flags & MPP_PRE_SELECT)))
+ =
+    {
+@@ -3133,16 +3125,8 @@
          }
-         else if (!tuntap_is_dco_=
-win(m->top=2Ec1=2Etuntap))
-         {
-@@ -176,7 +175,7 @@
-         m->earli=
-est_wakeup =3D NULL;
      }
  
--    tun_set(m->top=2Ec1=2Etuntap, m->multi_i=
-o->es, EVENT_READ, MULTI_IO_TUN, persistent);
-+    tun_set(m->top=2Ec1=2Etu=
-ntap, m->multi_io->es, EVENT_READ, MULTI_IO_TUN, &m->multi_io->tun_rwflags)=
-;
- #if defined(ENABLE_DCO)
-     dco_event_set(&m->top=2Ec1=2Etuntap->dco, m=
-->multi_io->es, MULTI_IO_DCO);
- #endif
-@@ -191,7 +190,11 @@
- 
- #ifdef ENABL=
-E_ASYNC_PUSH
-     /* arm inotify watcher */
--    event_ctl(m->multi_io->es,=
- m->top=2Ec2=2Einotify_fd, EVENT_READ, MULTI_IO_FILE_CLOSE_WRITE);
-+    if =
-(!m->multi_io->inotify_set)
-+    {
-+        event_ctl(m->multi_io->es, m->t=
-op=2Ec2=2Einotify_fd, EVENT_READ, MULTI_IO_FILE_CLOSE_WRITE);
-+        m->m=
-ulti_io->inotify_set =3D true;
-+    }
- #endif
- 
-     status =3D
-diff --git =
-a/src/openvpn/multi_io=2Eh b/src/openvpn/multi_io=2Eh
-index e178240=2E=2E6c=
-7fd11 100644
---- a/src/openvpn/multi_io=2Eh
-+++ b/src/openvpn/multi_io=2Eh
+-    if (IS_SIG(&mi->conte=
+xt))
+-    {
+-        if (flags & MPP_CLOSE_ON_SIGNAL)
+-        {
+-         =
+   multi_close_instance_on_signal(m, mi);
+-            ret =3D false;
+-    =
+    }
+-    }
+ #ifdef MULTI_DEBUG_EVENT_LOOP
+-    else
++    if (!IS_SIG(&mi-=
+>context))
+     {
+         printf("POST %s[%d] to=3D%d lo=3D%d/%d w=3D%" PR=
+Ii64 "/%ld\n", id(mi), (int)ANY_OUT(&mi->context),
+                mi->cont=
+ext=2Ec2=2Eto_tun=2Elen, mi->context=2Ec2=2Eto_link=2Elen,
+@@ -3155,8 +3139=
+,6 @@
+     {
+         *m->mpp_touched =3D mi;
+     }
+-
+-    return ret;
+ }
 =
-@@ -55,6 +55,7 @@
-     int n_esr;
-     int maxevents;
-     unsigned int tun=
-_rwflags;
-+    bool inotify_set;
- #ifdef ENABLE_MANAGEMENT
-     unsigned in=
-t management_persist_flags;
- #endif
-diff --git a/src/openvpn/socket=2Eh b/s=
-rc/openvpn/socket=2Eh
-index cc9519b=2E=2E4697836 100644
---- a/src/openvpn/s=
-ocket=2Eh
-+++ b/src/openvpn/socket=2Eh
-@@ -177,6 +177,9 @@
-     /* used for=
- long-term queueing of pre-accepted socket listen */
-     bool listen_persi=
-stent_queued;
  
-+    /* last rwflags set on the shared server-side UDP sock=
-et */
-+    unsigned int rwflags_persistent;
-+
-     const char *remote_host;=
+ /**
+@@ -3589,13 +3571,12 @@
+  * Process packets in the TCP/UDP socket ->=
+ TUN/TAP interface direction,
+  * i=2Ee=2E client -> server direction=2E
+  =
+*/
+-bool
++void
+ multi_process_incoming_link(struct multi_context *m, struct=
+ multi_instance *instance,
+                             const unsigned int =
+mpp_flags, struct link_socket *sock)
+ {
+     struct multi_instance *mi =3D =
+instance;
+     struct context *c;
+-    bool ret =3D true;
+     bool floated=
+ =3D false;
+ 
+     if (!mi)
+@@ -3608,7 +3589,7 @@
+ 
+     if (!mi)
+     {
+- =
+       return true;
++        return;
+     }
+     set_prefix(mi);
+ 
+@@ -3633=
+,22 +3614,18 @@
+     }
+ 
+     /* postprocess and set wakeup */
+-    ret =3D=
+ multi_process_post(m, mi, mpp_flags);
++    multi_process_post(m, mi, mpp_f=
+lags);
+ 
+     clear_prefix();
+-
+-    return ret;
+ }
+ 
+ /*
+  * Process packe=
+ts in the TUN/TAP interface -> TCP/UDP socket direction,
+  * i=2Ee=2E serve=
+r -> client direction=2E
+  */
+-bool
++void
+ multi_process_incoming_tun(struc=
+t multi_context *m, const unsigned int mpp_flags)
+ {
+-    bool ret =3D true=
+;
+-
+     if (BLEN(&m->top=2Ec2=2Ebuf) > 0)
+     {
+         unsigned int mro=
+ute_flags;
+@@ -3665,7 +3642,7 @@
+             vid =3D vlan_decapsulate(&m->=
+top, &m->top=2Ec2=2Ebuf);
+             if (vid < 0)
+             {
+-       =
+         return false;
++                return;
+             }
+         }
+ =
 
-     const char *remote_port;
-     const char *local_host;
+@@ -3716,14 +3693,13 @@
+                     process_incoming_tun(c, c->c2=
+=2Elink_sockets[0]);
+ 
+                     /* postprocess and set wakeup *=
+/
+-                    ret =3D multi_process_post(m, mi, mpp_flags);
++     =
+               multi_process_post(m, mi, mpp_flags);
+ 
+                    =
+ clear_prefix();
+                 }
+             }
+         }
+     }
+-    r=
+eturn ret;
+ }
+ 
+ /*
+@@ -3780,11 +3756,9 @@
+  * Called when an I/O wait time=
+s out=2E  Usually means that a particular
+  * client instance object needs =
+timer-based service=2E
+  */
+-bool
++void
+ multi_process_timeout(struct multi=
+_context *m, const unsigned int mpp_flags)
+ {
+-    bool ret =3D true;
+-
+ #i=
+fdef MULTI_DEBUG_EVENT_LOOP
+     printf("%s -> TIMEOUT\n", id(m->earliest_w=
+akeup));
+ #endif
+@@ -3801,12 +3775,11 @@
+         else
+         {
+         =
+    set_prefix(m->earliest_wakeup);
+-            ret =3D multi_process_post=
+(m, m->earliest_wakeup, mpp_flags);
++            multi_process_post(m, m->e=
+arliest_wakeup, mpp_flags);
+             clear_prefix();
+         }
+       =
+  m->earliest_wakeup =3D NULL;
+     }
+-    return ret;
+ }
+ 
+ /*
+diff --git =
+a/src/openvpn/multi=2Eh b/src/openvpn/multi=2Eh
+index 305208a=2E=2E9d0fa85 =
+100644
+--- a/src/openvpn/multi=2Eh
++++ b/src/openvpn/multi=2Eh
+@@ -284,11 +=
+284,10 @@
+ 
+ void multi_close_instance(struct multi_context *m, struct mult=
+i_instance *mi, bool shutdown);
+ 
+-bool multi_process_timeout(struct multi_=
+context *m, const unsigned int mpp_flags);
++void multi_process_timeout(stru=
+ct multi_context *m, const unsigned int mpp_flags);
+ 
+-#define MPP_PRE_SELE=
+CT      (1 << 0)
+-#define MPP_CLOSE_ON_SIGNAL (1 << 1)
+-#define MPP_RECORD_=
+TOUCH    (1 << 2)
++#define MPP_PRE_SELECT   (1 << 0)
++#define MPP_RECORD_TO=
+UCH (1 << 2)
+ 
+ 
+ /********************************************************=
+******************/
+@@ -307,13 +306,8 @@
+  * @param mi           - The \c m=
+ulti_instance of the VPN tunnel to be
+  *                       postprocess=
+ed=2E
+  * @param flags        - Fast I/O optimization flags=2E
+- *
+- * @ret=
+urn
+- *  - True, if the VPN tunnel instance \a mi was not closed due to a
+-=
+ *    signal during processing=2E
+- *  - False, if the VPN tunnel instance =
+\a mi was closed=2E
+  */
+-bool multi_process_post(struct multi_context *m, =
+struct multi_instance *mi,
++void multi_process_post(struct multi_context *m=
+, struct multi_instance *mi,
+                         const unsigned int fl=
+ags);
+ 
+ /**
+@@ -347,7 +341,7 @@
+  * @param mpp_flags    - Fast I/O optimiz=
+ation flags=2E
+  * @param sock         - Socket where the packet was receiv=
+ed=2E
+  */
+-bool multi_process_incoming_link(struct multi_context *m, struc=
+t multi_instance *instance,
++void multi_process_incoming_link(struct multi_=
+context *m, struct multi_instance *instance,
+                              =
+    const unsigned int mpp_flags, struct link_socket *sock);
+ 
+ 
+@@ -366,7 =
++360,7 @@
+  * @param m            - The single \c multi_context structure=
+=2E
+  * @param mpp_flags    - Fast I/O optimization flags=2E
+  */
+-bool mul=
+ti_process_incoming_tun(struct multi_context *m, const unsigned int mpp_fla=
+gs);
++void multi_process_incoming_tun(struct multi_context *m, const unsign=
+ed int mpp_flags);
+ 
+ 
+ struct multi_instance *multi_get_queue(struct mbuf_=
+set *ms);
+diff --git a/src/openvpn/multi_io=2Ec b/src/openvpn/multi_io=2Ec
+=
+index 656c2f8=2E=2E41b79b0 100644
+--- a/src/openvpn/multi_io=2Ec
++++ b/src/=
+openvpn/multi_io=2Ec
+@@ -277,26 +277,18 @@
+  * @param m            - The si=
+ngle \c multi_context structure=2E
+  * @param mi           - The \c multi_i=
+nstance with the packet to send=2E
+  * @param mpp_flags    - Fast I/O optim=
+ization flags=2E
+- *
+- * @return
+- *  - True, if the \c multi_instance asso=
+ciated with the packet sent was
+- *    not closed due to a signal during pr=
+ocessing=2E
+- *  - Falls, if the \c multi_instance was closed=2E
+  */
+-stat=
+ic bool
++static void
+ multi_io_write_tun(struct multi_context *m, struct mu=
+lti_instance *mi, const unsigned int mpp_flags)
+ {
+-    bool ret =3D true;
+=
+-
+ #ifdef MULTI_DEBUG_EVENT_LOOP
+     printf("%s -> TUN len=3D%d\n", id(mi)=
+, mi->context=2Ec2=2Eto_tun=2Elen);
+ #endif
+     set_prefix(mi);
+     vlan_=
+process_outgoing_tun(m, mi);
+     process_outgoing_tun(&mi->context, mi->co=
+ntext=2Ec2=2Elink_sockets[0]);
+-    ret =3D multi_process_post(m, mi, mpp_f=
+lags);
++    multi_process_post(m, mi, mpp_flags);
+     clear_prefix();
+-   =
+ return ret;
+ }
+ 
+ /*
+@@ -316,23 +308,20 @@
+     clear_prefix();
+ }
+ 
+-stat=
+ic bool
++static void
+ multi_io_send_link(struct multi_context *m, struct mu=
+lti_instance *mi, const unsigned int mpp_flags)
+ {
+-    bool ret =3D true;
+=
+     set_prefix(mi);
+     process_outgoing_link(&mi->context, mi->context=
+=2Ec2=2Elink_sockets[0]);
+-    ret =3D multi_process_post(m, mi, mpp_flags)=
+;
++    multi_process_post(m, mi, mpp_flags);
+     clear_prefix();
+-    retu=
+rn ret;
+ }
+ 
+-static bool
++static void
+ multi_io_write_link_deferred(struct=
+ multi_context *m, struct multi_instance *mi,
+                             =
+ const unsigned int mpp_flags)
+ {
+     struct mbuf_item item;
+-    bool ret=
+ =3D true;
+     ASSERT(mi);
+ 
+     /* extract from queue */
+@@ -342,18 +331=
+,15 @@
+ 
+         ASSERT(mi =3D=3D item=2Einstance);
+         mi->context=
+=2Ec2=2Eto_link =3D item=2Ebuffer->buf;
+-        ret =3D multi_io_send_link=
+(m, mi, mpp_flags);
++        multi_io_send_link(m, mi, mpp_flags);
+        =
+ mbuf_free_buf(item=2Ebuffer);
+     }
+-    return ret;
+ }
+ 
+-static bool
++s=
+tatic void
+ multi_io_write_link(struct multi_context *m, struct multi_insta=
+nce *mi, bool defer,
+                     const unsigned int mpp_flags)
+ {
+=
+-    bool ret =3D true;
+-
+     if (mi && LINK_OUT(&mi->context))
+     {
+   =
+      if ((defer && !proto_is_dgram(mi->context=2Ec2=2Elink_sockets[0]->inf=
+o=2Eproto))
+@@ -373,16 +359,15 @@
+                 mbuf_add_item(mi->tcp_li=
+nk_out_deferred, &item);
+                 mbuf_free_buf(mb);
+              =
+   buf_reset(buf);
+-                ret =3D multi_process_post(m, mi, mpp_f=
+lags);
++                multi_process_post(m, mi, mpp_flags);
+             =
+    clear_prefix();
+             }
+         }
+         else
+         {
+-   =
+         ret =3D multi_io_send_link(m, mi, mpp_flags);
++            multi_i=
+o_send_link(m, mi, mpp_flags);
+         }
+     }
+-    return ret;
+ }
+ 
+ sta=
+tic struct multi_instance *
 
 -- 
-To view, v=
-isit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2050?usp=3Demail
-To unsubsc=
-ribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Ene=
-t/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2E=
+net/c/openvpn/+/2051?usp=3Demail
+To unsubscribe, or for help writing mail f=
+ilters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newpatchset
-Gerrit-Project: ope=
-nvpn
+Gerrit-M=
+essageType: newpatchset
+Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I4379a167419d464c000dca3c5c032=
-aaebb6dac73
-Gerrit-Change-Number: 2050
+Gerri=
+t-Change-Id: Ie755169bb32da856e941a214f43fbb243b768d75
+Gerrit-Change-Number=
+: 2051
 Gerrit-PatchSet: 4
-Gerrit-Owner: Gia=
-nmarco De Gregori <gianmarco@mandelbit=2Ecom>
-Gerrit-Reviewer: Arne Schwabe=
- <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvan=
-c@mailbox=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforg=
-e=2Enet>
-Gerrit-Attention: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Ger=
-rit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Attention: =
-Gianmarco De Gregori <gianmarco@mandelbit=2Ecom>
+Gerrit-Owner: Gianmarco De Gregori <gianmarco@man=
+delbit=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Ge=
+rrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-CC: open=
+vpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne =
+Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Attention: Gianmarco De Gregori=
+ <gianmarco@mandelbit=2Ecom>
 
---8z+LEUzJOcA=
+--YZdf0Yt2YpQ=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Gianmarco De Gregori, R=C4=83zvan Cojoc=
-aru=2E </p>
-<p>Gianmarco De Gregori <strong>uploaded patch set #4</strong> =
-to this change=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn=
-/+/2050?usp=3Demail">View Change</a></p><p>The following approvals got outd=
-ated and were removed:
-Code-Review+2 by R=C4=83zvan Cojocaru</p><p>The chan=
-ge is no longer submittable: Code-Review and checks~ChecksSubmitRule are un=
-satisfied now=2E</p><pre class=3D"blocks" style=3D"font-family: monospace,m=
-onospace; white-space: pre-wrap;">multi_io: avoid redundant event_ctl() cal=
-ls in multi_io_wait()<br><br>multi_io_wait() registered each server UDP soc=
-ket through<br>multi_io_process_flags(), which calls socket_set() without a=
- persistent<br>cache and tun_set() once more for every UDP socket, also wit=
-hout a<br>cache=2E Both ended up in an event_ctl() on every loop iteration =
-even<br>though nothing changed=2E<br><br>Now that the UDP sockets and the t=
-un device are only ever armed for<br>reading, set them directly with EVENT_=
-READ, caching the UDP socket<br>rwflags in the new link_socket=2Erwflags_pe=
-rsistent and the tun ones in<br>multi_io-&gt;tun_rwflags=2E<br><br>On a ser=
-ver with two UDP and one TCP listener this removes the<br>remaining epoll_c=
-tl() calls from the loop (syscalls per received<br>packet 4=2E64 -&gt; 3=2E=
-36, UDP only 5=2E29 -&gt; 3=2E77); at saturation the<br>server delivers 2-7=
-% more traffic with UDP and uses 4-13% less CPU<br>at a fixed load=2E<br><b=
-r>With --enable-async-push the inotify descriptor was also registered on<br=
->every iteration; register it once (1504 -&gt; 12 epoll_ctl() with<br>defer=
-red auth)=2E<br><br>Change-Id: I4379a167419d464c000dca3c5c032aaebb6dac73<br=
->Signed-off-by: Gianmarco De Gregori &lt;gianmarco@mandelbit=2Ecom&gt;<br>-=
---<br>M src/openvpn/forward=2Eh<br>M src/openvpn/multi_io=2Ec<br>M src/open=
-vpn/multi_io=2Eh<br>M src/openvpn/socket=2Eh<br>4 files changed, 12 inserti=
-ons(+), 6 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-fam=
-ily: monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eo=
-penvpn=2Enet:29418/openvpn refs/changes/50/2050/4</pre><pre style=3D"font-f=
-amily: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/src/=
-openvpn/forward=2Eh b/src/openvpn/forward=2Eh</span><br><span>index 1a67319=
-=2E=2E3eb4c61 100644</span><br><span>--- a/src/openvpn/forward=2Eh</span><b=
-r><span>+++ b/src/openvpn/forward=2Eh</span><br><span>@@ -73,8 +73,7 @@</sp=
-an><br><span>  * Evaluates the current I/O state (`flags`) and context mode=
- to determine</span><br><span>  * which READ or WRITE events to register in=
- the event loop=2E</span><br><span>  *</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">- * @note This function gets called from client instances f=
-rom @c io_wait()</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * an=
-d from p2mp (Point-to-multipoint) instances in @c multi_io_wait()=2E</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+ * @note This function get=
-s called from @c io_wait()=2E</span><br><span>  *</span><br><span>  * @para=
-m c      Pointer to the core context=2E</span><br><span>  * @param es     T=
-he event set where descriptors are registered=2E</span><br><span>diff --git=
- a/src/openvpn/multi_io=2Ec b/src/openvpn/multi_io=2Ec</span><br><span>inde=
-x 33fab46=2E=2E656c2f8 100644</span><br><span>--- a/src/openvpn/multi_io=2E=
-c</span><br><span>+++ b/src/openvpn/multi_io=2Ec</span><br><span>@@ -145,7 =
-+145,6 @@</span><br><span> multi_io_wait(struct multi_context *m)</span><br=
-><span> {</span><br><span>     int status;</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-    unsigned int *persistent =3D &amp;m-&gt;multi_io-&=
-gt;tun_rwflags;</span><br><span> </span><br><span>     for (int i =3D 0; i =
-&lt; m-&gt;top=2Ec1=2Elink_sockets_num; i++)</span><br><span>     {</span><=
-br><span>@@ -153,7 +152,7 @@</span><br><span> </span><br><span>         if =
-(proto_is_dgram(sock-&gt;info=2Eproto))</span><br><span>         {</span><b=
-r><span style=3D"color: hsl(0, 100%, 40%);">-            multi_io_process_f=
-lags(&amp;m-&gt;top, m-&gt;multi_io-&gt;es, sock, IOW_READ | IOW_WAIT_SIGNA=
-L);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            sock=
-et_set(sock, m-&gt;multi_io-&gt;es, EVENT_READ, &amp;sock-&gt;ev_arg, &amp;=
-sock-&gt;rwflags_persistent);</span><br><span>         }</span><br><span>  =
-       else if (!tuntap_is_dco_win(m-&gt;top=2Ec1=2Etuntap))</span><br><spa=
-n>         {</span><br><span>@@ -176,7 +175,7 @@</span><br><span>         m=
--&gt;earliest_wakeup =3D NULL;</span><br><span>     }</span><br><span> </sp=
-an><br><span style=3D"color: hsl(0, 100%, 40%);">-    tun_set(m-&gt;top=2Ec=
-1=2Etuntap, m-&gt;multi_io-&gt;es, EVENT_READ, MULTI_IO_TUN, persistent);</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tun_set(m-&gt;top=
-=2Ec1=2Etuntap, m-&gt;multi_io-&gt;es, EVENT_READ, MULTI_IO_TUN, &amp;m-&gt=
-;multi_io-&gt;tun_rwflags);</span><br><span> #if defined(ENABLE_DCO)</span>=
-<br><span>     dco_event_set(&amp;m-&gt;top=2Ec1=2Etuntap-&gt;dco, m-&gt;mu=
-lti_io-&gt;es, MULTI_IO_DCO);</span><br><span> #endif</span><br><span>@@ -1=
-91,7 +190,11 @@</span><br><span> </span><br><span> #ifdef ENABLE_ASYNC_PUSH=
-</span><br><span>     /* arm inotify watcher */</span><br><span style=3D"co=
-lor: hsl(0, 100%, 40%);">-    event_ctl(m-&gt;multi_io-&gt;es, m-&gt;top=2E=
-c2=2Einotify_fd, EVENT_READ, MULTI_IO_FILE_CLOSE_WRITE);</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    if (!m-&gt;multi_io-&gt;inotify_se=
-t)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+        event_ctl(m-&gt;multi_i=
-o-&gt;es, m-&gt;top=2Ec2=2Einotify_fd, EVENT_READ, MULTI_IO_FILE_CLOSE_WRIT=
-E);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        m-&gt;mu=
-lti_io-&gt;inotify_set =3D true;</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    }</span><br><span> #endif</span><br><span> </span><br><spa=
-n>     status =3D</span><br><span>diff --git a/src/openvpn/multi_io=2Eh b/s=
-rc/openvpn/multi_io=2Eh</span><br><span>index e178240=2E=2E6c7fd11 100644</=
-span><br><span>--- a/src/openvpn/multi_io=2Eh</span><br><span>+++ b/src/ope=
-nvpn/multi_io=2Eh</span><br><span>@@ -55,6 +55,7 @@</span><br><span>     in=
-t n_esr;</span><br><span>     int maxevents;</span><br><span>     unsigned =
-int tun_rwflags;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
- bool inotify_set;</span><br><span> #ifdef ENABLE_MANAGEMENT</span><br><spa=
-n>     unsigned int management_persist_flags;</span><br><span> #endif</span=
-><br><span>diff --git a/src/openvpn/socket=2Eh b/src/openvpn/socket=2Eh</sp=
-an><br><span>index cc9519b=2E=2E4697836 100644</span><br><span>--- a/src/op=
-envpn/socket=2Eh</span><br><span>+++ b/src/openvpn/socket=2Eh</span><br><sp=
-an>@@ -177,6 +177,9 @@</span><br><span>     /* used for long-term queueing =
-of pre-accepted socket listen */</span><br><span>     bool listen_persisten=
-t_queued;</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+    /* last rwflags set on the shared server-side UDP socket */</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    unsigned int rwflag=
-s_persistent;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span=
-><br><span>     const char *remote_host;</span><br><span>     const char *r=
-emote_port;</span><br><span>     const char *local_host;</span><br></pre><p=
->To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2050?=
-usp=3Demail">change 2050</a>=2E To unsubscribe, or for help writing mail fi=
-lters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail=
-">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMe=
-ssage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/V=
-iewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/=
-openvpn/+/2050?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change=
-"/></div></div>
+rently required from: Arne Schwabe, Gianmarco De Gregori=2E </p>
+<p>Gianmar=
+co De Gregori <strong>uploaded patch set #4</strong> to this change=2E</p><=
+p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2051?usp=3Demail">V=
+iew Change</a></p><p>The change is no longer submittable: checks~ChecksSubm=
+itRule is unsatisfied now=2E</p><pre class=3D"blocks" style=3D"font-family:=
+ monospace,monospace; white-space: pre-wrap;">multi: drop MPP_CLOSE_ON_SIGN=
+AL<br><br>The UDP path, the last user of MPP_CLOSE_ON_SIGNAL, now goes thro=
+ugh<br>multi_io_action(), which closes the signalled instance itself=2E Wit=
+hout<br>the flag multi_process_post() always returns true, and the function=
+s<br>that only passed its result along return a value nobody reads=2E<br><b=
+r>Drop the flag and make multi_process_post(), the incoming and timeout<br>=
+processing functions and the static write functions of multi_io=2Ec<br>retu=
+rn void=2E The check of the multi_process_post() result in<br>multi_create_=
+instance() could never fail and goes away as well=2E<br><br>Change-Id: Ie75=
+5169bb32da856e941a214f43fbb243b768d75<br>Signed-off-by: Gianmarco De Gregor=
+i &lt;gianmarco@mandelbit=2Ecom&gt;<br>---<br>M src/openvpn/multi=2Ec<br>M =
+src/openvpn/multi=2Eh<br>M src/openvpn/multi_io=2Ec<br>3 files changed, 26 =
+insertions(+), 74 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"=
+font-family: monospace,monospace; white-space: pre-wrap;">git pull ssh://ge=
+rrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/51/2051/4</pre><pre style=
+=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>diff --=
+git a/src/openvpn/multi=2Ec b/src/openvpn/multi=2Ec</span><br><span>index 3=
+cf1ab4=2E=2E86c25a5 100644</span><br><span>--- a/src/openvpn/multi=2Ec</spa=
+n><br><span>+++ b/src/openvpn/multi=2Ec</span><br><span>@@ -847,11 +847,7 @=
+@</span><br><span>     mi-&gt;inotify_watch =3D -1;</span><br><span> #endif=
+</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+ if (!multi_process_post(m, mi, MPP_PRE_SELECT))</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-        msg(D_MULTI_ERRORS, &quot;MULTI: signal occurred during =
+client instance initialization&quot;);</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        goto err;</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   multi_process_post(m, mi, MPP_PRE_SELECT);</span><br><span> </span><br><=
+span>     mi-&gt;ev_arg=2Etype =3D EVENT_ARG_MULTI_INSTANCE;</span><br><spa=
+n>     mi-&gt;ev_arg=2Eu=2Emi =3D mi;</span><br><span>@@ -3068,14 +3064,10 =
+@@</span><br><span>  * Figure instance-specific timers, convert</span><br><=
+span>  * earliest to absolute time in mi-&gt;wakeup,</span><br><span>  * ca=
+ll scheduler with our future wakeup time=2E</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">- *</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">- * Also close context on signal=2E</span><br><span>  */</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-bool</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+void</span><br><span> multi_process_post(struct multi=
+_context *m, struct multi_instance *mi, const unsigned int flags)</span><br=
+><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    bool ret=
+ =3D true;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br>=
+<span>     if (!IS_SIG(&amp;mi-&gt;context)</span><br><span>         &amp;&=
+amp; ((flags &amp; MPP_PRE_SELECT)))</span><br><span>     {</span><br><span=
+>@@ -3133,16 +3125,8 @@</span><br><span>         }</span><br><span>     }</=
+span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    i=
+f (IS_SIG(&amp;mi-&gt;context))</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+  if (flags &amp; MPP_CLOSE_ON_SIGNAL)</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-            multi_close_instance_on_signal(m, mi);</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-            ret =3D false;</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-        }</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-    }</span><br><span> #ifdef MULTI_DEBUG_EVENT_=
+LOOP</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    else</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    if (!IS_SIG(&amp;mi-&gt;=
+context))</span><br><span>     {</span><br><span>         printf(&quot;POST=
+ %s[%d] to=3D%d lo=3D%d/%d w=3D%&quot; PRIi64 &quot;/%ld\n&quot;, id(mi), (=
+int)ANY_OUT(&amp;mi-&gt;context),</span><br><span>                mi-&gt;co=
+ntext=2Ec2=2Eto_tun=2Elen, mi-&gt;context=2Ec2=2Eto_link=2Elen,</span><br><=
+span>@@ -3155,8 +3139,6 @@</span><br><span>     {</span><br><span>         =
+*m-&gt;mpp_touched =3D mi;</span><br><span>     }</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-    return ret;</span><br><span> }</span><br><span> </span><br><span=
+> /**</span><br><span>@@ -3589,13 +3571,12 @@</span><br><span>  * Process p=
+ackets in the TCP/UDP socket -&gt; TUN/TAP interface direction,</span><br><=
+span>  * i=2Ee=2E client -&gt; server direction=2E</span><br><span>  */</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-bool</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+void</span><br><span> multi_process_inco=
+ming_link(struct multi_context *m, struct multi_instance *instance,</span><=
+br><span>                             const unsigned int mpp_flags, struct =
+link_socket *sock)</span><br><span> {</span><br><span>     struct multi_ins=
+tance *mi =3D instance;</span><br><span>     struct context *c;</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-    bool ret =3D true;</span><br>=
+<span>     bool floated =3D false;</span><br><span> </span><br><span>     i=
+f (!mi)</span><br><span>@@ -3608,7 +3589,7 @@</span><br><span> </span><br><=
+span>     if (!mi)</span><br><span>     {</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-        return true;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+        return;</span><br><span>     }</span><br><span=
+>     set_prefix(mi);</span><br><span> </span><br><span>@@ -3633,22 +3614,1=
+8 @@</span><br><span>     }</span><br><span> </span><br><span>     /* postp=
+rocess and set wakeup */</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    ret =3D multi_process_post(m, mi, mpp_flags);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    multi_process_post(m, mi, mpp_flags);=
+</span><br><span> </span><br><span>     clear_prefix();</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-    return ret;</span><br><span> }</span><br><span> </span><br=
+><span> /*</span><br><span>  * Process packets in the TUN/TAP interface -&g=
+t; TCP/UDP socket direction,</span><br><span>  * i=2Ee=2E server -&gt; clie=
+nt direction=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+void</span><br><span> multi_process_incoming_tun(struct multi_context *m, c=
+onst unsigned int mpp_flags)</span><br><span> {</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-    bool ret =3D true;</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-</span><br><span>     if (BLEN(&amp;m-&gt;top=2E=
+c2=2Ebuf) &gt; 0)</span><br><span>     {</span><br><span>         unsigned =
+int mroute_flags;</span><br><span>@@ -3665,7 +3642,7 @@</span><br><span>   =
+          vid =3D vlan_decapsulate(&amp;m-&gt;top, &amp;m-&gt;top=2Ec2=2Ebu=
+f);</span><br><span>             if (vid &lt; 0)</span><br><span>          =
+   {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                r=
+eturn false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+         return;</span><br><span>             }</span><br><span>         }<=
+/span><br><span> </span><br><span>@@ -3716,14 +3693,13 @@</span><br><span> =
+                    process_incoming_tun(c, c-&gt;c2=2Elink_sockets[0]);</s=
+pan><br><span> </span><br><span>                     /* postprocess and set=
+ wakeup */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-           =
+         ret =3D multi_process_post(m, mi, mpp_flags);</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+                    multi_process_post(m=
+, mi, mpp_flags);</span><br><span> </span><br><span>                     cl=
+ear_prefix();</span><br><span>                 }</span><br><span>          =
+   }</span><br><span>         }</span><br><span>     }</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span> }</span><=
+br><span> </span><br><span> /*</span><br><span>@@ -3780,11 +3756,9 @@</span=
+><br><span>  * Called when an I/O wait times out=2E  Usually means that a p=
+articular</span><br><span>  * client instance object needs timer-based serv=
+ice=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</spa=
+n><br><span> multi_process_timeout(struct multi_context *m, const unsigned =
+int mpp_flags)</span><br><span> {</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-    bool ret =3D true;</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-</span><br><span> #ifdef MULTI_DEBUG_EVENT_LOOP</span><br><spa=
+n>     printf(&quot;%s -&gt; TIMEOUT\n&quot;, id(m-&gt;earliest_wakeup));</=
+span><br><span> #endif</span><br><span>@@ -3801,12 +3775,11 @@</span><br><s=
+pan>         else</span><br><span>         {</span><br><span>             s=
+et_prefix(m-&gt;earliest_wakeup);</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-            ret =3D multi_process_post(m, m-&gt;earliest_wakeup=
+, mpp_flags);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+      multi_process_post(m, m-&gt;earliest_wakeup, mpp_flags);</span><br><s=
+pan>             clear_prefix();</span><br><span>         }</span><br><span=
+>         m-&gt;earliest_wakeup =3D NULL;</span><br><span>     }</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span>=
+ }</span><br><span> </span><br><span> /*</span><br><span>diff --git a/src/o=
+penvpn/multi=2Eh b/src/openvpn/multi=2Eh</span><br><span>index 305208a=2E=
+=2E9d0fa85 100644</span><br><span>--- a/src/openvpn/multi=2Eh</span><br><sp=
+an>+++ b/src/openvpn/multi=2Eh</span><br><span>@@ -284,11 +284,10 @@</span>=
+<br><span> </span><br><span> void multi_close_instance(struct multi_context=
+ *m, struct multi_instance *mi, bool shutdown);</span><br><span> </span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-bool multi_process_timeout(stru=
+ct multi_context *m, const unsigned int mpp_flags);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+void multi_process_timeout(struct multi_c=
+ontext *m, const unsigned int mpp_flags);</span><br><span> </span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-#define MPP_PRE_SELECT      (1 &lt;&l=
+t; 0)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#define MPP_CLOS=
+E_ON_SIGNAL (1 &lt;&lt; 1)</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-#define MPP_RECORD_TOUCH    (1 &lt;&lt; 2)</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+#define MPP_PRE_SELECT   (1 &lt;&lt; 0)</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+#define MPP_RECORD_TOUCH (1=
+ &lt;&lt; 2)</span><br><span> </span><br><span> </span><br><span> /********=
+******************************************************************/</span><=
+br><span>@@ -307,13 +306,8 @@</span><br><span>  * @param mi           - The=
+ \c multi_instance of the VPN tunnel to be</span><br><span>  *             =
+          postprocessed=2E</span><br><span>  * @param flags        - Fast I=
+/O optimization flags=2E</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">- *</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * @return</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">- *  - True, if the VPN tunn=
+el instance \a mi was not closed due to a</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">- *    signal during processing=2E</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">- *  - False, if the VPN tunnel instance \a =
+mi was closed=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-bool multi_process_post(struct multi_context *m, struct mul=
+ti_instance *mi,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+voi=
+d multi_process_post(struct multi_context *m, struct multi_instance *mi,</s=
+pan><br><span>                         const unsigned int flags);</span><br=
+><span> </span><br><span> /**</span><br><span>@@ -347,7 +341,7 @@</span><br=
+><span>  * @param mpp_flags    - Fast I/O optimization flags=2E</span><br><=
+span>  * @param sock         - Socket where the packet was received=2E</spa=
+n><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-bool =
+multi_process_incoming_link(struct multi_context *m, struct multi_instance =
+*instance,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void mult=
+i_process_incoming_link(struct multi_context *m, struct multi_instance *ins=
+tance,</span><br><span>                                  const unsigned int=
+ mpp_flags, struct link_socket *sock);</span><br><span> </span><br><span> <=
+/span><br><span>@@ -366,7 +360,7 @@</span><br><span>  * @param m           =
+ - The single \c multi_context structure=2E</span><br><span>  * @param mpp_=
+flags    - Fast I/O optimization flags=2E</span><br><span>  */</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-bool multi_process_incoming_tun(st=
+ruct multi_context *m, const unsigned int mpp_flags);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+void multi_process_incoming_tun(struct mu=
+lti_context *m, const unsigned int mpp_flags);</span><br><span> </span><br>=
+<span> </span><br><span> struct multi_instance *multi_get_queue(struct mbuf=
+_set *ms);</span><br><span>diff --git a/src/openvpn/multi_io=2Ec b/src/open=
+vpn/multi_io=2Ec</span><br><span>index 656c2f8=2E=2E41b79b0 100644</span><b=
+r><span>--- a/src/openvpn/multi_io=2Ec</span><br><span>+++ b/src/openvpn/mu=
+lti_io=2Ec</span><br><span>@@ -277,26 +277,18 @@</span><br><span>  * @param=
+ m            - The single \c multi_context structure=2E</span><br><span>  =
+* @param mi           - The \c multi_instance with the packet to send=2E</s=
+pan><br><span>  * @param mpp_flags    - Fast I/O optimization flags=2E</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">- *</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">- * @return</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">- *  - True, if the \c multi_instance associated with t=
+he packet sent was</span><br><span style=3D"color: hsl(0, 100%, 40%);">- * =
+   not closed due to a signal during processing=2E</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">- *  - Falls, if the \c multi_instance was clos=
+ed=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-static bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+sta=
+tic void</span><br><span> multi_io_write_tun(struct multi_context *m, struc=
+t multi_instance *mi, const unsigned int mpp_flags)</span><br><span> {</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-    bool ret =3D true;</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span> #ifdef =
+MULTI_DEBUG_EVENT_LOOP</span><br><span>     printf(&quot;%s -&gt; TUN len=
+=3D%d\n&quot;, id(mi), mi-&gt;context=2Ec2=2Eto_tun=2Elen);</span><br><span=
+> #endif</span><br><span>     set_prefix(mi);</span><br><span>     vlan_pro=
+cess_outgoing_tun(m, mi);</span><br><span>     process_outgoing_tun(&amp;mi=
+-&gt;context, mi-&gt;context=2Ec2=2Elink_sockets[0]);</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    ret =3D multi_process_post(m, mi, mpp_f=
+lags);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    multi_pro=
+cess_post(m, mi, mpp_flags);</span><br><span>     clear_prefix();</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span=
+> }</span><br><span> </span><br><span> /*</span><br><span>@@ -316,23 +308,2=
+0 @@</span><br><span>     clear_prefix();</span><br><span> }</span><br><spa=
+n> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-static bool</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><br><spa=
+n> multi_io_send_link(struct multi_context *m, struct multi_instance *mi, c=
+onst unsigned int mpp_flags)</span><br><span> {</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-    bool ret =3D true;</span><br><span>     set_p=
+refix(mi);</span><br><span>     process_outgoing_link(&amp;mi-&gt;context, =
+mi-&gt;context=2Ec2=2Elink_sockets[0]);</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    ret =3D multi_process_post(m, mi, mpp_flags);</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    multi_process_post(m, m=
+i, mpp_flags);</span><br><span>     clear_prefix();</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span> }</span><b=
+r><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-static bool<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><b=
+r><span> multi_io_write_link_deferred(struct multi_context *m, struct multi=
+_instance *mi,</span><br><span>                              const unsigned=
+ int mpp_flags)</span><br><span> {</span><br><span>     struct mbuf_item it=
+em;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    bool ret =3D t=
+rue;</span><br><span>     ASSERT(mi);</span><br><span> </span><br><span>   =
+  /* extract from queue */</span><br><span>@@ -342,18 +331,15 @@</span><br>=
+<span> </span><br><span>         ASSERT(mi =3D=3D item=2Einstance);</span><=
+br><span>         mi-&gt;context=2Ec2=2Eto_link =3D item=2Ebuffer-&gt;buf;<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-        ret =3D multi_=
+io_send_link(m, mi, mpp_flags);</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        multi_io_send_link(m, mi, mpp_flags);</span><br><span> =
+        mbuf_free_buf(item=2Ebuffer);</span><br><span>     }</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span> }</=
+span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-stati=
+c bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</=
+span><br><span> multi_io_write_link(struct multi_context *m, struct multi_i=
+nstance *mi, bool defer,</span><br><span>                     const unsigne=
+d int mpp_flags)</span><br><span> {</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-    bool ret =3D true;</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-</span><br><span>     if (mi &amp;&amp; LINK_OUT(&amp;mi-&gt=
+;context))</span><br><span>     {</span><br><span>         if ((defer &amp;=
+&amp; !proto_is_dgram(mi-&gt;context=2Ec2=2Elink_sockets[0]-&gt;info=2Eprot=
+o))</span><br><span>@@ -373,16 +359,15 @@</span><br><span>                 =
+mbuf_add_item(mi-&gt;tcp_link_out_deferred, &amp;item);</span><br><span>   =
+              mbuf_free_buf(mb);</span><br><span>                 buf_reset=
+(buf);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-               =
+ ret =3D multi_process_post(m, mi, mpp_flags);</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+                multi_process_post(m, mi, mpp_fl=
+ags);</span><br><span>                 clear_prefix();</span><br><span>    =
+         }</span><br><span>         }</span><br><span>         else</span><=
+br><span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+          ret =3D multi_io_send_link(m, mi, mpp_flags);</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+            multi_io_send_link(m, mi, m=
+pp_flags);</span><br><span>         }</span><br><span>     }</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span> }</=
+span><br><span> </span><br><span> static struct multi_instance *</span><br>=
+</pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn=
+/+/2051?usp=3Demail">change 2051</a>=2E To unsubscribe, or for help writing=
+ mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=
+=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg=
+/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=
+=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2051?usp=3Demail"/><meta itemprop=3D"name" content=3D"Vi=
+ew Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newpatchs=
-et </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn </div>
-<div =
-style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"display:=
-none"> Gerrit-Change-Id: I4379a167419d464c000dca3c5c032aaebb6dac73 </div>
-<=
-div style=3D"display:none"> Gerrit-Change-Number: 2050 </div>
+<div style=3D"display:none"> Gerrit-MessageType: =
+newpatchset </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </d=
+iv>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
 <div style=3D=
-"display:none"> Gerrit-PatchSet: 4 </div>
-<div style=3D"display:none"> Gerr=
-it-Owner: Gianmarco De Gregori &lt;gianmarco@mandelbit=2Ecom&gt; </div>
-<di=
-v style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rf=
-c2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: R=C4=
-=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display=
-:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Ene=
-t&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: R=C4=83zvan Coj=
-ocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Ger=
-rit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div =
-style=3D"display:none"> Gerrit-Attention: Gianmarco De Gregori &lt;gianmarc=
-o@mandelbit=2Ecom&gt; </div>
+"display:none"> Gerrit-Change-Id: Ie755169bb32da856e941a214f43fbb243b768d75=
+ </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2051 </div>
+<div=
+ style=3D"display:none"> Gerrit-PatchSet: 4 </div>
+<div style=3D"display:no=
+ne"> Gerrit-Owner: Gianmarco De Gregori &lt;gianmarco@mandelbit=2Ecom&gt; <=
+/div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-o=
+penvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewe=
+r: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"=
+display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourcefor=
+ge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Arne Sch=
+wabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none">=
+ Gerrit-Attention: Gianmarco De Gregori &lt;gianmarco@mandelbit=2Ecom&gt; <=
+/div>
 
 </body></html>
---8z+LEUzJOcA=--
+--YZdf0Yt2YpQ=--
 
 
---===============1670574670465142862==
+--===============4552251409961275644==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1670574670465142862==
+--===============4552251409961275644==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -565,5 +1013,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1670574670465142862==--
+--===============4552251409961275644==--
 
