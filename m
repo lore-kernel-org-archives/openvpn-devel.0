@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A2C606A334
-	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CA3606A686
+	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ezte5I1f;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GJ2sYZQv;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=NYC0xanI;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=OR/7UGwx
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=h+nKaXDY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Ein2Rv+A;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=E3fA3VY8;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=dBIeUHbJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Tdhl8SK6W4EOcYFJjHwf+wi9Yujwrurpkr2QejgM5VE=; b=ezte5I1fTlTtsYCmmkSQ9p9XYW
-	HJIe47Dphr76KK2mDvvyVemvyUHH86u6hu6aYi4OXPL1CxJYZGxu9FM8Rkg/RkMxaaeavKTCRPgF1
-	muhCPINmsZhtTQImY1jsWgfqcqUX/Y1m9yK/tzh58LvXIP+EfJEJtEgi6tC514iLUAKY=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=piHWJulruA1HS2/TMN67ets7IYNOeSSi8b9MT5BT5Jo=; b=h+nKaXDYHl2qY5OB1pNUp2x7x7
+	tLzdkcTyKSYAJcWcmnjxaToUn+Baa1/PvnZ/zS8FcIYgwLMH5cW5iikbfJPchq6okVBhhD/aTqqlm
+	CGSGhQkWBSHCKcOQDpKJAi5NWsTBsKjD40Irgr0AXQeQSUYilS6yvX4NC6D27X7dS7O8=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZTdA-000000004u1-44Mb;
-	Fri, 04 Dec 2026 13:47:20 +0000
+	id 1xZTm2-000000000Xz-22j6;
+	Fri, 04 Dec 2026 13:56:30 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xZTdA-000000004tv-1I5B
+ (envelope-from <gerrit@openvpn.net>) id 1xZTm0-000000000Xq-2YjS
  for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 13:47:20 +0000
+ Fri, 04 Dec 2026 13:56:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AmhsOgqdxrTxJRo6L9lRq2A+meOi8e9jRt1DvnDDJ1I=; b=GJ2sYZQvJmVgs501nFzydVgK52
- OxQ8giZplV6H7P+ADjxiT0yTehtMeM6TWgaJmr7sfrlzjZcbvVwQitmJ7br2heVfSAsEGa9kKidhN
- wV0dwsnEy40CsEi+BNngmZ2UvCr8EVlJwD6c5lRUKWhp/LjGDkR4LJL43FDKuLWI/BEI=;
+ bh=yeZc79WQlRAbF8NeBbJWL0f9giul5ejxPFnqH9qMOA0=; b=Ein2Rv+A/8cvhIqZFoR2x6GE3o
+ /jL6ay5vcDfE0B1M11HUY9Fp/YQBwQmpzIr1nSc5WIH7ypQsnEQLgTwJeLiCKT8juZLoRhNWdjU0k
+ x1hvRPjI41oBk2yzrkAdvq/Cyd5zbksKidaYUCPjrpGgMAWFtSMQFf9DDhJLDLUH0KdE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,96 +45,96 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=AmhsOgqdxrTxJRo6L9lRq2A+meOi8e9jRt1DvnDDJ1I=; b=NYC0xanIwlZ62JQ0M3U0H8F5Ur
- 8k3mI/6tzy5uj9gVTDcyjEEvLilRsxBFVxzyvONZglMpP5JaLu2zr21sAE8dm+t74lhE2DSwHcV/Q
- XwXyVgL5GkBh9XN/sEx5Ezfy5G8ezNI5cn1FXZwqSqRy/Vv36jlb9SW5SXGAP3Rcz8SE=;
-Received: from mail-wm1-f44.google.com ([209.85.128.44])
+ bh=yeZc79WQlRAbF8NeBbJWL0f9giul5ejxPFnqH9qMOA0=; b=E3fA3VY8xUkoarMQgv3invFAWP
+ buargUwKf/RtXygqcsVxgV/XjDOdhUYGb7umNduRCVlsWE7TsIm1DTcmxHySJgnGO83jWq2xDSjN0
+ WTeMs7u4O0ltxVqC6SJe3Rh5G+nE+NyAa+awCdiW6TbkhmxnNCy6HVptQbCRlyKMjetw=;
+Received: from mail-wm1-f50.google.com ([209.85.128.50])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xZTd9-000000002hn-2ZKN for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 13:47:20 +0000
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bb6057b333so4788585e9.3
+ id 1xZTly-000000002rn-3UiR for openvpn-devel@lists.sourceforge.net;
+ Fri, 04 Dec 2026 13:56:28 +0000
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17728so6681665e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 04 Dec 2026 05:47:19 -0800 (PST)
+ Fri, 04 Dec 2026 05:56:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796392033; x=1796996833; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796392580; x=1796997380; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=AmhsOgqdxrTxJRo6L9lRq2A+meOi8e9jRt1DvnDDJ1I=;
- b=OR/7UGwxtIpWhMKtgJkBsXmlJw74OG0dbj2c+DxIDMNagBMqwxnjbRpQsd4wzEDHJB
- i71bsdaYf7eOKmldXGWDeVSQKIzu/1MZZ98cQmcVrpRDipay62Rt8GUIY2lo6rSDagke
- kobIh3HrgBg69sOuVpki5C93YI3NAaz9+b9gjAUy6enJ2jV+iLr1Ku8x2cqIXxdTH8jk
- qBF8gaqBnUBzhtx7a3iFzS3P5O2uIz0YA0GEO+PvP/QCw77elzfGXMpQsTCXJYdM96oZ
- GtH7KsfkEMGhxq+m6ihIN0XYqdb5M36/S19bpexO6ECvWJY/NHXqecGdzp1mRdLfVlRD
- 2PlQ==
+ bh=yeZc79WQlRAbF8NeBbJWL0f9giul5ejxPFnqH9qMOA0=;
+ b=dBIeUHbJAaj4+Y2s5pNl/Nj7cLCxV3lICJlALWlRdP/BUfaQFoAXzu84WaJKcgfx29
+ Xd+ytPshltBesbqbEiZ4/S3pvNcIUuHmH4x5UOP2686T8jSVygqlUCUgH57xIPFIJT6l
+ LEk2aixuh8pJFIxiyi+iXzM4EGmDFFDZ/Fx2Jo9LzEpAPDPPvPMa6l2Tde29fQHxS8LL
+ zYjuFQYEJrRYU+oH4ikOx6WtYkgMWi1+tVeJtc+stOfjkouhP+dtdqAbypkzRT2yVic8
+ 7/zhZK2zIDCYd9qAZFi0+JMEbA6gWM7yWcP5Wo5jX6lSLW/Tu2wivT+aedmbzquV0m38
+ GboQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796392033; x=1796996833;
+ d=1e100.net; s=20260707; t=1796392580; x=1796997380;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=AmhsOgqdxrTxJRo6L9lRq2A+meOi8e9jRt1DvnDDJ1I=;
- b=Mvza1jw5oc9l2qnwxv59T+0A8g7RcfV5fXkOebYRho9iHWr1JOkDZ9rvFl0/ta/NDC
- AVp/zRtURT43Deb66hLAOa7Zh5iyWmM1DWW22uBgAiIHFCcXVksEXJ8qAzT9JgHngeC7
- +F/Z3JuVl83TAJYsCNLPV9K27SUTZ+j08M2BP6WqewhnSqbT2fh95UlMYpJPvbHoOHXM
- y+JNtf/CsPJW7ovd1xn6lsXmyPpiCzXiA3JuLZhRodb3DL+otuaCTvl3kLi80B90De9R
- ThrLRHEmuuZtPQSKqK4yrPKNZ3EbJGcCPTQkON/ejAZyqOZklfht0xmPCOaqzJ4SCeqD
- SD3A==
+ bh=yeZc79WQlRAbF8NeBbJWL0f9giul5ejxPFnqH9qMOA0=;
+ b=mnXPczPiC1xJf72SEFhHXNCffsTdckPuXXHrBwXgWIo211mq/FkFVVn06uZ9Govx4l
+ gXtMD/kf6Bo4lwe3AAEOozSeBA+QCKDB5+IK8mZqwrWGw0YRhxa9y85dCuXfYsF5Dbdf
+ VdMcdyGLwtDDuCqfnP/loQmf9ot8+CQzmfnMmpoI+zqMawg/ZyNWpJCxqCQRCkeQbrPx
+ hj60Nw1eiyflrkVuq09Or0qmTkjSzuCvdenqQxAQrV1R8xZBparyV7psRatbFGNt52yg
+ l+ZjX1kVzHuFUmErSWxkhSIHKLrDkpr+RA30BHbiQtAfuZjxqNS+7siqxsUU1/NNGTw9
+ JOpw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEe54Yc6wYk3+4OLaO8kWoYK2VMiuj955REa/1jseh0pgGo4+ZS1rMKdMxi8e55jFbHHWfP/s4nQXV1P47D@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z/nFxfy1qZ5P9sfjgwPDj5pKN61DbAJMxtqSfj12gd83c9ivVcu
- InXHLIgpK4QaD20kwBfl00wYblR1mpxX1GxS2FZ37IIAN/STy1od9+bIloDtOP6Wr0y7c5biHl6
- M0BCieJF9P4uHx5IQh71uUFXq1hhH6Srfm+kMSY3nUPW62FdZSI1UepqZMvvXZHDGEfE8J6ggvO
- vWyoqf/A==
-X-Gm-Gg: AZFdTZcre2zG3Nyoh7fsm1i0Ro3XEAPFRxk9IEDs3h0UQOaXZm4UGBXeQhBlGlV8KiO
- KNFLgMMgsaSI+pK7HmNaS1HwxncIIEC5U+o5NoT5ghIy3kvn/sJWnkHceVUP9ZdiE3ZQOlPkxbT
- 1LH5jE+CY2OeVTcgjkQJtJvCMan5xH5bVZ2rjuMhOUzMorkHClve2bymrlPBoL/KcuPvHg6MjiI
- nJne0lWJAi+2NGRQCluI8QpNBPG02NQhRczabu38+JiRabv/W+5AwHUo7HgmUGQH3ZwzVudP6TE
- h77A9Z0eLoUuz3/5RGAWB0ZoMoTTysOIAldJ0BiRi1vcu0Y0zwXft+NoWqnvKLu8c0M1Asn3wFw
- Xfl0K4GIJGSvISnq2Gtj+l9KqEr5mtoJeRk08aS1AfehjWx0NA94+pD+GQGWxu+ZGD54kjEja09
- H6JFR7fFRnuf9/MyXrE/plCAjxglOhQQRPSiPJH/ThGirzdVBB4HriLxqVqu4Fbc3PuiMjPDszd
- oouCon4fGjsb2r+Y8C7a9p7oY0VsaWE1Hy1IsOd4I8lg/3mt7W0nbClNODpBrbeokUKTdADi/oI
- i4qDrgPGcxIn/tRLxrsDDy/vscXX/tEJYNs4IEbJoaAnQoKY/JVyefN3kf0dmlmGM+AnBKYu6uw
- I7kJaAobP6BNsWmivSpSMukNeQryaAb1Tdb/vOecJaCQn+goeM+cvk7wr55Tth1pUTiVHuiviwS
- c+zh1WlWBrwdXOIg==
-X-Received: by 2002:a05:600c:46d1:b0:4bb:69f2:87f7 with SMTP id
- 5b1f17b1804b1-4bbeb8b07ddmr36974685e9.18.1796392032867; 
- Fri, 04 Dec 2026 05:47:12 -0800 (PST)
+ AL+hErHStGOqlxNeFu0gSf1Q4erBavwv3LS3TbF8VnCoTy6SOC1EdFH8lUHMjXxXNY6fdgNXc0I1E9WGQRrmjFlN@lists.sourceforge.net
+X-Gm-Message-State: APuU4Z94Qaw+CpUEgEuxc5OQ+DIG3xjSVzoqjqL43wwvXYEnEl77PC68
+ +aHjNproJJPnePFp5fJBAus/K8CkRwA4HJOUMOZO0BsCas9P1IuSJPFf5SXUD4lD3Q4oK7tuVEY
+ RgR/JRIj/6+lyS6YjtMPrrxuALXBss3G+G97JyBFxhUcLnkv+rbGmrMQn0xNat/CxqxyODNTF1Q
+ geT5lFRA==
+X-Gm-Gg: AZFdTZdzMxyE/2ZyxCjvS2KktqV+1Ma1CFLw/h+FTif52pcj1K18hzyxM3jppHniLaJ
+ Gl8TaPu72BjLqN8Z1HifREMVR2sfcpP30BiWutGhgh+2uIiNTrSDoT48F5FT1cA/GzTKWK4qZlN
+ 7rwmy2/F/97OH6WmN/B1BlsTsMONFBjVn63kuNCUcngbHXBJHjuPAghe2DduMpXAWmNDeI2Sj0Y
+ PVrFopKqOU/2idMwR4MGDe/1XnsI9JBdMZPCT5KZeKDd0d3SWpi5MH3dxJhmCYm5Iue4vG4ED03
+ TbLM4Mnqep6bczIBo9OPiilkpq19aipV9//yrVDHF0MxBZavy1FdMCIjtL1q3YoeY6Sj1raPWU2
+ NFsOZ3NJ+27ytyH5rY2qqu3tSp5T/2raCEIcvn+cieoi0phNLhpbK6u3UrKYgajSA3UN8sfxB+f
+ 7Nkohs08nnWpC2SL8q92Ro0J9ny5Mwgl6VDCviNsyRaU47BxBbsxCngeHO0imNLzMiJkWChlWKW
+ rHtjwbzHqvMW/ezAJKf2hLdBOe1rwoo1ov5rQPCDPKqiJu+MmzY7OzlJQEBpK6tGHTkU8ocfWSv
+ 0J7NJKceHkVCvRw7Py6SRzEsAacfU/rCbe05g9EHHJokrtLvcIszoueXb1LQXXRiDGnQzXXsB8V
+ STIzkK0RKyKHhV8IHDStdiwrVvFpeUuclcivjR6YVHHOJqs4hWVTAUbYWlwi3HYuBCQIeokWgLJ
+ 89DeLFxmhH3POaZcq1V24jN8UVQmpWIZiusrc=
+X-Received: by 2002:a05:600c:828e:b0:4bb:d8f0:2088 with SMTP id
+ 5b1f17b1804b1-4bbeb6fd2c9mr38116685e9.4.1796392580054; 
+ Fri, 04 Dec 2026 05:56:20 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea2a0484sm55420335e9.11.2026.12.04.05.47.12
+ ffacd0b85a97d-4d17435e021sm5236962f8f.50.2026.12.04.05.56.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:47:12 -0800 (PST)
-X-Google-Original-From: "Mateusz Mazurek (Code Review)"
+ Fri, 04 Dec 2026 05:56:19 -0800 (PST)
+X-Google-Original-From: "Frank Lichtenheld (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 4 Dec 2026 13:47:10 +0000
-To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Fri, 4 Dec 2026 13:56:18 +0000
+To: Aravind O R <aravindor@gmail.com>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 10
-X-Gerrit-Change-Id: Ie20289737d502a25eedc60677d3c350ddc3b3c22
-X-Gerrit-Change-Number: 1860
+X-Gerrit-PatchSet: 5
+X-Gerrit-Change-Id: I8fe2cbeadde3bad2185c4cee824ed2fe307e29e2
+X-Gerrit-Change-Number: 2213
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1860?usp=email>
-X-Gerrit-Commit: 4c4cef4bf60266eed7395f693bea715892e1e0bc
-X-Gerrit-Comment-Date: Fri, 4 Dec 2026 13:47:10 +0000
-In-Reply-To: <gerrit.1787345416000.Ie20289737d502a25eedc60677d3c350ddc3b3c22@gerrit.openvpn.net>
-References: <gerrit.1787345416000.Ie20289737d502a25eedc60677d3c350ddc3b3c22@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzg3MzQ1NDE2MDAwLkllMjAyODk3MzdkNTAyYTI1ZWVkYzYwNjc3ZDNjMzUwZGRjM2IzYzIyQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <67647714af668f39e3a6e426ebef64a4e80fc657-EmailReviewComments-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2213?usp=email>
+X-Gerrit-Commit: 3335c4043ec484bfb80908799045afde7b3bc80d
+X-Gerrit-Comment-Date: Fri, 4 Dec 2026 13:56:18 +0000
+In-Reply-To: <gerrit.1794933726000.I8fe2cbeadde3bad2185c4cee824ed2fe307e29e2@gerrit.openvpn.net>
+References: <gerrit.1794933726000.I8fe2cbeadde3bad2185c4cee824ed2fe307e29e2@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk0OTMzNzI2MDAwLkk4ZmUyY2JlYWRkZTNiYWQyMTg1YzRjZWU4MjRlZDJmZTMwN2UyOWUyQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <7d69085e2dd6adbda6d9a6c65919d83269c2e20d-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xZTd9-000000002hn-2ZKN
-Subject: [Openvpn-devel] [L] Change in openvpn[master]: Add python scripts
- that demonstrate using the dpc1 ACC protocol
+X-Headers-End: 1xZTly-000000002rn-3UiR
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: configure: add
+ compiler and linker hardening flags
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -144,13 +144,14 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Mateusz Mazurek \(Code Review\) via Openvpn-devel"
+From: "Frank Lichtenheld \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net,
- ralf@mandelbit.com
-Cc: "Mateusz Mazurek \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1759407573231311278=="
+Reply-To: frank@lichtenheld.com, aravindor@gmail.com, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net
+Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============3335564786123813880=="
 X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	MAILING_LIST_MULTI,PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS
@@ -158,185 +159,128 @@ X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1759407573231311278==
+--===============3335564786123813880==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="kvX0YpwGsBM="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="s5SErs553qM="; charset=UTF-8
 
---kvX0YpwGsBM=
+--s5SErs553qM=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Ralf Lici=2E
+Attention is currently required from: Aravind O R, Arne Schwabe=2E
 
-Mateusz M=
-azurek has posted comments on this change by Arne Schwabe=2E ( https://gerr=
-it=2Eopenvpn=2Enet/c/openvpn/+/1860?usp=3Demail )
+Frank L=
+ichtenheld has posted comments on this change by Aravind O R=2E ( https://g=
+errit=2Eopenvpn=2Enet/c/openvpn/+/2213?usp=3Demail )
 
-Change subject: Add pyth=
-on scripts that demonstrate using the dpc1 ACC protocol
-=2E=2E=2E=2E=2E=2E=
+Change subject: confi=
+gure: add compiler and linker hardening flags
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
 
-Patch Set 10:
-
-(1 comment)
-
-Fi=
-le sample/management/acc_dpc1_server_demo=2Epy:
-
-https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/1860/comment/41893d88_4d261bee?usp=3Demail :
-PS9, Line 8=
-1:         if kid =3D=3D client=2Epending_dpc_kid:
-> Do you actually actual=
-ly have an example of an error reply? I never got that from Connect=2E [=E2=
-=80=A6]
-From my lab: a request without timestamp gets back {"correlation_id=
-": "=2E=2E=2E", "ver": "1=2E0", "timestamp": "=2E=2E=2E", "errors": [{"code=
-": "general", "message": "JSON_VALIDATION_ERROR: <root> Missing required pr=
-operty 'timestamp'=2E"}]}, with no sections at all=2E Same for a numeric ti=
-mestamp, ver: "2=2E0" ("Unknown protocol version"), or a missing correlatio=
-n_id (comes back as "unknown")=2E A valid request always gets the sections,=
- so you won't hit it with a correct server, but a server-side bug would the=
-n pass as compliant=2E
-
-Error with valid request:
- {"antivirus": {"processe=
-s": []}, "correlation_id": "bf53e571-=2E=2E=2E", "ver": "1=2E0", "timestamp=
-": "=2E=2E=2E","errors": [{"code": "antivirus", "message": "WSC_SERVICE_NOT=
-_ACTIVE"}]}
-
+Patch Set 5: Code-Review+2
 
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
-+/1860?usp=3Demail
-To unsubscribe, or for help writing mail filters, visit =
-https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To vie=
+w, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2213?usp=3Demail
+To uns=
+ubscribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=
+=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: co=
-mment
-Gerrit-Project: openvpn
+Gerrit-MessageType: comment
+Gerrit-Project: op=
+envpn
 Gerrit-Branch: master
-Gerrit-Change-Id: Ie202=
-89737d502a25eedc60677d3c350ddc3b3c22
-Gerrit-Change-Number: 1860
-Gerrit-Patc=
-hSet: 10
-Gerrit-Owner: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC:=
- Mateusz Mazurek
-Gerrit-CC: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-CC: ope=
-nvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Ralf=
- Lici <ralf@mandelbit=2Ecom>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@r=
-fc2549=2Eorg>
-Gerrit-Comment-Date: Fri, 04 Dec 2026 13:47:10 +0000
-Gerrit-H=
-asComments: Yes
-Gerrit-Has-Labels: No
-Comment-In-Reply-To: Mateusz Mazurek
-=
-Comment-In-Reply-To: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Change-Id: I8fe2cbeadde3bad2185c4cee824e=
+d2fe307e29e2
+Gerrit-Change-Number: 2213
+Gerrit-PatchSet: 5
+Gerrit-Owner: Ar=
+avind O R <aravindor@gmail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openv=
+pn@rfc2549=2Eorg>
+Gerrit-Reviewer: Frank Lichtenheld <frank@lichtenheld=2Ec=
+om>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerr=
+it-Attention: Aravind O R <aravindor@gmail=2Ecom>
+Gerrit-Attention: Arne Sc=
+hwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Comment-Date: Fri, 04 Dec 2026 13=
+:56:18 +0000
+Gerrit-HasComments: No
+Gerrit-Has-Labels: Yes
 
---kvX0YpwGsBM=
+--s5SErs553qM=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Ralf Lici=2E </p>
-<p>Mateusz Mazurek ha=
-s posted comments on this change by Arne Schwabe=2E</p><p><a href=3D"https:=
-//gerrit=2Eopenvpn=2Enet/c/openvpn/+/1860?usp=3Demail">View Change</a></p><=
-p>1 comment:</p><ul style=3D"list-style: none; padding: 0;"><li style=3D"ma=
-rgin: 0; padding: 0;"><p>File sample/management/acc_dpc1_server_demo=2Epy:<=
-/p><ul style=3D"list-style: none; padding: 0;"><li style=3D"margin: 0; padd=
-ing: 0 0 0 16px;"><p style=3D"margin-bottom: 4px;"><a href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/1860/comment/41893d88_4d261bee?usp=3Demail">P=
-atch Set #9, Line 81:</a> <code style=3D"font-family:monospace,monospace"> =
-       if kid =3D=3D client=2Epending_dpc_kid:</code></p><p><blockquote sty=
-le=3D"border-left: 1px solid #aaa; margin: 10px 0; padding: 0 10px;">Do you=
- actually actually have an example of an error reply? I never got that from=
- Connect=2E [=E2=80=A6]</blockquote></p><p class=3D"blocks" style=3D"white-=
-space: pre-wrap; word-wrap: break-word;">From my lab: a request without tim=
-estamp gets back {&quot;correlation_id&quot;: &quot;=2E=2E=2E&quot;, &quot;=
-ver&quot;: &quot;1=2E0&quot;, &quot;timestamp&quot;: &quot;=2E=2E=2E&quot;,=
- &quot;errors&quot;: [{&quot;code&quot;: &quot;general&quot;, &quot;message=
-&quot;: &quot;JSON_VALIDATION_ERROR: &lt;root&gt; Missing required property=
- &#39;timestamp&#39;=2E&quot;}]}, with no sections at all=2E Same for a num=
-eric timestamp, ver: &quot;2=2E0&quot; (&quot;Unknown protocol version&quot=
-;), or a missing correlation_id (comes back as &quot;unknown&quot;)=2E A va=
-lid request always gets the sections, so you won&#39;t hit it with a correc=
-t server, but a server-side bug would then pass as compliant=2E</p><pre cla=
-ss=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-w=
-rap;">Error with valid request:<br> {&quot;antivirus&quot;: {&quot;processe=
-s&quot;: []}, &quot;correlation_id&quot;: &quot;bf53e571-=2E=2E=2E&quot;, &=
-quot;ver&quot;: &quot;1=2E0&quot;, &quot;timestamp&quot;: &quot;=2E=2E=2E&q=
-uot;,&quot;errors&quot;: [{&quot;code&quot;: &quot;antivirus&quot;, &quot;m=
-essage&quot;: &quot;WSC_SERVICE_NOT_ACTIVE&quot;}]}</pre></li></ul></li></u=
-l><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1=
-860?usp=3Demail">change 1860</a>=2E To unsubscribe, or for help writing mai=
-l filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3De=
-mail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/Ema=
-ilMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eo=
-rg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Ene=
-t/c/openvpn/+/1860?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Ch=
-ange"/></div></div>
+rently required from: Aravind O R, Arne Schwabe=2E </p>
+<p>Frank Lichtenhel=
+d has posted comments on this change by Aravind O R=2E</p><p>Patch set 5:<s=
+pan style=3D"border-radius: 3px; display: inline-block; margin: 0 2px; padd=
+ing: 4px;background-color: #d4ffd4;">Code-Review +2</span></p><p><a href=3D=
+"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2213?usp=3Demail">View Change</=
+a></p><ul style=3D"list-style: none; padding: 0;"></ul><p>To view, visit <a=
+ href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2213?usp=3Demail">chang=
+e 2213</a>=2E To unsubscribe, or for help writing mail filters, visit <a hr=
+ef=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E<=
+/p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemsc=
+ope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link i=
+temprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2213?usp=
+=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: comme=
-nt </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn </div>
-<div =
-style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"display:=
-none"> Gerrit-Change-Id: Ie20289737d502a25eedc60677d3c350ddc3b3c22 </div>
 <=
-div style=3D"display:none"> Gerrit-Change-Number: 1860 </div>
-<div style=3D=
-"display:none"> Gerrit-PatchSet: 10 </div>
-<div style=3D"display:none"> Ger=
-rit-Owner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div styl=
-e=3D"display:none"> Gerrit-CC: Mateusz Mazurek </div>
-<div style=3D"display=
-:none"> Gerrit-CC: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt; </div>
+div style=3D"display:none"> Gerrit-MessageType: comment </div>
 <div style=
-=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourc=
-eforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Ralf=
- Lici &lt;ralf@mandelbit=2Ecom&gt; </div>
+=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:non=
+e"> Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Change=
+-Id: I8fe2cbeadde3bad2185c4cee824ed2fe307e29e2 </div>
+<div style=3D"display=
+:none"> Gerrit-Change-Number: 2213 </div>
 <div style=3D"display:none"> Gerr=
-it-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div s=
-tyle=3D"display:none"> Gerrit-Comment-Date: Fri, 04 Dec 2026 13:47:10 +0000=
- </div>
-<div style=3D"display:none"> Gerrit-HasComments: Yes </div>
-<div st=
-yle=3D"display:none"> Gerrit-Has-Labels: No </div>
-<div style=3D"display:no=
-ne"> Comment-In-Reply-To: Mateusz Mazurek </div>
-<div style=3D"display:none=
-"> Comment-In-Reply-To: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </d=
-iv>
+it-PatchSet: 5 </div>
+<div style=3D"display:none"> Gerrit-Owner: Aravind O =
+R &lt;aravindor@gmail=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-=
+Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-Reviewer: Frank Lichtenheld &lt;frank@lichtenheld=
+=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt=
+;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:n=
+one"> Gerrit-Attention: Aravind O R &lt;aravindor@gmail=2Ecom&gt; </div>
+<d=
+iv style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@=
+rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Comment-Date: =
+Fri, 04 Dec 2026 13:56:18 +0000 </div>
+<div style=3D"display:none"> Gerrit-=
+HasComments: No </div>
+<div style=3D"display:none"> Gerrit-Has-Labels: Yes =
+</div>
 
 </body></html>
---kvX0YpwGsBM=--
+--s5SErs553qM=--
 
 
---===============1759407573231311278==
+--===============3335564786123813880==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1759407573231311278==
+--===============3335564786123813880==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -347,5 +291,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1759407573231311278==--
+--===============3335564786123813880==--
 
