@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA20606A322
-	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C85B606A322
+	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=bRx5uuwQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=EE6cgkOa;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=HMRZPxXI;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=JhkKO+sg
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=EzGZKjgb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GGQ7vROZ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Q0iUWpY6;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Rp3zY4wM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RwIGbXBnS3EwaOhlTTMjIpzNvOu9vK3CfhpBioYFcno=; b=bRx5uuwQTXG10bDOrYMZZ6ui43
-	Ngbb1LXUeVMaXS8+2wwP/Rf7SD/h3zFbylMI2DC2Ip7k+azB+d0i2g+GViGx4Wt/cfVMaCd0suVpW
-	8cv+nsgvMduLX4uxlFmfAVsHlVXlOqnGnAqodNIIwgd7kdDbkbli1DRodZae6RiI2uWA=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=D0vo9aXynVgiC638ejSR9zWjuMAwA1d4P6a6bzwT2YE=; b=EzGZKjgb9vFIpYzSevi5nc6rlX
+	h/cJWe1I+iJGf9vySjDWfK8qaxrrJ8XKmexx9wDTl0RS6RP6mmwaG9CcCD0LMU4kj0bjBSR7AwMqV
+	mQsme+R18rqeaMbNGXV90ln/gRZhKY/fv3qpEj5WDT0Uz3gRxJI6YleHLFwuLJSOVMN8=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZUNA-000000008KB-1CRH;
-	Fri, 04 Dec 2026 14:34:52 +0000
+	id 1xZUNC-0000000038t-34gd;
+	Fri, 04 Dec 2026 14:34:54 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xZUN9-000000008K4-0En8
+ (envelope-from <gerrit@openvpn.net>) id 1xZUNB-0000000038h-2UtI
  for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 14:34:51 +0000
+ Fri, 04 Dec 2026 14:34:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nKcHB5MzHtEvA9140rlqqGm41dD9DMYSStTgJ1b7SKc=; b=EE6cgkOazIbsz8JWENSav3wZ9m
- pMwbSvK1Jk45n00bjZO1LAfPLdR9swtQp/4jgloNqWRAO1+9Aij9xayKMR19XXvMPJ+UnCfFhvTya
- cU5p51keSsTt9sOgl52Q9NZ1Vfzc4mpoqC7rh1tt/jfO7bb3HuP0EWvrc4kpjlARAY+c=;
+ bh=NcgqkvVik3zh7Nr/KrK3MbbtcfbCNljmj+cxBJWDG/U=; b=GGQ7vROZ/Q1vrwGyfBrDxAGQgX
+ G/sQRLEwh/St5OkmtsPXa8knASjKHTXanDrjUUPwS7x6DHqoUhXV0tZBr+cO1Ph2K7c2wiCFq84/7
+ JPlQj5+RAicBvfRbg+hDLJ/nL3QbRSEWtwnLmQnn8n1Jdmjm+kX+dgKwPYoq61lDIjxU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,96 +45,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nKcHB5MzHtEvA9140rlqqGm41dD9DMYSStTgJ1b7SKc=; b=HMRZPxXIsuXfxIgPhAKoRnQ0rz
- CFddyhWnec7esUpneNMEQnc52ftg8w71A4ohoNMp+fBenDqkoOunYYIzhaDKsZXDBOoUFpmlZIz5E
- cEhIzsR95KuWdKcHOY/+yPQDadXJYnguRPFn+3vGqOc77ODmK6VM8LtOA/DaOk/46Ngo=;
-Received: from mail-wm1-f54.google.com ([209.85.128.54])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=NcgqkvVik3zh7Nr/KrK3MbbtcfbCNljmj+cxBJWDG/U=; b=Q0iUWpY6cIwlFM1eqW9TVet7ir
+ M/fk1ei4TTFy0ppMS4WzNNc2ASeDpAB0+82On2KkcEI3kGwhnwtvxY06fIVfzU3vS9O3uX7mxdNHU
+ RlyIQ8VQ2qVhC6hcyCBOQrvjhf/fxo0MpzSEC+e1WbFsgnF+iV1SmemkxhVrRWTQAD6g=;
+Received: from mail-wr1-f52.google.com ([209.85.221.52])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xZUN5-000000003kD-2o5H for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 14:34:50 +0000
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so8814895e9.2
+ id 1xZUN6-000000002k3-3nu7 for openvpn-devel@lists.sourceforge.net;
+ Fri, 04 Dec 2026 14:34:53 +0000
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so614121f8f.3
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 04 Dec 2026 06:34:47 -0800 (PST)
+ Fri, 04 Dec 2026 06:34:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796394881; x=1796999681; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796394882; x=1796999682; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=nKcHB5MzHtEvA9140rlqqGm41dD9DMYSStTgJ1b7SKc=;
- b=JhkKO+sgn4Fg3ZIs7JH8twQNHB3kyYN/34K7V66pEHGyfLiv00OtoCRKjX+3WIt2vm
- jDLPIaUyqqrJmZjnYOxfR8Ed4lSon6DGYz8bcfo/OIEJP0uGY6/lX/PFqB2rhlFxTrFj
- +0mkybQQGeuv5prRctYKy7NdYFRTxIHG9fKFHdW1ZM8GwSjDVfQj2XEEmm+9shSv99de
- din6qm1D3efnpXcTR0y6xAYlSozNE+EjfZrNjdMFR7FZijBLyqF7FJ1m5YCTg6Y3MwKC
- SoOkzeD2HZ4i96O0RJgA/Stb5k2SY80G1e3KwizgRqAp+psY28ONyMnCOnQA3Bh5ZeYF
- PmFA==
+ bh=NcgqkvVik3zh7Nr/KrK3MbbtcfbCNljmj+cxBJWDG/U=;
+ b=Rp3zY4wMwbz8WWrfq003o11dbJvKSpmQUcCKRnRW+bQzq/YupjxNIFpklXZsDdHd+W
+ a+qn/YJXmSqnhHmGxzTNaDEaH9DUz/ShuWm4F+PiE6C2SIE6rO+VUSk9dEIacW051Xze
+ ZlSk2pEL9NmQ70ap4am19w/zuPfosu6SwbQhx+1H0e0TFP7HL9JdZPfbP5Q3423Vxlh1
+ E55Hrz6J7gsSqM2+f9TbzykSknQjglcMX+5ORLZeNV+x64DgmmSYkvE9FoEdhtDj8o4y
+ MhQUqVHY2rd5Zxoragbr3zI2nzgdOf4Kj0aPqLgnDF7SiPuypdrog1B/sUc0jJvRnVjm
+ kNGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796394881; x=1796999681;
+ d=1e100.net; s=20260707; t=1796394882; x=1796999682;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=nKcHB5MzHtEvA9140rlqqGm41dD9DMYSStTgJ1b7SKc=;
- b=Xtnl5YgMvfuO+jAlSd1tRIsqIBFRgYJKeHhin51+BOGIUxNSDtK3CT9nIYBhW0+HSo
- QYw3+33UWqW/eaCsGvIKHrwXgBLZ1D+jbzJPPssfAzOxdsnHuwRTdjy+titgzdVfrZ/S
- KcA6rs75KNwHe+Q/5rWduEIFFX9ApxRHUW1GX2j4Mz6AfoIsewX+e1dPk4CGrNJfA+XO
- c9MJS0iQsSjl8HBeHZKLsIoXGhvoxz59GmGpj9yRTdYMuCJCAXx79lVSWlbd/AODTnX+
- rvGI1MXPFtvczqCkyuUlcucFwY5XHS02iLQ6mR4YvcHeR3Tq47P7LS9GIafRHKf2Q6cI
- Fauw==
-X-Gm-Message-State: APuU4Z/oO02p5Smud78A6gp+5fo9fpvVeL0sdlCUJpgy+ZXY/nwXpkmW
- pxmmgG/eB/xfzbLipHh3eZVX/J1pqxWeGngfLns7GBCt8xoFEvAaps1I+ZegHny2ttKxM7Vb2D+
- RnF7c2/DIb4JkwtwXKrZ4yScS+wUsDJf2QTebyuFB1XjJ6wXKdxXFklhOYbo5LxVqF918
-X-Gm-Gg: AZFdTZeLA8lBoEw8adieQoqHO+4w9gY6mgDYRccUu4FVNNwVIM1X1EciO/G4267yECq
- vGcDzgQpkU0VYwRATW1d0U5HinwCm69Qq4DxIrbdAp9DWPoFZ3tEMDgLoVqywHeUazr40K4w1Ar
- Jq1YhnB5IJLGT6TbGA0H8iqq+KZAeoPcPAT6YFJ+82p07CtxuDHz8K3V1Ox+QKefiA/yrCfU/z6
- rtwBA0uu5qH9kgw39Cv5jEoWEbgvtHr/l8khnrOCf2J+1jKn3hnEoTVGONqQ3x3pVs18h9UVWwl
- 7b0MWRdtuxsN77H2v25qx0MBlCk1b/ngVrbA5XzMzAcCRmDCuP/6f0m5OW60WmopzTSUYwt1mOt
- pUATMFoYv8GaHtcFeFlh5UENTqgpm3rkLmGZHQSLqZYsnW/0uuWWKpHm4kj4p1lnRWH4L4Ptyol
- +fVDrka3NIZzu0BIOdxFz3cnVDLkM6hRrlEMjEceSxbvvaDwIm8JzpdFZP400cZumv0kR3pA4Rx
- mpeBqku7JzWg6eE8wpGqdOpCv20/vAQUhYcEVe0cC09Co+Rx+dsYraWwLt4mnHEXc+C1p+p4sti
- mjXq5IHd9Py77lI8ikUE1KpMrn7qNiLcy0fxQZR3NvjvObykCZvkmWxWFo/Sl87W1wqaDRH2YKA
- 8TwyhGWxeWDT4HSeQdrNyBmrv/1gLCcy/qNwOKLzag59TqxraU7uZqUT6d2DnWdZ930z3ZmbzBj
- umcZtcifqsCdXpUg==
-X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id
- 5b1f17b1804b1-4bbeb8bf3a0mr45142885e9.27.1796394880735; 
- Fri, 04 Dec 2026 06:34:40 -0800 (PST)
+ bh=NcgqkvVik3zh7Nr/KrK3MbbtcfbCNljmj+cxBJWDG/U=;
+ b=Mx12LoK5UCAV1pLA4eK0jrLrIA5s423sGjbkZJqw+etaBhWHRDBsHsCgiej9Bx4Y/L
+ Pustug6Uf9A48R3yXP3HTDXXPZy8PwQRxyrnG9rVvRd76jZBlXAmQCd0sIsmGGvrm0Ka
+ /8N3+SkEBKsyqhZ7Y+CYWrcXFxSsIOAv2ZFU441xdIJCLsHrFl9IFX9oN5ThIR79+jgF
+ DmX8IFAPc8gH8YzZXboKL5Ep1ud3pPChNEVphPZIVYLrUJHKToIa1kEOsqsnU6auI7HI
+ pdBBAlcwhgoob3mg4MNUNY2sUaI3HsVDnEb5STh4sgkd85VPKHHEqSqcIdYkpzo6n3cB
+ j5ZQ==
+X-Gm-Message-State: AB4q+uE/vb/3q7uwIMxkn9LNAx8AVUMIiguR6/pR2bHJ+0/d8kYa/gMA
+ UoRYGKLsdW64CGgB07or9oNcviszQU84s2yRK8mHdj065sOyEJULXBeTLdeIGs3Gebhqq9tNDSa
+ 1VTOFi+nJV8SUefp1oyXjdaRlgs8F2wOGTtw+czRBppL4LBzs7+Wed1nqoyZ4nmhTrdpg
+X-Gm-Gg: AZFdTZdAnEkcuWqRCqfaC4RMV1SG/OzxTUVlNcg5Wyb4IZvg13a7iw7W7SmS5HnkaIb
+ oUx2MMzeprlTbG7fiJdj8hpMHzZ031zPvZ2UywAQdPYBpkfRMIw3YRq0AyssPIkGUqUqu6OCbFw
+ 8VpuBCNbpDFfVNHRd+6cRRDbnpFFKvohHlOAb85o7e7YNaFrj2D9lkdO7FFywOzMfaKi+veAQo9
+ glmHqMvuR1/6Nyv+G/5AFOLYIXdlFUa5zz8e6Ix7eiimOWFg61lnDkh2Y/5GiiJzPQf2/E/mMt8
+ 7lt1i/2lI/jq8pnvef5BujCa0MTm/lgUKwqHtFqYUp2ZalfL22HfojmQDd0dhpYVhuXNqoJ/KI5
+ FT2NAthVPsAYbJ8onKK0wRmxXF90sp6BqIxO1xJ8OJEW4ZhKWDF9q5atvTwCtibEovpxC1oKLIu
+ Xgb1B9t0erXxl/hCjuSdkCO95ePICyGmlfzWvrkR7j8D++JwV7Wv9nGJfnGh+n+914kphgaluTs
+ E8EXdq5jTfnwOpRrODlLlSYRTsTDaRjKIv/ewvgUb+tXXILeaTbxJvTWO+Yt6vmmZY3pm03/Q6N
+ CS72/VzMxhHvobkyr7UEjrqkCZZaVj+5kDr2xZWP7jC/OU2c/MWfW3tjsVmWbbpw7DV0tySEBaJ
+ 4qMvQ+OZteny/s5LxTthLzcHQft1RVXalBsE+YpVV8Bh983d7NcKWdyVi8DjyWIQz9pQVV0Mkeb
+ G14wR3j/dqJTweww==
+X-Received: by 2002:a05:6000:45c1:b0:4a7:518f:bec2 with SMTP id
+ ffacd0b85a97d-4d1e909aff5mr2576133f8f.28.1796394881878; 
+ Fri, 04 Dec 2026 06:34:41 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe06edeb7sm257809775e9.11.2026.12.04.06.34.40
+ ffacd0b85a97d-4d1723b8b6fsm5893722f8f.10.2026.12.04.06.34.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 06:34:40 -0800 (PST)
+ Fri, 04 Dec 2026 06:34:41 -0800 (PST)
 X-Google-Original-From: "Lev Stipakov (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
 Date: Fri, 4 Dec 2026 14:34:36 +0000
-To: Ralf Lici <ralf@mandelbit.com>,
- =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
- Steffan Karger <steffan@karger.me>,
- Arne Schwabe <arne-openvpn@rfc2549.org>,
- Frank Lichtenheld <frank@lichtenheld.com>
+To: Ralf Lici <ralf@mandelbit.com>, Steffan Karger <steffan@karger.me>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 30
-X-Gerrit-Change-Id: Iafa9efc1c156974ad9f5752e9de810a8c2f68c30
-X-Gerrit-Change-Number: 1742
+X-Gerrit-PatchSet: 33
+X-Gerrit-Change-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0
+X-Gerrit-Change-Number: 1744
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1742?usp=email>
-X-Gerrit-Commit: 6680668eed8bfc4689a042fa34a6ab76d7ce27d9
-In-Reply-To: <gerrit.1782719911000.Iafa9efc1c156974ad9f5752e9de810a8c2f68c30@gerrit.openvpn.net>
-References: <gerrit.1782719911000.Iafa9efc1c156974ad9f5752e9de810a8c2f68c30@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLklhZmE5ZWZjMWMxNTY5NzRhZDlmNTc1MmU5ZGU4MTBhOGMyZjY4YzMwQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <d5eb6113216f85c645fc4831cee84f6bd6d32377-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1744?usp=email>
+X-Gerrit-Commit: 7da56043324dd216f273fd4668efcbdaf2324cb9
+In-Reply-To: <gerrit.1782719911000.I930d3789e0313aa0c3bc51ee5fd1d108343d59f0@gerrit.openvpn.net>
+References: <gerrit.1782719911000.I930d3789e0313aa0c3bc51ee5fd1d108343d59f0@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLkk5MzBkMzc4OWUwMzEzYWEwYzNiYzUxZWU1ZmQxZDEwODM0M2Q1OWYwQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <1972c99c940f15f34180fb872acb6b0945b24c11-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xZUN5-000000003kD-2o5H
-Subject: [Openvpn-devel] [L] Change in openvpn[master]: probe: Add probe
- request lookup and the probe-reply decision
+X-Headers-End: 1xZUN6-000000002k3-3nu7
+Subject: [Openvpn-devel] [L] Change in openvpn[master]: probe: Answer probe
+ requests on the server (P_CONTROL_V2)
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -146,12 +143,12 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>,
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
 From: "Lev Stipakov \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: lstipakov@gmail.com, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net, ralf@mandelbit.com, frank@lichtenheld.com,
- steffan@karger.me
+Reply-To: lstipakov@gmail.com, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net, razvanc@mailbox.org, ralf@mandelbit.com,
+ frank@lichtenheld.com, steffan@karger.me
 Cc: "Lev Stipakov \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============7598390252685467203=="
+Content-Type: multipart/mixed; boundary="===============6397947172224566614=="
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -160,1170 +157,1435 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7598390252685467203==
+--===============6397947172224566614==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="11A67ydx/NQ="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="OSixYZU6x7s="; charset=UTF-8
 
---11A67ydx/NQ=
+--OSixYZU6x7s=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Frank Lichtenheld, Lev Stipakov, Ralf=
- Lici, R=C4=83zvan Cojocaru, Steffan Karger=2E
+Attention is currently required from: Arne Schwabe, Frank Lichtenheld, Lev =
+Stipakov, Ralf Lici, R=C4=83zvan Cojocaru, Steffan Karger=2E
 
-Hello Arne Schwabe, Frank L=
-ichtenheld, Ralf Lici, R=C4=83zvan Cojocaru, Steffan Karger, 
+Hello Arne Sc=
+hwabe, Ralf Lici, Steffan Karger, 
 
-I'd like you=
- to reexamine a change=2E Please visit
+I'd like you to reexamine a change=2E P=
+lease visit
 
-    https://gerrit=2Eopenvpn=2Enet/=
-c/openvpn/+/1742?usp=3Demail
+    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1744?usp=3Demai=
+l
 
-to look at the new patch set (#30)=2E
+to look at the new patch set (#33)=2E
 
-The fo=
-llowing approvals got outdated and were removed:
-Code-Review-1 by Steffan K=
-arger
+The following approvals got outda=
+ted and were removed:
+Code-Review-1 by Steffan Karger
 
 
-Change subject: probe: Add probe request lookup and the probe-reply=
- decision
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: pro=
+be: Answer probe requests on the server (P_CONTROL_V2)
+=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-p=
-robe: Add probe request lookup and the probe-reply decision
+probe: Answer probe requests on=
+ the server (P_CONTROL_V2)
 
-Add the messag=
-e-level helpers a server needs before it can answer a
-probe: probe_request_=
-find() picks the probe request TLV out of the
-payload of a received P_CONTR=
-OL_V2 message, probe_timestamp_in_window()
-checks its timestamp against the=
- window the wire protocol describes,
-and probe_request_check() combines the=
- two and classifies the message
-as invalid, stale or OK=2E
+Let a --mode server UDP listener answer a serve=
+r probe without creating
+a session, so that probing costs the server no sta=
+te at all=2E
 
-The request its=
-elf is handed back, because the reply has to echo its
-request_id, which is =
-how a client tells which of its probes a reply
-answers=2E
+tls_pre_decrypt_lite() now accepts P_CONTROL_V2 and reports i=
+t as
+VERDICT_VALID_CONTROL_V2, and tls_wrap_control_v2_standalone() wraps a=
 
-A stale request,=
- one whose timestamp is outside the window, is reported
-apart from an inval=
-id one rather than dropped here=2E The timestamp is
-what bounds how long a =
-captured request can be replayed against the
-server, but a client with an u=
-nsynchronised clock sends something that
-looks just like a replay, so what =
-to do about it is the caller's
-decision: a follow-up answers a few of them =
-per period=2E The width of
-the window is the caller's too=2E
+bare TLV payload the way tls_reset_standalone() wraps a reset, minus
+the r=
+eliability layer's fields, which P_CONTROL_V2 does not carry=2E
+do_pre_decr=
+ypt_check() classifies what arrived with
+probe_request_check() and answers =
+with a probe reply naming the request
+it answers=2E
 
-These are pur=
-e functions, covered by unit tests=2E The server packet path
-uses them in a=
- follow-up, which also builds and sends the reply=2E
+A reply is charged aga=
+inst the same budget as the reset replies, and
+only once one is going to be=
+ sent, so that a flood of probes is capped
+exactly like a flood of resets=
+=2E A stale request, one whose timestamp is
+outside the window, is still an=
+swered, but out of a budget of its own,
+a twentieth of --connect-freq-initi=
+al per period and at least one: a
+client with an unsynchronised clock can s=
+till probe, and a replayed
+request gets no more than that=2E That budget's =
+limiter is quiet, since
+saying in the log that a replayed probe hit it woul=
+d be the flood
+writing the log=2E
 
-Change-Id: Iafa9efc1c=
-156974ad9f5752e9de810a8c2f68c30
-Signed-off-by: Lev Stipakov <lev@openvpn=2E=
-net>
+The wire protocol leaves the width of th=
+at window to the server and
+only gives 10 seconds as an example=2E We take =
+a minute, which is
+ordinary clock skew in the field; a client beyond it is =
+not locked
+out, its requests are answered from the stale budget=2E
+
+The rep=
+ly carries as its own session id the same stateless cookie the
+handshake it=
+self hands out, so that the server keeps nothing per probe
+and the reply ca=
+n later stand in for its reset, which is what lets a
+client carry on into a=
+ handshake from it=2E That part comes later; for
+now the client never sends=
+ a probe=2E
+
+Until a later patch advertises a non-zero connect_lifetime, th=
+is server
+answers every probe with 0=2E For a probe_only request that is a =
+correct
+answer, meaning we hold no state for the client, but a client probi=
+ng
+with probe_only unset has to read it as a refusal and move on to the
+nex=
+t remote rather than fall back to a normal handshake=2E Our own client
+cann=
+ot hit this, as it does not probe yet, but it does mean this patch
+should n=
+ot reach a release without the connect_lifetime one=2E
+
+P_CONTROL_WKC_V2, a=
+ probe from a tls-crypt-v2 client that appends its
+wrapped key, is not acce=
+pted yet and is rejected like any other opcode
+that does not belong here=2E=
+ It needs the key unwrapped before the
+message can be read, and that follow=
+s separately=2E
+
+Change-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0
+Signe=
+d-off-by: Lev Stipakov <lev@openvpn=2Enet>
 ---
-M src/openvpn/control_msg=2Eh
-M src/openvpn/probe=2Ec
-M src/openvp=
-n/probe=2Eh
+M src/openvpn/mudp=2Ec
+M src=
+/openvpn/multi=2Ec
+M src/openvpn/multi=2Eh
+M src/openvpn/probe=2Eh
+M src/op=
+envpn/reflect_filter=2Ec
+M src/openvpn/reflect_filter=2Eh
+M src/openvpn/ssl=
+_pkt=2Ec
+M src/openvpn/ssl_pkt=2Eh
 M tests/unit_tests/openvpn/test_pkt=2Ec
-M tests/unit_tests/open=
-vpn/test_probe=2Ec
-M tests/unit_tests/openvpn/test_probe=2Eh
-6 files change=
-d, 293 insertions(+), 1 deletion(-)
+=
+9 files changed, 259 insertions(+), 3 deletions(-)
 
 
-  git pull ssh://gerrit=2Eopenvpn=2En=
-et:29418/openvpn refs/changes/42/1742/30
+  git pull ssh://gerri=
+t=2Eopenvpn=2Enet:29418/openvpn refs/changes/44/1744/33
 
-diff --git a/src/openvpn/control_=
-msg=2Eh b/src/openvpn/control_msg=2Eh
-index 8ad5530=2E=2Ebf3525f 100644
----=
- a/src/openvpn/control_msg=2Eh
-+++ b/src/openvpn/control_msg=2Eh
-@@ -117,6 =
-+117,10 @@
-  * whole sequence is walked even once the wanted TLV has been f=
-ound=2E A message
-  * carrying several mandatory TLVs walks them with ctrl_=
-msg_tlv_next() instead=2E
-  *
-+ * The optional flag is consulted only for t=
-he types the caller did not ask
-+ * for: it says whether a TLV may be ignor=
-ed when its type is not understood,
-+ * so it carries nothing for wanted_ty=
-pe, which is matched on the type alone=2E
-+ *
-  * On success value covers e=
-xactly the found TLV's value bytes; as in
-  * ctrl_msg_tlv_next(), a header=
- claiming more bytes than payload holds is
-  * rejected rather than reporte=
-d as found=2E payload is consumed as it is read=2E
-diff --git a/src/openvpn=
-/probe=2Ec b/src/openvpn/probe=2Ec
-index 2497b07=2E=2Eb59c654 100644
---- a/=
-src/openvpn/probe=2Ec
-+++ b/src/openvpn/probe=2Ec
-@@ -92,3 +92,31 @@
-     }=
-
-     return true;
+diff --git a/src/o=
+penvpn/mudp=2Ec b/src/openvpn/mudp=2Ec
+index 0e1e21d=2E=2E783daf0 100644
+--=
+- a/src/openvpn/mudp=2Ec
++++ b/src/openvpn/mudp=2Ec
+@@ -34,6 +34,7 @@
+ #inc=
+lude "memdbg=2Eh"
+ #include "ssl_pkt=2Eh"
+ #include "sid_hash=2Eh"
++#includ=
+e "probe=2Eh"
+ 
+ #ifdef HAVE_SYS_INOTIFY_H
+ #include <sys/inotify=2Eh>
+@@ -=
+90,6 +91,34 @@
+                           "Reset packet from client, sendin=
+g HMAC based reset challenge", sock);
+ }
+ 
++/* Send a probe reply back to t=
+he peer that sent us a probe request,
++ * synchronously and without keeping=
+ any state, as the reset path does=2E */
++static void
++send_probe_reply(str=
+uct multi_context *m, struct tls_pre_decrypt_state *state,
++               =
+  const struct tls_auth_standalone *tas, const struct probe_reply *reply,
++=
+                 const struct session_id *own_sid, struct link_socket *sock=
+)
++{
++    struct gc_arena gc =3D gc_new();
++
++    /* the message is the rep=
+ly TLV and nothing else */
++    struct buffer payload =3D alloc_buf_gc(CTRL=
+_MSG_TLV_HEADER_LEN + PROBE_REPLY_LEN, &gc);
++    if (!probe_reply_write(&p=
+ayload, reply))
++    {
++        gc_free(&gc);
++        return;
++    }
++
++  =
+  reset_packet_id_send(&state->tls_wrap_tmp=2Eopt=2Epacket_id=2Esend);
++   =
+ state->tls_wrap_tmp=2Eopt=2Epacket_id=2Erec=2Einitialized =3D true;
++
++   =
+ struct buffer buf =3D
++        tls_wrap_control_v2_standalone(&state->tls_=
+wrap_tmp, tas, own_sid, &payload);
++    send_standalone_reply(m, &buf, "Ser=
+ver Probe", "Probe request from client, sending probe reply",
++            =
+              sock);
++
++    gc_free(&gc);
++}
++
+ /**
+  * Verdict if this pac=
+ket should create a new session=2E If a packet is invalid
+  * or we send ou=
+t an HMAC based challenge, we do not want to create a new
+@@ -227,6 +256,44=
+ @@
+ 
+         return action;
+     }
++    else if (verdict =3D=3D VERDICT_V=
+ALID_CONTROL_V2)
++    {
++        /* read_control_auth() has taken off the o=
+pcode, the session id and
++         * any wrapping, so newbuf is positioned=
+ at the TLVs=2E */
++        struct probe_request req =3D { 0 };
++        en=
+um probe_verdict probe =3D
++            probe_request_check(&state->newbuf,=
+ (uint64_t)now, PROBE_TIMESTAMP_WINDOW, &req);
++        if (probe =3D=3D PR=
+OBE_INVALID)
++        {
++            return PRE_DECRYPT_NO_ACTION;
++       =
  }
 +
-+bool
-+probe_request_find(struct buffer *payload, s=
-truct probe_request *req)
-+{
-+    struct buffer value;
-+    return ctrl_msg=
-_find_tlv(payload, TLV_TYPE_PROBE_REQUEST, &value)
-+           && probe_req=
-uest_read(&value, req);
-+}
++        /* Check the stale budget first=2E Refused stale probes shoul=
+d not
++         * deplete the main budget=2E */
++        if (probe =3D=3D P=
+ROBE_STALE && !reflect_filter_rate_limit_check(m->stale_probe_limiter))
++  =
+      {
++            return PRE_DECRYPT_NO_ACTION;
++        }
 +
-+bool
-+probe_timestamp_in_window(uint64_t prob=
-e_ts, uint64_t now, uint64_t window_secs)
-+{
-+    /* both clocks are unsign=
-ed and either may be ahead, so subtract the
-+     * smaller from the larger=
- rather than letting the difference wrap */
-+    uint64_t diff =3D (now > p=
-robe_ts) ? (now - probe_ts) : (probe_ts - now);
-+    return diff <=3D windo=
-w_secs;
-+}
-+
-+enum probe_verdict
-+probe_request_check(struct buffer *payloa=
-d, uint64_t now, uint64_t window_secs,
-+                    struct probe_re=
-quest *req)
-+{
-+    if (!probe_request_find(payload, req))
-+    {
-+        =
-return PROBE_INVALID;
-+    }
-+    return probe_timestamp_in_window(req->tim=
-estamp, now, window_secs) ? PROBE_OK : PROBE_STALE;
-+}
-diff --git a/src/ope=
-nvpn/probe=2Eh b/src/openvpn/probe=2Eh
-index 6001774=2E=2Ef836416 100644
---=
-- a/src/openvpn/probe=2Eh
-+++ b/src/openvpn/probe=2Eh
-@@ -138,4 +138,61 @@
-=
-  */
- bool probe_reply_read(struct buffer *buf, struct probe_reply *r);
- 
-+=
-/**
-+ * Find the probe request TLV in the payload of a received P_CONTROL_V=
-2
-+ * message and parse it=2E
-+ *
-+ * A TLV of another type is skipped if i=
-t is marked optional and rejects the
-+ * whole message if it is not, as ctr=
-l_msg_find_tlv() defines=2E payload is
-+ * consumed as it is read=2E
-+ *
-+ =
-* @param payload  the message payload, positioned at the first TLV
-+ * @par=
-am req      filled with the probe request on success
-+ * @return true if th=
-e payload holds exactly one well-formed probe request
-+ */
-+bool probe_requ=
-est_find(struct buffer *payload, struct probe_request *req);
-+
-+/**
-+ * Is =
-the timestamp of a probe request close enough to our own clock?
-+ *
-+ * Thi=
-s is how a server bounds the age of the requests it answers, and with it
-+ =
-* for how long a captured request can be replayed against it=2E The window =
-is
-+ * the caller's to choose: it has to be wide enough for a client that h=
-as no
-+ * proper clock synchronisation, so it cannot be tight=2E
-+ *
-+ * @p=
-aram probe_ts     the timestamp from the probe request, UNIX seconds
-+ * @p=
-aram now          the current time, UNIX seconds
-+ * @param window_secs  th=
-e largest difference allowed, in either direction
-+ * @return true if probe=
-_ts and now are no more than window_secs apart
-+ */
-+bool probe_timestamp_i=
-n_window(uint64_t probe_ts, uint64_t now, uint64_t window_secs);
-+
-+/** wha=
-t probe_request_check() made of a received message */
-+enum probe_verdict
-+=
-{
-+    PROBE_INVALID, /**< it holds no probe request, so there is nothing t=
-o answer */
-+    PROBE_STALE,   /**< a probe request, but its timestamp is =
-outside the window */
-+    PROBE_OK,      /**< a probe request whose timest=
-amp is inside the window */
-+};
-+
-+/**
-+ * Classify the payload of a receiv=
-ed P_CONTROL_V2 message: probe_request_find()
-+ * followed by probe_timesta=
-mp_in_window()=2E
-+ *
-+ * A stale request is reported apart from an invalid=
- one rather than folded
-+ * into it, because the two deserve different trea=
-tment=2E A replayed request and
-+ * one from a client with an unsynchronise=
-d clock are indistinguishable here, so
-+ * a server that dropped every stal=
-e request would lock that client out=2E What to
-+ * do instead is left to t=
-he caller, which also builds the reply=2E
-+ *
-+ * @param payload      the m=
-essage payload, consumed as it is read
-+ * @param now          the current =
-time, UNIX seconds
-+ * @param window_secs  the largest difference allowed, =
-in either direction
-+ * @param req          filled with the probe request u=
-nless the verdict is
-+ *                     PROBE_INVALID, so that a reply=
- can echo its request_id
-+ * @return what the payload turned out to be
-+ */=
-
-+enum probe_verdict probe_request_check(struct buffer *payload, uint64_t n=
-ow, uint64_t window_secs,
-+                                       struct pr=
-obe_request *req);
-+
- #endif /* ifndef PROBE_H */
-diff --git a/tests/unit_t=
-ests/openvpn/test_pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec
-index 560=
-9c67=2E=2E8aa3e1f 100644
---- a/tests/unit_tests/openvpn/test_pkt=2Ec
-+++ b/=
-tests/unit_tests/openvpn/test_pkt=2Ec
-@@ -856,7 +856,16 @@
-         cmocka_=
-unit_test(test_find_tlv_skips_optional_after_wanted),
-         cmocka_unit_=
-test(test_find_tlv_rejects_unknown_mandatory),
-         cmocka_unit_test(te=
-st_find_tlv_rejects_duplicate),
--        cmocka_unit_test(test_find_tlv_emp=
-ty_payload)
-+        cmocka_unit_test(test_find_tlv_empty_payload),
-+      =
-  cmocka_unit_test(test_probe_request_find),
-+        cmocka_unit_test(test=
-_probe_request_find_skips_unknown),
-+        cmocka_unit_test(test_probe_re=
-quest_find_rejects_unknown_mandatory),
-+        cmocka_unit_test(test_probe=
-_request_find_missing),
-+        cmocka_unit_test(test_probe_request_find_r=
-eply_tlv),
-+        cmocka_unit_test(test_probe_timestamp_in_window),
++        /*=
+ Charged only now that a reply is going out, so that the probes we
++       =
+  * answer are capped exactly like the resets we answer=2E */
++        if (=
+!reflect_filter_rate_limit_check(m->initial_rate_limiter))
++        {
 +    =
-    cmocka_unit_test(test_probe_request_check_valid),
-+        cmocka_unit_=
-test(test_probe_request_check_stale),
-+        cmocka_unit_test(test_probe_=
-request_check_no_request)
-     };
+        return PRE_DECRYPT_NO_ACTION;
++        }
++
++        struct probe_re=
+ply reply =3D { =2Erequest_id =3D req=2Erequest_id };
++
++        /* We answ=
+er with the handshake's own stateless cookie, so we keep
++         * nothin=
+g per probe and the reply can later stand in for our reset=2E */
++        s=
+truct session_id sid =3D
++            calculate_session_id_hmac(state->peer=
+_session_id, from, hmac_key, handwindow, 0);
++
++        send_probe_reply(m,=
+ state, tas, &reply, &sid, sock);
++
++        /* a probe never creates a ses=
+sion */
++        return PRE_DECRYPT_NO_ACTION;
++    }
  
-     return cmocka_run_group_tests_name=
-("pkt tests", tests, NULL, NULL);
-diff --git a/tests/unit_tests/openvpn/tes=
-t_probe=2Ec b/tests/unit_tests/openvpn/test_probe=2Ec
-index 967252c=2E=2E1c=
-6d2c1 100644
---- a/tests/unit_tests/openvpn/test_probe=2Ec
-+++ b/tests/unit=
-_tests/openvpn/test_probe=2Ec
-@@ -423,3 +423,179 @@
+     /* VERDICT_INV=
+ALID */
+     return PRE_DECRYPT_NO_ACTION;
+diff --git a/src/openvpn/multi=
+=2Ec b/src/openvpn/multi=2Ec
+index 8dbde76=2E=2Ee083f639 100644
+--- a/src/o=
+penvpn/multi=2Ec
++++ b/src/openvpn/multi=2Ec
+@@ -401,6 +401,11 @@
+     m->n=
+ew_connection_limiter =3D frequency_limit_init(t->options=2Ecf_max, t->opti=
+ons=2Ecf_per);
+     m->initial_rate_limiter =3D
+         initial_rate_limit=
+_init(t->options=2Ecf_initial_max, t->options=2Ecf_initial_per);
++    /* St=
+ale probe requests get a budget of their own, a twentieth of the
++     * in=
+itial packet rate, so they cannot crowd out handshakes=2E */
++    m->stale_=
+probe_limiter =3D initial_rate_limit_init(max_int(1, t->options=2Ecf_initia=
+l_max / 20),
++                                                     t->optio=
+ns=2Ecf_initial_per);
++    m->stale_probe_limiter->quiet =3D true;
  
-     gc_free(&gc);
- }=
+     /=
+*
+      * Allocate broadcast/multicast buffer list
+@@ -782,6 +787,7 @@
+    =
+     ifconfig_pool_free(m->ifconfig_pool);
+         frequency_limit_free(m-=
+>new_connection_limiter);
+         initial_rate_limit_free(m->initial_rate_=
+limiter);
++        initial_rate_limit_free(m->stale_probe_limiter);
+       =
+  multi_reap_free(m->reaper);
+         mroute_helper_free(m->route_helper);=
 
+         multi_io_free(m->multi_io);
+diff --git a/src/openvpn/multi=2Eh b/=
+src/openvpn/multi=2Eh
+index 3d2e932=2E=2Eecc7158 100644
+--- a/src/openvpn/m=
+ulti=2Eh
++++ b/src/openvpn/multi=2Eh
+@@ -194,6 +194,8 @@
+     struct ifconf=
+ig_pool *ifconfig_pool;
+     struct frequency_limit *new_connection_limiter=
+;
+     struct initial_packet_rate_limit *initial_rate_limiter;
++    /** bud=
+get for answering probe requests whose timestamp is stale */
++    struct in=
+itial_packet_rate_limit *stale_probe_limiter;
+     struct mroute_helper *ro=
+ute_helper;
+     struct multi_reap *reaper;
+     struct mroute_addr local;
+=
+diff --git a/src/openvpn/probe=2Eh b/src/openvpn/probe=2Eh
+index f836416=2E=
+=2E0918d4c 100644
+--- a/src/openvpn/probe=2Eh
++++ b/src/openvpn/probe=2Eh
+@=
+@ -167,6 +167,13 @@
+  */
+ bool probe_timestamp_in_window(uint64_t probe_ts,=
+ uint64_t now, uint64_t window_secs);
+ 
++/* How far a probe request's times=
+tamp may be from ours for the request to
++ * count as current=2E The protoc=
+ol leaves this to the server and gives 10
++ * seconds only as an example; a=
+ minute of clock skew is common in the field,
++ * and a client beyond it is=
+ not locked out, it is answered from the smaller
++ * budget the server keep=
+s for stale requests=2E */
++#define PROBE_TIMESTAMP_WINDOW 60
 +
-+/* A payload of nothing but a probe request is found, fields and all=2E=
- */
-+void
-+test_probe_request_find(void **state)
-+{
-+    struct gc_arena gc=
- =3D gc_new();
-+    struct buffer buf =3D alloc_buf_gc(128, &gc);
-+
-+    co=
-nst struct probe_request in =3D {
-+        =2Erequest_id =3D 0xdeadbeefcafe=
-f00dULL,
-+        =2Etimestamp =3D 0x1122334455667788ULL,
-+        =2Eflags=
- =3D PROBE_REQUEST_FLAG_PROBE_ONLY,
-+    };
-+    assert_true(probe_request_=
-write(&buf, &in));
-+
-+    struct probe_request out =3D { 0 };
-+    assert_t=
-rue(probe_request_find(&buf, &out));
-+    assert_true(out=2Erequest_id =3D=
-=3D in=2Erequest_id);
-+    assert_true(out=2Etimestamp =3D=3D in=2Etimestam=
-p);
-+    assert_int_equal(out=2Eflags, in=2Eflags);
-+
-+    gc_free(&gc);
-+}=
+ /** what p=
+robe_request_check() made of a received message */
+ enum probe_verdict
+ {
+d=
+iff --git a/src/openvpn/reflect_filter=2Ec b/src/openvpn/reflect_filter=2Ec=
 
+index 953fff5=2E=2E8ba742d 100644
+--- a/src/openvpn/reflect_filter=2Ec
++++=
+ b/src/openvpn/reflect_filter=2Ec
+@@ -44,7 +44,7 @@
+     if (now > irl->las=
+t_period_reset + irl->period_length)
+     {
+         int64_t dropped =3D ir=
+l->curr_period_counter - irl->max_per_period;
+-        if (dropped > 0)
++  =
+      if (dropped > 0 && !irl->quiet)
+         {
+             msg(D_TLS_DEB=
+UG_LOW,
+                 "Dropped %" PRId64 " initial handshake packets"
+@@=
+ -60,7 +60,7 @@
+ 
+     bool over_limit =3D irl->curr_period_counter > irl->=
+max_per_period;
+ 
+-    if (over_limit && !irl->warning_displayed)
++    if (=
+over_limit && !irl->warning_displayed && !irl->quiet)
+     {
+         msg(M=
+_WARN,
+             "Note: --connect-freq-initial %" PRId64 " %d rate limit=
+ "
+@@ -96,6 +96,7 @@
+     irl->curr_period_counter =3D 0;
+     irl->last_pe=
+riod_reset =3D 0;
+     irl->warning_displayed =3D false;
++    irl->quiet =
+=3D false;
+ 
+     return irl;
+ }
+diff --git a/src/openvpn/reflect_filter=2E=
+h b/src/openvpn/reflect_filter=2Eh
+index 84915e8c6=2E=2Efce36b5 100644
+--- =
+a/src/openvpn/reflect_filter=2Eh
++++ b/src/openvpn/reflect_filter=2Eh
+@@ -4=
+4,6 +44,11 @@
+     /* we want to warn once per period that packets are bein=
+g started to
+      * be dropped */
+     bool warning_displayed;
 +
-+/* A TLV of another type that is marked optional is skipped, so the req=
-uest is
-+ * still found behind one=2E */
-+void
-+test_probe_request_find_ski=
-ps_unknown(void **state)
++    /* d=
+rop silently: no warning and no per-period summary in the log=2E For a
++   =
+  * limiter that caps something an attacker can trigger at will, where the
+=
++     * log messages would only turn the flood into a second flood */
++    =
+bool quiet;
+ };
+ 
+ 
+diff --git a/src/openvpn/ssl_pkt=2Ec b/src/openvpn/ssl_=
+pkt=2Ec
+index b0377f3=2E=2E80e365e 100644
+--- a/src/openvpn/ssl_pkt=2Ec
++++=
+ b/src/openvpn/ssl_pkt=2Ec
+@@ -322,7 +322,8 @@
+ 
+     /* Allow only the res=
+et packet or the first packet of the actual handshake=2E */
+     if (op !=
+=3D P_CONTROL_HARD_RESET_CLIENT_V2 && op !=3D P_CONTROL_HARD_RESET_CLIENT_V=
+3
+-        && op !=3D P_CONTROL_V1 && op !=3D P_CONTROL_WKC_V1 && op !=3D P=
+_ACK_V1)
++        && op !=3D P_CONTROL_V1 && op !=3D P_CONTROL_WKC_V1 && op=
+ !=3D P_ACK_V1
++        && op !=3D P_CONTROL_V2)
+     {
+         /*
+       =
+   * This can occur due to bogus data or DoS packets=2E
+@@ -397,6 +398,10 @=
+@
+     {
+         return VERDICT_VALID_WKC_V1;
+     }
++    else if (op =3D=
+=3D P_CONTROL_V2)
++    {
++        return VERDICT_VALID_CONTROL_V2;
++    }
+ =
+    else
+     {
+         return VERDICT_VALID_RESET_V2;
+@@ -450,6 +455,29 @=
+@
+     return buf;
+ }
+ 
++struct buffer
++tls_wrap_control_v2_standalone(stru=
+ct tls_wrap_ctx *ctx, const struct tls_auth_standalone *tas,
++             =
+                  const struct session_id *own_sid, const struct buffer *pa=
+yload)
 +{
-+    struct gc_arena gc =3D gc_new();
++    /* Copy buffer here to point at the same data but allow tls_=
+wrap_control
++     * to potentially change buf to point to another buffer w=
+ithout
++     * modifying the buffer in tas */
++    struct buffer buf =3D ta=
+s->workbuf;
++    ASSERT(buf_init(&buf, tas->frame=2Ebuf=2Eheadroom));
++
++  =
+  /* A P_CONTROL_V2 message is the session id and then the TLVs: no ACK
++  =
+   * array and no message id, so the payload goes in as it is=2E */
++    AS=
+SERT(buf_copy(&buf, payload));
++
++    uint8_t header =3D (uint8_t)(P_CONTRO=
+L_V2 << P_OPCODE_SHIFT);
++
++    /* Add tls-auth/tls-crypt wrapping, this mi=
+ght replace buf with
++     * ctx->work */
++    tls_wrap_control(ctx, header=
+, &buf, own_sid);
++
++    return buf;
++}
++
+ struct session_id
+ calculate_ses=
+sion_id_hmac(struct session_id client_sid, const struct openvpn_sockaddr *f=
+rom,
+                           const uint8_t *key, int handwindow, int off=
+set)
+diff --git a/src/openvpn/ssl_pkt=2Eh b/src/openvpn/ssl_pkt=2Eh
+index 3=
+b45492=2E=2Ed5973691 100644
+--- a/src/openvpn/ssl_pkt=2Eh
++++ b/src/openvpn=
+/ssl_pkt=2Eh
+@@ -133,6 +133,9 @@
+     VERDICT_VALID_ACK_V1,
+     /** The pa=
+cket is a valid control packet with appended wrapped client key */
+     VER=
+DICT_VALID_WKC_V1,
++    /** This packet is a valid P_CONTROL_V2 message; wh=
+at it carries is for
++     * the caller to work out from its TLVs=2E */
++  =
+  VERDICT_VALID_CONTROL_V2,
+     /** the packet failed on of the various ch=
+ecks */
+     VERDICT_INVALID
+ };
+@@ -256,6 +259,26 @@
+ 
+ 
+ /**
++ * Wrap an =
+already-built TLV payload into a standalone P_CONTROL_V2 packet, to
++ * be =
+sent without a session: it prepends the opcode and own_sid and applies
++ * =
+the same tls-auth/tls-crypt wrapping as any other control channel packet,
++=
+ * but writes none of the reliability layer's fields, which P_CONTROL_V2 do=
+es
++ * not have=2E It is to a P_CONTROL_V2 message what tls_reset_standalon=
+e() is to
++ * a reset; the probe reply is its first caller=2E
++ *
++ * @para=
+m ctx       tls wrapping context, from the pre-decrypt state
++ * @param tas=
+       standalone auth context, providing the work buffer
++ * @param own_si=
+d   the session id to send as ours
++ * @param payload   the TLVs to wrap
++ =
+* @return          the wrapped packet, ready to send
++ */
++struct buffer tl=
+s_wrap_control_v2_standalone(struct tls_wrap_ctx *ctx,
++                   =
+                          const struct tls_auth_standalone *tas,
++         =
+                                    const struct session_id *own_sid,
++    =
+                                         const struct buffer *payload);
++
++=
+
++/**
+  * Extracts a control channel message from buf and adjusts the size =
+of
+  * buf after the message has been extracted
+  * @param buf   The buffer=
+ the message should be extracted from
+diff --git a/tests/unit_tests/openvpn=
+/test_pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec
+index 8aa3e1f=2E=2E84=
+96993 100644
+--- a/tests/unit_tests/openvpn/test_pkt=2Ec
++++ b/tests/unit_t=
+ests/openvpn/test_pkt=2Ec
+@@ -38,6 +38,7 @@
+ #include "options=2Eh"
+ #inclu=
+de "ssl_backend=2Eh"
+ #include "control_msg=2Eh"
++#include "probe=2Eh"
+ #in=
+clude "ssl_pkt=2Eh"
+ #include "tls_crypt=2Eh"
+ 
+@@ -784,6 +785,119 @@
+     =
+free_tas(&tas);
+ }
+ 
++/* Wrap a probe request as a standalone P_CONTROL_V2 =
+with the client side of a
++ * tls-auth/tls-crypt pair (or with neither), ru=
+n it through the server's
++ * stateless first-packet path, and check the ve=
+rdict, the recovered session id
++ * and the payload=2E This is the chain mu=
+dp=2Ec walks for a probe=2E */
++static void
++control_v2_standalone_roundtri=
+p(struct tls_auth_standalone *tas_client,
++                                =
+struct tls_auth_standalone *tas_server)
++{
++    struct link_socket_actual f=
+rom =3D { 0 };
++    struct tls_pre_decrypt_state state =3D { 0 };
 +    stru=
-ct buffer buf =3D alloc_buf_gc(128, &gc);
+ct session_id sid =3D { { 0x0b, 1, 2, 3, 4, 5, 6, 0x0b } };
 +
-+    assert_true(ctrl_msg_tlv_w=
-rite_header(&buf, 0x7ff, true, 4));
-+    assert_true(buf_write_u32(&buf, 0x=
-cafef00d));
-+    const struct probe_request in =3D { =2Etimestamp =3D 42 };=
-
-+    assert_true(probe_request_write(&buf, &in));
-+
-+    struct probe_requ=
-est out =3D { 0 };
-+    assert_true(probe_request_find(&buf, &out));
-+    a=
-ssert_true(out=2Etimestamp =3D=3D 42);
-+
-+    gc_free(&gc);
-+}
-+
-+/* A TLV =
-we do not know that is not marked optional carries something its
-+ * sender=
- requires us to act on, so the message is rejected whether that TLV
-+ * com=
-es before or after the request=2E */
-+void
-+test_probe_request_find_rejects=
-_unknown_mandatory(void **state)
-+{
-+    struct gc_arena gc =3D gc_new();
++    const st=
+ruct probe_request req =3D {
++        =2Erequest_id =3D 0xdeadbeefcafef00dU=
+LL,
++        =2Etimestamp =3D 0x22446688,
++        =2Eflags =3D PROBE_REQUE=
+ST_FLAG_PROBE_ONLY,
++    };
++    struct buffer payload =3D alloc_buf(64);
 +=
-    const struct probe_request in =3D { =2Etimestamp =3D 42 };
+    assert_true(probe_request_write(&payload, &req));
 +
-+    struc=
-t buffer before =3D alloc_buf_gc(128, &gc);
-+    assert_true(ctrl_msg_tlv_w=
-rite_header(&before, 0x7ff, false, 4));
-+    assert_true(buf_write_u32(&bef=
-ore, 0xcafef00d));
-+    assert_true(probe_request_write(&before, &in));
++    /* Client side=
+: opcode, session id and the wrapping around the bare TLVs,
++     * with no=
+ne of the reliability layer's fields=2E */
++    struct buffer buf =3D
++    =
+    tls_wrap_control_v2_standalone(&tas_client->tls_wrap, tas_client, &sid,=
+ &payload);
++    assert_int_equal((BPTR(&buf))[0] >> P_OPCODE_SHIFT, P_CONT=
+ROL_V2);
 +
-+=
-    struct buffer after =3D alloc_buf_gc(128, &gc);
-+    assert_true(probe_=
-request_write(&after, &in));
-+    assert_true(ctrl_msg_tlv_write_header(&af=
-ter, 0x7ff, false, 4));
-+    assert_true(buf_write_u32(&after, 0xcafef00d))=
-;
-+
-+    struct probe_request out =3D { 0 };
-+    assert_false(probe_reques=
-t_find(&before, &out));
-+    assert_false(probe_request_find(&after, &out))=
-;
-+
-+    gc_free(&gc);
-+}
-+
-+/* A payload that holds no probe request at al=
-l=2E */
-+void
-+test_probe_request_find_missing(void **state)
-+{
-+    struct=
- gc_arena gc =3D gc_new();
-+    struct buffer buf =3D alloc_buf_gc(128, &gc=
-);
-+
-+    assert_true(ctrl_msg_tlv_write_header(&buf, 0x7ff, true, 4));
++    /* Server side: the stateless path must take the opcode, ve=
+rify the
++     * wrapping and leave exactly the TLVs in newbuf, which is wh=
+at the probe
++     * parser is then handed=2E */
++    enum first_packet_ver=
+dict verdict =3D tls_pre_decrypt_lite(tas_server, &state, &from, &buf);
 +  =
-  assert_true(buf_write_u32(&buf, 0));
+  assert_int_equal(verdict, VERDICT_VALID_CONTROL_V2);
++    assert_memory_e=
+qual(state=2Epeer_session_id=2Eid, sid=2Eid, SID_SIZE);
++    assert_int_equ=
+al(BLEN(&state=2Enewbuf), BLEN(&payload));
++    assert_memory_equal(BPTR(&s=
+tate=2Enewbuf), BPTR(&payload), BLENZ(&payload));
 +
-+    struct probe_request out =3D =
-{ 0 };
-+    assert_false(probe_request_find(&buf, &out));
++    struct probe_reque=
+st got =3D { 0 };
++    assert_int_equal(probe_request_check(&state=2Enewbuf=
+, req=2Etimestamp, 30, &got), PROBE_OK);
++    assert_true(got=2Erequest_id =
+=3D=3D req=2Erequest_id);
++    free_tls_pre_decrypt_state(&state);
 +
-+    gc_free(&g=
-c);
-+}
-+
-+/* A probe reply is not a probe request: a server handed one must=
- not answer
-+ * it=2E The reply TLV is mandatory, so it rejects the message=
- rather than
-+ * being skipped=2E */
-+void
-+test_probe_request_find_reply_t=
-lv(void **state)
-+{
-+    struct gc_arena gc =3D gc_new();
-+    struct buffe=
-r buf =3D alloc_buf_gc(128, &gc);
-+
-+    const struct probe_reply in =3D { =
-=2Erequest_id =3D 42 };
-+    assert_true(probe_reply_write(&buf, &in));
-+
-+=
-    struct probe_request out =3D { 0 };
-+    assert_false(probe_request_fin=
-d(&buf, &out));
-+
-+    gc_free(&gc);
-+}
-+
-+/* The window is inclusive and s=
-ymmetric: a client clock that is behind is
-+ * treated like one that is ahe=
-ad=2E */
-+void
-+test_probe_timestamp_in_window(void **state)
-+{
-+    const =
-uint64_t now =3D 1000000;
-+    const uint64_t window =3D 30;
-+
-+    assert_=
-true(probe_timestamp_in_window(now, now, window));
-+    assert_true(probe_t=
-imestamp_in_window(now - window, now, window));
-+    assert_true(probe_time=
-stamp_in_window(now + window, now, window));
-+    assert_false(probe_timest=
-amp_in_window(now - window - 1, now, window));
-+    assert_false(probe_time=
-stamp_in_window(now + window + 1, now, window));
-+
-+    /* a timestamp of 0=
-, and one near the end of the range, must not wrap into
-+     * the window =
-*/
-+    assert_false(probe_timestamp_in_window(0, now, window));
-+    asser=
-t_false(probe_timestamp_in_window(UINT64_MAX, now, window));
-+}
-+
-+/* A wel=
-l-formed request with a timestamp inside the window=2E */
-+void
-+test_probe=
-_request_check_valid(void **state)
-+{
-+    struct gc_arena gc =3D gc_new();=
-
-+    struct buffer buf =3D alloc_buf_gc(128, &gc);
-+
-+    const uint64_t n=
-ow =3D 1000000;
-+    const struct probe_request in =3D { =2Erequest_id =3D =
-1, =2Etimestamp =3D now };
-+    assert_true(probe_request_write(&buf, &in))=
-;
-+
-+    struct probe_request req =3D { 0 };
-+    assert_int_equal(probe_re=
-quest_check(&buf, now, 30, &req), PROBE_OK);
-+    assert_true(req=2Erequest=
-_id =3D=3D 1);
-+
-+    gc_free(&gc);
-+}
-+
-+/* One whose timestamp is outside=
- it is stale rather than invalid, and is
-+ * still handed back so that the =
-caller can answer it if it decides to=2E */
-+void
-+test_probe_request_check=
-_stale(void **state)
-+{
-+    struct gc_arena gc =3D gc_new();
-+    struct b=
-uffer buf =3D alloc_buf_gc(128, &gc);
-+
-+    const uint64_t now =3D 1000000=
-;
-+    const struct probe_request in =3D { =2Erequest_id =3D 7, =2Etimestam=
-p =3D now - 1000 };
-+    assert_true(probe_request_write(&buf, &in));
-+
++    /=
+* Flipping any single byte must fail authentication: the flip runs over
 +  =
-  struct probe_request req =3D { 0 };
-+    assert_int_equal(probe_request_c=
-heck(&buf, now, 30, &req), PROBE_STALE);
-+    assert_true(req=2Erequest_id =
-=3D=3D 7);
-+
-+    gc_free(&gc);
-+}
-+
-+/* A payload with no request in it ha=
-s nothing to answer=2E */
-+void
-+test_probe_request_check_no_request(void *=
-*state)
-+{
-+    struct gc_arena gc =3D gc_new();
-+    struct buffer buf =3D=
- alloc_buf_gc(128, &gc);
-+
-+    assert_true(ctrl_msg_tlv_write_header(&buf,=
- 0x7ff, true, 4));
-+    assert_true(buf_write_u32(&buf, 0));
-+
-+    struct =
-probe_request req;
-+    assert_int_equal(probe_request_check(&buf, 1000000,=
- 30, &req), PROBE_INVALID);
-+
-+    gc_free(&gc);
-+}
-diff --git a/tests/unit=
-_tests/openvpn/test_probe=2Eh b/tests/unit_tests/openvpn/test_probe=2Eh
-ind=
-ex 9c4137d=2E=2E941bf99 100644
---- a/tests/unit_tests/openvpn/test_probe=2E=
-h
-+++ b/tests/unit_tests/openvpn/test_probe=2Eh
-@@ -51,4 +51,22 @@
- 
- void =
-test_find_tlv_empty_payload(void **state);
- 
-+void test_probe_request_find(=
-void **state);
-+
-+void test_probe_request_find_skips_unknown(void **state);=
-
-+
-+void test_probe_request_find_rejects_unknown_mandatory(void **state);
+   * the opcode, session id, packet id, HMAC or tag and payload alike=2E No=
+t
++     * for TLS_WRAP_NONE, where an altered payload is legitimately accep=
+ted=2E */
++    if (tas_server->tls_wrap=2Emode !=3D TLS_WRAP_NONE)
++    {
 +=
-
-+void test_probe_request_find_missing(void **state);
+        struct buffer copy =3D alloc_buf(BLENZ(&buf));
++        for (int i =
+=3D 0; i < BLEN(&buf); i++)
++        {
++            buf_reset_len(&copy);
++=
+            buf_write(&copy, BPTR(&buf), BLENZ(&buf));
++            (BPTR(&=
+copy))[i] ^=3D 0xff;
++            struct tls_pre_decrypt_state tstate =3D {=
+ 0 };
++            verdict =3D tls_pre_decrypt_lite(tas_server, &tstate, &f=
+rom, &copy);
++            assert_int_equal(verdict, VERDICT_INVALID);
++    =
+        free_tls_pre_decrypt_state(&tstate);
++        }
++        free_buf(&=
+copy);
++    }
 +
-+void test_probe_re=
-quest_find_reply_tlv(void **state);
++    free_buf(&payload);
++}
 +
-+void test_probe_timestamp_in_window(=
-void **state);
++static void
++test_control_v2=
+_standalone_plain(void **ut_state)
++{
++    struct tls_auth_standalone tas =
+=3D { 0 };
++    struct frame frame =3D { =2Ebuf =3D { =2Eheadroom =3D 200, =
+=2Epayload_size =3D 1400 }, 0 };
++    tas=2Eframe =3D frame;
++    tas=2Etls=
+_wrap=2Emode =3D TLS_WRAP_NONE;
++    tas=2Eworkbuf =3D alloc_buf(1600);
 +
-+void test_probe_request_check_valid(void **state);
++=
+    control_v2_standalone_roundtrip(&tas, &tas);
 +
-+voi=
-d test_probe_request_check_stale(void **state);
++    free_tas(&tas);
++}
+=
 +
-+void test_probe_request_=
-check_no_request(void **state);
++static void
++test_control_v2_standalone_tls_auth(void **ut_state)
++{
++  =
+  struct tls_auth_standalone tas_server =3D init_tas_auth(KEY_DIRECTION_NOR=
+MAL);
++    struct tls_auth_standalone tas_client =3D init_tas_auth(KEY_DIRE=
+CTION_INVERSE);
++    packet_id_init(&tas_client=2Etls_wrap=2Eopt=2Epacket_i=
+d, 5, 5, "UNITTEST", 0);
++    /* the server only consumes the tls-auth pack=
+et id with packet-id state,
++     * which tls_auth_standalone_init() sets u=
+p for the real one */
++    packet_id_init(&tas_server=2Etls_wrap=2Eopt=2Epa=
+cket_id, 5, 5, "UNITTEST", 0);
 +
- #endif
++    now =3D 0x22446688;
++    control_v2_s=
+tandalone_roundtrip(&tas_client, &tas_server);
++
++    packet_id_free(&tas_c=
+lient=2Etls_wrap=2Eopt=2Epacket_id);
++    packet_id_free(&tas_server=2Etls_=
+wrap=2Eopt=2Epacket_id);
++    free_tas(&tas_client);
++    free_tas(&tas_ser=
+ver);
++}
++
++static void
++test_control_v2_standalone_tls_crypt(void **ut_sta=
+te)
++{
++    struct frame frame =3D { =2Ebuf =3D { =2Eheadroom =3D 200, =2Ep=
+ayload_size =3D 1400 }, 0 };
++    struct tls_auth_standalone tas_server =3D=
+ init_tas_crypt(true);
++    struct tls_auth_standalone tas_client =3D init_=
+tas_crypt(false);
++    tas_server=2Eframe =3D frame;
++    tas_client=2Efram=
+e =3D frame;
++    packet_id_init(&tas_client=2Etls_wrap=2Eopt=2Epacket_id, =
+5, 5, "UNITTEST", 0);
++
++    now =3D 0x22446688;
++    control_v2_standalone=
+_roundtrip(&tas_client, &tas_server);
++
++    packet_id_free(&tas_client=2Et=
+ls_wrap=2Eopt=2Epacket_id);
++    free_tas(&tas_client);
++    free_tas(&tas_=
+server);
++}
++
+ static void
+ test_extract_control_message(void **ut_state)
+ =
+{
+@@ -836,6 +950,9 @@
+         cmocka_unit_test(test_generate_reset_packet_=
+resend_wkc),
+         cmocka_unit_test(test_generate_reset_packet_tls_auth)=
+,
+         cmocka_unit_test(test_wkc_not_appended_without_key),
++        cm=
+ocka_unit_test(test_control_v2_standalone_plain),
++        cmocka_unit_test=
+(test_control_v2_standalone_tls_auth),
++        cmocka_unit_test(test_contr=
+ol_v2_standalone_tls_crypt),
+         cmocka_unit_test(test_extract_control=
+_message),
+         cmocka_unit_test(test_tlv_write_u16_wire_format),
+     =
+    cmocka_unit_test(test_tlv_header_roundtrip),
 
 -- 
-To view, visit https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Demail
-To unsubscribe, or for help =
-writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3De=
-mail
+To view, visit https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn/+/1744?usp=3Demail
+To unsubscribe, or fo=
+r help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?=
+usp=3Demail
 
 Gerrit-MessageType: newpatchset
 Gerrit-Project: openvpn
-Gerrit-Branch=
-: master
-Gerrit-Change-Id: Iafa9efc1c156974ad9f5752e9de810a8c2f68c30
 Gerrit=
--Change-Number: 1742
-Gerrit-PatchSet: 30
-Gerrit-Owner: Lev Stipakov <lstipa=
-kov@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
+-Branch: master
+Gerrit-Change-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0=
 
-Gerrit-Reviewer: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Review=
-er: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-Reviewer: R=C4=83zvan Cojocaru =
-<razvanc@mailbox=2Eorg>
-Gerrit-Reviewer: Steffan Karger <steffan@karger=2Em=
-e>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerri=
-t-Attention: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-Attention: Lev Stipako=
-v <lstipakov@gmail=2Ecom>
-Gerrit-Attention: R=C4=83zvan Cojocaru <razvanc@m=
-ailbox=2Eorg>
+Gerrit-Change-Number: 1744
+Gerrit-PatchSet: 33
+Gerrit-Owner: Lev Stipakov =
+<lstipakov@gmail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=
+=2Eorg>
+Gerrit-Reviewer: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-Reviewer: =
+Steffan Karger <steffan@karger=2Eme>
+Gerrit-CC: Frank Lichtenheld <frank@li=
+chtenheld=2Ecom>
+Gerrit-CC: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Ge=
+rrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Att=
+ention: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-Attention: Lev Stipakov <ls=
+tipakov@gmail=2Ecom>
+Gerrit-Attention: R=C4=83zvan Cojocaru <razvanc@mailbo=
+x=2Eorg>
 Gerrit-Attention: Steffan Karger <steffan@karger=2Eme>
-Gerrit=
--Attention: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Gerrit-Atte=
+ntion: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Attention: Frank Li=
+chtenheld <frank@lichtenheld=2Ecom>
 
---11A67ydx/NQ=
+--OSixYZU6x7s=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Frank Lichtenheld, Lev Stipakov, Ralf Lici, R=C4=83zv=
-an Cojocaru, Steffan Karger=2E </p>
-<p>Lev Stipakov <strong>uploaded patch =
-set #30</strong> to this change=2E</p><p><a href=3D"https://gerrit=2Eopenvp=
-n=2Enet/c/openvpn/+/1742?usp=3Demail">View Change</a></p><p>The following a=
-pprovals got outdated and were removed:
-Code-Review-1 by Steffan Karger</p>=
-<pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
-e: pre-wrap;">probe: Add probe request lookup and the probe-reply decision<=
-br><br>Add the message-level helpers a server needs before it can answer a<=
-br>probe: probe_request_find() picks the probe request TLV out of the<br>pa=
-yload of a received P_CONTROL_V2 message, probe_timestamp_in_window()<br>ch=
-ecks its timestamp against the window the wire protocol describes,<br>and p=
-robe_request_check() combines the two and classifies the message<br>as inva=
-lid, stale or OK=2E<br><br>The request itself is handed back, because the r=
-eply has to echo its<br>request_id, which is how a client tells which of it=
-s probes a reply<br>answers=2E<br><br>A stale request, one whose timestamp =
-is outside the window, is reported<br>apart from an invalid one rather than=
- dropped here=2E The timestamp is<br>what bounds how long a captured reques=
-t can be replayed against the<br>server, but a client with an unsynchronise=
-d clock sends something that<br>looks just like a replay, so what to do abo=
-ut it is the caller&#39;s<br>decision: a follow-up answers a few of them pe=
-r period=2E The width of<br>the window is the caller&#39;s too=2E<br><br>Th=
-ese are pure functions, covered by unit tests=2E The server packet path<br>=
-uses them in a follow-up, which also builds and sends the reply=2E<br><br>C=
-hange-Id: Iafa9efc1c156974ad9f5752e9de810a8c2f68c30<br>Signed-off-by: Lev S=
-tipakov &lt;lev@openvpn=2Enet&gt;<br>---<br>M src/openvpn/control_msg=2Eh<b=
-r>M src/openvpn/probe=2Ec<br>M src/openvpn/probe=2Eh<br>M tests/unit_tests/=
-openvpn/test_pkt=2Ec<br>M tests/unit_tests/openvpn/test_probe=2Ec<br>M test=
-s/unit_tests/openvpn/test_probe=2Eh<br>6 files changed, 293 insertions(+), =
-1 deletion(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: mono=
-space,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2E=
-net:29418/openvpn refs/changes/42/1742/30</pre><pre style=3D"font-family: m=
-onospace,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/=
-control_msg=2Eh b/src/openvpn/control_msg=2Eh</span><br><span>index 8ad5530=
-=2E=2Ebf3525f 100644</span><br><span>--- a/src/openvpn/control_msg=2Eh</spa=
-n><br><span>+++ b/src/openvpn/control_msg=2Eh</span><br><span>@@ -117,6 +11=
-7,10 @@</span><br><span>  * whole sequence is walked even once the wanted T=
-LV has been found=2E A message</span><br><span>  * carrying several mandato=
-ry TLVs walks them with ctrl_msg_tlv_next() instead=2E</span><br><span>  *<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * The optional flag=
- is consulted only for the types the caller did not ask</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+ * for: it says whether a TLV may be ig=
-nored when its type is not understood,</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+ * so it carries nothing for wanted_type, which is match=
-ed on the type alone=2E</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+ *</span><br><span>  * On success value covers exactly the found TLV&#3=
-9;s value bytes; as in</span><br><span>  * ctrl_msg_tlv_next(), a header cl=
-aiming more bytes than payload holds is</span><br><span>  * rejected rather=
- than reported as found=2E payload is consumed as it is read=2E</span><br><=
-span>diff --git a/src/openvpn/probe=2Ec b/src/openvpn/probe=2Ec</span><br><=
-span>index 2497b07=2E=2Eb59c654 100644</span><br><span>--- a/src/openvpn/pr=
-obe=2Ec</span><br><span>+++ b/src/openvpn/probe=2Ec</span><br><span>@@ -92,=
-3 +92,31 @@</span><br><span>     }</span><br><span>     return true;</span>=
-<br><span> }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+probe_request_find(struct buffer *payload=
-, struct probe_request *req)</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struc=
-t buffer value;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-return ctrl_msg_find_tlv(payload, TLV_TYPE_PROBE_REQUEST, &amp;value)</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+           &amp;&amp; pro=
-be_request_read(&amp;value, req);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+probe_timestamp_in_window(uint64_t pro=
-be_ts, uint64_t now, uint64_t window_secs)</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+    /* both clocks are unsigned and either may be ahead, so subtract t=
-he</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * smaller fr=
-om the larger rather than letting the difference wrap */</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    uint64_t diff =3D (now &gt; probe_=
-ts) ? (now - probe_ts) : (probe_ts - now);</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+    return diff &lt;=3D window_secs;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: h=
+rently required from: Arne Schwabe, Frank Lichtenheld, Lev Stipakov, Ralf L=
+ici, R=C4=83zvan Cojocaru, Steffan Karger=2E </p>
+<p>Lev Stipakov <strong>u=
+ploaded patch set #33</strong> to this change=2E</p><p><a href=3D"https://g=
+errit=2Eopenvpn=2Enet/c/openvpn/+/1744?usp=3Demail">View Change</a></p><p>T=
+he following approvals got outdated and were removed:
+Code-Review-1 by Stef=
+fan Karger</p><pre class=3D"blocks" style=3D"font-family: monospace,monospa=
+ce; white-space: pre-wrap;">probe: Answer probe requests on the server (P_C=
+ONTROL_V2)<br><br>Let a --mode server UDP listener answer a server probe wi=
+thout creating<br>a session, so that probing costs the server no state at a=
+ll=2E<br><br>tls_pre_decrypt_lite() now accepts P_CONTROL_V2 and reports it=
+ as<br>VERDICT_VALID_CONTROL_V2, and tls_wrap_control_v2_standalone() wraps=
+ a<br>bare TLV payload the way tls_reset_standalone() wraps a reset, minus<=
+br>the reliability layer&#39;s fields, which P_CONTROL_V2 does not carry=2E=
+<br>do_pre_decrypt_check() classifies what arrived with<br>probe_request_ch=
+eck() and answers with a probe reply naming the request<br>it answers=2E<br=
+><br>A reply is charged against the same budget as the reset replies, and<b=
+r>only once one is going to be sent, so that a flood of probes is capped<br=
+>exactly like a flood of resets=2E A stale request, one whose timestamp is<=
+br>outside the window, is still answered, but out of a budget of its own,<b=
+r>a twentieth of --connect-freq-initial per period and at least one: a<br>c=
+lient with an unsynchronised clock can still probe, and a replayed<br>reque=
+st gets no more than that=2E That budget&#39;s limiter is quiet, since<br>s=
+aying in the log that a replayed probe hit it would be the flood<br>writing=
+ the log=2E<br><br>The wire protocol leaves the width of that window to the=
+ server and<br>only gives 10 seconds as an example=2E We take a minute, whi=
+ch is<br>ordinary clock skew in the field; a client beyond it is not locked=
+<br>out, its requests are answered from the stale budget=2E<br><br>The repl=
+y carries as its own session id the same stateless cookie the<br>handshake =
+itself hands out, so that the server keeps nothing per probe<br>and the rep=
+ly can later stand in for its reset, which is what lets a<br>client carry o=
+n into a handshake from it=2E That part comes later; for<br>now the client =
+never sends a probe=2E<br><br>Until a later patch advertises a non-zero con=
+nect_lifetime, this server<br>answers every probe with 0=2E For a probe_onl=
+y request that is a correct<br>answer, meaning we hold no state for the cli=
+ent, but a client probing<br>with probe_only unset has to read it as a refu=
+sal and move on to the<br>next remote rather than fall back to a normal han=
+dshake=2E Our own client<br>cannot hit this, as it does not probe yet, but =
+it does mean this patch<br>should not reach a release without the connect_l=
+ifetime one=2E<br><br>P_CONTROL_WKC_V2, a probe from a tls-crypt-v2 client =
+that appends its<br>wrapped key, is not accepted yet and is rejected like a=
+ny other opcode<br>that does not belong here=2E It needs the key unwrapped =
+before the<br>message can be read, and that follows separately=2E<br><br>Ch=
+ange-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0<br>Signed-off-by: Lev St=
+ipakov &lt;lev@openvpn=2Enet&gt;<br>---<br>M src/openvpn/mudp=2Ec<br>M src/=
+openvpn/multi=2Ec<br>M src/openvpn/multi=2Eh<br>M src/openvpn/probe=2Eh<br>=
+M src/openvpn/reflect_filter=2Ec<br>M src/openvpn/reflect_filter=2Eh<br>M s=
+rc/openvpn/ssl_pkt=2Ec<br>M src/openvpn/ssl_pkt=2Eh<br>M tests/unit_tests/o=
+penvpn/test_pkt=2Ec<br>9 files changed, 259 insertions(+), 3 deletions(-)<b=
+r><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace=
+; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openv=
+pn refs/changes/44/1744/33</pre><pre style=3D"font-family: monospace,monosp=
+ace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/mudp=2Ec b/src/=
+openvpn/mudp=2Ec</span><br><span>index 0e1e21d=2E=2E783daf0 100644</span><b=
+r><span>--- a/src/openvpn/mudp=2Ec</span><br><span>+++ b/src/openvpn/mudp=
+=2Ec</span><br><span>@@ -34,6 +34,7 @@</span><br><span> #include &quot;memd=
+bg=2Eh&quot;</span><br><span> #include &quot;ssl_pkt=2Eh&quot;</span><br><s=
+pan> #include &quot;sid_hash=2Eh&quot;</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+#include &quot;probe=2Eh&quot;</span><br><span> </span><=
+br><span> #ifdef HAVE_SYS_INOTIFY_H</span><br><span> #include &lt;sys/inoti=
+fy=2Eh&gt;</span><br><span>@@ -90,6 +91,34 @@</span><br><span>             =
+              &quot;Reset packet from client, sending HMAC based reset chal=
+lenge&quot;, sock);</span><br><span> }</span><br><span> </span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+/* Send a probe reply back to the peer=
+ that sent us a probe request,</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+ * synchronously and without keeping any state, as the reset pat=
+h does=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static =
+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+send_probe_repl=
+y(struct multi_context *m, struct tls_pre_decrypt_state *state,</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+                 const struct t=
+ls_auth_standalone *tas, const struct probe_reply *reply,</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+                 const struct session=
+_id *own_sid, struct link_socket *sock)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+    struct gc_arena gc =3D gc_new();</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    /* the message is the reply TLV and nothing else */</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    struct buffer payload =3D alloc_buf=
+_gc(CTRL_MSG_TLV_HEADER_LEN + PROBE_REPLY_LEN, &amp;gc);</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    if (!probe_reply_write(&amp;payloa=
+d, reply))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        gc_free(&amp;gc=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    reset_packet_id_send(&amp;state-&gt;tls_wrap_tmp=
+=2Eopt=2Epacket_id=2Esend);</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    state-&gt;tls_wrap_tmp=2Eopt=2Epacket_id=2Erec=2Einitialized =
+=3D true;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffer buf =3D</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        tls_wrap_contro=
+l_v2_standalone(&amp;state-&gt;tls_wrap_tmp, tas, own_sid, &amp;payload);</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+    send_standalone_r=
+eply(m, &amp;buf, &quot;Server Probe&quot;, &quot;Probe request from client=
+, sending probe reply&quot;,</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+                          sock);</span><br><span style=3D"color: h=
 sl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+enum probe_verdict</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+probe_request_check(struct buffer *payload, uint64_t now, uint64_t window=
-_secs,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             =
-       struct probe_request *req)</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-if (!probe_request_find(payload, req))</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+        return PROBE_INVALID;</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    return probe_timestamp_in_window(req-&gt;timestamp, now, window_secs) =
-? PROBE_OK : PROBE_STALE;</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+}</span><br><span>diff --git a/src/openvpn/probe=2Eh b/src/openvpn/pr=
-obe=2Eh</span><br><span>index 6001774=2E=2Ef836416 100644</span><br><span>-=
--- a/src/openvpn/probe=2Eh</span><br><span>+++ b/src/openvpn/probe=2Eh</spa=
-n><br><span>@@ -138,4 +138,61 @@</span><br><span>  */</span><br><span> bool=
- probe_reply_read(struct buffer *buf, struct probe_reply *r);</span><br><sp=
-an> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+/**</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+ * Find the probe request TLV i=
-n the payload of a received P_CONTROL_V2</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+ * message and parse it=2E</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+ * A TLV of another type is skipped if it is marked optional and=
- rejects the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * whol=
-e message if it is not, as ctrl_msg_find_tlv() defines=2E payload is</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+ * consumed as it is read=
-=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+ * @param payload  the message pa=
-yload, positioned at the first TLV</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+ * @param req      filled with the probe request on success<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @return true if t=
-he payload holds exactly one well-formed probe request</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+ */</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+bool probe_request_find(struct buffer *payload, struct p=
-robe_request *req);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+ * Is the timestamp of a probe requ=
-est close enough to our own clock?</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+ *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *=
- This is how a server bounds the age of the requests it answers, and with i=
-t</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * for how long a =
-captured request can be replayed against it=2E The window is</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+ * the caller&#39;s to choose: it =
-has to be wide enough for a client that has no</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+ * proper clock synchronisation, so it cannot be=
- tight=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param probe_ts     the =
-timestamp from the probe request, UNIX seconds</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+ * @param now          the current time, UNIX se=
-conds</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param wind=
-ow_secs  the largest difference allowed, in either direction</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+ * @return true if probe_ts and no=
-w are no more than window_secs apart</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+bool probe_timestamp_in_window(uint64_t probe_ts, uint64_t now, uint64_t w=
-indow_secs);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+/** what probe_request_che=
-ck() made of a received message */</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+enum probe_verdict</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-PROBE_INVALID, /**&lt; it holds no probe request, so there is nothing to an=
-swer */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    PROBE_ST=
-ALE,   /**&lt; a probe request, but its timestamp is outside the window */<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    PROBE_OK,      /=
-**&lt; a probe request whose timestamp is inside the window */</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+};</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+/**</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * Classi=
-fy the payload of a received P_CONTROL_V2 message: probe_request_find()</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+ * followed by probe_ti=
-mestamp_in_window()=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+ *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * A stale req=
-uest is reported apart from an invalid one rather than folded</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+ * into it, because the two deser=
-ve different treatment=2E A replayed request and</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+ * one from a client with an unsynchronised cl=
-ock are indistinguishable here, so</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+ * a server that dropped every stale request would lock that=
- client out=2E What to</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+ * do instead is left to the caller, which also builds the reply=2E</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+ * @param payload      the message payloa=
-d, consumed as it is read</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+ * @param now          the current time, UNIX seconds</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+ * @param window_secs  the largest =
-difference allowed, in either direction</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+ * @param req          filled with the probe request un=
-less the verdict is</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
- *                     PROBE_INVALID, so that a reply can echo its request_=
-id</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @return what t=
-he payload turned out to be</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+enum pro=
-be_verdict probe_request_check(struct buffer *payload, uint64_t now, uint64=
-_t window_secs,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-                                   struct probe_request *req);</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> #endif /* ifnd=
-ef PROBE_H */</span><br><span>diff --git a/tests/unit_tests/openvpn/test_pk=
-t=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec</span><br><span>index 5609c67=
-=2E=2E8aa3e1f 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_pk=
-t=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_pkt=2Ec</span><br=
-><span>@@ -856,7 +856,16 @@</span><br><span>         cmocka_unit_test(test_=
-find_tlv_skips_optional_after_wanted),</span><br><span>         cmocka_unit=
-_test(test_find_tlv_rejects_unknown_mandatory),</span><br><span>         cm=
-ocka_unit_test(test_find_tlv_rejects_duplicate),</span><br><span style=3D"c=
-olor: hsl(0, 100%, 40%);">-        cmocka_unit_test(test_find_tlv_empty_pay=
-load)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka=
-_unit_test(test_find_tlv_empty_payload),</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+        cmocka_unit_test(test_probe_request_find),</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_tes=
-t(test_probe_request_find_skips_unknown),</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        cmocka_unit_test(test_probe_request_find_reje=
-cts_unknown_mandatory),</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+        cmocka_unit_test(test_probe_request_find_missing),</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(test_pr=
-obe_request_find_reply_tlv),</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+        cmocka_unit_test(test_probe_timestamp_in_window),</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(tes=
-t_probe_request_check_valid),</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        cmocka_unit_test(test_probe_request_check_stale),</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(te=
-st_probe_request_check_no_request)</span><br><span>     };</span><br><span>=
- </span><br><span>     return cmocka_run_group_tests_name(&quot;pkt tests&q=
-uot;, tests, NULL, NULL);</span><br><span>diff --git a/tests/unit_tests/ope=
-nvpn/test_probe=2Ec b/tests/unit_tests/openvpn/test_probe=2Ec</span><br><sp=
-an>index 967252c=2E=2E1c6d2c1 100644</span><br><span>--- a/tests/unit_tests=
-/openvpn/test_probe=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test=
-_probe=2Ec</span><br><span>@@ -423,3 +423,179 @@</span><br><span> </span><b=
-r><span>     gc_free(&amp;gc);</span><br><span> }</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+/* A payload of nothing but a probe request is found, fields and=
- all=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_request_find(=
-void **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =
-=3D gc_new();</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    st=
-ruct buffer buf =3D alloc_buf_gc(128, &amp;gc);</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+    const struct probe_request in =3D {</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+        =2Erequest_id =3D 0xdeadbeefcafef00dUL=
-L,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2Etimest=
-amp =3D 0x1122334455667788ULL,</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+        =2Eflags =3D PROBE_REQUEST_FLAG_PROBE_ONLY,</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    };</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    assert_true(probe_request_write(&amp;buf,=
- &amp;in));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    struct probe_request ou=
-t =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ass=
-ert_true(probe_request_find(&amp;buf, &amp;out));</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    assert_true(out=2Erequest_id =3D=3D in=2E=
-request_id);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ass=
-ert_true(out=2Etimestamp =3D=3D in=2Etimestamp);</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    assert_int_equal(out=2Eflags, in=2Eflags);=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+/* A TLV of another type that is marked optional is skipped, so the reque=
-st is</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * still found=
- behind one=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+vo=
-id</span><br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_reques=
-t_find_skips_unknown(void **state)</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
- struct gc_arena gc =3D gc_new();</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+    struct buffer buf =3D alloc_buf_gc(128, &amp;gc);</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    assert_true(ctrl_msg_tlv_write_header(&amp=
-;buf, 0x7ff, true, 4));</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    assert_true(buf_write_u32(&amp;buf, 0xcafef00d));</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+    const struct probe_request in =3D=
- { =2Etimestamp =3D 42 };</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    assert_true(probe_request_write(&amp;buf, &amp;in));</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    struct probe_request out =3D { 0 };</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_request_f=
-ind(&amp;buf, &amp;out));</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    assert_true(out=2Etimestamp =3D=3D 42);</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+/* A TLV we do not know =
-that is not marked optional carries something its</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+ * sender requires us to act on, so the messa=
-ge is rejected whether that TLV</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+ * comes before or after the request=2E */</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+test_probe_request_find_rejects_unknown_mandatory(void =
-**state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc_arena gc =3D gc=
-_new();</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const st=
-ruct probe_request in =3D { =2Etimestamp =3D 42 };</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    struct buffer before =3D alloc_buf_gc(128, &amp;gc);</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(ctrl_msg_t=
-lv_write_header(&amp;before, 0x7ff, false, 4));</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    assert_true(buf_write_u32(&amp;before, 0xca=
-fef00d));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert=
-_true(probe_request_write(&amp;before, &amp;in));</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    struct buffer after =3D alloc_buf_gc(128, &amp;gc);</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_reques=
-t_write(&amp;after, &amp;in));</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    assert_true(ctrl_msg_tlv_write_header(&amp;after, 0x7ff, fal=
-se, 4));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_=
-true(buf_write_u32(&amp;after, 0xcafef00d));</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    struct probe_request out =3D { 0 };</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    assert_false(probe_request_find(&amp;before, =
-&amp;out));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    asse=
-rt_false(probe_request_find(&amp;after, &amp;out));</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* A payload that ho=
-lds no probe request at all=2E */</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+t=
-est_probe_request_find_missing(void **state)</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    struct gc_arena gc =3D gc_new();</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    struct buffer buf =3D alloc_buf_gc(128, &amp;gc=
-);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    assert_true(ctrl_msg_tlv_write_h=
-eader(&amp;buf, 0x7ff, true, 4));</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+    assert_true(buf_write_u32(&amp;buf, 0));</span><br><span =
+">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
+pan> /**</span><br><span>  * Verdict if this packet should create a new ses=
+sion=2E If a packet is invalid</span><br><span>  * or we send out an HMAC b=
+ased challenge, we do not want to create a new</span><br><span>@@ -227,6 +2=
+56,44 @@</span><br><span> </span><br><span>         return action;</span><b=
+r><span>     }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    e=
+lse if (verdict =3D=3D VERDICT_VALID_CONTROL_V2)</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        /* read_control_auth() has taken off the opcode, the=
+ session id and</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+     * any wrapping, so newbuf is positioned at the TLVs=2E */</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+        struct probe_request req=
+ =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+enum probe_verdict probe =3D</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+            probe_request_check(&amp;state-&gt;newbuf, (uint64_t)n=
+ow, PROBE_TIMESTAMP_WINDOW, &amp;req);</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+        if (probe =3D=3D PROBE_INVALID)</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+            return PRE_DECRYPT_NO_ACTION;</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+        /* Check the stale budget first=2E Refused st=
+ale probes should not</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+         * deplete the main budget=2E */</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        if (probe =3D=3D PROBE_STALE &amp;&amp; !ref=
+lect_filter_rate_limit_check(m-&gt;stale_probe_limiter))</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+            return PRE_DECRYPT_NO_ACTION;</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span =
 style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+    struct probe_request out =3D { 0 };</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    assert_false(probe_request_find=
-(&amp;buf, &amp;out));</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp=
-;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+/* A probe reply is not a probe request: a server h=
-anded one must not answer</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+ * it=2E The reply TLV is mandatory, so it rejects the message rather=
- than</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * being skipp=
-ed=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_request_find_re=
-ply_tlv(void **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct gc_ar=
-ena gc =3D gc_new();</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    struct buffer buf =3D alloc_buf_gc(128, &amp;gc);</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+    const struct probe_reply in =3D { =2Erequest_id =3D 42 =
-};</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(p=
-robe_reply_write(&amp;buf, &amp;in));</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-   struct probe_request out =3D { 0 };</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    assert_false(probe_request_find(&amp;buf, &amp;out))=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+/* The window is inclusive and symmetric: a client clock that is behind =
-is</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * treated like o=
-ne that is ahead=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_t=
-imestamp_in_window(void **state)</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    c=
-onst uint64_t now =3D 1000000;</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    const uint64_t window =3D 30;</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    assert_true(probe_timestamp_in_window(now, now, window));</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_times=
-tamp_in_window(now - window, now, window));</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    assert_true(probe_timestamp_in_window(now + win=
-dow, now, window));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-    assert_false(probe_timestamp_in_window(now - window - 1, now, window));=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_false(pr=
-obe_timestamp_in_window(now + window + 1, now, window));</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    /* a timestamp of 0, and one near the end of the rang=
-e, must not wrap into</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+     * the window */</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+    assert_false(probe_timestamp_in_window(0, now, window));</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    assert_false(probe_timestam=
-p_in_window(UINT64_MAX, now, window));</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* A well-formed r=
-equest with a timestamp inside the window=2E */</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+test_probe_request_check_valid(void **state)</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+    struct gc_arena gc =3D gc_new();</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    struct buffer buf =3D alloc_buf_gc=
-(128, &amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    const uint64_t now =
-=3D 1000000;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    con=
-st struct probe_request in =3D { =2Erequest_id =3D 1, =2Etimestamp =3D now =
-};</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(p=
-robe_request_write(&amp;buf, &amp;in));</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    struct probe_request req =3D { 0 };</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    assert_int_equal(probe_request_check(&amp;buf, now=
-, 30, &amp;req), PROBE_OK);</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+    assert_true(req=2Erequest_id =3D=3D 1);</span><br><span style=
+(120, 100%, 40%);">+        /* Charged only now that a reply is going out, =
+so that the probes we</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+         * answer are capped exactly like the resets we answer=2E */</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (!reflect_fil=
+ter_rate_limit_check(m-&gt;initial_rate_limiter))</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+            return PRE_DECRYPT_NO_ACTION;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=
 =3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* One whose timesta=
-mp is outside it is stale rather than invalid, and is</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+ * still handed back so that the caller c=
-an answer it if it decides to=2E */</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+test_probe_request_check_stale(void **state)</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+    struct gc_arena gc =3D gc_new();</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    struct buffer buf =3D alloc_buf_gc(128, &amp;g=
-c);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    const uint64_t now =3D 1000000;=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const struct pr=
-obe_request in =3D { =2Erequest_id =3D 7, =2Etimestamp =3D now - 1000 };</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(probe_=
-request_write(&amp;buf, &amp;in));</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        struct probe_reply reply =3D { =2Erequest_id =3D req=
+=2Erequest_id };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        /* We answer w=
+ith the handshake&#39;s own stateless cookie, so we keep</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+         * nothing per probe and the r=
+eply can later stand in for our reset=2E */</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        struct session_id sid =3D</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+            calculate_session_id_hmac=
+(state-&gt;peer_session_id, from, hmac_key, handwindow, 0);</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+        send_probe_reply(m, state, tas, &amp;reply, &a=
+mp;sid, sock);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        /* a probe never=
+ creates a session */</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+        return PRE_DECRYPT_NO_ACTION;</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    }</span><br><span> </span><br><span>     /* VERDICT=
+_INVALID */</span><br><span>     return PRE_DECRYPT_NO_ACTION;</span><br><s=
+pan>diff --git a/src/openvpn/multi=2Ec b/src/openvpn/multi=2Ec</span><br><s=
+pan>index 8dbde76=2E=2Ee083f639 100644</span><br><span>--- a/src/openvpn/mu=
+lti=2Ec</span><br><span>+++ b/src/openvpn/multi=2Ec</span><br><span>@@ -401=
+,6 +401,11 @@</span><br><span>     m-&gt;new_connection_limiter =3D frequen=
+cy_limit_init(t-&gt;options=2Ecf_max, t-&gt;options=2Ecf_per);</span><br><s=
+pan>     m-&gt;initial_rate_limiter =3D</span><br><span>         initial_ra=
+te_limit_init(t-&gt;options=2Ecf_initial_max, t-&gt;options=2Ecf_initial_pe=
+r);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* Stale pro=
+be requests get a budget of their own, a twentieth of the</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+     * initial packet rate, so they c=
+annot crowd out handshakes=2E */</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    m-&gt;stale_probe_limiter =3D initial_rate_limit_init(max_=
+int(1, t-&gt;options=2Ecf_initial_max / 20),</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+                                                  =
+   t-&gt;options=2Ecf_initial_per);</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    m-&gt;stale_probe_limiter-&gt;quiet =3D true;</span><br=
+><span> </span><br><span>     /*</span><br><span>      * Allocate broadcast=
+/multicast buffer list</span><br><span>@@ -782,6 +787,7 @@</span><br><span>=
+         ifconfig_pool_free(m-&gt;ifconfig_pool);</span><br><span>         =
+frequency_limit_free(m-&gt;new_connection_limiter);</span><br><span>       =
+  initial_rate_limit_free(m-&gt;initial_rate_limiter);</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+        initial_rate_limit_free(m-&gt;st=
+ale_probe_limiter);</span><br><span>         multi_reap_free(m-&gt;reaper);=
+</span><br><span>         mroute_helper_free(m-&gt;route_helper);</span><br=
+><span>         multi_io_free(m-&gt;multi_io);</span><br><span>diff --git a=
+/src/openvpn/multi=2Eh b/src/openvpn/multi=2Eh</span><br><span>index 3d2e93=
+2=2E=2Eecc7158 100644</span><br><span>--- a/src/openvpn/multi=2Eh</span><br=
+><span>+++ b/src/openvpn/multi=2Eh</span><br><span>@@ -194,6 +194,8 @@</spa=
+n><br><span>     struct ifconfig_pool *ifconfig_pool;</span><br><span>     =
+struct frequency_limit *new_connection_limiter;</span><br><span>     struct=
+ initial_packet_rate_limit *initial_rate_limiter;</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+    /** budget for answering probe requests w=
+hose timestamp is stale */</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    struct initial_packet_rate_limit *stale_probe_limiter;</span><br=
+><span>     struct mroute_helper *route_helper;</span><br><span>     struct=
+ multi_reap *reaper;</span><br><span>     struct mroute_addr local;</span><=
+br><span>diff --git a/src/openvpn/probe=2Eh b/src/openvpn/probe=2Eh</span><=
+br><span>index f836416=2E=2E0918d4c 100644</span><br><span>--- a/src/openvp=
+n/probe=2Eh</span><br><span>+++ b/src/openvpn/probe=2Eh</span><br><span>@@ =
+-167,6 +167,13 @@</span><br><span>  */</span><br><span> bool probe_timestam=
+p_in_window(uint64_t probe_ts, uint64_t now, uint64_t window_secs);</span><=
+br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* How fa=
+r a probe request&#39;s timestamp may be from ours for the request to</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+ * count as current=2E Th=
+e protocol leaves this to the server and gives 10</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+ * seconds only as an example; a minute of cl=
+ock skew is common in the field,</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+ * and a client beyond it is not locked out, it is answered fr=
+om the smaller</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * bu=
+dget the server keeps for stale requests=2E */</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+#define PROBE_TIMESTAMP_WINDOW 60</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> /** what probe_r=
+equest_check() made of a received message */</span><br><span> enum probe_ve=
+rdict</span><br><span> {</span><br><span>diff --git a/src/openvpn/reflect_f=
+ilter=2Ec b/src/openvpn/reflect_filter=2Ec</span><br><span>index 953fff5=2E=
+=2E8ba742d 100644</span><br><span>--- a/src/openvpn/reflect_filter=2Ec</spa=
+n><br><span>+++ b/src/openvpn/reflect_filter=2Ec</span><br><span>@@ -44,7 +=
+44,7 @@</span><br><span>     if (now &gt; irl-&gt;last_period_reset + irl-&=
+gt;period_length)</span><br><span>     {</span><br><span>         int64_t d=
+ropped =3D irl-&gt;curr_period_counter - irl-&gt;max_per_period;</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-        if (dropped &gt; 0)</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (dropped &gt;=
+ 0 &amp;&amp; !irl-&gt;quiet)</span><br><span>         {</span><br><span>  =
+           msg(D_TLS_DEBUG_LOW,</span><br><span>                 &quot;Drop=
+ped %&quot; PRId64 &quot; initial handshake packets&quot;</span><br><span>@=
+@ -60,7 +60,7 @@</span><br><span> </span><br><span>     bool over_limit =3D=
+ irl-&gt;curr_period_counter &gt; irl-&gt;max_per_period;</span><br><span> =
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (over_limit &a=
+mp;&amp; !irl-&gt;warning_displayed)</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+    if (over_limit &amp;&amp; !irl-&gt;warning_displayed &=
+amp;&amp; !irl-&gt;quiet)</span><br><span>     {</span><br><span>         m=
+sg(M_WARN,</span><br><span>             &quot;Note: --connect-freq-initial =
+%&quot; PRId64 &quot; %d rate limit &quot;</span><br><span>@@ -96,6 +96,7 @=
+@</span><br><span>     irl-&gt;curr_period_counter =3D 0;</span><br><span> =
+    irl-&gt;last_period_reset =3D 0;</span><br><span>     irl-&gt;warning_d=
+isplayed =3D false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    irl-&gt;quiet =3D false;</span><br><span> </span><br><span>     return =
+irl;</span><br><span> }</span><br><span>diff --git a/src/openvpn/reflect_fi=
+lter=2Eh b/src/openvpn/reflect_filter=2Eh</span><br><span>index 84915e8c6=
+=2E=2Efce36b5 100644</span><br><span>--- a/src/openvpn/reflect_filter=2Eh</=
+span><br><span>+++ b/src/openvpn/reflect_filter=2Eh</span><br><span>@@ -44,=
+6 +44,11 @@</span><br><span>     /* we want to warn once per period that pa=
+ckets are being started to</span><br><span>      * be dropped */</span><br>=
+<span>     bool warning_displayed;</span><br><span style=3D"color: hsl(120,=
  100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-struct probe_request req =3D { 0 };</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+    assert_int_equal(probe_request_check(&amp;buf, now, 30,=
- &amp;req), PROBE_STALE);</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    assert_true(req=2Erequest_id =3D=3D 7);</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+/* A payload with no req=
-uest in it has nothing to answer=2E */</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+test_probe_request_check_no_request(void **state)</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+    struct gc_arena gc =3D gc_new();</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    struct buffer buf =3D alloc_buf_gc(12=
-8, &amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(ctrl_msg_t=
-lv_write_header(&amp;buf, 0x7ff, true, 4));</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    assert_true(buf_write_u32(&amp;buf, 0));</span>=
+/* drop silently: no warning and no per-period summary in the log=2E For a<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * limiter that =
+caps something an attacker can trigger at will, where the</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+     * log messages would only turn t=
+he flood into a second flood */</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    bool quiet;</span><br><span> };</span><br><span> </span><br=
+><span> </span><br><span>diff --git a/src/openvpn/ssl_pkt=2Ec b/src/openvpn=
+/ssl_pkt=2Ec</span><br><span>index b0377f3=2E=2E80e365e 100644</span><br><s=
+pan>--- a/src/openvpn/ssl_pkt=2Ec</span><br><span>+++ b/src/openvpn/ssl_pkt=
+=2Ec</span><br><span>@@ -322,7 +322,8 @@</span><br><span> </span><br><span>=
+     /* Allow only the reset packet or the first packet of the actual hands=
+hake=2E */</span><br><span>     if (op !=3D P_CONTROL_HARD_RESET_CLIENT_V2 =
+&amp;&amp; op !=3D P_CONTROL_HARD_RESET_CLIENT_V3</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-        &amp;&amp; op !=3D P_CONTROL_V1 &amp;&a=
+mp; op !=3D P_CONTROL_WKC_V1 &amp;&amp; op !=3D P_ACK_V1)</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        &amp;&amp; op !=3D P_CONTROL_=
+V1 &amp;&amp; op !=3D P_CONTROL_WKC_V1 &amp;&amp; op !=3D P_ACK_V1</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        &amp;&amp; op !=3D P=
+_CONTROL_V2)</span><br><span>     {</span><br><span>         /*</span><br><=
+span>          * This can occur due to bogus data or DoS packets=2E</span><=
+br><span>@@ -397,6 +398,10 @@</span><br><span>     {</span><br><span>      =
+   return VERDICT_VALID_WKC_V1;</span><br><span>     }</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    else if (op =3D=3D P_CONTROL_V2)</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        return VERDICT_VALID_CONTROL_=
+V2;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br>=
+<span>     else</span><br><span>     {</span><br><span>         return VERD=
+ICT_VALID_RESET_V2;</span><br><span>@@ -450,6 +455,29 @@</span><br><span>  =
+   return buf;</span><br><span> }</span><br><span> </span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+struct buffer</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+tls_wrap_control_v2_standalone(struct tls_wrap_=
+ctx *ctx, const struct tls_auth_standalone *tas,</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+                               const struct se=
+ssion_id *own_sid, const struct buffer *payload)</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    /* Copy buffer here to point at the same data but allow tls_=
+wrap_control</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * =
+to potentially change buf to point to another buffer without</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+     * modifying the buffer in tas=
+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffe=
+r buf =3D tas-&gt;workbuf;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    ASSERT(buf_init(&amp;buf, tas-&gt;frame=2Ebuf=2Eheadroom));</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    /* A P_CONTROL_V2 message is the sess=
+ion id and then the TLVs: no ACK</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+     * array and no message id, so the payload goes in as it i=
+s=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ASSERT(b=
+uf_copy(&amp;buf, payload));</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint8_=
+t header =3D (uint8_t)(P_CONTROL_V2 &lt;&lt; P_OPCODE_SHIFT);</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    /* Add tls-auth/tls-crypt wrapping, this might r=
+eplace buf with</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+ * ctx-&gt;work */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   tls_wrap_control(ctx, header, &amp;buf, own_sid);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    return buf;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
+<br><span> struct session_id</span><br><span> calculate_session_id_hmac(str=
+uct session_id client_sid, const struct openvpn_sockaddr *from,</span><br><=
+span>                           const uint8_t *key, int handwindow, int off=
+set)</span><br><span>diff --git a/src/openvpn/ssl_pkt=2Eh b/src/openvpn/ssl=
+_pkt=2Eh</span><br><span>index 3b45492=2E=2Ed5973691 100644</span><br><span=
+>--- a/src/openvpn/ssl_pkt=2Eh</span><br><span>+++ b/src/openvpn/ssl_pkt=2E=
+h</span><br><span>@@ -133,6 +133,9 @@</span><br><span>     VERDICT_VALID_AC=
+K_V1,</span><br><span>     /** The packet is a valid control packet with ap=
+pended wrapped client key */</span><br><span>     VERDICT_VALID_WKC_V1,</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+    /** This packet is =
+a valid P_CONTROL_V2 message; what it carries is for</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+     * the caller to work out from its TL=
+Vs=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    VERDICT=
+_VALID_CONTROL_V2,</span><br><span>     /** the packet failed on of the var=
+ious checks */</span><br><span>     VERDICT_INVALID</span><br><span> };</sp=
+an><br><span>@@ -256,6 +259,26 @@</span><br><span> </span><br><span> </span=
+><br><span> /**</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * W=
+rap an already-built TLV payload into a standalone P_CONTROL_V2 packet, to<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * be sent without a=
+ session: it prepends the opcode and own_sid and applies</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+ * the same tls-auth/tls-crypt wrappin=
+g as any other control channel packet,</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+ * but writes none of the reliability layer&#39;s fields=
+, which P_CONTROL_V2 does</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+ * not have=2E It is to a P_CONTROL_V2 message what tls_reset_standal=
+one() is to</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * a res=
+et; the probe reply is its first caller=2E</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+ * @param ctx       tls wrapping context, from the pre-decrypt state<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param tas       =
+standalone auth context, providing the work buffer</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+ * @param own_sid   the session id to send a=
+s ours</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param pay=
+load   the TLVs to wrap</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+ * @return          the wrapped packet, ready to send</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+ */</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+struct buffer tls_wrap_control_v2_standalone(struct t=
+ls_wrap_ctx *ctx,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+                                           const struct tls_auth_standalone=
+ *tas,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             =
+                                const struct session_id *own_sid,</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+                             =
+                const struct buffer *payload);</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/**</span><=
+br><span>  * Extracts a control channel message from buf and adjusts the si=
+ze of</span><br><span>  * buf after the message has been extracted</span><b=
+r><span>  * @param buf   The buffer the message should be extracted from</s=
+pan><br><span>diff --git a/tests/unit_tests/openvpn/test_pkt=2Ec b/tests/un=
+it_tests/openvpn/test_pkt=2Ec</span><br><span>index 8aa3e1f=2E=2E8496993 10=
+0644</span><br><span>--- a/tests/unit_tests/openvpn/test_pkt=2Ec</span><br>=
+<span>+++ b/tests/unit_tests/openvpn/test_pkt=2Ec</span><br><span>@@ -38,6 =
++38,7 @@</span><br><span> #include &quot;options=2Eh&quot;</span><br><span>=
+ #include &quot;ssl_backend=2Eh&quot;</span><br><span> #include &quot;contr=
+ol_msg=2Eh&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#in=
+clude &quot;probe=2Eh&quot;</span><br><span> #include &quot;ssl_pkt=2Eh&quo=
+t;</span><br><span> #include &quot;tls_crypt=2Eh&quot;</span><br><span> </s=
+pan><br><span>@@ -784,6 +785,119 @@</span><br><span>     free_tas(&amp;tas)=
+;</span><br><span> }</span><br><span> </span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+/* Wrap a probe request as a standalone P_CONTROL_V2 wit=
+h the client side of a</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+ * tls-auth/tls-crypt pair (or with neither), run it through the server&=
+#39;s</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * stateless f=
+irst-packet path, and check the verdict, the recovered session id</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+ * and the payload=2E This is=
+ the chain mudp=2Ec walks for a probe=2E */</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+static void</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+control_v2_standalone_roundtrip(struct tls_auth_standalone =
+*tas_client,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+                         struct tls_auth_standalone *tas_server)</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    struct link_socket_actual from =3D { 0 };</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct tls_pre_dec=
+rypt_state state =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    struct session_id sid =3D { { 0x0b, 1, 2, 3, 4, 5, 6, 0x0b } };=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    const struct probe_request req =3D=
+ {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2Ereques=
+t_id =3D 0xdeadbeefcafef00dULL,</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        =2Etimestamp =3D 0x22446688,</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+        =2Eflags =3D PROBE_REQUEST_FLAG_PROBE_=
+ONLY,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    };</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffer payload =
+=3D alloc_buf(64);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   assert_true(probe_request_write(&amp;payload, &amp;req));</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    /* Client side: opcode, session id and the wrappi=
+ng around the bare TLVs,</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+     * with none of the reliability layer&#39;s fields=2E */</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    struct buffer buf =3D</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        tls_wrap_contro=
+l_v2_standalone(&amp;tas_client-&gt;tls_wrap, tas_client, &amp;sid, &amp;pa=
+yload);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_i=
+nt_equal((BPTR(&amp;buf))[0] &gt;&gt; P_OPCODE_SHIFT, P_CONTROL_V2);</span>=
 <br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    struct probe_request req;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(probe_request_=
-check(&amp;buf, 1000000, 30, &amp;req), PROBE_INVALID);</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+}</span><br><span>diff --git a/tests/unit_tests/openvpn/=
-test_probe=2Eh b/tests/unit_tests/openvpn/test_probe=2Eh</span><br><span>in=
-dex 9c4137d=2E=2E941bf99 100644</span><br><span>--- a/tests/unit_tests/open=
-vpn/test_probe=2Eh</span><br><span>+++ b/tests/unit_tests/openvpn/test_prob=
-e=2Eh</span><br><span>@@ -51,4 +51,22 @@</span><br><span> </span><br><span>=
- void test_find_tlv_empty_payload(void **state);</span><br><span> </span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+void test_probe_request_find=
-(void **state);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+void test_probe_request=
-_find_skips_unknown(void **state);</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void=
- test_probe_request_find_rejects_unknown_mandatory(void **state);</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+void test_probe_request_find_missing(void **stat=
-e);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+void test_probe_request_find_reply_=
-tlv(void **state);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+void test_probe_time=
-stamp_in_window(void **state);</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void tes=
-t_probe_request_check_valid(void **state);</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+void test_probe_request_check_stale(void **state);</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+void test_probe_request_check_no_request(void **state);</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> #endi=
-f</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2En=
-et/c/openvpn/+/1742?usp=3Demail">change 1742</a>=2E To unsubscribe, or for =
-help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/=
-settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://=
-schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"h=
-ttp://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/1742?usp=3Demail"/><meta itemprop=3D"name" co=
-ntent=3D"View Change"/></div></div>
+color: hsl(120, 100%, 40%);">+    /* Server side: the stateless path must t=
+ake the opcode, verify the</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+     * wrapping and leave exactly the TLVs in newbuf, which is what =
+the probe</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * par=
+ser is then handed=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+    enum first_packet_verdict verdict =3D tls_pre_decrypt_lite(tas_ser=
+ver, &amp;state, &amp;from, &amp;buf);</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    assert_int_equal(verdict, VERDICT_VALID_CONTROL_V2);=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_memory_e=
+qual(state=2Epeer_session_id=2Eid, sid=2Eid, SID_SIZE);</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(BLEN(&amp;state=2E=
+newbuf), BLEN(&amp;payload));</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+    assert_memory_equal(BPTR(&amp;state=2Enewbuf), BPTR(&amp;payl=
+oad), BLENZ(&amp;payload));</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct =
+probe_request got =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+    assert_int_equal(probe_request_check(&amp;state=2Enewbuf, req=
+=2Etimestamp, 30, &amp;got), PROBE_OK);</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    assert_true(got=2Erequest_id =3D=3D req=2Erequest_i=
+d);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    free_tls_pre=
+_decrypt_state(&amp;state);</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* Flip=
+ping any single byte must fail authentication: the flip runs over</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+     * the opcode, session id=
+, packet id, HMAC or tag and payload alike=2E Not</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+     * for TLS_WRAP_NONE, where an altered pa=
+yload is legitimately accepted=2E */</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+    if (tas_server-&gt;tls_wrap=2Emode !=3D TLS_WRAP_NONE)=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        struct buffer copy =3D al=
+loc_buf(BLENZ(&amp;buf));</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        for (int i =3D 0; i &lt; BLEN(&amp;buf); i++)</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+            buf_reset_len(&amp;copy);</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+            buf_write(&amp;=
+copy, BPTR(&amp;buf), BLENZ(&amp;buf));</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+            (BPTR(&amp;copy))[i] ^=3D 0xff;</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+            struct tls_pre_decr=
+ypt_state tstate =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+            verdict =3D tls_pre_decrypt_lite(tas_server, &amp;tstat=
+e, &amp;from, &amp;copy);</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+            assert_int_equal(verdict, VERDICT_INVALID);</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+            free_tls_pre_decrypt_=
+state(&amp;tstate);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        fr=
+ee_buf(&amp;copy);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    free_buf(&amp;payload);</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+static void</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+test_control_v2_standalone_plain(void **ut_state)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    struct tls_auth_standalone tas =3D { 0 };</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    struct frame frame =3D { =2Eb=
+uf =3D { =2Eheadroom =3D 200, =2Epayload_size =3D 1400 }, 0 };</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    tas=2Eframe =3D frame;</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    tas=2Etls_wrap=2Emode=
+ =3D TLS_WRAP_NONE;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    tas=2Eworkbuf =3D alloc_buf(1600);</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    control_v2_standalone_roundtrip(&amp;tas, &amp;tas);</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    free_tas(&amp;tas);</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+test_control_v2_standal=
+one_tls_auth(void **ut_state)</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    stru=
+ct tls_auth_standalone tas_server =3D init_tas_auth(KEY_DIRECTION_NORMAL);<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct tls_auth_=
+standalone tas_client =3D init_tas_auth(KEY_DIRECTION_INVERSE);</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    packet_id_init(&amp;tas_cli=
+ent=2Etls_wrap=2Eopt=2Epacket_id, 5, 5, &quot;UNITTEST&quot;, 0);</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    /* the server only consum=
+es the tls-auth packet id with packet-id state,</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+     * which tls_auth_standalone_init() sets up=
+ for the real one */</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    packet_id_init(&amp;tas_server=2Etls_wrap=2Eopt=2Epacket_id, 5, 5, &qu=
+ot;UNITTEST&quot;, 0);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    now =3D 0x22=
+446688;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    control_=
+v2_standalone_roundtrip(&amp;tas_client, &amp;tas_server);</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    packet_id_free(&amp;tas_client=2Etls_wrap=2Eopt=2Ep=
+acket_id);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    packe=
+t_id_free(&amp;tas_server=2Etls_wrap=2Eopt=2Epacket_id);</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    free_tas(&amp;tas_client);</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    free_tas(&amp;tas_serve=
+r);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+static void</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+test_control_v2_standalone_tls_crypt(void **ut_state)</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+    struct frame frame =3D { =2Ebuf =3D { =2E=
+headroom =3D 200, =2Epayload_size =3D 1400 }, 0 };</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    struct tls_auth_standalone tas_server =
+=3D init_tas_crypt(true);</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    struct tls_auth_standalone tas_client =3D init_tas_crypt(false);<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tas_server=2Efra=
+me =3D frame;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ta=
+s_client=2Eframe =3D frame;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    packet_id_init(&amp;tas_client=2Etls_wrap=2Eopt=2Epacket_id, 5,=
+ 5, &quot;UNITTEST&quot;, 0);</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    now =
+=3D 0x22446688;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+control_v2_standalone_roundtrip(&amp;tas_client, &amp;tas_server);</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    packet_id_free(&amp;tas_client=2Etls_wrap=
+=2Eopt=2Epacket_id);</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    free_tas(&amp;tas_client);</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    free_tas(&amp;tas_server);</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+</span><br><span> static void</span><br><span> test_extract_control_me=
+ssage(void **ut_state)</span><br><span> {</span><br><span>@@ -836,6 +950,9 =
+@@</span><br><span>         cmocka_unit_test(test_generate_reset_packet_res=
+end_wkc),</span><br><span>         cmocka_unit_test(test_generate_reset_pac=
+ket_tls_auth),</span><br><span>         cmocka_unit_test(test_wkc_not_appen=
+ded_without_key),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      cmocka_unit_test(test_control_v2_standalone_plain),</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(test_control=
+_v2_standalone_tls_auth),</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        cmocka_unit_test(test_control_v2_standalone_tls_crypt),</span=
+><br><span>         cmocka_unit_test(test_extract_control_message),</span><=
+br><span>         cmocka_unit_test(test_tlv_write_u16_wire_format),</span><=
+br><span>         cmocka_unit_test(test_tlv_header_roundtrip),</span><br></=
+pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+=
+/1744?usp=3Demail">change 1744</a>=2E To unsubscribe, or for help writing m=
+ail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=
+=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg=
+/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=
+=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/1744?usp=3Demail"/><meta itemprop=3D"name" content=3D"Vi=
+ew Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-Me=
-ssageType: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Project: =
-openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<d=
-iv style=3D"display:none"> Gerrit-Change-Id: Iafa9efc1c156974ad9f5752e9de81=
-0a8c2f68c30 </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 1742 =
-</div>
-<div style=3D"display:none"> Gerrit-PatchSet: 30 </div>
-<div style=
-=3D"display:none"> Gerrit-Owner: Lev Stipakov &lt;lstipakov@gmail=2Ecom&gt;=
- </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne=
--openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Revie=
-wer: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
-<div style=3D=
-"display:none"> Gerrit-Reviewer: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt; </d=
+<div style=3D"display:none"> Gerrit-MessageType: =
+newpatchset </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </d=
 iv>
-<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;=
-razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Review=
-er: Steffan Karger &lt;steffan@karger=2Eme&gt; </div>
-<div style=3D"display=
-:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Ene=
-t&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;r=
-alf@mandelbit=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Attentio=
-n: Lev Stipakov &lt;lstipakov@gmail=2Ecom&gt; </div>
-<div style=3D"display:=
-none"> Gerrit-Attention: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;=
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D=
+"display:none"> Gerrit-Change-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0=
  </div>
-<div style=3D"display:none"> Gerrit-Attention: Steffan Karger &lt;s=
-teffan@karger=2Eme&gt; </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 1744 </div>
+<div=
+ style=3D"display:none"> Gerrit-PatchSet: 33 </div>
+<div style=3D"display:n=
+one"> Gerrit-Owner: Lev Stipakov &lt;lstipakov@gmail=2Ecom&gt; </div>
+<div =
+style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2=
+549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Ralf Lic=
+i &lt;ralf@mandelbit=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-R=
+eviewer: Steffan Karger &lt;steffan@karger=2Eme&gt; </div>
+<div style=3D"di=
+splay:none"> Gerrit-CC: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; <=
+/div>
+<div style=3D"display:none"> Gerrit-CC: R=C4=83zvan Cojocaru &lt;razv=
+anc@mailbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvp=
+n-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt;=
+ </div>
+<div style=3D"display:none"> Gerrit-Attention: Lev Stipakov &lt;lst=
+ipakov@gmail=2Ecom&gt; </div>
 <div style=3D"display:none"> Gerrit-Attention=
-: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
+: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Attention: Steffan Karger &lt;steffan@karger=2Eme&gt; =
+</div>
+<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne=
+-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Atten=
+tion: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
 
-</body></html>
---11A67ydx/NQ=--
+</body></ht=
+ml>
+--OSixYZU6x7s=--
 
 
---===============7598390252685467203==
+--===============6397947172224566614==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============7598390252685467203==
+--===============6397947172224566614==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1334,5 +1596,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============7598390252685467203==--
+--===============6397947172224566614==--
 
