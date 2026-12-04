@@ -1,77 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7E4606A322
-	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA92A606A32F
+	for <openvpn-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=M68klay7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=djWPPYYQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VarXr9/S
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=SG7hqBOn;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=WmzP2Brb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Ton4xHJA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Subject:In-Reply-To:
-	MIME-Version:References:Message-ID:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NEnuNNwDpo/sTadHaO2vweJcyAGX/tgUSXO5KcFvxHY=; b=M68klay7fnypvH/g9cs6FdRzd7
-	caRufpMj0V8j1tXNJekyixp3HEf+TZYLMBSFv9M3aXTI8pzE0WVQ/71DrtnFcCEC7P247s5+n00x6
-	J5Cy1INPXetB+iTYxPRWA0hYXLdo5ZpqIY1HpMMxUVxgHoWmsnLaeNvH2qVPZTHFdC4E=;
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7c8XfGz371RL31h0dTPmUULwVIudHMPYWQYONu5AwJM=; b=SG7hqBOn95Wyoj
+	j5YnmCBerlSZ8nJsjoPrUTQPFjZxegAxGWSKQ60SghVfd1GgEsaDXKi/Tivl6miULG9d26dIzJPKg
+	DwKXJ/hsmjit9M4YjoLGcswSsM6ZKzAxZOHWT/xWefcRLkYMC009IDpc0pqEKyAqB03uNhiRWVcoG
+	WVM=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZUFO-0000000087g-0Kta;
-	Fri, 04 Dec 2026 14:26:50 +0000
+	id 1xZUG9-000000008AR-1GIm;
+	Fri, 04 Dec 2026 14:27:37 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@chekov.greenie.muc.de>)
- id 1xZUFL-0000000087a-4Azk for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 14:26:48 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xZUG8-000000008AD-0AcK for openvpn-devel@lists.sourceforge.net;
+ Fri, 04 Dec 2026 14:27:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=In-Reply-To:Content-Type:MIME-Version:References:
- Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gc9Vib/G6sN2GMU5gAUMU4ksSq5MD/EsKsPKydvaHsU=; b=djWPPYYQnLqr//Rujokc8S5ETo
- e/e7H9Zbldq5EetOOlrxJANaUWOzmwGHeuHCJZ8GXWwqjKx8dEmxfNVELMMC+xs3Vrs+S/KBdorMH
- 4AQWr5fRjzDLomAU5F5tl7vmiAEohm7PxKU1PyLl+TZ3YbbGrI/laZmv9vC6qAvbXg5U=;
+ bh=jFAl4Dnc38jyFMb1A2+7HdOvyKyAo+6BMddVL5Jt9Uw=; b=WmzP2Brbh9ZKidN7NrydEywqhW
+ hDW+gbPqitkSGb6SqrSzrKSChI7dHaw+5FpiUFD/eFM70sxeZDIt5tG6OiOdgM8O1dyHJGGST6vk+
+ tFPHSprjFmb5BsL1+IF7Ie7OtSFdXGf+XrSboCepT1vPrX6diX1M3ugbnwBnDx62Xue8=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To
- :From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gc9Vib/G6sN2GMU5gAUMU4ksSq5MD/EsKsPKydvaHsU=; b=VarXr9/SUaebOOzt4ccL66eVX5
- YIfG6Q6hN6pcP7a70FdO00aC5+rA1X7HbMeTZaGnvmSO2Ku/VPV2km7jkW0nur0S4rwlVBRPJzSFv
- 6IyQMocErrWTzILrI+5gjan5pctDsM4dDPB2qzd7RECNPCFC+mkg3T+jimJ0VsF3BZZo=;
-Received: from chekov.greenie.muc.de ([193.149.48.178])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=jFAl4Dnc38jyFMb1A2+7HdOvyKyAo+6BMddVL5Jt9Uw=; b=Ton4xHJAPhrXeKQ6kG/zI/JIyU
+ 6VIrIo73JOR1wKq6znASImpkIV/KF83zqGf3wGptChXcPK5PH3KfKEzWVAt00bcj2ZOu1bjQxgRUy
+ QMgh50X9js772k9SuTOVo3qtr0yNXP6UdjcrFuMzKlIw5iPbd+xp4/QSBVQPDrsbnjoY=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xZUFK-000000002ZW-1vni for openvpn-devel@lists.sourceforge.net;
- Fri, 04 Dec 2026 14:26:47 +0000
-Received: from chekov.greenie.muc.de (localhost [IPv6:0:0:0:0:0:0:0:1])
- by chekov.greenie.muc.de (8.18.2/8.18.1) with ESMTP id 6B4EQc1J021353;
- Fri, 4 Dec 2026 15:26:38 +0100 (CET)
- (envelope-from gert@chekov.greenie.muc.de)
+ id 1xZUFr-000000003bG-2LVX for openvpn-devel@lists.sourceforge.net;
+ Fri, 04 Dec 2026 14:27:22 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B4ERCAY010932
+ for <openvpn-devel@lists.sourceforge.net>; Fri, 4 Dec 2026 15:27:12 +0100
 Received: (from gert@localhost)
- by chekov.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B4EQb5q021352;
- Fri, 4 Dec 2026 15:26:37 +0100 (CET) (envelope-from gert)
-Date: Fri, 4 Dec 2026 15:26:37 +0100
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B4ERCWE010931
+ for openvpn-devel@lists.sourceforge.net; Fri, 4 Dec 2026 15:27:12 +0100
 From: Gert Doering <gert@greenie.muc.de>
-To: Hans Carlos Hofmann <carlos@hchs.de>
-Message-ID: <axLNmtVcqgJaLNgx@greenie.muc.de>
-References: <sig.17989adbb3.a9fa58de-0052-4d61-8e52-a1e20a8b47bf@hchs.de>
+To: openvpn-devel@lists.sourceforge.net
+Date: Fri,  4 Dec 2026 15:27:06 +0100
+Message-ID: <20261204142711.10920-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <gerrit.1796235286000.I565d5c69e4082c8fb678597313708349a0abb7f6@gerrit.openvpn.net>
+References: <gerrit.1796235286000.I565d5c69e4082c8fb678597313708349a0abb7f6@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <sig.17989adbb3.a9fa58de-0052-4d61-8e52-a1e20a8b47bf@hchs.de>
-X-mgetty-docs: http://mgetty.greenie.net/
-X-Spam-Score: 0.0 (/)
-X-Headers-End: 1xZUFK-000000002ZW-1vni
-Subject: Re: [Openvpn-devel] [RFC] Protocol Independent Header Compression
- (PIhC) ??? ~45% header reduction
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xZUFr-000000003bG-2LVX
+Subject: [Openvpn-devel] [PATCH v2] Backport extra_certs_file bugfix + MS
+ bool workaround to 2.6
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -81,102 +80,70 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: openvpn-devel@lists.sourceforge.net
-Content-Type: multipart/mixed; boundary="===============1849773017782299886=="
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1849773017782299886==
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="SVgxSUGhwjqPbbIL"
-Content-Disposition: inline
+2.6 currently does not build in GHA anymore because (newly added)
+microsoft warnings break -Werror builds.
 
---SVgxSUGhwjqPbbIL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Backport commit a1cd0cf8a97b (which is a real bugfix for
+check_file_access_inline(options->extra_certs_file_inline...)
+and commit d8e22c519190 (which is correct code that triggers new
+boolean related warnings).
 
-Hi,
+Both fixes originally written by Razvan Cojocaru.
 
-On Fri, Dec 04, 2026 at 01:49:45PM +0100, Hans Carlos Hofmann via Openvpn-d=
-evel wrote:
-> Would there be interest in exploring PIhC as an optional header-only
-> compression module or plugin for OpenVPN? Feedback and critique on the
-> design are very welcome.
+Change-Id: I565d5c69e4082c8fb678597313708349a0abb7f6
+Signed-off-by: Gert Doering <gert@greenie.muc.de>
+Acked-by: Frank Lichtenheld <frank@lichtenheld.com>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2396
+---
 
-Thanks for your work.  It is certainly interesting.
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to release/2.6.
 
-OTOH with the direction OpenVPN is evolving to, this is not exactly
-the direction we are taking - we're actively removing complexity from
-the forwarding plane so in-kernel implementations can be made lean
-and small, and fast.
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2396
+This mail reflects revision 2 of this Change.
 
-We could do it in userland, but if it only works for TCP or for
-"UDP with added functionality in the reliability layer" it needs
-protocol changes in very critical areas of the code, so lots of=20
-testing and review required, and also, continuous testing of that
-functionality, which is not trival to set up.  And that boils down
-to "the core team does not really have time to add another lump to
-the things we need to work on".
+Acked-by according to Gerrit (reflected above):
+Frank Lichtenheld <frank@lichtenheld.com>
 
-sorry,
+        
+diff --git a/src/openvpn/options.c b/src/openvpn/options.c
+index 56041bb..18efe41 100644
+--- a/src/openvpn/options.c
++++ b/src/openvpn/options.c
+@@ -4087,7 +4087,7 @@
+     errs |= check_file_access_inline(options->cert_file_inline, CHKACC_FILE,
+                                      options->cert_file, R_OK, "--cert");
+ 
+-    errs |= check_file_access_inline(options->extra_certs_file, CHKACC_FILE,
++    errs |= check_file_access_inline(options->extra_certs_file_inline, CHKACC_FILE,
+                                      options->extra_certs_file, R_OK,
+                                      "--extra-certs");
+ 
+diff --git a/src/openvpn/ssl.c b/src/openvpn/ssl.c
+index 2f48af4..5402463 100644
+--- a/src/openvpn/ssl.c
++++ b/src/openvpn/ssl.c
+@@ -2455,7 +2455,7 @@
+     free(multi->remote_ciphername);
+     multi->remote_ciphername =
+         options_string_extract_option(options, "cipher", NULL);
+-    multi->remote_usescomp = strstr(options, ",comp-lzo,");
++    multi->remote_usescomp = (strstr(options, ",comp-lzo,") != NULL);
+ 
+     /* In OCC we send '[null-cipher]' instead 'none' */
+     if (multi->remote_ciphername
 
-gert
-
---=20
-"If was one thing all people took for granted, was conviction that if you=
-=20
- feed honest figures into a computer, honest figures come out. Never doubte=
-d=20
- it myself till I met a computer with a sense of humor."
-                             Robert A. Heinlein, The Moon is a Harsh Mistre=
-ss
-
-Gert Doering - Munich, Germany                             gert@greenie.muc=
-=2Ede
-
---SVgxSUGhwjqPbbIL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQHPBAEBCAA5FiEEti5qK05WVwt73GvgHYKe/spWKBIFAmsSzZsbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwzAAoJEB2Cnv7KVigSo0IL/AoB6kDENw/tU5XhhMUQ
-088FHZYo+fv2AhqRwO/Busi691GUi4cTQdDOAfVeT+5Q/gO9+KHwmlfrcsqKy9bC
-PGJGsvjcx41Q3lMV9oaMNH5a0M/koOrw+OrMob/BhpgeqGIY32/D0SlC6JaHH0/G
-s+Hov46CHgvT2gnVDOPwY/u+rHYBLVw1H6yrEhX5GZa1S0wItIIwOp/NnlLOdqa3
-tuhmotHzeCOlDqWDplDPqZd5nuUOEZSn2DGTWRLIpQCCrA6Mtixqmol3fMvcyQZd
-2Fc9EC1OPSHDXMyLFopPiOFcWbqeh8FAeq+RaDb2y4ljYw1q8nrGP3Xs9eRTp6xJ
-EUQQEjFS7Qt0oYeICZ7ynTD0EU6K3mtVTvFAlx9e0vZpeJ0sfbGFLkiue7vaX31j
-sa1bfEkqGtQ9fdwoFQG5uSbfTAJEYO/GJDt9SDhQwxpqCKxP65dsjAqCMSm4VMzv
-GlTno/zUj0DfRqt+3tStf7y5Ce3RpBQF4YJlgaj8zgHTAQ==
-=Ix4t
------END PGP SIGNATURE-----
-
---SVgxSUGhwjqPbbIL--
-
-
---===============1849773017782299886==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-
---===============1849773017782299886==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
-
---===============1849773017782299886==--
-
