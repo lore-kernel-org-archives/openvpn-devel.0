@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DD3606A32F
-	for <openvpn-devel@archiver.kernel.org>; Sat,  5 Dec 2026 20:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A5B606A31F
+	for <openvpn-devel@archiver.kernel.org>; Sat,  5 Dec 2026 20:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=fywK4QL4;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=K7bAwaBX;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Z9ofZ41N;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=E+eooCFl
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=N+3T98Ry;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GJEWJg/O;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=gJmNb2D5;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=SGnvubo+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=//8J8iMTlOrP/c+9sTMM5xijJ5fFvSYP/yUceeij/NY=; b=fywK4QL41nzg4Q9lxKOZKUlDND
-	36N5TXCkI3UZNQricISYdo2vUYxBll+2+GBlqsHJlN7Mj5mWaATp8G4S5L7r6P7Oss+IXcYcpxDmx
-	Eq8QhKnPY5tX8KtaIzrwuD6LaZq7ogoCb35eJdWNuWV+9qcnBM2EhZbJnchnqHz3mbdI=;
+	bh=99mK12obTK0HBckUUwqh4sruxS+JSAQkFM2VQArVVJI=; b=N+3T98RyPXLD8iUByRPif+OzKC
+	kVKxa96vHeH6k3y+alPrarspu0BK+ZD1uEK8qphVIDHBrhYNFp9f4gt8LS+O7fkuQTnECtse9WSRj
+	qbDLlISN10c5y+/bK0ZIRuvAPoGi4h2SJtEEx+DaLe+w+286h4UHC5xYlyLZs4d7K9wU=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xZwAD-000000000Gs-3QVf;
-	Sat, 05 Dec 2026 20:15:21 +0000
+	id 1xZwFw-000000000Sa-470A;
+	Sat, 05 Dec 2026 20:21:16 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xZwAC-000000000Gl-3svF
+ (envelope-from <gerrit@openvpn.net>) id 1xZwFv-000000000SU-0Xeo
  for openvpn-devel@lists.sourceforge.net;
- Sat, 05 Dec 2026 20:15:20 +0000
+ Sat, 05 Dec 2026 20:21:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=YsGYWlkz2g+HOmsxAGqAGROlU4sBZNyn+zTG4HkWmWQ=; b=K7bAwaBXRJWjo3kVocpgMjoGp1
- uEzbzDhF66QA9SHI0d6yAJi98WLw7vWSzK06h09IO6megHytksWn3mn33MunDAfJT4tVRmRzq5F6a
- agQFUjyARufLeZYRBaKZqNxdvP5oHflF4F5/FPd6b8NWCy39/88c7ekoeAFLlw+2rrSY=;
+ bh=/MQXVu//jOKeoFyu++sKWUoYfOLxafi4leMS38A1oWk=; b=GJEWJg/OEqCRGWGepndQl7Aspp
+ v3XB+z7BV6txPXpduOhq07/ywAjZguxZxGVGc9TYPIYBIFAgi7hHxiNeyTGkQtvzkCxohcXgRjRIo
+ RYsVB44qQNvP3xUlqLEpxe2v2ZLFkPT80RhDhD5jhenfiK8rd1jg1kZ/ykDZsrBWpyew=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,90 +45,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=YsGYWlkz2g+HOmsxAGqAGROlU4sBZNyn+zTG4HkWmWQ=; b=Z9ofZ41N5w+L6CCoGareW/0rHE
- DOpTSPnTyx9b2j+IofuL4NlE7Sjl3mvyfBw1eyDMjMuYx6iCGfa61QKPyCF13YFBqicG490IrPLHu
- hRQL+RXFPLr/BG8Gx0UTRZmaZL+VHfCfMu7MdgbNLvZKFNqzZb0af32g1R6gUVRYX5f0=;
-Received: from mail-wm1-f53.google.com ([209.85.128.53])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=/MQXVu//jOKeoFyu++sKWUoYfOLxafi4leMS38A1oWk=; b=gJmNb2D5oQBaz5mmsHd5rIpLFQ
+ TIsrZ+HwbtrxnaT0nmbJtT9taEfwUkI4Z6eW3vq77Gb676C5iFY+RFRGTXe9Czbvtf7Din8vuZQrD
+ /qwLBoN2OG2EU3BrKIDCNehetGfKayZ3r0sMM4c7hgjSSAQTP8J/ICvJdLYDr3RPim9c=;
+Received: from mail-wm1-f54.google.com ([209.85.128.54])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xZwAA-000000005et-0qUI for openvpn-devel@lists.sourceforge.net;
- Sat, 05 Dec 2026 20:15:20 +0000
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17728so14338875e9.2
+ id 1xZwFt-000000006Xb-0IrC for openvpn-devel@lists.sourceforge.net;
+ Sat, 05 Dec 2026 20:21:15 +0000
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bb6ba3b244so16197825e9.3
  for <openvpn-devel@lists.sourceforge.net>;
- Sat, 05 Dec 2026 12:15:18 -0800 (PST)
+ Sat, 05 Dec 2026 12:21:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796501712; x=1797106512; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796502066; x=1797106866; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=YsGYWlkz2g+HOmsxAGqAGROlU4sBZNyn+zTG4HkWmWQ=;
- b=E+eooCFlmoYa6KYzX+qCWLdVHhd7N/z0bwi8ZQ3WgVycfylI9i1jhlr6QjRWNlDKIN
- KxFHgVMPSsGaYhTyaAFadcZ9xFEAQPAtG36hRpps67ROKmxcMOZowkKZ/Vgm+oHcRuPK
- NUqJIooca70MHNmjncG1PciVE70TP5ro2o1NWbtFJYOOnz8K8fK6vfvbpfRtnFr3WvfS
- tjlgur3nQY0SgXvHuT39k3X35d+gdh/vWZNb7GbEV+VQSTKOOOp/zXQ4Eohl350nepPc
- 9bMqphR8eTN+KnF1VOH90D7rypCH8PgJPfFPPIk8Ex7+J34IDL/Jp64mvB5UUjZ94GU7
- y7TQ==
+ bh=/MQXVu//jOKeoFyu++sKWUoYfOLxafi4leMS38A1oWk=;
+ b=SGnvubo+pke06y5viSohc/enuMkFvJ80/RwZbTZa/2QYIz4oWAL4ngjHHHPn7djyCq
+ n64uunZeLjSLuWpuXVWnHWfxp05AIcxXHz3xl7lPYd9m5mtFn926BTuBcegbaBdUal+t
+ q4IBcoEMoLnyF6UHzIi5bMF4QmTlwym+WVkajAQehb/eEfNhjyazHN6dZueyK616rQac
+ OJfJ4Frf70iLRMMkX4sOE/20J2ZPDEy3lsvSKeNE7W4C7SvUR30dSqHvEOkn5g+IruoN
+ jUVrf4uT0jJiRJTa/5XZmSuXE2AnPXBjEGb7PX1n5KLHdRqWcFTZ8VQ6fROShxvk+ilW
+ PZCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796501712; x=1797106512;
+ d=1e100.net; s=20260707; t=1796502066; x=1797106866;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=YsGYWlkz2g+HOmsxAGqAGROlU4sBZNyn+zTG4HkWmWQ=;
- b=gN3OXZRhjSR2N0cxQg8LGJ2orxC35OWyP1NMTBiIWTUrEJql3E7fQvdlSdp8thkNTG
- PDjzBoexlqfYNewlLL6Yh7PRW/b57bOQfWfMpfyrYNm+rC55x/APcqYdKx5H3MbGfwrk
- 92HEjUdUEEeiDvFuIIX0mhb1ZXCMsojz0YKNCgq4hL0Jsg3JmUg9fSh6n9KpSqS+JQb0
- NRNmFhKubUygokXPP8etAAg99l+dVlaUOfmCnAIxydrOcKmv5qTBG1Q9N/BlrM/xmDrf
- ieJ5xcuvtA8lM7C+MU4niTemGu9p3IJlhQbBqu37O4y4dhiiEBYTasDVJfMmochvWhW5
- CE3g==
-X-Gm-Message-State: APuU4Z9r8+k4fvhWdE6MerpFeueFrnwZR2GQthafdoP0YysxZDFEsjpz
- EvXMDyJGfxACnIdUXW8f/iShpZ5OLSyXYwCaag7BRF60pLfpNLOAIUXH6uiM5BaxFurSQRKmqyB
- AMEp2ETuejP1yS2NAt/N26tpA2pQG/NoPR1gYvCMztu6PQhJofKilqdTRdG7e6pBJZEFI
-X-Gm-Gg: AZFdTZfFIlqpCJb6xEu082rxl8FAA2kZ9G8n2DHcDK7euesRXzGzqyPn50r2WeOYXo5
- Ow2EOqiueSgMVqfeIlITrjldmlc6mEjJrJDNUr8+iVnl78Y54eRTNPLPSWoe2TtLqbBrbn7bIkK
- Pw6GerNlX4evQIeniRDGyZEF/nLtfIIOVFik3411BZ6JbVw6l4UQae4zXYQpM0tLRnUHJEnm3Ph
- hGVfp3hsSebQMOxIIINZUpfjvZofKyQGQmsd+CeRNFJ61AgczrXu0JQCeko0TnKRwHl5C+a7rif
- 1Sxyo84PYWQFfAVz0qrPBW/DxsiI7zf7KQI4dSN973/fcHEpf7fn1IwoJfHwQYEdY+QRXE1PjZu
- AVRubLNOxmXZP9Lg1gTfdnhY5pKyYcs9Ix9+LvA/2IsaBRcpbqX5ICSE9hsNySx521a2zmkqqis
- PylZjZrOncCcEb2qLQGjPKja0iAPPedjJ0d0bQ+o6X9CQTAd2arDfFk7OpERbfHsX7vFrrD5M8g
- 4DRANP6pcBTiGCSevv0xynOtT32jFHDW5p5gG95rwcIAh2OhKO2ks+iPDRzo8MYaQmp4xoIl8XG
- mcVXE213K/ZEejqvzepNvNZFAlFnfxoLX80heH6xxH3KQzDbevIDFdbJZH0NwE0GB+50DajJu/Z
- RanbGKCmc0Rdu5yK3nLpXeLNwAfAJo181gdaTgg0X8IozVCrS5qaErpIKHj00soliI0NFwKPKWy
- 1XgwXHvAIKCF1o29Q=
-X-Received: by 2002:a05:600c:628b:b0:4bb:6651:9eda with SMTP id
- 5b1f17b1804b1-4bbeb8dc311mr121192695e9.14.1796501711171; 
- Sat, 05 Dec 2026 12:15:11 -0800 (PST)
+ bh=/MQXVu//jOKeoFyu++sKWUoYfOLxafi4leMS38A1oWk=;
+ b=C4J9JQ6oKJIqAzJz3PajxVHpFC/QTUsOstExjTUXXCoLEadzAQ/LVN3e8no75zAe4T
+ 6HZLTC1ek2W1Mbb+2ZVfraEVjBP7/vzmByGhc5e9WbI+LIYQrBr3UWpEOPQuKX9DANzR
+ /j3COLOv9J/+d6CqjVveILScc8BTxW/KiamJqfOmW5SXAkXcc1fB0fKz/UL9pN+PirvH
+ Da8BdWDiBv8Tt0XLdQyyKjBzsU3BJKRYOPk9RtEL9g3JnUXo+E62adl3uVuzCYmftJss
+ LZjiZoSSuuxOR7pFvbdUiBKDHTPWKrWXmZ3sb4xAsnBW0AX+MFICS0+8BaQPgoor6JJZ
+ ZNrQ==
+X-Gm-Message-State: APuU4Z+ezMjbxElQ6UAw5LhryWw9IFKVgcpeHOTYk3qfkjrF7NcSj1up
+ U5rR20O2EbBAkdHjrj/0bdafiHamxBXosAxPYyRzkoPg/sgILt3/K8OilStAZ7QzMPlE/wdnSz4
+ AbCypDpdWXyI3d+kB7gUJIoA/3++0YWELWyuOvQmjBaIOolx3b5rJh4T0loNWV1/pa+3V
+X-Gm-Gg: AZFdTZdLjvcTekHoi6hELUKUWTjybTJhOw3z54kglt0uA/+E5eYf2gESgse/aAzAm6n
+ c3SNSyjQLtg62RjngsREWVD4iuKv/puOT0gOfNJBDmTi8XhGmQ2E8afius0XEb1KO55lpRte6Zf
+ SbMPijYd6HjlwqFlW2owPhR1rOGZxYqmWj6eJjsKLQpifHgBzTegPG1+nyrsaVrDX+2N7LZjBvR
+ q2KRg+bMngAFC5n1M3PWhwkIMy+hogh9ZjzgefoSprwZeIsFIHVHhf+8cbhvq3USa9u69ViNvR0
+ Zb7epIOC7nypH2LJCy7IzaSWZ2zPxYi/MMwXdPCYMgnJE9ITtcK0PuxJCj/CiHZSJXX2Jkv5OkY
+ F5MxjBT1oHxMRG+SE3jpWJTlEh09OQXYwBW7FFsJ3qvIiA6PYBQdsUCAf04Fa++BIajRHvxxWjJ
+ cvcDRHVCjq7+mXd7YstBLbubUHYn3t1ChR6IEq2hwrp6Q9OMUml1QV5xYaNv5wYTZVKUMhpE/Kr
+ HWB6uFNE+x2p9AUnuvI0IfDDkepcxv96Xz4YBWGML8y0NxUi6yaVOSqUfNHZ4scktwF3541uXpi
+ Iz3ydqUdFIECjgyJIrGC14guJcjtFDtP8FJVB+/+d4nw/r03vOX2SRVSfcXiZg8D7RCYnh8i3pO
+ gGH6WTwOuD0wH+Xih4EYX/boTBcsZ5QVxLCeAJHv7mh4JLSvdLSRtYDGUoa0n+Guz7unYfTHxK6
+ Fzqya6WbV9xL2ODfZh//kM0UJXe2w0gRmMMR0=
+X-Received: by 2002:a05:600c:4692:b0:4a1:825a:56fd with SMTP id
+ 5b1f17b1804b1-4bbeb8f783dmr115039225e9.32.1796502066129; 
+ Sat, 05 Dec 2026 12:21:06 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea285a26sm142336405e9.7.2026.12.05.12.15.10
+ ffacd0b85a97d-4d172e41e06sm12977112f8f.24.2026.12.05.12.21.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:15:10 -0800 (PST)
+ Sat, 05 Dec 2026 12:21:05 -0800 (PST)
 X-Google-Original-From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?=
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sat, 5 Dec 2026 20:15:09 +0000
+Date: Sat, 5 Dec 2026 20:21:04 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 4
+X-Gerrit-PatchSet: 5
 X-Gerrit-Change-Id: I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f
 X-Gerrit-Change-Number: 2145
 X-Gerrit-Project: openvpn
 X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2145?usp=email>
-X-Gerrit-Commit: 09bb048fc98025fd92e0dcf6b7425f45947c5587
+X-Gerrit-Commit: c855f434b264790d710f97b6ddfb1653f9072b30
 In-Reply-To: <gerrit.1793957909000.I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f@gerrit.openvpn.net>
 References: <gerrit.1793957909000.I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f@gerrit.openvpn.net>
 Thread-Index: PGdlcnJpdC4xNzkzOTU3OTA5MDAwLkk3NmNkNDI0YjM0ZTkxZjA3YTZkMTg3YjIzYTI1OGQ5ZGNiZjdlZDBmQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <4ad0d100693fd4e9bcb20cdf9f67dbdee3d58fc6-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+Message-ID: <98f228a04e1078bf3a37535d7f1db94f9dbcae53-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xZwAA-000000005et-0qUI
+X-Headers-End: 1xZwFt-000000006Xb-0IrC
 Subject: [Openvpn-devel] [M] Change in openvpn[master]: ssl_verify: share
  fingerprint and x509 env helpers between backends
 X-BeenThere: openvpn-devel@lists.sourceforge.net
@@ -146,7 +146,7 @@ Reply-To: razvanc@mailbox.org, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============2651322569827651072=="
+Content-Type: multipart/mixed; boundary="===============0375120660734595092=="
 X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -155,12 +155,12 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2651322569827651072==
+--===============0375120660734595092==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="7S8+26Y+rzk="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="t9y0fjeV9hY="; charset=UTF-8
 
---7S8+26Y+rzk=
+--t9y0fjeV9hY=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -175,7 +175,7 @@ I'd like you to reexamine a change=2E Please visit
 openvpn=2Enet/c/openvpn/+/2145?usp=3Demail
 
 to look at the new patch set (#=
-4)=2E
+5)=2E
 
 
 Change subject: ssl_verify: share fingerprint and x509 env helpers =
@@ -221,7 +221,7 @@ sl_dependencies=2Ec
 
 
  =
- git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/45/2145/4=
+ git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/45/2145/5=
 
 
 diff --git a/src/openvpn/ssl_verify=2Ec b/src/openvpn/ssl_verify=2Ec
@@ -568,7 +568,7 @@ nt =3D
              }
 diff --git a/src/openvpn/ssl_verify_o=
 penssl=2Ec b/src/openvpn/ssl_verify_openssl=2Ec
-index bb5d26d=2E=2Eb6d8e93 =
+index bb5d26d=2E=2E71d681e =
 100644
 --- a/src/openvpn/ssl_verify_openssl=2Ec
 +++ b/src/openvpn/ssl_verif=
@@ -633,140 +633,140 @@ case MD_SHA256:
 }
 +    ASSERT(md);
 +
-+    const int md_size =3D EVP_MD_size(md);
-+    struc=
-t buffer hash =3D alloc_buf_gc((size_t)md_size, gc);
-+    X509_digest(cert,=
- md, BPTR(&hash), NULL);
++    const int md_size =3D (int)EVP_MD_size(md);
++    =
+struct buffer hash =3D alloc_buf_gc((size_t)md_size, gc);
++    X509_digest(=
+cert, md, BPTR(&hash), NULL);
 +    ASSERT(buf_inc_len(&hash, md_size));
-     ret=
-urn hash;
+   =
+  return hash;
  }
  
 @@ -501,23 +504,6 @@
      }
  }
  
--/* worker method for seten=
-v_x509_track */
+-/* worker method for =
+setenv_x509_track */
 -static void
--do_setenv_x509(struct env_set *es, const char=
- *name, char *value, int depth)
+-do_setenv_x509(struct env_set *es, const=
+ char *name, char *value, int depth)
 -{
 -    char *name_expand;
--    size_t name=
-_expand_size;
+-    size_t=
+ name_expand_size;
 -
 -    string_mod(value, CC_ANY, CC_CRLF, '?');
--    msg(D_X5=
-09_ATTR, "X509 ATTRIBUTE name=3D'%s' value=3D'%s' depth=3D%d", name, value,=
- depth);
+-    msg=
+(D_X509_ATTR, "X509 ATTRIBUTE name=3D'%s' value=3D'%s' depth=3D%d", name, v=
+alue, depth);
 -    name_expand_size =3D 64 + strlen(name);
--    name_expand =3D =
-(char *)malloc(name_expand_size);
--    check_malloc_return(name_expand);
-- =
-   snprintf(name_expand, name_expand_size, "X509_%d_%s", depth, name);
--   =
- setenv_str(es, name_expand, value);
+-    name_expand=
+ =3D (char *)malloc(name_expand_size);
+-    check_malloc_return(name_expand=
+);
+-    snprintf(name_expand, name_expand_size, "X509_%d_%s", depth, name);=
+
+-    setenv_str(es, name_expand, value);
 -    free(name_expand);
 -}
 -
- void
- x5=
-09_setenv_track(const struct x509_track *xt, struct env_set *es, const int =
-depth, X509 *x509)
+ voi=
+d
+ x509_setenv_track(const struct x509_track *xt, struct env_set *es, const=
+ int depth, X509 *x509)
  {
 @@ -539,19 +525,10 @@
-                 case NID_sha1:=
-
+                 case NID_=
+sha1:
                  case NID_sha256:
                  {
--                    =
-struct buffer fp_buf;
+-               =
+     struct buffer fp_buf;
 -                    char *fp_str =3D NULL;
 -
--      =
-              if (xt->nid =3D=3D NID_sha1)
+- =
+                   if (xt->nid =3D=3D NID_sha1)
 -                    {
--        =
-                fp_buf =3D x509_get_sha1_fingerprint(x509, &gc);
--         =
-           }
+-   =
+                     fp_buf =3D x509_get_sha1_fingerprint(x509, &gc);
+-    =
+                }
 -                    else
 -                    {
--            =
-            fp_buf =3D x509_get_sha256_fingerprint(x509, &gc);
--           =
-         }
+-       =
+                 fp_buf =3D x509_get_sha256_fingerprint(x509, &gc);
+-      =
+              }
 -
--                    fp_str =3D format_hex_ex(BPTR(&fp_buf), B=
-LEN(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
-+                    const hash_a=
-lgo_type algo =3D xt->nid =3D=3D NID_sha1 ? MD_SHA1 : MD_SHA256;
-+         =
-           struct buffer fp_buf =3D x509_get_fingerprint(x509, algo, &gc);
-=
+-                    fp_str =3D format_hex_ex(BPTR(&fp_bu=
+f), BLEN(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
++                    const h=
+ash_algo_type algo =3D xt->nid =3D=3D NID_sha1 ? MD_SHA1 : MD_SHA256;
++    =
+                struct buffer fp_buf =3D x509_get_fingerprint(x509, algo, &=
+gc);
 +                    char *fp_str =3D
-+                        format_hex_e=
-x(BPTR(&fp_buf), BLEN(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
-               =
-      do_setenv_x509(es, xt->name, fp_str, depth);
++                        format_=
+hex_ex(BPTR(&fp_buf), BLEN(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
+          =
+           do_setenv_x509(es, xt->name, fp_str, depth);
                  }
-     =
-            break;
-diff --git a/tests/unit_tests/openvpn/mock_ssl_dependenc=
-ies=2Ec b/tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec
-index b22dd89=
-=2E=2E65e4635 100644
---- a/tests/unit_tests/openvpn/mock_ssl_dependencies=
-=2Ec
+=
+                 break;
+diff --git a/tests/unit_tests/openvpn/mock_ssl_depe=
+ndencies=2Ec b/tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec
+index b22=
+dd89=2E=2E65e4635 100644
+--- a/tests/unit_tests/openvpn/mock_ssl_dependenci=
+es=2Ec
 +++ b/tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec
-@@ -64,3 +64,=
-9 @@
+@@ -64,3 +6=
+4,9 @@
  {
      return FAILURE;
  }
 +
 +void
-+do_setenv_x509(struct env_set *es,=
- const char *name, char *value, int depth)
++do_setenv_x509(struct env_set *e=
+s, const char *name, char *value, int depth)
 +{
 +    assert_false(true);
-+}
++}=
 
-=
+
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=3Dem=
-ail
-To unsubscribe, or for help writing mail filters, visit https://gerrit=
-=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=3D=
+email
+To unsubscribe, or for help writing mail filters, visit https://gerri=
+t=2Eopenvpn=2Enet/settings?usp=3Demail
 
 Gerrit-MessageType: newpatchset
-Gerr=
-it-Project: openvpn
+Ger=
+rit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I76cd424b34e91f=
-07a6d187b23a258d9dcbf7ed0f
+Gerrit-Change-Id: I76cd424b34e91=
+f07a6d187b23a258d9dcbf7ed0f
 Gerrit-Change-Number: 2145
-Gerrit-PatchSet: 4
-Ge=
-rrit-Owner: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-Reviewer: A=
-rne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-=
-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openv=
-pn@rfc2549=2Eorg>
+Gerrit-PatchSet: 5
+G=
+errit-Owner: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-Reviewer: =
+Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn=
+-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-open=
+vpn@rfc2549=2Eorg>
 
---7S8+26Y+rzk=
+--t9y0fjeV9hY=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
 rently required from: Arne Schwabe=2E </p>
 <p>R=C4=83zvan Cojocaru <strong>=
-uploaded patch set #4</strong> to this change=2E</p><p><a href=3D"https://g=
+uploaded patch set #5</strong> to this change=2E</p><p><a href=3D"https://g=
 errit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=3Demail">View Change</a></p><pre=
  class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: p=
 re-wrap;">ssl_verify: share fingerprint and x509 env helpers between backen=
@@ -785,7 +785,7 @@ envpn/ssl_verify_openssl=2Ec<br>M tests/unit_tests/openvpn/mock_ssl_depende=
 ncies=2Ec<br>5 files changed, 82 insertions(+), 130 deletions(-)<br><br></p=
 re><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-s=
 pace: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/c=
-hanges/45/2145/4</pre><pre style=3D"font-family: monospace,monospace; white=
+hanges/45/2145/5</pre><pre style=3D"font-family: monospace,monospace; white=
 -space: pre-wrap;"><span>diff --git a/src/openvpn/ssl_verify=2Ec b/src/open=
 vpn/ssl_verify=2Ec</span><br><span>index 2f81968=2E=2Eb98e683 100644</span>=
 <br><span>--- a/src/openvpn/ssl_verify=2Ec</span><br><span>+++ b/src/openvp=
@@ -1023,7 +1023,7 @@ p;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             =
 , &amp;gc);</span><br><span>                 do_setenv_x509(es, xt-&gt;name=
 , fingerprint, depth);</span><br><span>             }</span><br><span>diff =
 --git a/src/openvpn/ssl_verify_openssl=2Ec b/src/openvpn/ssl_verify_openssl=
-=2Ec</span><br><span>index bb5d26d=2E=2Eb6d8e93 100644</span><br><span>--- =
+=2Ec</span><br><span>index bb5d26d=2E=2E71d681e 100644</span><br><span>--- =
 a/src/openvpn/ssl_verify_openssl=2Ec</span><br><span>+++ b/src/openvpn/ssl_=
 verify_openssl=2Ec</span><br><span>@@ -94,7 +94,7 @@</span><br><span>      =
    goto cleanup;</span><br><span>     }</span><br><span> </span><br><span s=
@@ -1068,119 +1068,119 @@ P_MD_size(sha256)));</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
 0, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);=
 ">+    ASSERT(md);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
 /span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const int md_siz=
-e =3D EVP_MD_size(md);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+    struct buffer hash =3D alloc_buf_gc((size_t)md_size, gc);</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+    X509_digest(cert, md, BPTR=
-(&amp;hash), NULL);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-    ASSERT(buf_inc_len(&amp;hash, md_size));</span><br><span>     return ha=
-sh;</span><br><span> }</span><br><span> </span><br><span>@@ -501,23 +504,6 =
-@@</span><br><span>     }</span><br><span> }</span><br><span> </span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-/* worker method for setenv_x509_t=
-rack */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-static void</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-do_setenv_x509(struct en=
-v_set *es, const char *name, char *value, int depth)</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">-    char *name_expand;</span><br><span style=3D"color: hsl(0, 1=
-00%, 40%);">-    size_t name_expand_size;</span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
-   string_mod(value, CC_ANY, CC_CRLF, &#39;?&#39;);</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-    msg(D_X509_ATTR, &quot;X509 ATTRIBUTE n=
-ame=3D&#39;%s&#39; value=3D&#39;%s&#39; depth=3D%d&quot;, name, value, dept=
-h);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    name_expand_si=
-ze =3D 64 + strlen(name);</span><br><span style=3D"color: hsl(0, 100%, 40%)=
-;">-    name_expand =3D (char *)malloc(name_expand_size);</span><br><span s=
-tyle=3D"color: hsl(0, 100%, 40%);">-    check_malloc_return(name_expand);</=
-span><br><span style=3D"color: hsl(0, 100%, 40%);">-    snprintf(name_expan=
-d, name_expand_size, &quot;X509_%d_%s&quot;, depth, name);</span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-    setenv_str(es, name_expand, value)=
-;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    free(name_expand=
-);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span s=
-tyle=3D"color: hsl(0, 100%, 40%);">-</span><br><span> void</span><br><span>=
- x509_setenv_track(const struct x509_track *xt, struct env_set *es, const i=
-nt depth, X509 *x509)</span><br><span> {</span><br><span>@@ -539,19 +525,10=
- @@</span><br><span>                 case NID_sha1:</span><br><span>       =
-          case NID_sha256:</span><br><span>                 {</span><br><sp=
-an style=3D"color: hsl(0, 100%, 40%);">-                    struct buffer f=
-p_buf;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-               =
-     char *fp_str =3D NULL;</span><br><span style=3D"color: hsl(0, 100%, 40=
-%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-               =
-     if (xt-&gt;nid =3D=3D NID_sha1)</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-                    {</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-                        fp_buf =3D x509_get_sha1_fingerprint=
-(x509, &amp;gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
-               }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
-               else</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
-                  {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
-                      fp_buf =3D x509_get_sha256_fingerprint(x509, &amp;gc)=
-;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                    =
-}</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">-                    fp_str =3D format_hex=
-_ex(BPTR(&amp;fp_buf), BLEN(&amp;fp_buf), 0, 1 | FHE_CAPS, &quot;:&quot;, &=
+e =3D (int)EVP_MD_size(md);</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    struct buffer hash =3D alloc_buf_gc((size_t)md_size, gc);</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    X509_digest(cert, md,=
+ BPTR(&amp;hash), NULL);</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+    ASSERT(buf_inc_len(&amp;hash, md_size));</span><br><span>     retu=
+rn hash;</span><br><span> }</span><br><span> </span><br><span>@@ -501,23 +5=
+04,6 @@</span><br><span>     }</span><br><span> }</span><br><span> </span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-/* worker method for setenv_x=
+509_track */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-static vo=
+id</span><br><span style=3D"color: hsl(0, 100%, 40%);">-do_setenv_x509(stru=
+ct env_set *es, const char *name, char *value, int depth)</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    char *name_expand;</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-    size_t name_expand_size;</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    string_mod(value, CC_ANY, CC_CRLF, &#39;?&#39;);</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    msg(D_X509_ATTR, &quot;X509 ATTRIBUTE=
+ name=3D&#39;%s&#39; value=3D&#39;%s&#39; depth=3D%d&quot;, name, value, de=
+pth);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    name_expand_=
+size =3D 64 + strlen(name);</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-    name_expand =3D (char *)malloc(name_expand_size);</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-    check_malloc_return(name_expand);=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    snprintf(name_exp=
+and, name_expand_size, &quot;X509_%d_%s&quot;, depth, name);</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-    setenv_str(es, name_expand, valu=
+e);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    free(name_expa=
+nd);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-</span><br><span> void</span><br><spa=
+n> x509_setenv_track(const struct x509_track *xt, struct env_set *es, const=
+ int depth, X509 *x509)</span><br><span> {</span><br><span>@@ -539,19 +525,=
+10 @@</span><br><span>                 case NID_sha1:</span><br><span>     =
+            case NID_sha256:</span><br><span>                 {</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-                    struct buffer=
+ fp_buf;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-             =
+       char *fp_str =3D NULL;</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-             =
+       if (xt-&gt;nid =3D=3D NID_sha1)</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-                    {</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-                        fp_buf =3D x509_get_sha1_fingerpri=
+nt(x509, &amp;gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+                 }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+                 else</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+                    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+                        fp_buf =3D x509_get_sha256_fingerprint(x509, &amp;g=
+c);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                  =
+  }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-                    fp_str =3D format_h=
+ex_ex(BPTR(&amp;fp_buf), BLEN(&amp;fp_buf), 0, 1 | FHE_CAPS, &quot;:&quot;,=
+ &amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+         =
+           const hash_algo_type algo =3D xt-&gt;nid =3D=3D NID_sha1 ? MD_SH=
+A1 : MD_SHA256;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+                struct buffer fp_buf =3D x509_get_fingerprint(x509, algo, &=
 amp;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           =
-         const hash_algo_type algo =3D xt-&gt;nid =3D=3D NID_sha1 ? MD_SHA1=
- : MD_SHA256;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
-              struct buffer fp_buf =3D x509_get_fingerprint(x509, algo, &am=
-p;gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             =
-       char *fp_str =3D</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+                        format_hex_ex(BPTR(&amp;fp_buf), BLEN(&amp;fp_b=
-uf), 0, 1 | FHE_CAPS, &quot;:&quot;, &amp;gc);</span><br><span>            =
-         do_setenv_x509(es, xt-&gt;name, fp_str, depth);</span><br><span>  =
-               }</span><br><span>                 break;</span><br><span>di=
-ff --git a/tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec b/tests/unit_=
-tests/openvpn/mock_ssl_dependencies=2Ec</span><br><span>index b22dd89=2E=2E=
-65e4635 100644</span><br><span>--- a/tests/unit_tests/openvpn/mock_ssl_depe=
-ndencies=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/mock_ssl_depend=
-encies=2Ec</span><br><span>@@ -64,3 +64,9 @@</span><br><span> {</span><br><=
-span>     return FAILURE;</span><br><span> }</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+do_setenv=
-_x509(struct env_set *es, const char *name, char *value, int depth)</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    assert_false(true);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+}</span><br></pre><p>To view, visit <a hr=
-ef=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=3Demail">change 2=
-145</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p=
-><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscop=
-e itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link ite=
-mprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=
-=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+         char *fp_str =3D</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+                        format_hex_ex(BPTR(&amp;fp_buf), BLEN(&amp;fp=
+_buf), 0, 1 | FHE_CAPS, &quot;:&quot;, &amp;gc);</span><br><span>          =
+           do_setenv_x509(es, xt-&gt;name, fp_str, depth);</span><br><span>=
+                 }</span><br><span>                 break;</span><br><span>=
+diff --git a/tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec b/tests/uni=
+t_tests/openvpn/mock_ssl_dependencies=2Ec</span><br><span>index b22dd89=2E=
+=2E65e4635 100644</span><br><span>--- a/tests/unit_tests/openvpn/mock_ssl_d=
+ependencies=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/mock_ssl_dep=
+endencies=2Ec</span><br><span>@@ -64,3 +64,9 @@</span><br><span> {</span><b=
+r><span>     return FAILURE;</span><br><span> }</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+do_set=
+env_x509(struct env_set *es, const char *name, char *value, int depth)</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    assert_false(true);</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+}</span><br></pre><p>To view, visit <=
+a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?usp=3Demail">chan=
+ge 2145</a>=2E To unsubscribe, or for help writing mail filters, visit <a h=
+ref=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E=
+</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div items=
+cope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link =
+itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2145?us=
+p=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
 
-<=
-div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
-<div sty=
-le=3D"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:n=
-one"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Chan=
-ge-Id: I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Change-Number: 2145 </div>
-<div style=3D"display:none"> Ge=
-rrit-PatchSet: 4 </div>
-<div style=3D"display:none"> Gerrit-Owner: R=C4=83z=
-van Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:non=
-e"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>=
+=
+<div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
+<div st=
+yle=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:=
+none"> Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Cha=
+nge-Id: I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f </div>
+<div style=3D"disp=
+lay:none"> Gerrit-Change-Number: 2145 </div>
+<div style=3D"display:none"> G=
+errit-PatchSet: 5 </div>
+<div style=3D"display:none"> Gerrit-Owner: R=C4=83=
+zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"display:no=
+ne"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div=
+>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@l=
+ists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Att=
+ention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@li=
-sts=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Atte=
-ntion: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-
-</body></htm=
-l>
---7S8+26Y+rzk=--
+</body></ht=
+ml>
+--t9y0fjeV9hY=--
 
 
---===============2651322569827651072==
+--===============0375120660734595092==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============2651322569827651072==
+--===============0375120660734595092==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1191,5 +1191,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============2651322569827651072==--
+--===============0375120660734595092==--
 
