@@ -1,139 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3998C606A6AC
-	for <openvpn-devel@archiver.kernel.org>; Mon,  7 Dec 2026 13:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645F8606A324
+	for <openvpn-devel@archiver.kernel.org>; Mon,  7 Dec 2026 14:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=REtLtge0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RItqnkok;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=XPYbYlMZ;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Gt7JN+t+
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Vi7kmDrg;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=VFkF2D14;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VWipIpQ0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4arrjMsQMPPUZNuPmCCPbzplOJtInrNmRuGCJbOnCvI=; b=REtLtge0uRc3Ga2PdVd4EqC8Ad
-	1BSz+GN+HjoGqC9nCaqqPj3BFiDTHK2hlsB+8mvWxUJHtZobSGynf9y33M/YDPkCQBbURWTgNJdso
-	FYxt9wy+V6mVhNUxFa68Pu2X0/tkKBKKecc3l89GRwJNpzxY1l3VIHWrf2QcBPbkYfaQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sRTAlD2eI+zDm8z0AD11wLWnxXA99IsUlmI+TPx+vCk=; b=Vi7kmDrgFN0E3A
+	JEbicqxGDBGealpUaiF3RJuoyoBbn8SEws5BtdS+l6Z2BhkbAawMmRvyTIKWZshRGiBLUSIQQHL89
+	1djNdo9wGpyvJFzDPe35zwNYV3uBD7GjjPzz8r11uZL1gFVCZD5D9tZsvZ2yNV5ggYByHkVCnDqsb
+	K1w=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xaYwd-0000000049s-3xP8;
-	Mon, 07 Dec 2026 13:39:55 +0000
+	id 1xaZWP-000000000J1-3rJx;
+	Mon, 07 Dec 2026 14:16:53 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xaYwc-0000000049l-3wcm
- for openvpn-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 13:39:54 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xaZWO-000000000Iu-2lMy for openvpn-devel@lists.sourceforge.net;
+ Mon, 07 Dec 2026 14:16:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=o5qCjXxcELyu1nl5LMtG7XXLWhE+LwsmW1OvEnE8/Us=; b=RItqnkoku/rCp/dlj8lVCya3WV
- ej/O16VD99xrd0O0IvCW7DwMcDr4FVCBx9zDZ4rBk+z7QSKhfUP0BxrMQUpb4vTt6l5ZiU/pkX6As
- THYM9lqAJVlkorSQnqbDocJPfJw3ohT2fzy2kp9ZKdx1f6V5M+8viK5Y5nW+qzKOgXBg=;
+ bh=8kkbwqO9ueDkcG1FMxxw0+1Zit8xLfyxiGt9rGDzyc8=; b=VFkF2D14va59I8xawil/OKqROC
+ 9ZEHcD1oSzxzgtqqJDqgRUyjeJRxHwL0Pibfx+IPicKhmtIcPzkiTm5LQYxjxsmIY5QeskzZW5o+N
+ 5fOBBZEYQok6Gthfc4eUxrosJV7FsqaYtdicmfdiXnriLxa7iAknrlCe5voKCLfS5nTg=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=o5qCjXxcELyu1nl5LMtG7XXLWhE+LwsmW1OvEnE8/Us=; b=XPYbYlMZfCmpoJM6ouqN/dH4j+
- aUPMBsv6qYwHGRHUd9FgBo+hHhaRQdgdyZAXQgf2fsqslr9mLczEX+N83NxWZBgNq+TROAb8whvDc
- bQyLszlFeR3yglrnfqCPIvu6uGAB3VivndTd56UT1VWAOaBUYnDet6KlFsqy6vQPkBQg=;
-Received: from mail-wr1-f47.google.com ([209.85.221.47])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xaYwb-000000004RX-1V73 for openvpn-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 13:39:54 +0000
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so2733474f8f.1
- for <openvpn-devel@lists.sourceforge.net>;
- Mon, 07 Dec 2026 05:39:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796650787; x=1797255587; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=o5qCjXxcELyu1nl5LMtG7XXLWhE+LwsmW1OvEnE8/Us=;
- b=Gt7JN+t+OCiElQ12TD3a1Fs7XSwSCrbP5fI9fEYrNJTozh9rlu8BVBSWSot8AfOudQ
- qD7PkRIKvAeYY4ITtlOC6agENo6KfvyrMwio1EFfADr3ZRYVuCB/tTAF2X2u21NpQZ5V
- msLk7yxw3mbKQz00/QQ8F+6QyzaOtyAl5UrQ89IAW0yYGay1nQVv3Gr71dnCThDxnXRV
- H3btsNW4tt8C7n8Cpv20MK3v40xVvyh8Moist+jD7GEU7JZLiNrwBogFKRRtK2zvQJug
- Rsvzy/hmg3ygh/76SxVb1jA+LGhw+PhFwCK7Kr+XztdOglv7AD9+Va1NgNl0zFBYnLwW
- lV8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796650787; x=1797255587;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=o5qCjXxcELyu1nl5LMtG7XXLWhE+LwsmW1OvEnE8/Us=;
- b=vDMNpiMrQyYQmtgONhggNvfrcRYRDDsOuDkGQm9JlslgHQdJF02q9E5pCGgvWp87L0
- wrA5faFVwLN3L2/q20NBBwxR5zIA9DNTiQsRC8d2vUpiqvygYMTRuOP58FIjbeJ82OAI
- XnEwasmJoP4hXnqKfOA4RN/O8rkY/rKQrSr2gOgSsb6+XGjZ13yR88ayo4BemLCJCFZZ
- 7zkJLSSBSQ3nvGoOHbJHcT5DkwLCUVziaBewl02UknaO7pFy6lEd+2u7gW7kBxha3ZVm
- rayRw/xP+X2kEuPqGoUhUpYmTuU4F1Dkn3qkGBuShSd33kl80Yh29cpGNpFYq3gX7nBW
- xk2g==
-X-Forwarded-Encrypted: i=1;
- AL+hErE4UB3Pal5O9OIjmg1cv49Y5erBK/yG4vEaIC0dyda94fGB2VnGRTncAVML2Orj7eq982LnQ+gEsCcOb4Jx@lists.sourceforge.net
-X-Gm-Message-State: AB4q+uHnlU3BtRNqaZR2mENlv+hGp5m+j7pgKFu97RSCx8tdW0C5gFct
- f5oqR0mUcILhw/14TRv3EbK8BqthCWwRUfYjOsgcv65IAGv16rzuM+CIf0lBbB6vfQknhYxleg3
- +GYroci4pUE75HhaStQcXrEtkyTEwraonZ+eYVs/VlPFiY/N2IqM/nnwT/U9e8rPxy+N4
-X-Gm-Gg: AZFdTZcCbxyf0vYJlAD6AAzUvTU2/ZmNt3s/LpXP6JAQn9k5flOrNEsd+uzV7aAykcz
- 3JEBniQ3GeG/LzZyOikvm5vH6goFgpk5QSuHpftx/8Yurf/fQQ/LaatgziKHACGzIKbIWcba/Mi
- H7hBQbzAUpUWKbYjtlosQqtfwYNzSjT+yObIc4UYUKALUDdRmlKYdD2OoxD0bz9KhtQtKbhAK2f
- KcNLTwWG8TZuK8eTB3sAtzFVA7FO3oB+T58RZnTQf4nNf/Eh3FJ3j5DETmf7agOQ69P0aftObLN
- Upd+YsM6itvYIdVQ0DTpdGI3qp89jmazP0CS3G+Dc9AGTTrNLyg773dfo804lUSdmQE84I1DDio
- 83a5x4+HGZUjkU8HYQZqgtUOD6meev98yr2OdzsDFQSSd7aGeBV2llD47QhcNH3rcqfL2SfESDC
- gwMEryuHjbd+kDW/uQUmYZZfKVU8PBIDahw2o1X7+jae932iQUDwDDT+oYsMVXNjdOOIo4KgA+w
- ZHqVSxA9/0FR5MUKO5zUHGxJGWCe2ykvx/kpZO96U1RAZs3TmsKuy9Gz0x8TS9Ts1w8e/fwSYJU
- DcyNGw0XbO1k6FAlqYeSwzdH+JX/hQi5tbJkQLonePYY8yG9pyGQG30isZGNCt2UnBR6mVJ5tEJ
- SAgWCI5D5UHH0zwfzmkV0iFNlhochk2qYlrwev1MnG+nDVVi0nhr0DPoTvO373WWIlUcEF2yWqP
- cnc5dy4ZSApexc3f2zJgOY4S3fuDNrxP+p/2Y=
-X-Received: by 2002:a05:6000:310f:b0:4a4:14db:2348 with SMTP id
- ffacd0b85a97d-4d1ea1d611fmr19213024f8f.35.1796650786633; 
- Mon, 07 Dec 2026 05:39:46 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8ac3sm22987056f8f.13.2026.12.07.05.39.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 05:39:46 -0800 (PST)
-X-Google-Original-From: "Frank Lichtenheld (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 7 Dec 2026 13:39:44 +0000
-To: Aravind O R <aravindor@gmail.com>
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 2
-X-Gerrit-Change-Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a
-X-Gerrit-Change-Number: 2410
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2410?usp=email>
-X-Gerrit-Commit: 2eafa9242c7f0b4b90b4e7e038098f2fd7489668
-X-Gerrit-Comment-Date: Mon, 7 Dec 2026 13:39:44 +0000
-In-Reply-To: <gerrit.1796571151000.I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a@gerrit.openvpn.net>
-References: <gerrit.1796571151000.I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2NTcxMTUxMDAwLkk1YzJiM2QwZmYzYjlhOGJiYmZlNjA1YjI4MDViOWFmMTc4Yzg0ZDlhQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <1da7ea483db5c3d91bee88d845e619949b31a83e-EmailReviewComments-HTML@gerrit.openvpn.net>
+ bh=8kkbwqO9ueDkcG1FMxxw0+1Zit8xLfyxiGt9rGDzyc8=; b=VWipIpQ0au9SdJGewW9bb+AB4t
+ rVWsi5qJoELPaSg7KMR62qvymfaNDAAsPy00E0KkRjlTcXz0sZlgTLJE3Q7FHRMNYxLUqHmG9s1DX
+ xfPsAjzOtlw2qjOHP2lD0Fsyjf6ZrMRbhN+bn++1qa0w9UCzXbg3rqjeA9iRCZZJVvi4=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xaZWK-0000000024p-0bgj for openvpn-devel@lists.sourceforge.net;
+ Mon, 07 Dec 2026 14:16:52 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B7EGfIq010811
+ for <openvpn-devel@lists.sourceforge.net>; Mon, 7 Dec 2026 15:16:41 +0100
+Received: (from gert@localhost)
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B7EGfid010810
+ for openvpn-devel@lists.sourceforge.net; Mon, 7 Dec 2026 15:16:41 +0100
+From: Gert Doering <gert@greenie.muc.de>
+To: openvpn-devel@lists.sourceforge.net
+Date: Mon,  7 Dec 2026 15:16:34 +0100
+Message-ID: <20261207141640.10786-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <gerrit.1782719911000.I930d3789e0313aa0c3bc51ee5fd1d108343d59f0@gerrit.openvpn.net>
+References: <gerrit.1782719911000.I930d3789e0313aa0c3bc51ee5fd1d108343d59f0@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xaYwb-000000004RX-1V73
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: configure: compile
- the hardening flag test with -c first
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xaZWK-0000000024p-0bgj
+Subject: [Openvpn-devel] [PATCH v34] probe: Answer probe requests on the
+ server (P_CONTROL_V2)
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -143,170 +80,512 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Frank Lichtenheld \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: frank@lichtenheld.com, aravindor@gmail.com, arne-openvpn@rfc2549.org,
- razvanc@mailbox.org, openvpn-devel@lists.sourceforge.net, gert@greenie.muc.de
-Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
- Arne Schwabe <arne-openvpn@rfc2549.org>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3851928253659364181=="
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	MAILING_LIST_MULTI,PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3851928253659364181==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="wAE3HhfdAJs="; charset=UTF-8
+From: Lev Stipakov <lev@openvpn.net>
 
---wAE3HhfdAJs=
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Let a --mode server UDP listener answer a server probe without creating
+a session, so that probing costs the server no state at all.
 
-Attention is currently required from: Aravind O R, Arne Schwabe, Gert Doeri=
-ng, openvpn-devel=2E
+tls_pre_decrypt_lite() now accepts P_CONTROL_V2 and reports it as
+VERDICT_VALID_CONTROL_V2, and tls_wrap_control_v2_standalone() wraps a
+bare TLV payload the way tls_reset_standalone() wraps a reset, minus
+the reliability layer's fields, which P_CONTROL_V2 does not carry.
+do_pre_decrypt_check() classifies what arrived with
+probe_request_check() and answers with a probe reply naming the request
+it answers.
 
-Frank Lichtenheld has posted comments on this change =
-by Aravind O R=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2410?usp=3De=
-mail )
+A reply is charged against the same budget as the reset replies, and
+only once one is going to be sent, so that a flood of probes is capped
+exactly like a flood of resets. A stale request, one whose timestamp is
+outside the window, is still answered, but out of a budget of its own,
+a twentieth of --connect-freq-initial per period and at least one: a
+client with an unsynchronised clock can still probe, and a replayed
+request gets no more than that. That budget's limiter is quiet, since
+saying in the log that a replayed probe hit it would be the flood
+writing the log.
 
-Change subject: configure: compile the hardening flag test with -c =
-first
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+The wire protocol leaves the width of that window to the server and
+only gives 10 seconds as an example. We take a minute, which is
+ordinary clock skew in the field; a client beyond it is not locked
+out, its requests are answered from the stale budget.
 
+The reply carries as its own session id the same stateless cookie the
+handshake itself hands out, so that the server keeps nothing per probe
+and the reply can later stand in for its reset, which is what lets a
+client carry on into a handshake from it. That part comes later; for
+now the client never sends a probe.
 
-Patch =
-Set 2: Build-Request+1
+Until a later patch advertises a non-zero connect_lifetime, this server
+answers every probe with 0. For a probe_only request that is a correct
+answer, meaning we hold no state for the client, but a client probing
+with probe_only unset has to read it as a refusal and move on to the
+next remote rather than fall back to a normal handshake. Our own client
+cannot hit this, as it does not probe yet, but it does mean this patch
+should not reach a release without the connect_lifetime one.
 
+P_CONTROL_WKC_V2, a probe from a tls-crypt-v2 client that appends its
+wrapped key, is not accepted yet and is rejected like any other opcode
+that does not belong here. It needs the key unwrapped before the
+message can be read, and that follows separately.
 
--- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/=
-c/openvpn/+/2410?usp=3Demail
-To unsubscribe, or for help writing mail filte=
-rs, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+Change-Id: I930d3789e0313aa0c3bc51ee5fd1d108343d59f0
+Signed-off-by: Lev Stipakov <lev@openvpn.net>
+Acked-by: Steffan Karger <steffan@karger.me>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1744
+---
 
-Gerrit-Messa=
-geType: comment
-Gerrit-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Change=
--Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a
-Gerrit-Change-Number: 2410
-G=
-errit-PatchSet: 2
-Gerrit-Owner: Aravind O R <aravindor@gmail=2Ecom>
-Gerrit-=
-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Frank =
-Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Reviewer: Gert Doering <gert@g=
-reenie=2Emuc=2Ede>
-Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=
-=2Eorg>
-Gerrit-Reviewer: openvpn-devel <openvpn-devel@lists=2Esourceforge=
-=2Enet>
-Gerrit-Attention: openvpn-devel <openvpn-devel@lists=2Esourceforge=
-=2Enet>
-Gerrit-Attention: Aravind O R <aravindor@gmail=2Ecom>
-Gerrit-Attent=
-ion: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Attention: Gert Doeri=
-ng <gert@greenie=2Emuc=2Ede>
-Gerrit-Comment-Date: Mon, 07 Dec 2026 13:39:44=
- +0000
-Gerrit-HasComments: No
-Gerrit-Has-Labels: Yes
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to master.
 
---wAE3HhfdAJs=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1744
+This mail reflects revision 34 of this Change.
 
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Aravind O R, Arne Schwabe, Gert Doering, openvpn-deve=
-l=2E </p>
-<p>Frank Lichtenheld has posted comments on this change by Aravin=
-d O R=2E</p><p>Patch set 2:<span style=3D"border-radius: 3px; display: inli=
-ne-block; margin: 0 2px; padding: 4px;background-color: #d4ffd4;">Build-Req=
-uest +1</span></p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/=
-2410?usp=3Demail">View Change</a></p><ul style=3D"list-style: none; padding=
-: 0;"></ul><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/op=
-envpn/+/2410?usp=3Demail">change 2410</a>=2E To unsubscribe, or for help wr=
-iting mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/setting=
-s?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=
-=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://=
-schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eop=
-envpn=2Enet/c/openvpn/+/2410?usp=3Demail"/><meta itemprop=3D"name" content=
-=3D"View Change"/></div></div>
+Acked-by according to Gerrit (reflected above):
+Steffan Karger <steffan@karger.me>
 
-<div style=3D"display:none"> Gerrit-Message=
-Type: comment </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn <=
-/div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=
-=3D"display:none"> Gerrit-Change-Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84=
-d9a </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2410 </div>
-<=
-div style=3D"display:none"> Gerrit-PatchSet: 2 </div>
-<div style=3D"display=
-:none"> Gerrit-Owner: Aravind O R &lt;aravindor@gmail=2Ecom&gt; </div>
-<div=
- style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc=
-2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Frank L=
-ichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
-<div style=3D"display:non=
-e"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
-<d=
-iv style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvan=
-c@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: op=
-envpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div sty=
-le=3D"display:none"> Gerrit-Attention: openvpn-devel &lt;openvpn-devel@list=
-s=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Attent=
-ion: Aravind O R &lt;aravindor@gmail=2Ecom&gt; </div>
-<div style=3D"display=
-:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; <=
-/div>
-<div style=3D"display:none"> Gerrit-Attention: Gert Doering &lt;gert@=
-greenie=2Emuc=2Ede&gt; </div>
-<div style=3D"display:none"> Gerrit-Comment-D=
-ate: Mon, 07 Dec 2026 13:39:44 +0000 </div>
-<div style=3D"display:none"> Ge=
-rrit-HasComments: No </div>
-<div style=3D"display:none"> Gerrit-Has-Labels:=
- Yes </div>
+        
+diff --git a/src/openvpn/mudp.c b/src/openvpn/mudp.c
+index 0e1e21d..783daf0 100644
+--- a/src/openvpn/mudp.c
++++ b/src/openvpn/mudp.c
+@@ -34,6 +34,7 @@
+ #include "memdbg.h"
+ #include "ssl_pkt.h"
+ #include "sid_hash.h"
++#include "probe.h"
+ 
+ #ifdef HAVE_SYS_INOTIFY_H
+ #include <sys/inotify.h>
+@@ -90,6 +91,34 @@
+                           "Reset packet from client, sending HMAC based reset challenge", sock);
+ }
+ 
++/* Send a probe reply back to the peer that sent us a probe request,
++ * synchronously and without keeping any state, as the reset path does. */
++static void
++send_probe_reply(struct multi_context *m, struct tls_pre_decrypt_state *state,
++                 const struct tls_auth_standalone *tas, const struct probe_reply *reply,
++                 const struct session_id *own_sid, struct link_socket *sock)
++{
++    struct gc_arena gc = gc_new();
++
++    /* the message is the reply TLV and nothing else */
++    struct buffer payload = alloc_buf_gc(CTRL_MSG_TLV_HEADER_LEN + PROBE_REPLY_LEN, &gc);
++    if (!probe_reply_write(&payload, reply))
++    {
++        gc_free(&gc);
++        return;
++    }
++
++    reset_packet_id_send(&state->tls_wrap_tmp.opt.packet_id.send);
++    state->tls_wrap_tmp.opt.packet_id.rec.initialized = true;
++
++    struct buffer buf =
++        tls_wrap_control_v2_standalone(&state->tls_wrap_tmp, tas, own_sid, &payload);
++    send_standalone_reply(m, &buf, "Server Probe", "Probe request from client, sending probe reply",
++                          sock);
++
++    gc_free(&gc);
++}
++
+ /**
+  * Verdict if this packet should create a new session. If a packet is invalid
+  * or we send out an HMAC based challenge, we do not want to create a new
+@@ -227,6 +256,44 @@
+ 
+         return action;
+     }
++    else if (verdict == VERDICT_VALID_CONTROL_V2)
++    {
++        /* read_control_auth() has taken off the opcode, the session id and
++         * any wrapping, so newbuf is positioned at the TLVs. */
++        struct probe_request req = { 0 };
++        enum probe_verdict probe =
++            probe_request_check(&state->newbuf, (uint64_t)now, PROBE_TIMESTAMP_WINDOW, &req);
++        if (probe == PROBE_INVALID)
++        {
++            return PRE_DECRYPT_NO_ACTION;
++        }
++
++        /* Check the stale budget first. Refused stale probes should not
++         * deplete the main budget. */
++        if (probe == PROBE_STALE && !reflect_filter_rate_limit_check(m->stale_probe_limiter))
++        {
++            return PRE_DECRYPT_NO_ACTION;
++        }
++
++        /* Charged only now that a reply is going out, so that the probes we
++         * answer are capped exactly like the resets we answer. */
++        if (!reflect_filter_rate_limit_check(m->initial_rate_limiter))
++        {
++            return PRE_DECRYPT_NO_ACTION;
++        }
++
++        struct probe_reply reply = { .request_id = req.request_id };
++
++        /* We answer with the handshake's own stateless cookie, so we keep
++         * nothing per probe and the reply can later stand in for our reset. */
++        struct session_id sid =
++            calculate_session_id_hmac(state->peer_session_id, from, hmac_key, handwindow, 0);
++
++        send_probe_reply(m, state, tas, &reply, &sid, sock);
++
++        /* a probe never creates a session */
++        return PRE_DECRYPT_NO_ACTION;
++    }
+ 
+     /* VERDICT_INVALID */
+     return PRE_DECRYPT_NO_ACTION;
+diff --git a/src/openvpn/multi.c b/src/openvpn/multi.c
+index 8dbde76..e083f639 100644
+--- a/src/openvpn/multi.c
++++ b/src/openvpn/multi.c
+@@ -401,6 +401,11 @@
+     m->new_connection_limiter = frequency_limit_init(t->options.cf_max, t->options.cf_per);
+     m->initial_rate_limiter =
+         initial_rate_limit_init(t->options.cf_initial_max, t->options.cf_initial_per);
++    /* Stale probe requests get a budget of their own, a twentieth of the
++     * initial packet rate, so they cannot crowd out handshakes. */
++    m->stale_probe_limiter = initial_rate_limit_init(max_int(1, t->options.cf_initial_max / 20),
++                                                     t->options.cf_initial_per);
++    m->stale_probe_limiter->quiet = true;
+ 
+     /*
+      * Allocate broadcast/multicast buffer list
+@@ -782,6 +787,7 @@
+         ifconfig_pool_free(m->ifconfig_pool);
+         frequency_limit_free(m->new_connection_limiter);
+         initial_rate_limit_free(m->initial_rate_limiter);
++        initial_rate_limit_free(m->stale_probe_limiter);
+         multi_reap_free(m->reaper);
+         mroute_helper_free(m->route_helper);
+         multi_io_free(m->multi_io);
+diff --git a/src/openvpn/multi.h b/src/openvpn/multi.h
+index 3d2e932..ecc7158 100644
+--- a/src/openvpn/multi.h
++++ b/src/openvpn/multi.h
+@@ -194,6 +194,8 @@
+     struct ifconfig_pool *ifconfig_pool;
+     struct frequency_limit *new_connection_limiter;
+     struct initial_packet_rate_limit *initial_rate_limiter;
++    /** budget for answering probe requests whose timestamp is stale */
++    struct initial_packet_rate_limit *stale_probe_limiter;
+     struct mroute_helper *route_helper;
+     struct multi_reap *reaper;
+     struct mroute_addr local;
+diff --git a/src/openvpn/probe.h b/src/openvpn/probe.h
+index f836416..0918d4c 100644
+--- a/src/openvpn/probe.h
++++ b/src/openvpn/probe.h
+@@ -167,6 +167,13 @@
+  */
+ bool probe_timestamp_in_window(uint64_t probe_ts, uint64_t now, uint64_t window_secs);
+ 
++/* How far a probe request's timestamp may be from ours for the request to
++ * count as current. The protocol leaves this to the server and gives 10
++ * seconds only as an example; a minute of clock skew is common in the field,
++ * and a client beyond it is not locked out, it is answered from the smaller
++ * budget the server keeps for stale requests. */
++#define PROBE_TIMESTAMP_WINDOW 60
++
+ /** what probe_request_check() made of a received message */
+ enum probe_verdict
+ {
+diff --git a/src/openvpn/reflect_filter.c b/src/openvpn/reflect_filter.c
+index 953fff5..8ba742d 100644
+--- a/src/openvpn/reflect_filter.c
++++ b/src/openvpn/reflect_filter.c
+@@ -44,7 +44,7 @@
+     if (now > irl->last_period_reset + irl->period_length)
+     {
+         int64_t dropped = irl->curr_period_counter - irl->max_per_period;
+-        if (dropped > 0)
++        if (dropped > 0 && !irl->quiet)
+         {
+             msg(D_TLS_DEBUG_LOW,
+                 "Dropped %" PRId64 " initial handshake packets"
+@@ -60,7 +60,7 @@
+ 
+     bool over_limit = irl->curr_period_counter > irl->max_per_period;
+ 
+-    if (over_limit && !irl->warning_displayed)
++    if (over_limit && !irl->warning_displayed && !irl->quiet)
+     {
+         msg(M_WARN,
+             "Note: --connect-freq-initial %" PRId64 " %d rate limit "
+@@ -96,6 +96,7 @@
+     irl->curr_period_counter = 0;
+     irl->last_period_reset = 0;
+     irl->warning_displayed = false;
++    irl->quiet = false;
+ 
+     return irl;
+ }
+diff --git a/src/openvpn/reflect_filter.h b/src/openvpn/reflect_filter.h
+index 84915e8c6..fce36b5 100644
+--- a/src/openvpn/reflect_filter.h
++++ b/src/openvpn/reflect_filter.h
+@@ -44,6 +44,11 @@
+     /* we want to warn once per period that packets are being started to
+      * be dropped */
+     bool warning_displayed;
++
++    /* drop silently: no warning and no per-period summary in the log. For a
++     * limiter that caps something an attacker can trigger at will, where the
++     * log messages would only turn the flood into a second flood */
++    bool quiet;
+ };
+ 
+ 
+diff --git a/src/openvpn/ssl_pkt.c b/src/openvpn/ssl_pkt.c
+index b0377f3..80e365e 100644
+--- a/src/openvpn/ssl_pkt.c
++++ b/src/openvpn/ssl_pkt.c
+@@ -322,7 +322,8 @@
+ 
+     /* Allow only the reset packet or the first packet of the actual handshake. */
+     if (op != P_CONTROL_HARD_RESET_CLIENT_V2 && op != P_CONTROL_HARD_RESET_CLIENT_V3
+-        && op != P_CONTROL_V1 && op != P_CONTROL_WKC_V1 && op != P_ACK_V1)
++        && op != P_CONTROL_V1 && op != P_CONTROL_WKC_V1 && op != P_ACK_V1
++        && op != P_CONTROL_V2)
+     {
+         /*
+          * This can occur due to bogus data or DoS packets.
+@@ -397,6 +398,10 @@
+     {
+         return VERDICT_VALID_WKC_V1;
+     }
++    else if (op == P_CONTROL_V2)
++    {
++        return VERDICT_VALID_CONTROL_V2;
++    }
+     else
+     {
+         return VERDICT_VALID_RESET_V2;
+@@ -450,6 +455,29 @@
+     return buf;
+ }
+ 
++struct buffer
++tls_wrap_control_v2_standalone(struct tls_wrap_ctx *ctx, const struct tls_auth_standalone *tas,
++                               const struct session_id *own_sid, const struct buffer *payload)
++{
++    /* Copy buffer here to point at the same data but allow tls_wrap_control
++     * to potentially change buf to point to another buffer without
++     * modifying the buffer in tas */
++    struct buffer buf = tas->workbuf;
++    ASSERT(buf_init(&buf, tas->frame.buf.headroom));
++
++    /* A P_CONTROL_V2 message is the session id and then the TLVs: no ACK
++     * array and no message id, so the payload goes in as it is. */
++    ASSERT(buf_copy(&buf, payload));
++
++    uint8_t header = (uint8_t)(P_CONTROL_V2 << P_OPCODE_SHIFT);
++
++    /* Add tls-auth/tls-crypt wrapping, this might replace buf with
++     * ctx->work */
++    tls_wrap_control(ctx, header, &buf, own_sid);
++
++    return buf;
++}
++
+ struct session_id
+ calculate_session_id_hmac(struct session_id client_sid, const struct openvpn_sockaddr *from,
+                           const uint8_t *key, int handwindow, int offset)
+diff --git a/src/openvpn/ssl_pkt.h b/src/openvpn/ssl_pkt.h
+index 3b45492..d5973691 100644
+--- a/src/openvpn/ssl_pkt.h
++++ b/src/openvpn/ssl_pkt.h
+@@ -133,6 +133,9 @@
+     VERDICT_VALID_ACK_V1,
+     /** The packet is a valid control packet with appended wrapped client key */
+     VERDICT_VALID_WKC_V1,
++    /** This packet is a valid P_CONTROL_V2 message; what it carries is for
++     * the caller to work out from its TLVs. */
++    VERDICT_VALID_CONTROL_V2,
+     /** the packet failed on of the various checks */
+     VERDICT_INVALID
+ };
+@@ -256,6 +259,26 @@
+ 
+ 
+ /**
++ * Wrap an already-built TLV payload into a standalone P_CONTROL_V2 packet, to
++ * be sent without a session: it prepends the opcode and own_sid and applies
++ * the same tls-auth/tls-crypt wrapping as any other control channel packet,
++ * but writes none of the reliability layer's fields, which P_CONTROL_V2 does
++ * not have. It is to a P_CONTROL_V2 message what tls_reset_standalone() is to
++ * a reset; the probe reply is its first caller.
++ *
++ * @param ctx       tls wrapping context, from the pre-decrypt state
++ * @param tas       standalone auth context, providing the work buffer
++ * @param own_sid   the session id to send as ours
++ * @param payload   the TLVs to wrap
++ * @return          the wrapped packet, ready to send
++ */
++struct buffer tls_wrap_control_v2_standalone(struct tls_wrap_ctx *ctx,
++                                             const struct tls_auth_standalone *tas,
++                                             const struct session_id *own_sid,
++                                             const struct buffer *payload);
++
++
++/**
+  * Extracts a control channel message from buf and adjusts the size of
+  * buf after the message has been extracted
+  * @param buf   The buffer the message should be extracted from
+diff --git a/tests/unit_tests/openvpn/test_pkt.c b/tests/unit_tests/openvpn/test_pkt.c
+index 8aa3e1f..8496993 100644
+--- a/tests/unit_tests/openvpn/test_pkt.c
++++ b/tests/unit_tests/openvpn/test_pkt.c
+@@ -38,6 +38,7 @@
+ #include "options.h"
+ #include "ssl_backend.h"
+ #include "control_msg.h"
++#include "probe.h"
+ #include "ssl_pkt.h"
+ #include "tls_crypt.h"
+ 
+@@ -784,6 +785,119 @@
+     free_tas(&tas);
+ }
+ 
++/* Wrap a probe request as a standalone P_CONTROL_V2 with the client side of a
++ * tls-auth/tls-crypt pair (or with neither), run it through the server's
++ * stateless first-packet path, and check the verdict, the recovered session id
++ * and the payload. This is the chain mudp.c walks for a probe. */
++static void
++control_v2_standalone_roundtrip(struct tls_auth_standalone *tas_client,
++                                struct tls_auth_standalone *tas_server)
++{
++    struct link_socket_actual from = { 0 };
++    struct tls_pre_decrypt_state state = { 0 };
++    struct session_id sid = { { 0x0b, 1, 2, 3, 4, 5, 6, 0x0b } };
++
++    const struct probe_request req = {
++        .request_id = 0xdeadbeefcafef00dULL,
++        .timestamp = 0x22446688,
++        .flags = PROBE_REQUEST_FLAG_PROBE_ONLY,
++    };
++    struct buffer payload = alloc_buf(64);
++    assert_true(probe_request_write(&payload, &req));
++
++    /* Client side: opcode, session id and the wrapping around the bare TLVs,
++     * with none of the reliability layer's fields. */
++    struct buffer buf =
++        tls_wrap_control_v2_standalone(&tas_client->tls_wrap, tas_client, &sid, &payload);
++    assert_int_equal((BPTR(&buf))[0] >> P_OPCODE_SHIFT, P_CONTROL_V2);
++
++    /* Server side: the stateless path must take the opcode, verify the
++     * wrapping and leave exactly the TLVs in newbuf, which is what the probe
++     * parser is then handed. */
++    enum first_packet_verdict verdict = tls_pre_decrypt_lite(tas_server, &state, &from, &buf);
++    assert_int_equal(verdict, VERDICT_VALID_CONTROL_V2);
++    assert_memory_equal(state.peer_session_id.id, sid.id, SID_SIZE);
++    assert_int_equal(BLEN(&state.newbuf), BLEN(&payload));
++    assert_memory_equal(BPTR(&state.newbuf), BPTR(&payload), BLENZ(&payload));
++
++    struct probe_request got = { 0 };
++    assert_int_equal(probe_request_check(&state.newbuf, req.timestamp, 30, &got), PROBE_OK);
++    assert_true(got.request_id == req.request_id);
++    free_tls_pre_decrypt_state(&state);
++
++    /* Flipping any single byte must fail authentication: the flip runs over
++     * the opcode, session id, packet id, HMAC or tag and payload alike. Not
++     * for TLS_WRAP_NONE, where an altered payload is legitimately accepted. */
++    if (tas_server->tls_wrap.mode != TLS_WRAP_NONE)
++    {
++        struct buffer copy = alloc_buf(BLENZ(&buf));
++        for (int i = 0; i < BLEN(&buf); i++)
++        {
++            buf_reset_len(&copy);
++            buf_write(&copy, BPTR(&buf), BLENZ(&buf));
++            (BPTR(&copy))[i] ^= 0xff;
++            struct tls_pre_decrypt_state tstate = { 0 };
++            verdict = tls_pre_decrypt_lite(tas_server, &tstate, &from, &copy);
++            assert_int_equal(verdict, VERDICT_INVALID);
++            free_tls_pre_decrypt_state(&tstate);
++        }
++        free_buf(&copy);
++    }
++
++    free_buf(&payload);
++}
++
++static void
++test_control_v2_standalone_plain(void **ut_state)
++{
++    struct tls_auth_standalone tas = { 0 };
++    struct frame frame = { .buf = { .headroom = 200, .payload_size = 1400 }, 0 };
++    tas.frame = frame;
++    tas.tls_wrap.mode = TLS_WRAP_NONE;
++    tas.workbuf = alloc_buf(1600);
++
++    control_v2_standalone_roundtrip(&tas, &tas);
++
++    free_tas(&tas);
++}
++
++static void
++test_control_v2_standalone_tls_auth(void **ut_state)
++{
++    struct tls_auth_standalone tas_server = init_tas_auth(KEY_DIRECTION_NORMAL);
++    struct tls_auth_standalone tas_client = init_tas_auth(KEY_DIRECTION_INVERSE);
++    packet_id_init(&tas_client.tls_wrap.opt.packet_id, 5, 5, "UNITTEST", 0);
++    /* the server only consumes the tls-auth packet id with packet-id state,
++     * which tls_auth_standalone_init() sets up for the real one */
++    packet_id_init(&tas_server.tls_wrap.opt.packet_id, 5, 5, "UNITTEST", 0);
++
++    now = 0x22446688;
++    control_v2_standalone_roundtrip(&tas_client, &tas_server);
++
++    packet_id_free(&tas_client.tls_wrap.opt.packet_id);
++    packet_id_free(&tas_server.tls_wrap.opt.packet_id);
++    free_tas(&tas_client);
++    free_tas(&tas_server);
++}
++
++static void
++test_control_v2_standalone_tls_crypt(void **ut_state)
++{
++    struct frame frame = { .buf = { .headroom = 200, .payload_size = 1400 }, 0 };
++    struct tls_auth_standalone tas_server = init_tas_crypt(true);
++    struct tls_auth_standalone tas_client = init_tas_crypt(false);
++    tas_server.frame = frame;
++    tas_client.frame = frame;
++    packet_id_init(&tas_client.tls_wrap.opt.packet_id, 5, 5, "UNITTEST", 0);
++
++    now = 0x22446688;
++    control_v2_standalone_roundtrip(&tas_client, &tas_server);
++
++    packet_id_free(&tas_client.tls_wrap.opt.packet_id);
++    free_tas(&tas_client);
++    free_tas(&tas_server);
++}
++
+ static void
+ test_extract_control_message(void **ut_state)
+ {
+@@ -836,6 +950,9 @@
+         cmocka_unit_test(test_generate_reset_packet_resend_wkc),
+         cmocka_unit_test(test_generate_reset_packet_tls_auth),
+         cmocka_unit_test(test_wkc_not_appended_without_key),
++        cmocka_unit_test(test_control_v2_standalone_plain),
++        cmocka_unit_test(test_control_v2_standalone_tls_auth),
++        cmocka_unit_test(test_control_v2_standalone_tls_crypt),
+         cmocka_unit_test(test_extract_control_message),
+         cmocka_unit_test(test_tlv_write_u16_wire_format),
+         cmocka_unit_test(test_tlv_header_roundtrip),
 
-</body></html>
---wAE3HhfdAJs=--
-
-
---===============3851928253659364181==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-
---===============3851928253659364181==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
-
---===============3851928253659364181==--
-
