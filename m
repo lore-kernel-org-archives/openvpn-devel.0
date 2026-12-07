@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03966606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03752606A338
 	for <openvpn-devel@archiver.kernel.org>; Mon,  7 Dec 2026 21:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=nKfIP89r;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=HIQtS+eU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=MQjrgjqa
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=JnTUjszi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QrLlVR3l;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hV3QMjts
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pEiTWA5ThxRWN0pkPBXNgGP9ztMKvMpACbIgR9AylLw=; b=nKfIP89rWt/0CE
-	dDF46hafjgitCFO8Am8kRJQaKd+PTff6px6dwwdiGhWctJf/UPTwbJsH/z6yBcYq50tdArxNlFgxd
-	7hV3wLuGZaKvntCRb73pbPuCoqrjn2HPJW1NhHPhUKko8jeKXWIOVnHytUKkItRS8mLwR1eSyiWco
-	Yqc=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=fOLWHfjkYCa8h3ynPZL0XmLs66qsGzmIE0F9hgWIipc=; b=JnTUjsziX4VtQN
+	X+79aPkGudGgkqSf9BUfLKgejE9EVtluNawwjT+a13VOL8v9AgYjRRhaHEHyVZDLdTZ4fH1JfuMaG
+	H+/yTgfDSodlmx6seuS0WsSi24XOyjbAT1HWHHVJJlZj5LFVIy8IlS829xd0pkuyb2pjyTndsnn7b
+	A2o=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xagdC-000000002gT-0mPN;
-	Mon, 07 Dec 2026 21:52:22 +0000
+	id 1xagdB-000000005yE-37dW;
+	Mon, 07 Dec 2026 21:52:21 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
  (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xagd2-000000002gI-3sBT for openvpn-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 21:52:12 +0000
+ id 1xagcj-000000005xg-3eew for openvpn-devel@lists.sourceforge.net;
+ Mon, 07 Dec 2026 21:51:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=RuKCrFl0mvMMxn9BQnw7AaqN+gncObX3axChcz/41yE=; b=HIQtS+eUghmxh26N2KWMzGDH+l
- FPCQCwcrx3UklmgkVWcxXPXbUPKG355aIexggBflhyEoFsLmgHdMhV5uz/Sxqmt+T16ZJ6TOswoxi
- M38AHDg6iL1e0FYQR2OtVtCEMi6b+ovMNBgXSn1vjyWc5ujoDo/tAHZmiA1KqpNJ7czY=;
+ bh=nNxupz1hi4BXgQxBzsAJ/XNwTloYm4AwLcePw8KjFMQ=; b=QrLlVR3lqEA1GdHRpPrP+8C40V
+ vTLs9LRXK9YvqjnXifPrv7EdSrnWKspbFi5CA41waQqt2d9xmXoudT6cwXwPn8tfLYHzEw/5uVDob
+ y2v6D4JEgLKsxkimt7hrczdMfSIHXpbtqj+oFWeQzbWX5Ce+vhYFTzlG31DiBL/ZOZFs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -44,33 +44,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=RuKCrFl0mvMMxn9BQnw7AaqN+gncObX3axChcz/41yE=; b=MQjrgjqa0uZkQtbWK8Dsv/Modn
- dpdamWWt7JaWp8vgmsCihT1yVdjEe3kP7jSHBFYYdpERA2mMZLl8MwlTuZ4cBwtC5Hfo/THNq9tZk
- WehQIFlI+7OKtjXy509g6YNyIItpmuNY6YZX7hdy0ZxLXDSxdFueihCpKOpwwOCMWhgs=;
+ bh=nNxupz1hi4BXgQxBzsAJ/XNwTloYm4AwLcePw8KjFMQ=; b=hV3QMjtseD/k/MyG42zgcN8Rvk
+ QgukQ3aDO2f4gx1GwUZDt/O8j2yTsMXlLW1aq4xTxqQGFoKSSXi8Gc5dbo0cNd5gEdXKWjhxrUbMO
+ j+Yi5lYx1SmTVBaRbcKn5/c+C0q/cKSGZXesd/jreIKRrX3UdTbXhnls2AdhJnP0WN/Q=;
 Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xagd1-000000006ng-0UMp for openvpn-devel@lists.sourceforge.net;
- Mon, 07 Dec 2026 21:52:12 +0000
+ id 1xagci-0000000020L-2ciz for openvpn-devel@lists.sourceforge.net;
+ Mon, 07 Dec 2026 21:51:53 +0000
 Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B7Lq4LN023266
- for <openvpn-devel@lists.sourceforge.net>; Mon, 7 Dec 2026 22:52:04 +0100
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6B7Lpjvs023232
+ for <openvpn-devel@lists.sourceforge.net>; Mon, 7 Dec 2026 22:51:45 +0100
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B7Lq4gF023265
- for openvpn-devel@lists.sourceforge.net; Mon, 7 Dec 2026 22:52:04 +0100
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6B7Lpjos023231
+ for openvpn-devel@lists.sourceforge.net; Mon, 7 Dec 2026 22:51:45 +0100
 From: Gert Doering <gert@greenie.muc.de>
 To: openvpn-devel@lists.sourceforge.net
-Date: Mon,  7 Dec 2026 22:51:59 +0100
-Message-ID: <20261207215204.23249-1-gert@greenie.muc.de>
+Date: Mon,  7 Dec 2026 22:51:37 +0100
+Message-ID: <20261207215143.23214-1-gert@greenie.muc.de>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1796223614000.Id7bb50f7cdced3a73b930b124381405e59dbfbad@gerrit.openvpn.net>
-References: <gerrit.1796223614000.Id7bb50f7cdced3a73b930b124381405e59dbfbad@gerrit.openvpn.net>
+In-Reply-To: <gerrit.1796223614000.Ic852ce88ca2a25c00c317ee89cae38a6e977773e@gerrit.openvpn.net>
+References: <gerrit.1796223614000.Ic852ce88ca2a25c00c317ee89cae38a6e977773e@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xagd1-000000006ng-0UMp
-Subject: [Openvpn-devel] [PATCH v1] test_pkcs11: Avoid sign conversion
- warnings with OpenSSL forks
+X-Headers-End: 1xagci-0000000020L-2ciz
+Subject: [Openvpn-devel] [PATCH v1] event: Avoid sign conversion warnings
+ related to ALLOC_ARRAY_CLEAR
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -91,62 +91,113 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Frank Lichtenheld <frank@lichtenheld.com>
 
-- Use openssl_err_t. For printf just use a big type that should
-  cover all the variants instead of adding a dedicated format
-  define.
-- Cast return value of EVP_MD_size like we do everwhere else
-  already.
+capacity is int, changing that is a big change without
+much upside. We already make sure that everything is
+positive. So just cast it when used as last argument
+to ALLOC_ARRAY_CLEAR and be done with it.
 
-Change-Id: Id7bb50f7cdced3a73b930b124381405e59dbfbad
+Change-Id: Ic852ce88ca2a25c00c317ee89cae38a6e977773e
 Signed-off-by: Frank Lichtenheld <frank@lichtenheld.com>
 Acked-by: Razvan Cojocaru <razvanc@mailbox.org>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2391
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2393
 ---
 
 This change was reviewed on Gerrit and approved by at least one
 developer. I request to merge it to master.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2391
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2393
 This mail reflects revision 1 of this Change.
 
 Acked-by according to Gerrit (reflected above):
 Razvan Cojocaru <razvanc@mailbox.org>
 
         
-diff --git a/tests/unit_tests/openvpn/test_pkcs11.c b/tests/unit_tests/openvpn/test_pkcs11.c
-index 3351eac..c6b02807 100644
---- a/tests/unit_tests/openvpn/test_pkcs11.c
-+++ b/tests/unit_tests/openvpn/test_pkcs11.c
-@@ -33,6 +33,7 @@
- #include "cert_data.h"
- #include "pkcs11.h"
- #include "ssl.h"
-+#include "openssl_compat.h"
- 
- #include <setjmp.h>
- #include <cmocka.h>
-@@ -50,10 +51,10 @@
- void
- crypto_print_openssl_errors(const unsigned int flags)
- {
--    unsigned long e;
-+    openssl_err_t e;
-     while ((e = ERR_get_error()))
-     {
--        msg(flags, "OpenSSL error %lu: %s", e, ERR_error_string(e, NULL));
-+        msg(flags, "OpenSSL error %zu: %s", (size_t)e, ERR_error_string(e, NULL));
-     }
- }
+diff --git a/src/openvpn/event.c b/src/openvpn/event.c
+index d083085..a10a4a0 100644
+--- a/src/openvpn/event.c
++++ b/src/openvpn/event.c
+@@ -486,11 +486,6 @@
  #endif
-@@ -183,7 +184,7 @@
- static void
- sha1_fingerprint(X509 *x509, uint8_t *hash, int capacity)
- {
--    assert_true(capacity >= EVP_MD_size(EVP_sha1()));
-+    assert_true(capacity >= (int)EVP_MD_size(EVP_sha1()));
-     assert_int_equal(X509_digest(x509, EVP_sha1(), hash, NULL), 1);
  }
  
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic push
+-#pragma GCC diagnostic ignored "-Wsign-conversion"
+-#endif
+-
+ static struct event_set *
+ we_init(int *maxevents, unsigned int flags)
+ {
+@@ -519,27 +514,18 @@
+     *maxevents = min_int(*maxevents, WSA_MAXIMUM_WAIT_EVENTS);
+ 
+     /* Allocate space for Win32 event handles */
+-    ALLOC_ARRAY_CLEAR(wes->events, HANDLE, wes->capacity);
++    ALLOC_ARRAY_CLEAR(wes->events, HANDLE, (size_t)wes->capacity);
+ 
+     /* Allocate space for event_set_return objects */
+-    ALLOC_ARRAY_CLEAR(wes->esr, struct event_set_return, wes->capacity);
++    ALLOC_ARRAY_CLEAR(wes->esr, struct event_set_return, (size_t)wes->capacity);
+ 
+     dmsg(D_EVENT_WAIT, "WE_INIT maxevents=%d capacity=%d", *maxevents, wes->capacity);
+ 
+     return (struct event_set *)wes;
+ }
+ 
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic pop
+-#endif
+-
+ #endif /* _WIN32 */
+ 
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic push
+-#pragma GCC diagnostic ignored "-Wsign-conversion"
+-#endif
+-
+ #if EPOLL
+ 
+ struct ep_set
+@@ -695,7 +681,7 @@
+     /* allocate space for epoll_wait return */
+     ASSERT(*maxevents > 0);
+     eps->maxevents = *maxevents;
+-    ALLOC_ARRAY_CLEAR(eps->events, struct epoll_event, eps->maxevents);
++    ALLOC_ARRAY_CLEAR(eps->events, struct epoll_event, (size_t)eps->maxevents);
+ 
+     /* set epoll control fd */
+     eps->epfd = fd;
+@@ -905,10 +891,10 @@
+     pos->capacity = *maxevents;
+ 
+     /* Allocate space for pollfd structures to be passed to poll() */
+-    ALLOC_ARRAY_CLEAR(pos->events, struct pollfd, pos->capacity);
++    ALLOC_ARRAY_CLEAR(pos->events, struct pollfd, (size_t)pos->capacity);
+ 
+     /* Allocate space for event_set_return objects */
+-    ALLOC_ARRAY_CLEAR(pos->args, void *, pos->capacity);
++    ALLOC_ARRAY_CLEAR(pos->args, void *, (size_t)pos->capacity);
+ 
+     return (struct event_set *)pos;
+ }
+@@ -1129,16 +1115,12 @@
+     ses->capacity = SELECT_MAX_FDS;
+ 
+     /* Allocate space for event_set_return void * args */
+-    ALLOC_ARRAY_CLEAR(ses->args, void *, ses->capacity);
++    ALLOC_ARRAY_CLEAR(ses->args, void *, (size_t)ses->capacity);
+ 
+     return (struct event_set *)ses;
+ }
+ #endif /* SELECT */
+ 
+-#if defined(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic pop
+-#endif
+-
+ static struct event_set *
+ event_set_init_simple(int *maxevents, unsigned int flags)
+ {
 
 
 _______________________________________________
