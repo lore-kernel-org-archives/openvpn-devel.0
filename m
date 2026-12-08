@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283EB606A32D
-	for <openvpn-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD78606A32D
+	for <openvpn-devel@archiver.kernel.org>; Tue,  8 Dec 2026 20:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=CbE4zqm4;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MMsDTibu;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BjTblspn;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=fGKMXHZ/
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=QLu2hT4F;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FtWobx0Y;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=VIXfy6nj;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=J7zHUDIH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LjBwAcF9x2d93FtJapVthY3RaNRZiSwJQV7rlTYXWW0=; b=CbE4zqm4oOA6hD4VgvkMi3MxMS
-	u6U+ppFwKkwwWOMKgRQjpS1zHDSpCzs3m3/oaKrqB4hnEoEL1GBJTZ4WJoe57vmbNjS8o3be6Cgxt
-	Qbv6FNbmmCHoho3NCpXdgTqZ5nGYnzsZ3KRdli6+ZDNNQeLb6fc5eW1h4AQOr7ilGPBA=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=EfIZGRmE8UoQ5rhRgmUbEV5Ad+uPILX8LJx6g1eNuXc=; b=QLu2hT4FArCQyyZ+7dPi66zkm7
+	PRQeOTnGaTY57Qc3tLg25vYLXNuyU4Cz6bvjKOGWNGbE+HHD8Ys6qe0PeSiSurBIGybMv2A1WkpHs
+	+zb9NLpPI7mJlONhFG5zt/7hcf0ihGxZVmKkwk8OYEjznJIQEPZDxnU2SkWLl+wUIevU=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xb2EO-000000002Bm-3kDy;
-	Tue, 08 Dec 2026 20:56:12 +0000
+	id 1xb2ET-000000007W2-3NRg;
+	Tue, 08 Dec 2026 20:56:17 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xb2EN-000000002Bf-25wa
+ (envelope-from <gerrit@openvpn.net>) id 1xb2ES-000000007Vv-36Ze
  for openvpn-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 20:56:11 +0000
+ Tue, 08 Dec 2026 20:56:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ElOfhhoc0Q6NBvGTYz4LmvNYRa1JIU+3E9eond22ORM=; b=MMsDTibu2yafvvmSUC+4KqLiMj
- bvPhY59lHuBiKJK/iRguMtlMrdE0MUlMm90+TV45702T3lyK/NfHc4mKi4qdO5/H2UAajh0ANbbvB
- tH/Ntld+0DKU/gVKKpirhH1MF15yCrRkO2nlo5jLf/esgo8FZytPsWV/NNbn8O0QP7Os=;
+ bh=2GDEcbMhyp+hpPjxLJv+38CZKGWZrsz4kGwc3sS4mw8=; b=FtWobx0Yak0V27DoqaIRstnEVN
+ xGsvdQkDdlAc77mCNBUQ1lkrZgXdR18GttghKizrp6nWrRdPWfmLxieSJ3U6YpvprO73uleAFFnzJ
+ 5c3YbeaFA+/pRuV8BkRleJxt61jLvzo90mt8i2NEeAMdnoKScYy6gaR9k2TUcm/xgVfo=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,93 +45,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=ElOfhhoc0Q6NBvGTYz4LmvNYRa1JIU+3E9eond22ORM=; b=BjTblspn17JUywPdAA+F5VNIrT
- cwqEqTsedXYKO88MqaQAbvOqUyiWA2nao3olzw56duz7of5XyRP781HMvK7bdzA/GVEmy8zDsuqvA
- TRKHBuR3CxW0Zfls7ev+njBTFvERbVCAhu4Fx5xlvaseofTNDov413fLoPkMdnjb2eSc=;
-Received: from mail-wr1-f41.google.com ([209.85.221.41])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=2GDEcbMhyp+hpPjxLJv+38CZKGWZrsz4kGwc3sS4mw8=; b=VIXfy6njGLxybJ9h7MbeP5XDeI
+ lEio0enIS5M9/8kW24209QPxURX1SgkzMK1QcJh66HsXfjeXhmgrolKejr8M3A5irtV7wxdXIf4dU
+ YH9vhtecUZmbPcVnCwVNS9xJHz3Q5QSc8He95K27g1fN45OseZP3c3yFi4O22CC2Ay5M=;
+Received: from mail-wm1-f54.google.com ([209.85.128.54])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xb2EL-000000007BQ-1E3W for openvpn-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 20:56:11 +0000
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4ac08f4a0b2so197645f8f.3
+ id 1xb2ER-000000003z6-0V59 for openvpn-devel@lists.sourceforge.net;
+ Tue, 08 Dec 2026 20:56:16 +0000
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so147515e9.0
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 08 Dec 2026 12:56:09 -0800 (PST)
+ Tue, 08 Dec 2026 12:56:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796763363; x=1797368163; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796763368; x=1797368168; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=ElOfhhoc0Q6NBvGTYz4LmvNYRa1JIU+3E9eond22ORM=;
- b=fGKMXHZ/CuJ+Yu8xvI0flNl48mWb6C2Sn77CzngEaQpfbjGR5HlkuyrCtFAW1aBePT
- cj3ULhtIzXTdi2V3p2snXb+uZ/NHEmjnrs9B72Gwktm1hARaL+tVbYNQq0FpP7mc06hy
- le1es/ipVa/vZLhpOBnoQJnquBDtPb0SMC9KF46NhPSliAYKE3zKpxQUrnHtDL351hku
- lBfgFg0bqfpMDA8ar9N48jp63GxzxLQU+UD942hFnysekZUEXCSlISaNg6sORmfPUy0Q
- oGU1JwwAQFMW3sQtj/Sbo874xNi3SdMRQGbbrl2uIWpv0fK18QBgvv9GLz784TmU8meC
- c2Gg==
+ bh=2GDEcbMhyp+hpPjxLJv+38CZKGWZrsz4kGwc3sS4mw8=;
+ b=J7zHUDIHRS6RGaj5eLv0wg9wa7b6nw0jlx23wy1YkNy5oPEKRR7cJ7aph2FYD5ryev
+ yo7m0A1fDWU9tceo77kJAf+FqUhArkuoM3VV4PgGm7Zn/srzzEwfrDuJIN8ST+B9oRK0
+ 3tHvdSESxp4his1kqj0tyVBice6t8UzBoi/KF0RYywvyWGhSoxT2p9sxD5O4l1pN3bYn
+ 7dmAfSiv8FDNQLviL/W5GkK90XRLW9n3Pavp6eW4xRStNRtTmdHmB8cxFJbMpXlCBImb
+ z2rDhEZX59beQ8TZotfuPL8EhVo4vVzaSrC5u8asT2OSibDnkPyRpx8XDZDy2Jy9UDa6
+ kCTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796763363; x=1797368163;
+ d=1e100.net; s=20260707; t=1796763368; x=1797368168;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=ElOfhhoc0Q6NBvGTYz4LmvNYRa1JIU+3E9eond22ORM=;
- b=sg8WuJuFm/7HdlPRMf650K6GseKnqv/wACy+F/plvPipZwK71AQ1MiodWJn66sLHwZ
- RN0Lv7/kYVTpneNTw+r7s9kyXHVfsxouAlSjLLH/fpXQuzHuYBF+FVNTJIIUQQUswKAu
- G/jSCPItAMVIHrY+8dWBrQqA108a2ED97NkkqjopMJ/jLMyUhHQe8O6sDTsTedfBYWnP
- 8mDqdneUOACSK7XDEfNkyel3n6BaMdGDVgoKClteqb0ExGLAbyaz/VEzRGv/6SBygVBG
- mBIp+EZpMS4IZ/dO0PINhX9vLc6IJWUhRKy/LNYnj7LiSgvAPBtxIkR8zvEM4KAx5JEX
- +d/Q==
-X-Gm-Message-State: AB4q+uF0+JHnXDUOouRqKv20dhm/vyKdZMjuV+vIUeQgrAOcYE08MN2j
- Ca3yeqOHXX2c4Jvtpf8nnVI191BgO2bK/VS/DhYrgq7zghnpxozJfITZ5VlrQlobAisMtCWib9g
- Ss/mMLvDja8q15kfIpeMykr3DQ6S3aQES504wKDZSdScM5z4KQu1YXq/FXXCP0uW/iDpRFaC7GK
- o9udxlkQ==
-X-Gm-Gg: AZFdTZenFR03im2TFdB1RO7hkwxUEiEWfRQtwxKfunQTJHejrSnwzoh4gUKhCOuJ21O
- Sb5Vkdu2gd53j3ylaSIF46qt0pX2Ji/yki6SnlkN2sdfNAIfewEGqKkgadofoZ3MlId62LZzxw3
- xm8L5DSkOmQpQFhewzCxCxmZ7mZ/3fPyHC97LYVMQM4kXwXxnJVh3/6gWBRwFeKbGcERBUOXc1y
- uEUO0wPxltr4RwxR4Bj0pgQN7CC97cztPHSeZGEFo4vXlqG++h8aUgdQ5lHb1H6AM5xnbE2HTfH
- MkQeht8gOZ1kxHqmBl8T/AtwPjzTWSTvpcFyqrZGsuDnTXZ32iMz5PPhPmv4CWHcJ0R7sUZzXNW
- 9mS6gdHKmvHlzpD38laLA1qUe8ngN/Z5MewPRfCKOysJODOry7BrrV8EggEOBj3MZHsrbR56ayb
- WE822MImMeedcJLR7yuDF8g+J+hky6TIeB3KrrgcBpSkFp6ubJ0v3wLp9QLrQZ3uyUYH0r/dSU6
- BWxVaN3WE128Fs7qMrkbTtG26ZtL8Iq+KZlqw02zK9d6I6SQ7d2UiWLIZpNhklizf+mrrrq67Do
- tNpfRnYdU3IwbHEzCqIN3JUWsEMNQwDnBVHkMGiRZVeQHw9Rri5aN0sxZDGOolrz7tYzyks9VMk
- z9fL1KCxzUQ3wzX87Hh0WOIuLRmZDaSfYYhgtveQ9+VM/ZoTxo66rTzPAB14Z/puoeSDLsxOgUp
- AFaOcWKmAeCykS2A==
-X-Received: by 2002:a05:6000:258a:b0:4a4:7328:21f1 with SMTP id
- ffacd0b85a97d-4e047fedd30mr1062402f8f.24.1796763362326; 
- Tue, 08 Dec 2026 12:56:02 -0800 (PST)
+ bh=2GDEcbMhyp+hpPjxLJv+38CZKGWZrsz4kGwc3sS4mw8=;
+ b=FCSVmFbYHjEzzuHlzcJ3w/lcPhYPbKEKh5s9pmQejLVR3RX/1NQoVUZ7ExWe6QlYFH
+ xE3oU2a5o/AwhhkvgSPtAY0I/XWz4pHfso5BkcUWJ8OlrAp/G6uPuM+1zYZQLSPRvTKk
+ LGlY+/83cWBvRM4MreimfD3QlAxdcg2wJyYH6nlREfXEgTPie3gdswZhzSOrQKThQBDx
+ 7/GKkMQ5lS2Nr1qrBz8H3zOuuRWr+tzEGQlqTL7Bk9RhI2cMd2A9oF5eRSsmZoEFavZ/
+ iIqCaoNrT1GlB8IX/VkgpST5AQq6Jf9Xaa6mwzhoKBOezuIuxQ8RzmY5R3sjRRy4cpt5
+ s8YQ==
+X-Gm-Message-State: APuU4Z+TNkeph33Qbqw3paX2AC++l4yVyM+V5hRZOuzQgvG36YCmIY4j
+ I45b7Sm18qiRozNhwhLJSeWm6Qo8nSePOkbgzNIvPUwNIETy++d/0/1okrSzca/i/r2zyij1nDw
+ /lP3mR/Nsj96eAREKp6H21IAtghXRuVQjwOZ3k2clababmhxBBhMfpsWapaY/zoXZ/dPAJp6Uqj
+ /sqlcMNQ==
+X-Gm-Gg: AZFdTZfMYqsgO4APa52j6Z6b2vzrWnGqMHbtJ9Rl3gVQ1Pv3Tonz8YQNhAdQSNyRlsz
+ NBbSWopxyrG2iQuN9q+O6PcX80C5dwGvizEukZV2zNrgVB6Xy1EDSSkB36Q6R8/Dkmic4kHcyp/
+ R5D9r0M9tzEXBfQxC/bNtP84RTd/BnXuoYAsFGRivpCvnt20G8cbRBjF+4Yzvwm4IqtgG0o5gQ3
+ t7OQdifICYLL0FJreycpb7jHwCSj+sJLhaj49r+jhRoOvyv32MQPTQLHkQhSAeE+V+Aqpkf5eaL
+ KbVykeKp0t7d6LNR0/tpjWX0D/1vIHm1JNUf9p/TspyLWYVgj7Lkg6Uc04x98WVY+IZmDperUIy
+ bhDpHImIpacUxLZK2RU6SukJp1LzJ1cVi9vVr/iQ/ZF9kHViix6Sl4IDTS8r2+u/pMW+ebfQ1YA
+ xAxcQfer8kkoV7syb3YlaGZTmyliZBL94GHXSQoPp0RWZtG4SM9cW1bao8/gGsc8dYj1b2MEiyv
+ e7v/LRY10zqC+ukZYtVHTQ6ytN6N4pFVMwoFJMC3NWcCKKkt4hM4zMqHeBK6CqriXvAuqQy+ztu
+ 55E6/ULzXlHzZtGEboXaQ+5HfX9YFMeiWcj75mCHVH27orJJeaTYMtIWiad2tvsCTYf/+aDdxwX
+ 40gXNXbcNbLZWTLdUCrfVfJ6pSORA/4Njf1PQ8yL5oxHLG7ioQcJHTilwai05Fq1sWx5uNXeZJo
+ umLSbQhdc8IYoCfD2ORIm7TnOFomLIao4nf8w=
+X-Received: by 2002:a05:600c:3e0c:b0:4bb:6c71:b268 with SMTP id
+ 5b1f17b1804b1-4bc0ed12484mr12433145e9.6.1796763368287; 
+ Tue, 08 Dec 2026 12:56:08 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e027be5d60sm1454039f8f.16.2026.12.08.12.55.59
+ 5b1f17b1804b1-4bc0ecb97a8sm10027555e9.12.2026.12.08.12.56.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 12:55:59 -0800 (PST)
+ Tue, 08 Dec 2026 12:56:06 -0800 (PST)
 X-Google-Original-From: "Ralf Lici (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
 Date: Tue, 8 Dec 2026 20:55:57 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 7
-X-Gerrit-Change-Id: I72302403bddee4b0b0ee2441ae9e246f48d0bc81
-X-Gerrit-Change-Number: 1734
+X-Gerrit-PatchSet: 3
+X-Gerrit-Change-Id: Ic8c83132a4de64f27e6453ddb90ebcf137500db2
+X-Gerrit-Change-Number: 1735
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1734?usp=email>
-X-Gerrit-Commit: baa990b34d493465d580dcacd69e8de90bd4034c
-In-Reply-To: <gerrit.1782545314000.I72302403bddee4b0b0ee2441ae9e246f48d0bc81@gerrit.openvpn.net>
-References: <gerrit.1782545314000.I72302403bddee4b0b0ee2441ae9e246f48d0bc81@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzgyNTQ1MzE0MDAwLkk3MjMwMjQwM2JkZGVlNGIwYjBlZTI0NDFhZTllMjQ2ZjQ4ZDBiYzgxQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <a4d94939cf866695709bcefbfbc97d220efc24b9-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1735?usp=email>
+X-Gerrit-Commit: c49b4985d3b951e79ede05f81314b6c9c51d2371
+In-Reply-To: <gerrit.1782545314000.Ic8c83132a4de64f27e6453ddb90ebcf137500db2@gerrit.openvpn.net>
+References: <gerrit.1782545314000.Ic8c83132a4de64f27e6453ddb90ebcf137500db2@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzgyNTQ1MzE0MDAwLkljOGM4MzEzMmE0ZGU2NGYyN2U2NDUzZGRiOTBlYmNmMTM3NTAwZGIyQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <aae65420e6476aaa970e2a8a62342b8d05f6d419-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xb2EL-000000007BQ-1E3W
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: Support pre-existing
- Linux DCO interfaces
+X-Headers-End: 1xb2ER-000000003z6-0V59
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: tun: create and
+ destroy Linux DCO devices with --mktun/--rmtun
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -144,10 +144,10 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>,
 From: "Ralf Lici \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
 Reply-To: ralf@mandelbit.com, arne-openvpn@rfc2549.org,
- openvpn-devel@lists.sourceforge.net, antonio@mandelbit.com
+ openvpn-devel@lists.sourceforge.net, gert@greenie.muc.de
 Cc: "Ralf Lici \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============2790865040926407795=="
+Content-Type: multipart/mixed; boundary="===============8622989535265105689=="
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -156,574 +156,351 @@ X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2790865040926407795==
+--===============8622989535265105689==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="z/t8DjcRtpU="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="ZYzY753MgMU="; charset=UTF-8
 
---z/t8DjcRtpU=
+--ZYzY753MgMU=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Antonio Quartulli, Arne Schwabe, Ralf=
- Lici=2E
+Attention is currently required from: Arne Schwabe, Gert Doering, Ralf Lici=
+=2E
 
-Hello Antonio Quartulli, Arne Schwabe, 
+Hello Arne Schwabe, Gert Doering, 
 
-I'd like you to reexamin=
-e a change=2E Please visit
+I'd like you to reexamine a change=
+=2E Please visit
 
-    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/=
-1734?usp=3Demail
+    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1735?usp=
+=3Demail
 
-to look at the new patch set (#7)=2E
+to look at the new patch set (#3)=2E
 
-The following appro=
-vals got outdated and were removed:
-Code-Review+2 by Antonio Quartulli
-
-The=
- change is no longer submittable: Code-Review and checks~ChecksSubmitRule a=
-re unsatisfied now=2E
+The following approvals got=
+ outdated and were removed:
+Code-Review-1 by Gert Doering
 
 
-Change subject: Support pre-existing Linux DCO inte=
-rfaces
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject:=
+ tun: create and destroy Linux DCO devices with --mktun/--rmtun
+=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-Supp=
-ort pre-existing Linux DCO interfaces
+tun: create and destro=
+y Linux DCO devices with --mktun/--rmtun
 
-When creating an ovpn interface retu=
-rns -EEXIST, still retrieve the
-ifindex and return the error to the generic=
- DCO open path=2E This lets the
-caller mark the interface as pre-existing a=
-nd avoid deleting it on
-close=2E
+When DCO is enabled on Linux for =
+a TUN device, make --mktun create an
+ovpn interface instead of falling back=
+ to a userspace TUN device,
+setting its mode from --mode (MP for server mod=
+e, P2P otherwise)=2E Users
+can still request the old userspace TUN behavior=
+ with --disable-dco=2E
 
-Before accepting the existing interface, =
-query its rtnetlink link info
-and verify that it is an ovpn device with the=
- expected mode=2E The ovpn
-mode is fixed at interface creation time, so att=
-aching to an interface
-created for the other mode cannot work=2E
+Unify --rmtun to delete TUN, TAP, and DCO interface=
+s through
+net_iface_del instead of ioctl(TUNSETPERSIST, 0)=2E Under SITNL, =
+check
+net_iface_type beforehand to refuse removing unrelated devices=2E Ext=
+ract
+the remaining userspace TUN/TAP persistence ioctls into a
+tun_set_pers=
+ist helper=2E
 
-Honor the=
- pre-existing state on close by skipping net_iface_del() for
-persistent int=
-erfaces=2E
-
-Github: closes OpenVPN/openvpn#1064
-Change-Id: I72302403bddee4b=
-0b0ee2441ae9e246f48d0bc81
-Signed-off-by: Ralf Lici <ralf@mandelbit=2Ecom>
--=
---
-M src/openvpn/dco=2Eh
-M src/openvpn/dco_linux=2Ec
-M src/openvpn/dco_linu=
-x=2Eh
-M src/openvpn/networking=2Eh
-M src/openvpn/networking_iproute2=2Ec
-M =
-src/openvpn/networking_sitnl=2Ec
-M src/openvpn/networking_sitnl=2Eh
-M tests=
-/unit_tests/openvpn/mock_dco_dependencies=2Ec
-8 files changed, 193 insertio=
-ns(+), 29 deletions(-)
+Change-Id: Ic8c83132a4de64f27e6453ddb90ebcf137500db2
+Signed-=
+off-by: Ralf Lici <ralf@mandelbit=2Ecom>
+---
+M src/openvpn/init=2Ec
+M src/o=
+penvpn/init=2Eh
+M src/openvpn/tun=2Ec
+M src/openvpn/tun=2Eh
+4 files changed=
+, 81 insertions(+), 39 deletions(-)
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/open=
-vpn refs/changes/34/1734/7
+  git pull ssh://gerrit=2Eopenvpn=2En=
+et:29418/openvpn refs/changes/35/1735/3
 
-diff --git a/src/openvpn/dco=2Eh b/src/openvpn/=
-dco=2Eh
-index b0a8621=2E=2E6a253c3 100644
---- a/src/openvpn/dco=2Eh
-+++ b/s=
-rc/openvpn/dco=2Eh
-@@ -109,7 +109,8 @@
- bool ovpn_dco_init(struct context *=
-c);
+diff --git a/src/openvpn/init=2Ec =
+b/src/openvpn/init=2Ec
+index 49fcaf6=2E=2Eaf3958c 100644
+--- a/src/openvpn/=
+init=2Ec
++++ b/src/openvpn/init=2Ec
+@@ -1046,7 +1046,7 @@
+  * Persistent TU=
+N/TAP device management mode?
+  */
+ bool
+-do_persist_tuntap(struct options =
+*options, openvpn_net_ctx_t *ctx)
++do_persist_tuntap(const struct options *=
+options, openvpn_net_ctx_t *ctx)
+ {
+     if (!options->persist_config)
+    =
+ {
+@@ -1062,28 +1062,10 @@
+             "options --mktun or --rmtun should =
+only be used together with --dev");
+     }
  
- /**
-- * Open/create a DCO interface
-+ * Open/create a DCO interface =
-and store its ifindex=2E
-+ * If the interface already exists, save the ifin=
-dex anyway and return -EEXIST=2E
-  *
-  * @param tt        the tuntap contex=
-t
-  * @param ctx       the networking API context
-diff --git a/src/openvpn/=
-dco_linux=2Ec b/src/openvpn/dco_linux=2Ec
-index 87130cd=2E=2E9685e9a 100644=
-
---- a/src/openvpn/dco_linux=2Ec
-+++ b/src/openvpn/dco_linux=2Ec
-@@ -907,6 =
-+907,19 @@
-     CLEAR(*dco);
+-#if defined(ENABLE_DCO)
+-    =
+if (dco_enabled(options))
+-    {
+-        /* creating a DCO interface via -=
+-mktun is not supported as it does not
+-         * make much sense=2E Since=
+ DCO is enabled by default, people may run into
+-         * this without kn=
+owing, therefore this case should be properly handled=2E
+-         *
+-     =
+    * Disable DCO if --mktun was provided and print a message to let
+-     =
+    * user know=2E
+-         */
+-        if (dev_type_enum(options->dev, op=
+tions->dev_type) =3D=3D DEV_TYPE_TUN)
+-        {
+-            msg(M_WARN, "=
+Note: --mktun does not support DCO=2E Creating TUN interface=2E");
+-       =
  }
+-
+-        options->disable_dco =3D true;
+-    }
+-#endif
+-
+ #ifdef ENABL=
+E_FEATURE_TUN_PERSIST
+     tuncfg(options->dev, options->dev_type, options-=
+>dev_node, options->persist_mode,
+-           options->username, options->g=
+roupname, &options->tuntap_options, ctx);
++           dco_enabled(options),=
+ options->mode =3D=3D MODE_SERVER, options->username,
++           options->=
+groupname, &options->tuntap_options, ctx);
+     if (options->persist_mode &=
+& options->lladdr)
+     {
+         set_lladdr(ctx, options->dev, options->l=
+laddr, NULL);
+diff --git a/src/openvpn/init=2Eh b/src/openvpn/init=2Eh
+inde=
+x d028280=2E=2E8397fa9 100644
+--- a/src/openvpn/init=2Eh
++++ b/src/openvpn/=
+init=2Eh
+@@ -51,7 +51,7 @@
  
-+static const char *
-+ovpn_mode_to_str(en=
-um ovpn_mode mode)
-+{
-+    switch (mode)
-+    {
-+        case OVPN_MODE_P2P=
-:
-+            return "p2p";
-+        case OVPN_MODE_MP:
-+            retur=
-n "server";
-+    }
-+    return "unknown";
+ bool do_genkey(const struct options *options)=
+;
+ 
+-bool do_persist_tuntap(struct options *options, openvpn_net_ctx_t *ctx=
+);
++bool do_persist_tuntap(const struct options *options, openvpn_net_ctx_t=
+ *ctx);
+ 
+ bool possibly_become_daemon(const struct options *options);
+ 
+di=
+ff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec
+index 904f3b5=2E=2E23b=
+4366 100644
+--- a/src/openvpn/tun=2Ec
++++ b/src/openvpn/tun=2Ec
+@@ -2222,22=
+ +2222,12 @@
+ 
+ #ifdef ENABLE_FEATURE_TUN_PERSIST
+ 
+-void
+-tuncfg(const cha=
+r *dev, const char *dev_type, const char *dev_node, int persist_mode,
+-    =
+   const char *username, const char *groupname, const struct tuntap_options=
+ *options,
+-       openvpn_net_ctx_t *ctx)
++static void
++tun_set_persist(st=
+ruct tuntap *tt, const char *dev, const char *username, const char *groupna=
+me)
+ {
+-    struct tuntap *tt;
+-
+-    ALLOC_OBJ(tt, struct tuntap);
+-    cl=
+ear_tuntap(tt);
+-    tt->type =3D dev_type_enum(dev, dev_type);
+-    tt->op=
+tions =3D *options;
+-
+-    open_tun(dev, dev_type, dev_node, tt, ctx);
+-   =
+ if (ioctl(tt->fd, TUNSETPERSIST, persist_mode) < 0)
++    if (ioctl(tt->fd,=
+ TUNSETPERSIST, 1) < 0)
+     {
+-        msg(M_ERR, "Cannot ioctl TUNSETPERS=
+IST(%d) %s", persist_mode, dev);
++        msg(M_ERR, "Cannot ioctl TUNSETPE=
+RSIST(1) %s", dev);
+     }
+     if (username !=3D NULL)
+     {
+@@ -2265,8 +=
+2255,78 @@
+             msg(M_ERR, "Cannot ioctl TUNSETGROUP(%s) %s", group=
+name, dev);
+         }
+     }
++    msg(M_INFO, "Persist state set to: ON");=
+
 +}
 +
- int
- open_tun_dco(struct tu=
-ntap *tt, openvpn_net_ctx_t *ctx, const char *dev)
- {
-@@ -914,11 +927,30 @@=
-
-     ASSERT(tt->type =3D=3D DEV_TYPE_TUN);
- 
-     int ret =3D net_iface_ne=
-w(ctx, dev, OVPN_FAMILY_NAME, &tt->dco);
--    if (ret < 0)
-+    if (ret < 0=
- && ret !=3D -EEXIST)
-     {
-         msg(D_DCO_DEBUG, "Cannot create DCO i=
-nterface %s: %d", dev, ret);
-         return ret;
-     }
-+    if (ret =3D=
-=3D -EEXIST)
++void
++tuncfg(const char *dev, const char *dev_type, const char *dev_=
+node, int persist_mode,
++       bool dco, bool server_mode, const char *use=
+rname, const char *groupname,
++       const struct tuntap_options *options,=
+ openvpn_net_ctx_t *ctx)
++{
++    if (!persist_mode)
 +    {
-+        enum ovpn_mode mode;
-+        int mode_ret =3D=
- net_iface_ovpn_mode(ctx, dev, &mode);
++        int ret=
+;
++#ifdef ENABLE_SITNL
++        char iftype[IFACE_TYPE_LEN_MAX];
++        r=
+et =3D net_iface_type(ctx, dev, iftype);
++        if (ret < 0)
++        {
++=
+            msg(M_FATAL, "Cannot remove device %s: %s (%d)", dev, strerror(=
+-ret), ret);
++        }
++        /* match against IFLA_INFO_KIND ("tun" wor=
+ks for TAP too) so we don't
++         * risk deleting unrelated virtual dev=
+ices
++         */
++        if (strcmp(iftype, "tun") !=3D 0 && strcmp(iftyp=
+e, "ovpn") !=3D 0)
++        {
++            msg(M_FATAL, "Refusing to remove=
+ %s: not a tun/tap or DCO device (type: %s)", dev,
++                iftype[=
+0] ? iftype : "unknown");
++        }
++#endif
++        ret =3D net_iface_del=
+(ctx, dev);
++        if (ret < 0)
++        {
++            msg(M_FATAL, "Can=
+not remove device %s: %s (%d)", dev, strerror(-ret), ret);
++        }
++    =
+    msg(M_INFO, "Deleted device %s", dev);
++        return;
++    }
 +
-+        if (mode_ret < 0)
-+      =
-  {
-+            msg(M_WARN, "DCO: cannot retrieve mode of existing interfa=
-ce %s: %s (%d)", dev,
-+                strerror(-mode_ret), mode_ret);
-+   =
-         return mode_ret;
++    s=
+truct tuntap *tt;
++
++    ALLOC_OBJ(tt, struct tuntap);
++    clear_tuntap(tt=
+);
++    tt->type =3D dev_type_enum(dev, dev_type);
++    tt->options =3D *op=
+tions;
++    tt->persistent_if =3D true;
++
++#if defined(ENABLE_DCO)
++    if =
+(dco && tt->type =3D=3D DEV_TYPE_TUN)
++    {
++        /* dco_available auto=
+loads the kernel module=2E Use D_DCO_DEBUG
++         * because it could pri=
+nt "disabling data channel offload" which is
++         * misleading if you =
+immediately fatal=2E
++         */
++        if (!dco_available(D_DCO_DEBUG))=
+
++        {
++            msg(M_FATAL, "Cannot create DCO device: ovpn kerne=
+l support unavailable=2E "
++                         "Install ovpn or use -=
+-disable-dco to create a TUN device=2E");
 +        }
 +
-+        if (mode !=3D tt->dco=2Eifm=
-ode)
-+        {
-+            msg(M_WARN, "DCO: existing interface %s is in =
-%s mode, expected %s mode",
-+                dev, ovpn_mode_to_str(mode), o=
-vpn_mode_to_str(tt->dco=2Eifmode));
-+            return -EINVAL;
-+        }=
-
++        tt->backend=
+_driver =3D DRIVER_DCO;
++        tt->dco=2Eifmode =3D server_mode ? OVPN_MO=
+DE_MP : OVPN_MODE_P2P;
 +    }
- 
-     tt->dco=2Eifindex =3D if_nametoindex(dev);
-     if (!tt->dco=
-=2Eifindex)
-@@ -926,7 +958,7 @@
-         msg(M_FATAL, "DCO: cannot retrieve=
- ifindex for interface %s", dev);
-     }
- 
--    return 0;
-+    return ret;
-=
- }
- 
- void
-@@ -934,7 +966,10 @@
- {
-     msg(D_DCO_DEBUG, __func__);
- 
--    =
-net_iface_del(ctx, tt->actual_name);
-+    if (!tt->persistent_if)
-+    {
-+ =
-       net_iface_del(ctx, tt->actual_name);
-+    }
-     ovpn_dco_uninit_net=
-link(&tt->dco);
- }
- 
-diff --git a/src/openvpn/dco_linux=2Eh b/src/openvpn/d=
-co_linux=2Eh
-index c487581=2E=2Ea999d77 100644
---- a/src/openvpn/dco_linux=
-=2Eh
-+++ b/src/openvpn/dco_linux=2Eh
-@@ -24,6 +24,7 @@
- #if defined(ENABLE_=
-DCO) && defined(TARGET_LINUX)
- 
- #include "event=2Eh"
-+#include "networking=
-_sitnl=2Eh"
- 
- #include "ovpn_dco_linux=2Eh"
- 
-@@ -38,28 +39,6 @@
- typedef =
-enum ovpn_key_slot dco_key_slot_t;
- typedef enum ovpn_cipher_alg dco_cipher=
-_t;
- 
--/* OVPN section */
--
--#ifndef IFLA_OVPN_MAX
--
--enum ovpn_mode
--{
--  =
-  OVPN_MODE_P2P,
--    OVPN_MODE_MP,
--};
--
--enum ovpn_ifla_attrs
--{
--    IFL=
-A_OVPN_UNSPEC =3D 0,
--    IFLA_OVPN_MODE,
--
--    __IFLA_OVPN_MAX,
--};
--
--#d=
-efine IFLA_OVPN_MAX (__IFLA_OVPN_MAX - 1)
--
--#endif /* ifndef IFLA_OVPN_MAX=
- */
--
- typedef struct
- {
-     /* socket used for synchronous request/reply =
-transactions (commands and
-diff --git a/src/openvpn/networking=2Eh b/src/op=
-envpn/networking=2Eh
-index 0cb5565=2E=2E8bddc27 100644
---- a/src/openvpn/ne=
-tworking=2Eh
-+++ b/src/openvpn/networking=2Eh
-@@ -118,6 +118,19 @@
-  */
- in=
-t net_iface_type(const openvpn_net_ctx_t *ctx, const char *iface, char type=
-[IFACE_TYPE_LEN_MAX]);
- 
-+#if defined(ENABLE_DCO) && defined(TARGET_LINUX)
-=
-+/**
-+ * Retrieve the ovpn interface mode
-+ *
-+ * @param ctx       the impl=
-ementation specific context
-+ * @param iface     interface to query
-+ * @pa=
-ram mode      variable where the ovpn mode attribute will be stored
-+ *
-+ *=
- @return          0 on success, a negative error code otherwise
-+ */
-+int n=
-et_iface_ovpn_mode(const openvpn_net_ctx_t *ctx, const char *iface, enum ov=
-pn_mode *mode);
-+#endif
-+
- /**
-  * Remove an interface
-  *
-diff --git a/src=
-/openvpn/networking_iproute2=2Ec b/src/openvpn/networking_iproute2=2Ec
-inde=
-x b079757=2E=2E6b06c76 100644
---- a/src/openvpn/networking_iproute2=2Ec
-+++=
- b/src/openvpn/networking_iproute2=2Ec
-@@ -80,6 +80,16 @@
-     return -1;
- =
-}
- 
-+#if defined(ENABLE_DCO)
-+int
-+net_iface_ovpn_mode(const openvpn_net_ct=
-x_t *ctx, const char *iface, enum ovpn_mode *mode)
-+{
-+    /* not supported=
- by iproute2 */
-+    msg(M_WARN, "%s: operation not supported by iproute2 b=
-ackend", __func__);
-+    return -EOPNOTSUPP;
-+}
-+#endif
-+
- int
- net_iface_d=
-el(const openvpn_net_ctx_t *ctx, const char *iface)
- {
-diff --git a/src/ope=
-nvpn/networking_sitnl=2Ec b/src/openvpn/networking_sitnl=2Ec
-index af4ed27=
-=2E=2E7b925ac 100644
---- a/src/openvpn/networking_sitnl=2Ec
-+++ b/src/openv=
-pn/networking_sitnl=2Ec
-@@ -1360,8 +1360,18 @@
-     return 0;
- }
- 
--int
--ne=
-t_iface_type(const openvpn_net_ctx_t *ctx, const char *iface, char type[IFA=
-CE_TYPE_LEN_MAX])
-+/**
-+ * Issue an RTM_GETLINK query for an interface and =
-feed the reply to the given
-+ * parsing callback=2E
-+ *
-+ * @param iface   =
-  name of the interface to query
-+ * @param cb        callback invoked with=
- the netlink reply
-+ * @param arg       opaque argument passed through to t=
-he callback
-+ *
-+ * @return          0 on success, a negative error code ot=
-herwise
-+ */
-+static int
-+sitnl_link_get(const char *iface, sitnl_parse_rep=
-ly_cb cb, void *arg)
- {
-     struct sitnl_link_req req =3D {};
-     int ifi=
-ndex =3D (int)if_nametoindex(iface);
-@@ -1378,9 +1388,15 @@
-     req=2Ei=2E=
-ifi_family =3D AF_PACKET;
-     req=2Ei=2Eifi_index =3D ifindex;
- 
-+    retu=
-rn sitnl_send(&req=2En, 0, 0, cb, arg);
-+}
-+
-+int
-+net_iface_type(const ope=
-nvpn_net_ctx_t *ctx, const char *iface, char type[IFACE_TYPE_LEN_MAX])
-+{
- =
-    memset(type, 0, IFACE_TYPE_LEN_MAX);
- 
--    int ret =3D sitnl_send(&req=
-=2En, 0, 0, sitnl_type_save, type);
-+    int ret =3D sitnl_link_get(iface, =
-sitnl_type_save, type);
-     if (ret < 0)
-     {
-         msg(D_ROUTE, "%s:=
- cannot retrieve iface %s: %s (%d)", __func__, iface, strerror(-ret), ret);=
-
-@@ -1392,6 +1408,82 @@
-     return 0;
- }
- 
-+#if defined(ENABLE_DCO)
-+stati=
-c int
-+sitnl_ovpn_mode_save(struct nlmsghdr *n, void *arg)
-+{
-+    struct i=
-finfomsg *ifi =3D NLMSG_DATA(n);
-+    struct rtattr *tb[IFLA_MAX + 1];
-+   =
- struct rtattr *tb_link[IFLA_INFO_MAX + 1];
-+    struct rtattr *tb_data[IFL=
-A_OVPN_MAX + 1];
-+    enum ovpn_mode *mode =3D arg;
-+    uint8_t raw_mode;
-=
-+
-+    if (n->nlmsg_type !=3D RTM_NEWLINK)
-+    {
-+        return -EINVAL;
-=
-+    }
-+
-+    if (n->nlmsg_len < NLMSG_LENGTH(sizeof(*ifi)))
-+    {
-+      =
-  return -EINVAL;
-+    }
-+
-+    sitnl_parse_rtattr(tb, IFLA_MAX, IFLA_RTA(i=
-fi), IFLA_PAYLOAD(n));
-+
-+    if (!tb[IFLA_LINKINFO])
-+    {
-+        retur=
-n -ENOENT;
-+    }
-+
-+    sitnl_parse_rtattr_nested(tb_link, IFLA_INFO_MAX, =
-tb[IFLA_LINKINFO]);
-+
-+    if (!tb_link[IFLA_INFO_KIND]
-+        || strcmp(=
-RTA_DATA(tb_link[IFLA_INFO_KIND]), OVPN_FAMILY_NAME) !=3D 0)
-+    {
-+      =
-  return -EINVAL;
-+    }
-+
-+    if (!tb_link[IFLA_INFO_DATA])
-+    {
-+     =
-   return -ENOENT;
-+    }
-+
-+    sitnl_parse_rtattr_nested(tb_data, IFLA_OV=
-PN_MAX, tb_link[IFLA_INFO_DATA]);
-+
-+    if (!tb_data[IFLA_OVPN_MODE])
-+   =
- {
-+        return -ENOENT;
-+    }
-+
-+    if (RTA_PAYLOAD(tb_data[IFLA_OVPN=
-_MODE]) < sizeof(raw_mode))
-+    {
-+        return -EINVAL;
-+    }
-+
-+    r=
-aw_mode =3D *(uint8_t *)RTA_DATA(tb_data[IFLA_OVPN_MODE]);
-+    *mode =3D (=
-enum ovpn_mode)raw_mode;
-+
-+    return 0;
-+}
-+
-+int
-+net_iface_ovpn_mode(co=
-nst openvpn_net_ctx_t *ctx, const char *iface, enum ovpn_mode *mode)
-+{
-+  =
-  int ret =3D sitnl_link_get(iface, sitnl_ovpn_mode_save, mode);
-+    if (r=
-et < 0)
-+    {
-+        msg(D_ROUTE, "%s: cannot retrieve ovpn mode for ifa=
-ce %s: %s (%d)", __func__, iface,
-+            strerror(-ret), ret);
-+     =
-   return ret;
-+    }
-+
-+    msg(D_ROUTE, "%s: mode of %s: %d", __func__, i=
-face, *mode);
-+
-+    return 0;
-+}
++#else  /* if defined(ENABLE_DCO) */
++    ASS=
+ERT(!dco);
 +#endif /* defined(ENABLE_DCO) */
 +
- int
-=
- net_iface_del(const openvpn_net_ctx_t *ctx, const char *iface)
- {
-diff --g=
-it a/src/openvpn/networking_sitnl=2Eh b/src/openvpn/networking_sitnl=2Eh
-in=
-dex 481cc36=2E=2E7a2d964 100644
---- a/src/openvpn/networking_sitnl=2Eh
-+++ =
-b/src/openvpn/networking_sitnl=2Eh
-@@ -24,4 +24,30 @@
- typedef char openvpn=
-_net_iface_t;
- typedef void *openvpn_net_ctx_t;
- 
-+#if defined(TARGET_LINUX=
-)
++    open_tun(dev, dev_type,=
+ dev_node, tt, ctx);
 +
-+#include <linux/if_link=2Eh>
++    if (!tun_dco_enabled(tt))
++    {
++        tun_s=
+et_persist(tt, dev, username, groupname);
++    }
 +
-+#ifndef IFLA_OVPN_MAX
-+
-+enum ovpn_mod=
-e
-+{
-+    OVPN_MODE_P2P,
-+    OVPN_MODE_MP,
-+};
-+
-+enum ovpn_ifla_attrs
-+{
-=
-+    IFLA_OVPN_UNSPEC =3D 0,
-+    IFLA_OVPN_MODE,
-+
-+    __IFLA_OVPN_MAX,
-+=
-};
-+
-+#define IFLA_OVPN_MAX (__IFLA_OVPN_MAX - 1)
-+
-+#endif /* ifndef IFLA_=
-OVPN_MAX */
-+
-+#endif /* if defined(TARGET_LINUX) */
-+
- #endif /* NETWORKIN=
-G_SITNL_H_ */
-diff --git a/tests/unit_tests/openvpn/mock_dco_dependencies=
-=2Ec b/tests/unit_tests/openvpn/mock_dco_dependencies=2Ec
-index e7f20f5=2E=
-=2Ee6a54af 100644
---- a/tests/unit_tests/openvpn/mock_dco_dependencies=2Ec
-=
-+++ b/tests/unit_tests/openvpn/mock_dco_dependencies=2Ec
-@@ -60,6 +60,14 @@=
+     close_tun(tt, ctx);=
 
-     return 0;
+-    msg(M_INFO, "Persist state set to: %s", (persist_mode ? "ON" : "OFF")=
+);
  }
  
-+#if defined(ENABLE_DCO) && defined(TARGET_LINUX)
-+int=
-
-+net_iface_ovpn_mode(const openvpn_net_ctx_t *ctx, const char *iface, enum=
- ovpn_mode *mode)
-+{
-+    return 0;
-+}
-+#endif
-+
- int
- net_iface_del(const =
-openvpn_net_ctx_t *ctx, const openvpn_net_iface_t *iface)
- {
+ #endif /* ENABLE_FEATURE_TUN_PERSIST */
+diff --git a/src/openvpn/t=
+un=2Eh b/src/openvpn/tun=2Eh
+index d8680c6=2E=2Ec87c7e7 100644
+--- a/src/op=
+envpn/tun=2Eh
++++ b/src/openvpn/tun=2Eh
+@@ -278,8 +278,8 @@
+ 
+ #ifdef ENABL=
+E_FEATURE_TUN_PERSIST
+ void tuncfg(const char *dev, const char *dev_type, c=
+onst char *dev_node, int persist_mode,
+-            const char *username, c=
+onst char *groupname, const struct tuntap_options *options,
+-            op=
+envpn_net_ctx_t *ctx);
++            bool dco, bool server_mode, const char =
+*username, const char *groupname,
++            const struct tuntap_options =
+*options, openvpn_net_ctx_t *ctx);
+ #endif
+ 
+ const char *guess_tuntap_dev(=
+const char *dev, const char *dev_type, const char *dev_node,
 
 -- 
 To view, =
-visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1734?usp=3Demail
+visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1735?usp=3Demail
 To unsubs=
 cribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=2En=
 et/settings?usp=3Demail
@@ -732,421 +509,292 @@ Gerrit-MessageType: newpatchset
 Gerrit-Project: op=
 envpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I72302403bddee4b0b0ee2441ae9e=
-246f48d0bc81
-Gerrit-Change-Number: 1734
-Gerrit-PatchSet: 7
+Gerrit-Change-Id: Ic8c83132a4de64f27e6453ddb90e=
+bcf137500db2
+Gerrit-Change-Number: 1735
+Gerrit-PatchSet: 3
 Gerrit-Owner: Ra=
 lf Lici <ralf@mandelbit=2Ecom>
-Gerrit-Reviewer: Antonio Quartulli <antonio@=
-mandelbit=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@=
+rfc2549=2Eorg>
+Gerrit-Reviewer: Gert Doering <gert@greenie=2Emuc=2Ede>
+Gerr=
+it-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Atten=
+tion: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-Attention: Arne Schwabe <arne=
+-openvpn@rfc2549=2Eorg>
+Gerrit-Attention: Gert Doering <gert@greenie=2Emuc=
+=2Ede>
 
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-=
-Attention: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-Attention: Antonio Quart=
-ulli <antonio@mandelbit=2Ecom>
-Gerrit-Attention: Arne Schwabe <arne-openvpn=
-@rfc2549=2Eorg>
-
---z/t8DjcRtpU=
+--ZYzY753MgMU=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Antonio Quartulli, Arne Schwabe, Ralf Lici=2E </p>
-<p=
->Ralf Lici <strong>uploaded patch set #7</strong> to this change=2E</p><p><=
-a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1734?usp=3Demail">View=
- Change</a></p><p>The following approvals got outdated and were removed:
-Co=
-de-Review+2 by Antonio Quartulli</p><p>The change is no longer submittable:=
- Code-Review and checks~ChecksSubmitRule are unsatisfied now=2E</p><pre cla=
-ss=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-w=
-rap;">Support pre-existing Linux DCO interfaces<br><br>When creating an ovp=
-n interface returns -EEXIST, still retrieve the<br>ifindex and return the e=
-rror to the generic DCO open path=2E This lets the<br>caller mark the inter=
-face as pre-existing and avoid deleting it on<br>close=2E<br><br>Before acc=
-epting the existing interface, query its rtnetlink link info<br>and verify =
-that it is an ovpn device with the expected mode=2E The ovpn<br>mode is fix=
-ed at interface creation time, so attaching to an interface<br>created for =
-the other mode cannot work=2E<br><br>Honor the pre-existing state on close =
-by skipping net_iface_del() for<br>persistent interfaces=2E<br><br>Github: =
-closes OpenVPN/openvpn#1064<br>Change-Id: I72302403bddee4b0b0ee2441ae9e246f=
-48d0bc81<br>Signed-off-by: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt;<br>---<br=
->M src/openvpn/dco=2Eh<br>M src/openvpn/dco_linux=2Ec<br>M src/openvpn/dco_=
-linux=2Eh<br>M src/openvpn/networking=2Eh<br>M src/openvpn/networking_iprou=
-te2=2Ec<br>M src/openvpn/networking_sitnl=2Ec<br>M src/openvpn/networking_s=
-itnl=2Eh<br>M tests/unit_tests/openvpn/mock_dco_dependencies=2Ec<br>8 files=
- changed, 193 insertions(+), 29 deletions(-)<br><br></pre><pre class=3D"blo=
-cks" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git=
- pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/34/1734/7</pr=
-e><pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><=
-span>diff --git a/src/openvpn/dco=2Eh b/src/openvpn/dco=2Eh</span><br><span=
->index b0a8621=2E=2E6a253c3 100644</span><br><span>--- a/src/openvpn/dco=2E=
-h</span><br><span>+++ b/src/openvpn/dco=2Eh</span><br><span>@@ -109,7 +109,=
-8 @@</span><br><span> bool ovpn_dco_init(struct context *c);</span><br><spa=
-n> </span><br><span> /**</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">- * Open/create a DCO interface</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+ * Open/create a DCO interface and store its ifindex=2E</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+ * If the interface alrea=
-dy exists, save the ifindex anyway and return -EEXIST=2E</span><br><span>  =
-*</span><br><span>  * @param tt        the tuntap context</span><br><span> =
- * @param ctx       the networking API context</span><br><span>diff --git a=
-/src/openvpn/dco_linux=2Ec b/src/openvpn/dco_linux=2Ec</span><br><span>inde=
-x 87130cd=2E=2E9685e9a 100644</span><br><span>--- a/src/openvpn/dco_linux=
-=2Ec</span><br><span>+++ b/src/openvpn/dco_linux=2Ec</span><br><span>@@ -90=
-7,6 +907,19 @@</span><br><span>     CLEAR(*dco);</span><br><span> }</span><=
-br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+static co=
-nst char *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ovpn_mode=
-_to_str(enum ovpn_mode mode)</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    switc=
-h (mode)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+        case OVPN_MODE_P2=
-P:</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            retur=
-n &quot;p2p&quot;;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-       case OVPN_MODE_MP:</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+            return &quot;server&quot;;</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    return &quot;unknown&quot;;</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+</span><br><span> int</span><br><span> open_tun_dco(struct tuntap *tt,=
- openvpn_net_ctx_t *ctx, const char *dev)</span><br><span> {</span><br><spa=
-n>@@ -914,11 +927,30 @@</span><br><span>     ASSERT(tt-&gt;type =3D=3D DEV_=
-TYPE_TUN);</span><br><span> </span><br><span>     int ret =3D net_iface_new=
-(ctx, dev, OVPN_FAMILY_NAME, &amp;tt-&gt;dco);</span><br><span style=3D"col=
-or: hsl(0, 100%, 40%);">-    if (ret &lt; 0)</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    if (ret &lt; 0 &amp;&amp; ret !=3D -EEXIST)</s=
-pan><br><span>     {</span><br><span>         msg(D_DCO_DEBUG, &quot;Cannot=
- create DCO interface %s: %d&quot;, dev, ret);</span><br><span>         ret=
-urn ret;</span><br><span>     }</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    if (ret =3D=3D -EEXIST)</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        enum ovpn_mode mode;</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+        int mode_ret =3D net_iface_ovpn_mode(ctx, dev, &amp;=
-mode);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+        if (mode_ret &lt; 0)</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+            msg(M_WARN, &quot;DCO=
-: cannot retrieve mode of existing interface %s: %s (%d)&quot;, dev,</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+                strerror(-=
-mode_ret), mode_ret);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+            return mode_ret;</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (mode !=
-=3D tt-&gt;dco=2Eifmode)</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-       msg(M_WARN, &quot;DCO: existing interface %s is in %s mode, expected=
- %s mode&quot;,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-            dev, ovpn_mode_to_str(mode), ovpn_mode_to_str(tt-&gt;dco=2Eifmo=
-de));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            re=
-turn -EINVAL;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
-  }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br>=
-<span> </span><br><span>     tt-&gt;dco=2Eifindex =3D if_nametoindex(dev);<=
-/span><br><span>     if (!tt-&gt;dco=2Eifindex)</span><br><span>@@ -926,7 +=
-958,7 @@</span><br><span>         msg(M_FATAL, &quot;DCO: cannot retrieve i=
-findex for interface %s&quot;, dev);</span><br><span>     }</span><br><span=
-> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return 0;</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    return ret;</span><br=
-><span> }</span><br><span> </span><br><span> void</span><br><span>@@ -934,7=
- +966,10 @@</span><br><span> {</span><br><span>     msg(D_DCO_DEBUG, __func=
-__);</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--    net_iface_del(ctx, tt-&gt;actual_name);</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    if (!tt-&gt;persistent_if)</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        net_iface_del(ctx, tt-&gt;actual_name);</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span>   =
-  ovpn_dco_uninit_netlink(&amp;tt-&gt;dco);</span><br><span> }</span><br><s=
-pan> </span><br><span>diff --git a/src/openvpn/dco_linux=2Eh b/src/openvpn/=
-dco_linux=2Eh</span><br><span>index c487581=2E=2Ea999d77 100644</span><br><=
-span>--- a/src/openvpn/dco_linux=2Eh</span><br><span>+++ b/src/openvpn/dco_=
-linux=2Eh</span><br><span>@@ -24,6 +24,7 @@</span><br><span> #if defined(EN=
-ABLE_DCO) &amp;&amp; defined(TARGET_LINUX)</span><br><span> </span><br><spa=
-n> #include &quot;event=2Eh&quot;</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+#include &quot;networking_sitnl=2Eh&quot;</span><br><span> </=
-span><br><span> #include &quot;ovpn_dco_linux=2Eh&quot;</span><br><span> </=
-span><br><span>@@ -38,28 +39,6 @@</span><br><span> typedef enum ovpn_key_sl=
-ot dco_key_slot_t;</span><br><span> typedef enum ovpn_cipher_alg dco_cipher=
-_t;</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-/* OVPN section */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-#ifndef IFLA_OVPN_MAX</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-enum ovpn_mode</span><br><span style=3D"col=
-or: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-    OVPN_MODE_P2P,</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
->-    OVPN_MODE_MP,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-};=
-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-enum ovpn_ifla_attrs</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">-    IFLA_OVPN_UNSPEC =3D 0,</span><br><span style=3D"color: hsl=
-(0, 100%, 40%);">-    IFLA_OVPN_MODE,</span><br><span style=3D"color: hsl(0=
-, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    _=
-_IFLA_OVPN_MAX,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-};</sp=
-an><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-#define IFLA_OVPN_MAX (__IFLA_OVPN_MAX - 1)</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-#endif /* ifndef IFLA_OVPN_MAX */</span><br=
-><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span> typedef struc=
-t</span><br><span> {</span><br><span>     /* socket used for synchronous re=
-quest/reply transactions (commands and</span><br><span>diff --git a/src/ope=
-nvpn/networking=2Eh b/src/openvpn/networking=2Eh</span><br><span>index 0cb5=
-565=2E=2E8bddc27 100644</span><br><span>--- a/src/openvpn/networking=2Eh</s=
-pan><br><span>+++ b/src/openvpn/networking=2Eh</span><br><span>@@ -118,6 +1=
-18,19 @@</span><br><span>  */</span><br><span> int net_iface_type(const ope=
-nvpn_net_ctx_t *ctx, const char *iface, char type[IFACE_TYPE_LEN_MAX]);</sp=
-an><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if d=
-efined(ENABLE_DCO) &amp;&amp; defined(TARGET_LINUX)</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+ * Retrieve the ovpn interface mode</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+ * @param ctx       the implementation specific context</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param iface     in=
-terface to query</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * =
-@param mode      variable where the ovpn mode attribute will be stored</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+ * @return          0 on success, a negat=
-ive error code otherwise</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+int net_ifa=
-ce_ovpn_mode(const openvpn_net_ctx_t *ctx, const char *iface, enum ovpn_mod=
-e *mode);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> /**</=
-span><br><span>  * Remove an interface</span><br><span>  *</span><br><span>=
-diff --git a/src/openvpn/networking_iproute2=2Ec b/src/openvpn/networking_i=
-proute2=2Ec</span><br><span>index b079757=2E=2E6b06c76 100644</span><br><sp=
-an>--- a/src/openvpn/networking_iproute2=2Ec</span><br><span>+++ b/src/open=
-vpn/networking_iproute2=2Ec</span><br><span>@@ -80,6 +80,16 @@</span><br><s=
-pan>     return -1;</span><br><span> }</span><br><span> </span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+#if defined(ENABLE_DCO)</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+int</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+net_iface_ovpn_mode(const openvpn_net_ctx_t *ctx, =
-const char *iface, enum ovpn_mode *mode)</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+    /* not supported by iproute2 */</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    msg(M_WARN, &quot;%s: operation not supported by ipr=
-oute2 backend&quot;, __func__);</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    return -EOPNOTSUPP;</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#e=
-ndif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><spa=
-n> int</span><br><span> net_iface_del(const openvpn_net_ctx_t *ctx, const c=
-har *iface)</span><br><span> {</span><br><span>diff --git a/src/openvpn/net=
-working_sitnl=2Ec b/src/openvpn/networking_sitnl=2Ec</span><br><span>index =
-af4ed27=2E=2E7b925ac 100644</span><br><span>--- a/src/openvpn/networking_si=
-tnl=2Ec</span><br><span>+++ b/src/openvpn/networking_sitnl=2Ec</span><br><s=
-pan>@@ -1360,8 +1360,18 @@</span><br><span>     return 0;</span><br><span> =
-}</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-in=
-t</span><br><span style=3D"color: hsl(0, 100%, 40%);">-net_iface_type(const=
- openvpn_net_ctx_t *ctx, const char *iface, char type[IFACE_TYPE_LEN_MAX])<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+ * Issue an RTM_GETLINK query for an=
- interface and feed the reply to the given</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+ * parsing callback=2E</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+ * @param iface     name of the interface to query</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+ * @param cb        callback invoke=
-d with the netlink reply</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+ * @param arg       opaque argument passed through to the callback</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+ * @return          0 on success, a nega=
-tive error code otherwise</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static int=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+sitnl_link_get(cons=
-t char *iface, sitnl_parse_reply_cb cb, void *arg)</span><br><span> {</span=
-><br><span>     struct sitnl_link_req req =3D {};</span><br><span>     int =
-ifindex =3D (int)if_nametoindex(iface);</span><br><span>@@ -1378,9 +1388,15=
- @@</span><br><span>     req=2Ei=2Eifi_family =3D AF_PACKET;</span><br><spa=
-n>     req=2Ei=2Eifi_index =3D ifindex;</span><br><span> </span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+    return sitnl_send(&amp;req=2En, 0=
-, 0, cb, arg);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+int</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+net_iface_type(const openvpn_net_ctx_t *ctx, const char *=
-iface, char type[IFACE_TYPE_LEN_MAX])</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+{</span><br><span>     memset(type, 0, IFACE_TYPE_LEN_MAX=
-);</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
-   int ret =3D sitnl_send(&amp;req=2En, 0, 0, sitnl_type_save, type);</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    int ret =3D sitnl_lin=
-k_get(iface, sitnl_type_save, type);</span><br><span>     if (ret &lt; 0)</=
-span><br><span>     {</span><br><span>         msg(D_ROUTE, &quot;%s: canno=
-t retrieve iface %s: %s (%d)&quot;, __func__, iface, strerror(-ret), ret);<=
-/span><br><span>@@ -1392,6 +1408,82 @@</span><br><span>     return 0;</span=
-><br><span> }</span><br><span> </span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+#if defined(ENABLE_DCO)</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+static int</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+sitnl_ovpn_mode_save(struct nlmsghdr *n, void *arg)</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    struct ifinfomsg *ifi =3D NLMSG_DATA(n);</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    struct rtattr *tb[IFLA_MA=
-X + 1];</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct r=
-tattr *tb_link[IFLA_INFO_MAX + 1];</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    struct rtattr *tb_data[IFLA_OVPN_MAX + 1];</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+    enum ovpn_mode *mode =3D arg;=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint8_t raw_mod=
-e;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    if (n-&gt;nlmsg_type !=3D RTM_NE=
-WLINK)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+        return -EINVAL;</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    if (n-&gt;nlmsg_len &lt; NLMSG_LENGTH(sizeof(*ifi)))=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+        return -EINVAL;</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    sitnl_parse_rtattr(tb, IFLA_MAX, IFLA_RTA(ifi), IFLA_PAY=
-LOAD(n));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    if (!tb[IFLA_LINKINFO])</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+        return -ENOENT;</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    sitnl_parse_rtattr_nested(tb_link, IFLA_INFO_MAX, tb[IFLA_LI=
-NKINFO]);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    if (!tb_link[IFLA_INFO_KI=
-ND]</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        || strcm=
-p(RTA_DATA(tb_link[IFLA_INFO_KIND]), OVPN_FAMILY_NAME) !=3D 0)</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+        return -EINVAL;</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    if (!tb_link[IFLA_INFO_DATA])</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+        return -ENOENT;</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    sitnl_parse_rtattr_neste=
-d(tb_data, IFLA_OVPN_MAX, tb_link[IFLA_INFO_DATA]);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    if (!tb_data[IFLA_OVPN_MODE])</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+        return -ENOENT;</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (RTA_PA=
-YLOAD(tb_data[IFLA_OVPN_MODE]) &lt; sizeof(raw_mode))</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+        return -EINVAL;</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    raw_m=
-ode =3D *(uint8_t *)RTA_DATA(tb_data[IFLA_OVPN_MODE]);</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+    *mode =3D (enum ovpn_mode)raw_mode;<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    return 0;</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+int</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+net_iface_ovpn_mode(con=
-st openvpn_net_ctx_t *ctx, const char *iface, enum ovpn_mode *mode)</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    int ret =3D sitnl_link_get(iface, sitnl_o=
-vpn_mode_save, mode);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    if (ret &lt; 0)</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        msg(=
-D_ROUTE, &quot;%s: cannot retrieve ovpn mode for iface %s: %s (%d)&quot;, _=
-_func__, iface,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-        strerror(-ret), ret);</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        return ret;</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    msg(D_ROUTE, &quot;=
-%s: mode of %s: %d&quot;, __func__, iface, *mode);</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    return 0;</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif /* de=
-fined(ENABLE_DCO) */</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+</span><br><span> int</span><br><span> net_iface_del(const openvpn_net_ctx=
-_t *ctx, const char *iface)</span><br><span> {</span><br><span>diff --git a=
-/src/openvpn/networking_sitnl=2Eh b/src/openvpn/networking_sitnl=2Eh</span>=
-<br><span>index 481cc36=2E=2E7a2d964 100644</span><br><span>--- a/src/openv=
-pn/networking_sitnl=2Eh</span><br><span>+++ b/src/openvpn/networking_sitnl=
-=2Eh</span><br><span>@@ -24,4 +24,30 @@</span><br><span> typedef char openv=
-pn_net_iface_t;</span><br><span> typedef void *openvpn_net_ctx_t;</span><br=
-><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if defined=
-(TARGET_LINUX)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+#include &lt;linux/if_li=
-nk=2Eh&gt;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+#ifndef IFLA_OVPN_MAX</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+enum ovpn_mode</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    OVPN_MODE_P2P,</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    OVPN_MODE_MP,</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+};</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+enum ovpn_ifla_attrs</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    IFLA_OVPN_UNSPEC =3D 0,</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    IFLA_OVPN_MODE,</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    __IFLA_OVPN_MAX,</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+};</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#define IFLA_OVPN_MA=
-X (__IFLA_OVPN_MAX - 1)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif /* ifnde=
-f IFLA_OVPN_MAX */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif /* if defined=
-(TARGET_LINUX) */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</=
-span><br><span> #endif /* NETWORKING_SITNL_H_ */</span><br><span>diff --git=
- a/tests/unit_tests/openvpn/mock_dco_dependencies=2Ec b/tests/unit_tests/op=
-envpn/mock_dco_dependencies=2Ec</span><br><span>index e7f20f5=2E=2Ee6a54af =
-100644</span><br><span>--- a/tests/unit_tests/openvpn/mock_dco_dependencies=
-=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/mock_dco_dependencies=
-=2Ec</span><br><span>@@ -60,6 +60,14 @@</span><br><span>     return 0;</spa=
-n><br><span> }</span><br><span> </span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+#if defined(ENABLE_DCO) &amp;&amp; defined(TARGET_LINUX)</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+int</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+net_iface_ovpn_mode(const openvpn_net_ctx=
-_t *ctx, const char *iface, enum ovpn_mode *mode)</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    return 0;</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> int</sp=
-an><br><span> net_iface_del(const openvpn_net_ctx_t *ctx, const openvpn_net=
-_iface_t *iface)</span><br><span> {</span><br></pre><p>To view, visit <a hr=
-ef=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1734?usp=3Demail">change 1=
-734</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p=
-><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscop=
-e itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link ite=
-mprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1734?usp=
-=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+rently required from: Arne Schwabe, Gert Doering, Ralf Lici=2E </p>
+<p>Ralf=
+ Lici <strong>uploaded patch set #3</strong> to this change=2E</p><p><a hre=
+f=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1735?usp=3Demail">View Chan=
+ge</a></p><p>The following approvals got outdated and were removed:
+Code-Re=
+view-1 by Gert Doering</p><pre class=3D"blocks" style=3D"font-family: monos=
+pace,monospace; white-space: pre-wrap;">tun: create and destroy Linux DCO d=
+evices with --mktun/--rmtun<br><br>When DCO is enabled on Linux for a TUN d=
+evice, make --mktun create an<br>ovpn interface instead of falling back to =
+a userspace TUN device,<br>setting its mode from --mode (MP for server mode=
+, P2P otherwise)=2E Users<br>can still request the old userspace TUN behavi=
+or with --disable-dco=2E<br><br>Unify --rmtun to delete TUN, TAP, and DCO i=
+nterfaces through<br>net_iface_del instead of ioctl(TUNSETPERSIST, 0)=2E Un=
+der SITNL, check<br>net_iface_type beforehand to refuse removing unrelated =
+devices=2E Extract<br>the remaining userspace TUN/TAP persistence ioctls in=
+to a<br>tun_set_persist helper=2E<br><br>Change-Id: Ic8c83132a4de64f27e6453=
+ddb90ebcf137500db2<br>Signed-off-by: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt;=
+<br>---<br>M src/openvpn/init=2Ec<br>M src/openvpn/init=2Eh<br>M src/openvp=
+n/tun=2Ec<br>M src/openvpn/tun=2Eh<br>4 files changed, 81 insertions(+), 39=
+ deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: mono=
+space,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2E=
+net:29418/openvpn refs/changes/35/1735/3</pre><pre style=3D"font-family: mo=
+nospace,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/i=
+nit=2Ec b/src/openvpn/init=2Ec</span><br><span>index 49fcaf6=2E=2Eaf3958c 1=
+00644</span><br><span>--- a/src/openvpn/init=2Ec</span><br><span>+++ b/src/=
+openvpn/init=2Ec</span><br><span>@@ -1046,7 +1046,7 @@</span><br><span>  * =
+Persistent TUN/TAP device management mode?</span><br><span>  */</span><br><=
+span> bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-do_persist_=
+tuntap(struct options *options, openvpn_net_ctx_t *ctx)</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+do_persist_tuntap(const struct options =
+*options, openvpn_net_ctx_t *ctx)</span><br><span> {</span><br><span>     i=
+f (!options-&gt;persist_config)</span><br><span>     {</span><br><span>@@ -=
+1062,28 +1062,10 @@</span><br><span>             &quot;options --mktun or -=
+-rmtun should only be used together with --dev&quot;);</span><br><span>    =
+ }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-#=
+if defined(ENABLE_DCO)</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    if (dco_enabled(options))</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-       =
+ /* creating a DCO interface via --mktun is not supported as it does not</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-         * make much sen=
+se=2E Since DCO is enabled by default, people may run into</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-         * this without knowing, there=
+fore this case should be properly handled=2E</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-         *</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-         * Disable DCO if --mktun was provided and print a mess=
+age to let</span><br><span style=3D"color: hsl(0, 100%, 40%);">-         * =
+user know=2E</span><br><span style=3D"color: hsl(0, 100%, 40%);">-         =
+*/</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        if (dev_typ=
+e_enum(options-&gt;dev, options-&gt;dev_type) =3D=3D DEV_TYPE_TUN)</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-        {</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-            msg(M_WARN, &quot;Note: --mktu=
+n does not support DCO=2E Creating TUN interface=2E&quot;);</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-        }</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-        options-&gt;disable_dco =3D true;</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-#endif</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span=
+><br><span> #ifdef ENABLE_FEATURE_TUN_PERSIST</span><br><span>     tuncfg(o=
+ptions-&gt;dev, options-&gt;dev_type, options-&gt;dev_node, options-&gt;per=
+sist_mode,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-           =
+options-&gt;username, options-&gt;groupname, &amp;options-&gt;tuntap_option=
+s, ctx);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           =
+dco_enabled(options), options-&gt;mode =3D=3D MODE_SERVER, options-&gt;user=
+name,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           opt=
+ions-&gt;groupname, &amp;options-&gt;tuntap_options, ctx);</span><br><span>=
+     if (options-&gt;persist_mode &amp;&amp; options-&gt;lladdr)</span><br>=
+<span>     {</span><br><span>         set_lladdr(ctx, options-&gt;dev, opti=
+ons-&gt;lladdr, NULL);</span><br><span>diff --git a/src/openvpn/init=2Eh b/=
+src/openvpn/init=2Eh</span><br><span>index d028280=2E=2E8397fa9 100644</spa=
+n><br><span>--- a/src/openvpn/init=2Eh</span><br><span>+++ b/src/openvpn/in=
+it=2Eh</span><br><span>@@ -51,7 +51,7 @@</span><br><span> </span><br><span>=
+ bool do_genkey(const struct options *options);</span><br><span> </span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-bool do_persist_tuntap(struct o=
+ptions *options, openvpn_net_ctx_t *ctx);</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+bool do_persist_tuntap(const struct options *options,=
+ openvpn_net_ctx_t *ctx);</span><br><span> </span><br><span> bool possibly_=
+become_daemon(const struct options *options);</span><br><span> </span><br><=
+span>diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec</span><br><span=
+>index 904f3b5=2E=2E23b4366 100644</span><br><span>--- a/src/openvpn/tun=2E=
+c</span><br><span>+++ b/src/openvpn/tun=2Ec</span><br><span>@@ -2222,22 +22=
+22,12 @@</span><br><span> </span><br><span> #ifdef ENABLE_FEATURE_TUN_PERSI=
+ST</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-v=
+oid</span><br><span style=3D"color: hsl(0, 100%, 40%);">-tuncfg(const char =
+*dev, const char *dev_type, const char *dev_node, int persist_mode,</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-       const char *username, =
+const char *groupname, const struct tuntap_options *options,</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-       openvpn_net_ctx_t *ctx)</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+tun_set_persist(struct tuntap *tt=
+, const char *dev, const char *username, const char *groupname)</span><br><=
+span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    struct tun=
+tap *tt;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-    ALLOC_OBJ(tt, struct tuntap);<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    clear_tuntap(tt);<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    tt-&gt;type =3D de=
+v_type_enum(dev, dev_type);</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-    tt-&gt;options =3D *options;</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+open_tun(dev, dev_type, dev_node, tt, ctx);</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-    if (ioctl(tt-&gt;fd, TUNSETPERSIST, persist_mode)=
+ &lt; 0)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (ioc=
+tl(tt-&gt;fd, TUNSETPERSIST, 1) &lt; 0)</span><br><span>     {</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-        msg(M_ERR, &quot;Cannot io=
+ctl TUNSETPERSIST(%d) %s&quot;, persist_mode, dev);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        msg(M_ERR, &quot;Cannot ioctl TUN=
+SETPERSIST(1) %s&quot;, dev);</span><br><span>     }</span><br><span>     i=
+f (username !=3D NULL)</span><br><span>     {</span><br><span>@@ -2265,8 +2=
+255,78 @@</span><br><span>             msg(M_ERR, &quot;Cannot ioctl TUNSET=
+GROUP(%s) %s&quot;, groupname, dev);</span><br><span>         }</span><br><=
+span>     }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    msg(=
+M_INFO, &quot;Persist state set to: ON&quot;);</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+tuncfg(const char *dev, c=
+onst char *dev_type, const char *dev_node, int persist_mode,</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+       bool dco, bool server_mode,=
+ const char *username, const char *groupname,</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+       const struct tuntap_options *options, open=
+vpn_net_ctx_t *ctx)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!persist_m=
+ode)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+        int ret;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+#ifdef ENABLE_SITNL</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+        char iftype[IFACE_TYPE_L=
+EN_MAX];</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        ret=
+ =3D net_iface_type(ctx, dev, iftype);</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+        if (ret &lt; 0)</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+            msg(M_FATAL, &quot;Cannot remove device %s: %s (%d=
+)&quot;, dev, strerror(-ret), ret);</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        /* match against IFLA_INFO_KIND (&quot;tun&quot; works for TA=
+P too) so we don&#39;t</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+         * risk deleting unrelated virtual devices</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+         */</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+        if (strcmp(iftype, &quot;tun&quot;) !=3D =
+0 &amp;&amp; strcmp(iftype, &quot;ovpn&quot;) !=3D 0)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            msg(M_FATAL, &quot;Refusing to remove %=
+s: not a tun/tap or DCO device (type: %s)&quot;, dev,</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+                iftype[0] ? iftype : &quo=
+t;unknown&quot;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+        ret =3D net_iface=
+_del(ctx, dev);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    if (ret &lt; 0)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
+  msg(M_FATAL, &quot;Cannot remove device %s: %s (%d)&quot;, dev, strerror(=
+-ret), ret);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+ }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        msg(M_INF=
+O, &quot;Deleted device %s&quot;, dev);</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        return;</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct tuntap=
+ *tt;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    ALLOC_OBJ(tt, struct tuntap);=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    clear_tuntap(tt=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tt-&gt;type =
+=3D dev_type_enum(dev, dev_type);</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    tt-&gt;options =3D *options;</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    tt-&gt;persistent_if =3D true;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+#if defined(ENABLE_DCO)</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    if (dco &amp;&amp; tt-&gt;type =3D=3D DEV_TY=
+PE_TUN)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+        /* dco_available a=
+utoloads the kernel module=2E Use D_DCO_DEBUG</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+         * because it could print &quot;disabling=
+ data channel offload&quot; which is</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+         * misleading if you immediately fatal=2E</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+         */</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        if (!dco_available(D_DCO_DEB=
+UG))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+            msg(M_FATAL, =
+&quot;Cannot create DCO device: ovpn kernel support unavailable=2E &quot;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+                     =
+    &quot;Install ovpn or use --disable-dco to create a TUN device=2E&quot;=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+        tt-&gt;backend_driver =3D DRIVER_DCO;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        tt-&gt;dco=
+=2Eifmode =3D server_mode ? OVPN_MODE_MP : OVPN_MODE_P2P;</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+#else  /* if defined(ENABLE_DCO) */</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    ASSERT(!dco);</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+#endif /* defined(ENABLE_DCO) */</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    open_tun(dev, dev_type, dev_node, tt,=
+ ctx);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    if (!tun_dco_enabled(tt))</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        tun_set_persist(tt, dev, use=
+rname, groupname);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><spa=
+n>     close_tun(tt, ctx);</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-    msg(M_INFO, &quot;Persist state set to: %s&quot;, (persist_mode ? =
+&quot;ON&quot; : &quot;OFF&quot;));</span><br><span> }</span><br><span> </s=
+pan><br><span> #endif /* ENABLE_FEATURE_TUN_PERSIST */</span><br><span>diff=
+ --git a/src/openvpn/tun=2Eh b/src/openvpn/tun=2Eh</span><br><span>index d8=
+680c6=2E=2Ec87c7e7 100644</span><br><span>--- a/src/openvpn/tun=2Eh</span><=
+br><span>+++ b/src/openvpn/tun=2Eh</span><br><span>@@ -278,8 +278,8 @@</spa=
+n><br><span> </span><br><span> #ifdef ENABLE_FEATURE_TUN_PERSIST</span><br>=
+<span> void tuncfg(const char *dev, const char *dev_type, const char *dev_n=
+ode, int persist_mode,</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-            const char *username, const char *groupname, const struct tunt=
+ap_options *options,</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+           openvpn_net_ctx_t *ctx);</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+            bool dco, bool server_mode, const char *usernam=
+e, const char *groupname,</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+            const struct tuntap_options *options, openvpn_net_ctx_t *=
+ctx);</span><br><span> #endif</span><br><span> </span><br><span> const char=
+ *guess_tuntap_dev(const char *dev, const char *dev_type, const char *dev_n=
+ode,</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/1735?usp=3Demail">change 1735</a>=2E To unsubscribe, or =
+for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
+net/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"htt=
+p://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=
+=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/1735?usp=3Demail"/><meta itemprop=3D"nam=
+e" content=3D"View Change"/></div></div>
 
-<=
-div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
+<div style=3D"display:none"> Gerr=
+it-MessageType: newpatchset </div>
+<div style=3D"display:none"> Gerrit-Proj=
+ect: openvpn </div>
+<div style=3D"display:none"> Gerrit-Branch: master </di=
+v>
+<div style=3D"display:none"> Gerrit-Change-Id: Ic8c83132a4de64f27e6453dd=
+b90ebcf137500db2 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: =
+1735 </div>
+<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
 <div sty=
-le=3D"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:n=
-one"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Chan=
-ge-Id: I72302403bddee4b0b0ee2441ae9e246f48d0bc81 </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Change-Number: 1734 </div>
-<div style=3D"display:none"> Ge=
-rrit-PatchSet: 7 </div>
-<div style=3D"display:none"> Gerrit-Owner: Ralf Lic=
-i &lt;ralf@mandelbit=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-R=
-eviewer: Antonio Quartulli &lt;antonio@mandelbit=2Ecom&gt; </div>
-<div styl=
-e=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=
-=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt=
-;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:n=
-one"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt; </div>
-<div =
-style=3D"display:none"> Gerrit-Attention: Antonio Quartulli &lt;antonio@man=
-delbit=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne=
- Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+le=3D"display:none"> Gerrit-Owner: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt; <=
+/div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-o=
+penvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewe=
+r: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+<div style=3D"displa=
+y:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2En=
+et&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;=
+ralf@mandelbit=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Attenti=
+on: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"di=
+splay:none"> Gerrit-Attention: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt;=
+ </div>
 
 </body></html>
---z/t8DjcRtpU=--
+--ZYzY753MgMU=--
 
 
---===============2790865040926407795==
+--===============8622989535265105689==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============2790865040926407795==
+--===============8622989535265105689==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1157,5 +805,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============2790865040926407795==--
+--===============8622989535265105689==--
 
