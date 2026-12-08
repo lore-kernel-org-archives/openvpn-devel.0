@@ -1,120 +1,120 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FA1606A687
-	for <openvpn-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8AD606A32D
+	for <openvpn-devel@archiver.kernel.org>; Tue,  8 Dec 2026 15:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=F1z/CJZ6;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=R3vCkGXU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iU/gZXZH;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=f8FfYdzJ
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=JrtF8L/4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MLf2LGLb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=JUddvoY2;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=EojdkMeu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yd0CdQcYrbRw3C3iziQTNg94+OCGPc5b4q4apCpuK8A=; b=F1z/CJZ6J+GrV2QUsDpxKsbRbt
-	r/dBjsuneU8f0wnpNvZ0n0frTWSFLJpKjT6uUau8CbWzgZVeQLTNqN96ZGZzxsaMTTdzWTonkJd9q
-	JX5OG0gDm2GLtCsO8aILAUgHrU/MZJFGIkPeyDphXwp0NGTw0hVe80bN+XWHPy7TiDr8=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=4PXeHKMz9LoyWo1D8FeBU54Np1ZTc2DFtJikZJBCDMA=; b=JrtF8L/49bBbcDMxMTKMIhX2b3
+	chYOKjaVoZ0qGygMPAYl/JO59mniwy//Ehmu2UpgPTlLRL1uGCBQ//G1p2tZozdFa/ZmqkPmQBqs4
+	aGXuJ0SSz5XZ34ON5cE7EMDWCtgLPgSAHWsNQJdGa2veeWCvgmory04kOeEaMrR/ORXA=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xaxAZ-000000000qA-1btP;
-	Tue, 08 Dec 2026 15:31:55 +0000
+	id 1xaxAe-000000003HC-0eXk;
+	Tue, 08 Dec 2026 15:32:00 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xaxAX-000000000pt-2DnE
+ (envelope-from <gerrit@openvpn.net>) id 1xaxAd-000000003H5-082S
  for openvpn-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 15:31:53 +0000
+ Tue, 08 Dec 2026 15:31:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=q4ZHlXLLp5U64TvnNqNeH6cMhTOZuoLvxMVB9/t3tAE=; b=R3vCkGXUvL4BbYfE2SkE3xoZin
- bpzrYCcf2I+LHrS2TMEqaXLdlwqRVCqygVVbejmzllz15r/5Yx2jnv/uLpLVF59RVmxc4fJDIhaw/
- DEu0Tlh4T3wZ7wOv0vaR4IHgYxtVcr3L0jl55ckpO+HA4SEehEBYjTPaVxUazggxqFSA=;
+ bh=UZjyJmpiv5OgEYrRnEcRGHyzrOnUMX9N3Vh7DL7PiwY=; b=MLf2LGLb0rGoAewTV7bL7mIWJr
+ vdCbau2rU5ZTFMlqU9rsaqxZ+cBAlM1KGESLsZjWataRuCeV+vEfGBIvyOBftY/9bZmEl70VhWSXM
+ nudZa7spwEqaVoH/0sRMpVWfl2TxybDei2pCi6xTXf0VKoBOqViy75XZv1NzawDmKWH0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:Date:From:Sender:
+ To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=q4ZHlXLLp5U64TvnNqNeH6cMhTOZuoLvxMVB9/t3tAE=; b=iU/gZXZHGJuwk1ZGAwR8CnYHqp
- BDwMlskffl8Fw3TMLTZP2g7o7eiEIWYXo3vz+wGVHlKN28jsWogyZLuSHkRgfLCRHsPYQAlqPi+E8
- /iSQv4jhW+8zNkGj1VyzkXRUiPt++hmUxdwh3q0JxkEsImhE2ant2MqB4L36KwOBa5mQ=;
-Received: from mail-wr1-f52.google.com ([209.85.221.52])
+ bh=UZjyJmpiv5OgEYrRnEcRGHyzrOnUMX9N3Vh7DL7PiwY=; b=JUddvoY2STrPpPVzAGoXjs8RPw
+ AZSyYsdUDtGPzwdAaA+dhj4moJKil5EhZmLAYa6q5LvJEftfHon93B5HVmFljHV/wMyWBkIfAW95g
+ nwdfhWekd5gETkfEs+JP5Cj6lSIor8G/0g8zgEmOmDMmfK915uXUSxC14ns7auZ7ZUOc=;
+Received: from mail-wr1-f54.google.com ([209.85.221.54])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xaxAV-000000003YE-2ioZ for openvpn-devel@lists.sourceforge.net;
- Tue, 08 Dec 2026 15:31:53 +0000
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4b52fcb410dso617464f8f.1
+ id 1xaxAb-000000003YP-3drL for openvpn-devel@lists.sourceforge.net;
+ Tue, 08 Dec 2026 15:31:58 +0000
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4acb44dcd7bso4767282f8f.0
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 08 Dec 2026 07:31:51 -0800 (PST)
+ Tue, 08 Dec 2026 07:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796743905; x=1797348705; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796743911; x=1797348711; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=q4ZHlXLLp5U64TvnNqNeH6cMhTOZuoLvxMVB9/t3tAE=;
- b=f8FfYdzJCwqMwEDgNp0CnqLSPGIAOsp7YxKNbZzKNfm3A4x3F6BelJU87+JRPXaLRN
- t87BEWzTq0y3/anVWdkudTbs0UBKxYZ3rkggYRnNzO4Vz0kEISPpn4zqafBqy9vBvfGj
- pvc5Ds8jUJeCZAz+7n87nf9A+9Zo+CcYYPh3uTvKiVqe9TDREwYrhBwS2wew4dK3LiCe
- pdRTSdgfNkgaBMlXhYpo7GsHEWGYGyHu0mmuR140PGWD7He/2HeF3vKDk42Xzm+u3aOt
- iBJBneKYc8v5q2sea/55f5/ZGDEQaoSCxWehDKJWDrgAi9T/fraZKB/xNclDgM1expuZ
- nI6w==
+ bh=UZjyJmpiv5OgEYrRnEcRGHyzrOnUMX9N3Vh7DL7PiwY=;
+ b=EojdkMeuS3/I9FjO7yLrSNUlc5jZ+pCnNk61A4u8dTD67qMg6WDLPYJPVubhvCXkmV
+ aPxaMNrVuumVQXM3h+HHkzRjQHGYd/tZKvc/RuC5XW/FeTaA63dNOq6pCFTAc5RPQckB
+ 1xRze8MFLzrJqwiNpTA50bWaKYeKNgwyFSppmyCPKq4F3VgtKHw0Ih2ulhb2J+X3ppsU
+ p701mgD1I9zYeKZpyjIHZjrbBPK1lieXj5Kc6vx4HTX2c7CG+pgf3brPGb06a/rhQOYV
+ I4YXqNTpqXH4+QxVCrT9JgWkhSmKTFOsRVW2g1DiIJ237ymZFg32g4a01VHpGvFre6X4
+ +rRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796743905; x=1797348705;
+ d=1e100.net; s=20260707; t=1796743911; x=1797348711;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=q4ZHlXLLp5U64TvnNqNeH6cMhTOZuoLvxMVB9/t3tAE=;
- b=qsNesT1ZyLu1x06x/LlpjcxfxpQEL3CDHthrWCC78eBMjWjdVZxV2f4a+Lrp9vJcWI
- K9f/8GCCMprSgafXgvjIJ3vxQh+hthTAXhAj3A4/5QMuwh0l6f4NLwYE1Hcvhned/RUT
- s2xK9zVmlA5PYTEf/Vt/Qo+m3bGoD/ESOWf/sv/7Z7EcdthmK+fFbMJICXFz0EdWlDhJ
- 2u7sAUKIznqiO/pfyb/D+DJA/wNER8uHAdKzqVBqDC4pkPW+WaBxzys6Ln9eec8YSTgJ
- ptAYjDxyx7ocKZl0ikR/stXCymPsdILowhJfQJCHuNFnxrRSmCba4aUDUQVbFkVmrQdd
- 3y2Q==
-X-Gm-Message-State: AB4q+uGwlTMo8v2j5ePkJxitYaCoF7PgzQgLcm5wy6xzB64+30+3vUom
- ph0exgTgMZHAQ42jp5uXKMEDW2QNFGBpjy2aFGxVHzXTS5zpVXaD3iaUmi1lQEW+rnk+sSxxKuc
- 4M9Hp4SvTI/VaKksCf+rsAp7nOqu2orffRmEt/W/DRft9QJ9zWrd6bvZmTVDbugmrNhgb
-X-Gm-Gg: AZFdTZffGeuFl+D521+MANNwUJgzjHqnZKoUxvDaX9ZZhf0soageoPPni7EUJkH7fjH
- uUtZXbfcqMDzSuZfi5JQcv8sD5ItQOYi+LB3ajdt6oKbvlBQEU0ZIxmLuk9Sl/3dDZnEwKGMZ9W
- etxKoC1z5w1nAXC7j8rQcrNIvv4Y8wv5J3ieXYhGH3ElXTuK0XWAiX1ksCw7YKbESSCHCHqpgyD
- D/CaI8eTO6Eg4JdSu7REiVEjtDu6X2GuuZDCnVLjiXVqkzpLvI1HW927GE1WPc7SAQR+GwICoi2
- NiJ15Sds//S1IMVYkBQOuODGkI/20akdBsx7G9Nd4riXrQHTObhO79t99sXGRaLgEZPnGQRSpfD
- //WXYTeXbxctVRspiKyfnawdOVbRadfe3BP+DM53K0VZyp+BPF1n12CswbZLxk/4IJnKXh/ssjT
- YE4db97RE/gkD8E3MHLCXfdYFuEazLL0WqwkHFJkAhv3KPliAVDcIu8+fj06PaUG5QUNLBM/T42
- LOaKb1KQi/tYrlLpd0FgHtcsVaQ5WIrFm5eXvyRerZEc/IJqdlPV8utKi3D9QBFSc2A9nvCfx40
- Ry8cPXrKK9d8kW/D2v4jb5ojvU0Yoih+9kiMMi9QqMrztkVj+80E2Jnv5+GeC+NY3y9gn6zHgtm
- J5sp98tVDvPU9lcR7r+VuK91tVfJcOU5qtW48T7zmdgnnhRn5oKL++Gqpt0IyQ2jpz0ATeDxTAM
- g8JcnoT6lAi8nlQgY=
-X-Received: by 2002:a05:6000:2306:b0:48e:6651:5956 with SMTP id
- ffacd0b85a97d-4dd725e1ffamr7430831f8f.0.1796743904838; 
- Tue, 08 Dec 2026 07:31:44 -0800 (PST)
+ :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=UZjyJmpiv5OgEYrRnEcRGHyzrOnUMX9N3Vh7DL7PiwY=;
+ b=Jvty/IjBBwgDo71paPZhgkSPKR+JKXChOtH0+A74oH4dLNDfU24dG8MGbNgaTk+3Qf
+ 1keqrFEqT7kbkpb/kVFX5ZaY0vXm86IhBXnJ+OEIUASafLrcudlcEfuafmivLQnQu7Cz
+ vrO9g5iHlEBHzLbYl0aNnFDMljf95qHcvt7pTxuK+wHJh+kfMvZLe6R5ND0iChmApapv
+ sH0CLFenWcIEV6IFGTR4dKVAsUMQA8t7JI4AL7D07l/O0Pzc9mKwu2HwZV28cMQgpz1L
+ OPxDa9EsGWavtyqkhnn+M4MjGdsgA9yoBNuQDGMYJTgkQ8bg5qnlte3MmVJQJfd6dz9B
+ 1s7g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFlH0vKUVsRVLwH8uX7dvXE5MyND13Pyn9gR7L4m+MEBhFBMotJplpOANC/46Shjjhxm+IlYCfWZbohwyt2@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uHUzayZG6dF/PmhpYZMvg9WJZXs6Ehu6fngHG446XiAhWGxyPJ2
+ WsMs3d0mde6ctLeCDVXmxEYTEm27dscqtmZCXpgIBdkoB963vzt9xWozAq9OmRz1MsTBSQdWB7a
+ CA+pCMn6uo8U3T5SKkiFQyL2keuxKsKTR32PvmQD/a+v5GfTMvQfVHS3HzI+ycFbBlDes
+X-Gm-Gg: AZFdTZcXP4Xls+9v2gozq6h9+NVGw7U5yvdL+VgttVjcCpLBFb/FDz8J0aJYZ/w91U/
+ vkzSoKMdvUaymrUFCn2T/jq1gca35SoD3k4eZIlCbYWZtBmP8NEabHNxO5Fv17allR1o7P8kC4i
+ Gdakmjac5+Dxy/L6rhHurJW/deENm9rVk4Y2Opg82EtmFxuL+6zoR4goyZAiUnDqGzmcNAYVtEn
+ H4Q+f7E+gBj4GYjI7zTdLWh2bvwfYETpc3Q3YcaDIVLJtWduGqHuXcHLYLPXEM39r0MIfVWiHvs
+ d0Kcwig15od4ZGqO9cYgg4AI9+s4jHiqyj6tRiWcvkaR6qn7+1nXN6dlK2+03Wi2uEnwEAqF8mI
+ TqsqWqVXBWUgEnDqbYaJGk693pINi7Bm3ZCj7VZ03Sue3W/vO37Hcy129wwRkmkjF+YXUr+HsoV
+ tyrXZl1MlrH3uUOWfoJdQ3RcBGGQQojB0xoZD0Go6t9+Fxd/EhV18DyYha3by4MTriCOmDPlNDw
+ isbDj3TsC61YuOQ3gOB5JjmGkSpQDqQsPm8Cjqdh2f2MyrweaxdJDfUQk2pR4aSWgHwLSNwf0Kd
+ 6Llw5Pdqpk4mW9ycPdAm6OHYiTYnBoenbuHLzECPprhtlOHwBZyUn6N5Dc0B01c8elxbsxBU8oO
+ /6/EnburbPbD6ORXVp1ZEhbvuq7AVc/PrQzGfvhNDDbHsdfFxJ643zSAoJfNqQutdLhNxSh1OoM
+ YFjCbUXNOUvfzfW6M=
+X-Received: by 2002:a05:6000:2484:b0:4dc:87ee:2aa8 with SMTP id
+ ffacd0b85a97d-4dc87ee2b03mr9854425f8f.21.1796743911126; 
+ Tue, 08 Dec 2026 07:31:51 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d168a63852sm31630398f8f.0.2026.12.08.07.31.42
+ ffacd0b85a97d-4def4e64ad8sm3496682f8f.4.2026.12.08.07.31.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 07:31:42 -0800 (PST)
+ Tue, 08 Dec 2026 07:31:48 -0800 (PST)
 X-Google-Original-From: "Gert Doering (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Tue, 8 Dec 2026 15:31:40 +0000
-To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Tue, 8 Dec 2026 15:31:47 +0000
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
+X-Gerrit-MessageType: merged
 X-Gerrit-PatchSet: 2
 X-Gerrit-Change-Id: I24744f5bc1b036e8abb9c1ec3cca13124aead441
 X-Gerrit-Change-Number: 2115
@@ -124,12 +124,12 @@ X-Gerrit-Commit: 7812694d3b53dd0cd7e601682e75b0b53decc551
 In-Reply-To: <gerrit.1793747232000.I24744f5bc1b036e8abb9c1ec3cca13124aead441@gerrit.openvpn.net>
 References: <gerrit.1793747232000.I24744f5bc1b036e8abb9c1ec3cca13124aead441@gerrit.openvpn.net>
 Thread-Index: PGdlcnJpdC4xNzkzNzQ3MjMyMDAwLkkyNDc0NGY1YmMxYjAzNmU4YWJiOWMxZWMzY2NhMTMxMjRhZWFkNDQxQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <64e53b8dac9f35e1cf46b4a1a1fae02b7161c823-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+Message-ID: <64e53b8dac9f35e1cf46b4a1a1fae02b7161c823-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xaxAV-000000003YE-2ioZ
+X-Spam-Score: 2.0 (++)
+X-Headers-End: 1xaxAb-000000003YP-3drL
 Subject: [Openvpn-devel] [S] Change in openvpn[master]: openvpnserv: let
  workers clean up when stopping on error
 X-BeenThere: openvpn-devel@lists.sourceforge.net
@@ -146,33 +146,28 @@ From: "Gert Doering \(Code Review\) via Openvpn-devel"
 Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
  openvpn-devel@lists.sourceforge.net, heiko@ist.eigentlich.net
 Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8072256737515346991=="
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============5150395243361310134=="
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,
-	WEIRD_PORT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,
+	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8072256737515346991==
+--===============5150395243361310134==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="YvZeSw2yANw="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="9CSybe5JR18="; charset=UTF-8
 
---YvZeSw2yANw=
+--9CSybe5JR18=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Gert Doering has uploaded a new patch set (#2) to the change originally cre=
-ated by Heiko Hund=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?usp=
-=3Demail )
-
-The following approvals got outdated and were removed:
-Code-Rev=
-iew+2 by R=C4=83zvan Cojocaru
-
+Gert Doering has submitted this change=2E ( https://gerrit=2Eopenvpn=2Enet/=
+c/openvpn/+/2115?usp=3Demail )
 
 Change subject: openvpnserv: let workers cl=
 ean up when stopping on error
@@ -215,214 +210,209 @@ M src/openvpnserv/interactive=2Ec
 rtions(+), 5 deletions(-)
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/o=
-penvpn refs/changes/15/2115/2
 
-diff --git a/src/openvpnserv/interactive=2Ec=
- b/src/openvpnserv/interactive=2Ec
+
+diff --git a/src/openvpnserv/interactive=2Ec =
+b/src/openvpnserv/interactive=2Ec
 index 4ef4e8b=2E=2E688432e 100644
---- a/=
-src/openvpnserv/interactive=2Ec
+--- a/s=
+rc/openvpnserv/interactive=2Ec
 +++ b/src/openvpnserv/interactive=2Ec
-@@ -4=
-301,7 +4301,7 @@
+@@ -43=
+01,7 +4301,7 @@
              }
-             else if (connect_error !=3D ER=
-ROR_IO_PENDING)
+             else if (connect_error !=3D ERR=
+OR_IO_PENDING)
              {
--                MsgToEventLog(M_SYSERR, L"C=
-ould not connect pipe");
-+                error =3D MsgToEventLog(M_SYSERR,=
- L"Could not connect pipe");
+-                MsgToEventLog(M_SYSERR, L"Co=
+uld not connect pipe");
++                error =3D MsgToEventLog(M_SYSERR, =
+L"Could not connect pipe");
                  break;
              }
-       =
-  }
+        =
+ }
 @@ -4370,10 +4370,7 @@
              CancelIo(pipe);
-             if (er=
-ror =3D=3D WAIT_FAILED)
+             if (err=
+or =3D=3D WAIT_FAILED)
              {
--                MsgToEventLog(M_SYS=
-ERR, L"WaitForMultipleObjects failed");
--                SetEvent(exit_even=
-t);
--                /* Give some time for worker threads to exit and then =
-terminate */
+-                MsgToEventLog(M_SYSE=
+RR, L"WaitForMultipleObjects failed");
+-                SetEvent(exit_event=
+);
+-                /* Give some time for worker threads to exit and then t=
+erminate */
 -                Sleep(1000);
-+                error =3D MsgTo=
-EventLog(M_SYSERR, L"WaitForMultipleObjects failed");
-                 brea=
-k;
++                error =3D MsgToE=
+ventLog(M_SYSERR, L"WaitForMultipleObjects failed");
+                 break=
+;
              }
              if (!threads)
 @@ -4392,6 +4389,20 @@
-       =
-  }
+        =
+ }
      }
  
-+    /* Let worker threads undo their changes before stopping =
-*/
++    /* Let worker threads undo their changes before stopping *=
+/
 +    if (threads)
 +    {
-+        status=2EdwCurrentState =3D SERVICE_ST=
-OP_PENDING;
++        status=2EdwCurrentState =3D SERVICE_STO=
+P_PENDING;
 +        ReportStatusToSCMgr(service, &status);
-+        SetEve=
-nt(exit_event);
-+        /* handles[0] is io_event, the rest are the worker=
- threads */
-+        if (WaitForMultipleObjects(handle_count - 1, handles +=
- 1, TRUE, INFINITE) =3D=3D WAIT_FAILED)
++        SetEven=
+t(exit_event);
++        /* handles[0] is io_event, the rest are the worker =
+threads */
++        if (WaitForMultipleObjects(handle_count - 1, handles + =
+1, TRUE, INFINITE) =3D=3D WAIT_FAILED)
 +        {
-+            Sleep(5000)=
-; /* if we can't wait, give some time */
++            Sleep(5000);=
+ /* if we can't wait, give some time */
 +        }
 +    }
-+    CloseHandle=
-Ex(&pipe);
++    CloseHandleE=
+x(&pipe);
 +
  out:
      FreeWaitHandles(handles);
-     CloseHandleEx(&io_ev=
-ent);
+     CloseHandleEx(&io_eve=
+nt);
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?u=
-sp=3Demail
-To unsubscribe, or for help writing mail filters, visit https://=
-gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?us=
+p=3Demail
+To unsubscribe, or for help writing mail filters, visit https://g=
+errit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newpatchse=
-t
-Gerrit-Project: openvpn
+Gerrit-MessageType: merged
+Gerr=
+it-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I24744f5b=
-c1b036e8abb9c1ec3cca13124aead441
+Gerrit-Change-Id: I24744f5bc1b036=
+e8abb9c1ec3cca13124aead441
 Gerrit-Change-Number: 2115
-Gerrit-PatchSet=
-: 2
-Gerrit-Owner: Heiko Hund <heiko@ist=2Eeigentlich=2Enet>
-Gerrit-Reviewer=
-: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: R=C4=83zvan Co=
-jocaru <razvanc@mailbox=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@list=
-s=2Esourceforge=2Enet>
+Gerrit-PatchSet: 2
+Ge=
+rrit-Owner: Heiko Hund <heiko@ist=2Eeigentlich=2Enet>
+Gerrit-Reviewer: Arne=
+ Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Reviewer: R=C4=83zvan Cojocaru=
+ <razvanc@mailbox=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Eso=
+urceforge=2Enet>
 
---YvZeSw2yANw=
+--9CSybe5JR18=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>uploaded patch set #2</strong> to the change originally created by Heik=
-o Hund=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?=
-usp=3Demail">View Change</a></p><p>The following approvals got outdated and=
- were removed:
-Code-Review+2 by R=C4=83zvan Cojocaru</p><pre class=3D"block=
-s" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">openv=
-pnserv: let workers clean up when stopping on error<br><br>If ConnectNamedP=
-ipe() or WaitForMultipleObjects() failed, the service<br>stopped without wa=
-iting for its worker threads, so routes and DNS<br>settings of running conn=
-ections were left behind=2E The service also<br>reported a wrong exit code=
-=2E<br><br>Signal the workers and wait for them like on a regular stop, and=
-<br>report the actual error=2E<br><br>Change-Id: I24744f5bc1b036e8abb9c1ec3=
-cca13124aead441<br>Signed-off-by: Heiko Hund &lt;heiko@ist=2Eeigentlich=2En=
-et&gt;<br>Acked-by: Razvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;<br>Gerrit=
- URL: https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115<br>Message-Id: &lt;20=
-261207211824=2E19918-1-gert@greenie=2Emuc=2Ede&gt;<br>URL: https://lore=2Ek=
-ernel=2Eorg/openvpn-devel/20261207211824=2E19918-1-gert@greenie=2Emuc=2Ede<=
-br>Signed-off-by: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt;<br>---<br>M =
-src/openvpnserv/interactive=2Ec<br>1 file changed, 16 insertions(+), 5 dele=
-tions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace=
-,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:2=
-9418/openvpn refs/changes/15/2115/2</pre><pre style=3D"font-family: monospa=
-ce,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpnserv/in=
-teractive=2Ec b/src/openvpnserv/interactive=2Ec</span><br><span>index 4ef4e=
-8b=2E=2E688432e 100644</span><br><span>--- a/src/openvpnserv/interactive=2E=
-c</span><br><span>+++ b/src/openvpnserv/interactive=2Ec</span><br><span>@@ =
--4301,7 +4301,7 @@</span><br><span>             }</span><br><span>         =
-    else if (connect_error !=3D ERROR_IO_PENDING)</span><br><span>         =
-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                =
-MsgToEventLog(M_SYSERR, L&quot;Could not connect pipe&quot;);</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+                error =3D MsgToEv=
-entLog(M_SYSERR, L&quot;Could not connect pipe&quot;);</span><br><span>    =
-             break;</span><br><span>             }</span><br><span>        =
- }</span><br><span>@@ -4370,10 +4370,7 @@</span><br><span>             Canc=
-elIo(pipe);</span><br><span>             if (error =3D=3D WAIT_FAILED)</spa=
-n><br><span>             {</span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-                MsgToEventLog(M_SYSERR, L&quot;WaitForMultipleObjects =
-failed&quot;);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-       =
-         SetEvent(exit_event);</span><br><span style=3D"color: hsl(0, 100%,=
- 40%);">-                /* Give some time for worker threads to exit and t=
-hen terminate */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
-           Sleep(1000);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+                error =3D MsgToEventLog(M_SYSERR, L&quot;WaitForMultipl=
-eObjects failed&quot;);</span><br><span>                 break;</span><br><=
-span>             }</span><br><span>             if (!threads)</span><br><s=
-pan>@@ -4392,6 +4389,20 @@</span><br><span>         }</span><br><span>     =
-}</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-    /* Let worker threads undo their changes before stopping */</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    if (threads)</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        status=2EdwCurrentState =3D SERVICE_STOP=
-_PENDING;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        Re=
-portStatusToSCMgr(service, &amp;status);</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+        SetEvent(exit_event);</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+        /* handles[0] is io_event, the rest =
-are the worker threads */</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        if (WaitForMultipleObjects(handle_count - 1, handles + 1, TRU=
-E, INFINITE) =3D=3D WAIT_FAILED)</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+            Sleep(5000); /* if we can&#39;t wait, give some time */</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    CloseHandleEx(&amp;pipe);</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+</span><br><span> out:</span><br><span=
->     FreeWaitHandles(handles);</span><br><span>     CloseHandleEx(&amp;io_=
-event);</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenv=
-pn=2Enet/c/openvpn/+/2115?usp=3Demail">change 2115</a>=2E To unsubscribe, o=
-r for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=
-=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"=
-http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemty=
-pe=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https:=
-//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?usp=3Demail"/><meta itemprop=3D"n=
-ame" content=3D"View Change"/></div></div>
+ong>submitted</strong> this change=2E</p><p><a href=3D"https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2115?usp=3Demail">View Change</a></p><div style=3D"w=
+hite-space:pre-wrap"></div><pre class=3D"blocks" style=3D"font-family: mono=
+space,monospace; white-space: pre-wrap;">openvpnserv: let workers clean up =
+when stopping on error<br><br>If ConnectNamedPipe() or WaitForMultipleObjec=
+ts() failed, the service<br>stopped without waiting for its worker threads,=
+ so routes and DNS<br>settings of running connections were left behind=2E T=
+he service also<br>reported a wrong exit code=2E<br><br>Signal the workers =
+and wait for them like on a regular stop, and<br>report the actual error=2E=
+<br><br>Change-Id: I24744f5bc1b036e8abb9c1ec3cca13124aead441<br>Signed-off-=
+by: Heiko Hund &lt;heiko@ist=2Eeigentlich=2Enet&gt;<br>Acked-by: Razvan Coj=
+ocaru &lt;razvanc@mailbox=2Eorg&gt;<br>Gerrit URL: https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2115<br>Message-Id: &lt;20261207211824=2E19918-1-gert@gr=
+eenie=2Emuc=2Ede&gt;<br>URL: https://lore=2Ekernel=2Eorg/openvpn-devel/2026=
+1207211824=2E19918-1-gert@greenie=2Emuc=2Ede<br>Signed-off-by: Gert Doering=
+ &lt;gert@greenie=2Emuc=2Ede&gt;<br>---<br>M src/openvpnserv/interactive=2E=
+c<br>1 file changed, 16 insertions(+), 5 deletions(-)<br><br></pre>
+<pre st=
+yle=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>diff=
+ --git a/src/openvpnserv/interactive=2Ec b/src/openvpnserv/interactive=2Ec<=
+/span><br><span>index 4ef4e8b=2E=2E688432e 100644</span><br><span>--- a/src=
+/openvpnserv/interactive=2Ec</span><br><span>+++ b/src/openvpnserv/interact=
+ive=2Ec</span><br><span>@@ -4301,7 +4301,7 @@</span><br><span>             =
+}</span><br><span>             else if (connect_error !=3D ERROR_IO_PENDING=
+)</span><br><span>             {</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-                MsgToEventLog(M_SYSERR, L&quot;Could not connect=
+ pipe&quot;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+          error =3D MsgToEventLog(M_SYSERR, L&quot;Could not connect pipe&q=
+uot;);</span><br><span>                 break;</span><br><span>            =
+ }</span><br><span>         }</span><br><span>@@ -4370,10 +4370,7 @@</span>=
+<br><span>             CancelIo(pipe);</span><br><span>             if (err=
+or =3D=3D WAIT_FAILED)</span><br><span>             {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                MsgToEventLog(M_SYSERR, L&q=
+uot;WaitForMultipleObjects failed&quot;);</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-                SetEvent(exit_event);</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-                /* Give some time for w=
+orker threads to exit and then terminate */</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-                Sleep(1000);</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+                error =3D MsgToEventLog(M_SY=
+SERR, L&quot;WaitForMultipleObjects failed&quot;);</span><br><span>        =
+         break;</span><br><span>             }</span><br><span>            =
+ if (!threads)</span><br><span>@@ -4392,6 +4389,20 @@</span><br><span>     =
+    }</span><br><span>     }</span><br><span> </span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    /* Let worker threads undo their changes bef=
+ore stopping */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+if (threads)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        status=2EdwCu=
+rrentState =3D SERVICE_STOP_PENDING;</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+        ReportStatusToSCMgr(service, &amp;status);</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+        SetEvent(exit_event=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        /* handle=
+s[0] is io_event, the rest are the worker threads */</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        if (WaitForMultipleObjects(handle=
+_count - 1, handles + 1, TRUE, INFINITE) =3D=3D WAIT_FAILED)</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+            Sleep(5000); /* if we can&#39;t =
+wait, give some time */</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    CloseHandleEx(&a=
+mp;pipe);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br=
+><span> out:</span><br><span>     FreeWaitHandles(handles);</span><br><span=
+>     CloseHandleEx(&amp;io_event);</span><br></pre><p>To view, visit <a hr=
+ef=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?usp=3Demail">change 2=
+115</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=
+=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p=
+><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscop=
+e itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link ite=
+mprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2115?usp=
+=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Ge=
-rrit-MessageType: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Pr=
-oject: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </=
-div>
-<div style=3D"display:none"> Gerrit-Change-Id: I24744f5bc1b036e8abb9c1=
-ec3cca13124aead441 </div>
-<div style=3D"display:none"> Gerrit-Change-Number=
-: 2115 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 2 </div>
-<div s=
-tyle=3D"display:none"> Gerrit-Owner: Heiko Hund &lt;heiko@ist=2Eeigentlich=
-=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwab=
-e &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Ge=
-rrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<d=
-iv style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=
-=2Esourceforge=2Enet&gt; </div>
+<=
+div style=3D"display:none"> Gerrit-MessageType: merged </div>
+<div style=3D=
+"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:none">=
+ Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Change-Id=
+: I24744f5bc1b036e8abb9c1ec3cca13124aead441 </div>
+<div style=3D"display:no=
+ne"> Gerrit-Change-Number: 2115 </div>
+<div style=3D"display:none"> Gerrit-=
+PatchSet: 2 </div>
+<div style=3D"display:none"> Gerrit-Owner: Heiko Hund &l=
+t;heiko@ist=2Eeigentlich=2Enet&gt; </div>
+<div style=3D"display:none"> Gerr=
+it-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div st=
+yle=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvanc@mai=
+lbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel=
+ &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
 
 </body></html>
---YvZeSw2yANw=--
+--9CSybe5JR18=--
 
 
---===============8072256737515346991==
+--===============5150395243361310134==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8072256737515346991==
+--===============5150395243361310134==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -433,5 +423,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8072256737515346991==--
+--===============5150395243361310134==--
 
