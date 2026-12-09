@@ -1,138 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F715606A31D
-	for <openvpn-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF9B606A32D
+	for <openvpn-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:43:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=W+D/Am/E;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=k7zvPuWc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=j4MJiWj6;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=WYXRYp9g
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=A9SNONzt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=DNatk2fc;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=SPx61W+F;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=YXH+Kc9U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F8UynG5mB/E7jA2XlAiTEJv+I77f+v8G2zco3ONTZlE=; b=W+D/Am/Evjxb1/a8BEMc328jO5
-	VoFqdo1m07MjRR8jHWp13BW8hbKkWc4rbi+VCxZ6SJgDjTnI06CRD06Pcv2Icgg+9ubAfnsA7rq1i
-	LuZYwY8bxAZL1asHVVfPCMC+BnnBjXKY6BJFollN9G+zrYOjNhgaEIMC7v6o63NuUEKo=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=6VQt4TuAObLAO+qufalGVPXzE89USYSfk/qiiw1M8Vw=; b=A9SNONztmtkg0r+RGOBdpKr/uT
+	clmSuMRipysl0vukNoYZLrAtxpLClg6oIViMnXGdD14viKC55Sjv/VNLK0gXxaiNxZu+bifd7q8SU
+	yFG8X4KHfRZK4F18mpJHCdbmcq0IFRZh9jyJs0yUF+wg36Wb6Vggd85+87/o3eIAcsx4=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xbJKd-000000005w8-15cq;
-	Wed, 09 Dec 2026 15:11:47 +0000
+	id 1xbJpA-000000001LI-44Za;
+	Wed, 09 Dec 2026 15:43:20 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xbJKb-000000005vt-0JvT
+ (envelope-from <gerrit@openvpn.net>) id 1xbJos-000000001Ku-0llo
  for openvpn-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 15:11:45 +0000
+ Wed, 09 Dec 2026 15:43:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tdbc8jH5OCdy8wKx1Erz4wjsyZcNVRMrTrnBjgUuE9k=; b=k7zvPuWczN2+VUgHe5+esCbrP2
- XZbv+qAYCY5JE9wYlIiEHPi7tUwmUnj3q/w+lPRVN7jfOSxSNFBV6cPNnT4LYGtLn26EXgyOxyoqN
- m2uCInF9TRugOix2IyIbXF9wxv3YRsP1qK3DWRnGMwEoNItJe1EfzoDhWKas+bgDazQg=;
+ bh=OxQQsRFLkCZaoCsRA4TwFu9D7r9G1wlC09bmcWymyRo=; b=DNatk2fclTIMr8F8vJWWbVEZS+
+ DOiizYPfK+PbTk1uypr5ZjgC9bkhahoh4LksA+z6DV3yn2bub8XP9OXvhTh5x3avgRaBHgpkgBJTU
+ MrMhV7QGzilTRpBbIwlkQOj+DWEAQY58O/LxvB3Ki4hyWx7n1L55sH/ZFJKwRou65rl0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=tdbc8jH5OCdy8wKx1Erz4wjsyZcNVRMrTrnBjgUuE9k=; b=j4MJiWj6QYHmNhvmLLkk63ENh8
- hTFNiNnTQftCqRNtSS5PCk0lF54F6G0S4E7Y6y+IKffas3H9VMIplaZZjsF7JkkoSJc8Vkhgf2iJq
- uoXc8/FJp25EnersJkOFuSZJZsJb5+smjyOgK1rPbf2zSBXPUO5KiLvo9DZALNeUN38k=;
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=OxQQsRFLkCZaoCsRA4TwFu9D7r9G1wlC09bmcWymyRo=; b=SPx61W+F0SlM/SSZBzyUtO+gNJ
+ SVMbu3iySyEFdu4SKp8wing/g3EQ4gqEXi3FkADTtigABlEZsKJfbZop1ex2FYKJUBeCP96w1lz8K
+ hIkHKCOGHVmi864PbePmuBhkQxPTndAo5kHQaP8uUonFpxcJByQfoK05VB+BP66Ql1iQ=;
+Received: from mail-wr1-f50.google.com ([209.85.221.50])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xbJKZ-000000005C4-1Gie for openvpn-devel@lists.sourceforge.net;
- Wed, 09 Dec 2026 15:11:44 +0000
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso7333425e9.2
+ id 1xbJon-000000007WC-26U4 for openvpn-devel@lists.sourceforge.net;
+ Wed, 09 Dec 2026 15:43:00 +0000
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so812677f8f.1
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 09 Dec 2026 07:11:43 -0800 (PST)
+ Wed, 09 Dec 2026 07:42:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1796829097; x=1797433897; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1796830971; x=1797435771; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=tdbc8jH5OCdy8wKx1Erz4wjsyZcNVRMrTrnBjgUuE9k=;
- b=WYXRYp9grVqwfRyK16pED3136d6JHdhnwSQMA67KsnX+cfGUZoeav1YB/+TkwSJ3Di
- 9krLTFkDrAcunSu0FlL4QXGUUF6Y5CLQQ19mMEcAdV6Az+tiOPdYuiMfIZDjEInp3zZo
- Ud+UwJhNm+YceTb0h5MeEwT6JnhdiaQ0TJ0bVToxYaKEXVDAOlE/d33TVv9MhyVSUqKJ
- nNg2/iu2ExN+OKYwNBNAmQ/wCWiyaM7VK2cQ44XYEKKYSJ/Ns6eG/Pxd8qhkmBt4qU18
- 4LNllzsaLrKqx2JRdMugtY0VZfOAVUEtNPe6SlD+qWQaLVYmT7ETtYpI/WxwdJ1EVtj0
- 7Yew==
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=OxQQsRFLkCZaoCsRA4TwFu9D7r9G1wlC09bmcWymyRo=;
+ b=YXH+Kc9USOgwfmywm5phhxbB7Mm7SNe4T2tm5sfXokuKIiJnoMzm8RJzhbd0QZqk1v
+ ku+0oYtbZ9dntK2Bn2AGaABzCzy4UvmbmJtXXcjSNhfJnBREsJqdSwolDQr517ZAzUuR
+ viums53o4w6OhXTW/7iMyxl9aG+3ohxhhbtSrgMAK77snWIgLRh+elFoJ5T3/mMtXFvc
+ 5f4X6sb1qATXWufdckvRjFH3CdMo0zr/KumGxDwDPlbjqKFQF8rLd4UwK9JTa345OdpX
+ LazSdrOo437RSVIjyCPZL3OuIhng7zJgD50jSmKl1bDuTEZTQy2BIRpq6RuUXSDoV4f7
+ HeUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796829097; x=1797433897;
+ d=1e100.net; s=20260707; t=1796830971; x=1797435771;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=tdbc8jH5OCdy8wKx1Erz4wjsyZcNVRMrTrnBjgUuE9k=;
- b=k21DDt1RKyR9EUANu7Z5XZRijW5O6l+ARP1mXVSPGQuCpdFFAcpxC1PcCS0X8Z2GPE
- ASqQSc3mWtQsI+81CWBKwiwzfD7KQ3LMntPaf/Lh5eNy51lGBKHoU5lRBxIjDXEMEMFq
- bHjTV+bxesLdnN5DXWNDPOwzipjwFsrNPIJ/MXv/E76VFLm/kEAZlQ2FrnyF59pUVHYb
- FYroC1n5W9sNxf53/pyFgnwJROA2gfu14MspNJv4ZkZjVYxYVYX6QknXVo7VB3/jzHyE
- +j5rhZMIPz8AyGzDH9BVLZxL77urc7Kgv+tLVVqrnJVb13mSCmBUTsR0P83lgczAq6Ny
- iZsA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGQ7m3BEW0wwrhZt4FpijxS6hYxZksWWi8/WpFKk7DS3BKKEBxPk95lS8RmvsPShHaYHW/JCR6k87DbG6e8@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z9xEU0wg0fQ2kRyZ0+p3D4kCweqqq/JRwTrCewr+ISSDBCnaeUj
- cUm7z5XxDQ9+Yj6/3gbpd33cVz4oGrHKmnlhCV0rmCf67IOw/JMX06daxDydhFybsZtEByBDtIX
- WVsBWCc/tHYGEEC7GFC8+ma6LyxwAiio5cLfrFFJB84dXC2ET7yo0D1ys4tw2VihY5Qji
-X-Gm-Gg: AZFdTZeeBcxfsMGd5fvvB1/W0K+FVvY0hHZzdPjWu4/UjWbob/aeuNyL/J6Qy7O4SKn
- fpabxgGI+H/y57Y4PwNsAruSLttj2fSOzaeG92RxaWWkgiWb3mi1pS9SJ1DVKvt4GSWaF89qoAB
- llmFyo+fEItNnRPeyTOmlcgvtFlGckuntOj1a2qzM8AmMMfM5I7jB/A3k0fFnYWENPAoWgwYiA9
- i8YPPVax22W7Ldvj3DbH1E0v0Yss+eGOR8Jgjt2KxqDpye6cV1EO9IGplSJSVQc7J7D+IQ12VFP
- lllqglRODkxqnoz6r5Kk3K+geUVkUJJuQW/G1M9zDP+XIvBxG8MB0t935GUq1ALUKjoriQf+AlZ
- 2UTu/xLait5rp7ydan+s4kQTYKpn9n5eSKzfwl1nmEWOfd6HbIUbFDs78D9ntqWkm5sDByWus58
- LC1oXdlru3YJwAyp9Gb8imTbiw66Udrn1hr/gU/nY/HJyxmH79K7oenZLTavTdlHZQwSc1Mg2Of
- 96hWMHhP1FzpTxBDu+uXnO547wKhOG6wNeK0bIAKsJ59/rs3ZL4PT1JPVg9hKomIZ0JlZC0gsUq
- AHKGfm4qMCvjg7XxCbjQW+5TGuAqooWnCO8HI6+y/XP9dFGVI9GOJy7aKaT/+55c+zU5dVCv38c
- SpfIv2EGisYknZKAavb6qsPukS7eopfO9SAKeXV+GKKAI498VjcftLpU85iNqV8Ndr138cIZIQc
- 77rmafjQoepcLlkQ==
-X-Received: by 2002:a05:600c:3ac9:b0:4bb:7e4e:de69 with SMTP id
- 5b1f17b1804b1-4bc0ed48b7emr62121275e9.20.1796829096382; 
- Wed, 09 Dec 2026 07:11:36 -0800 (PST)
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=OxQQsRFLkCZaoCsRA4TwFu9D7r9G1wlC09bmcWymyRo=;
+ b=KW6lG/Pp/WQEdmSC2cYnw31iwRw3LMjBQl/VXYjrbnlfuXyWIhtJF0q3VPBa7X0/W9
+ gB8K+uic6HBEVjJ225WJN2T1tWfb+U+FSnIDV5zAhJPCX6EDUKQc5xSYmRXljKySzpmw
+ 7JzXlZ0ey2z70xv0Qj1Szp3urJ1ERnIRv+gxdWKyl7UTHN6Mpqlg8A+8ZwXzvDJbpSi2
+ eccKmr3q5D+v/t8qXYPeEQqoLiQaXsxIS4NGOkWzXoccWo9hNzi1RZ1d3tHC0aiBHPzr
+ Zo0fhDo9cgj3gdQdRRk8xnko5Q9+6IGtO/yuIMHRwSyadRmafYz0NM+7ronAX1trhJkI
+ EF+A==
+X-Gm-Message-State: AB4q+uGCkM3h+/U/ptL9FWfaZttfrhjjl51kh67+KmA991AfEpaYvOE8
+ NNDqbjterb24x5/ozmMiY9DwQgj8RgM0d/RgGMYRbVE822m+NvNvUMEFwugSk08bIxzLdsKio7m
+ v05JDT2opRq9jlHOd9MaGVJTCfKsDxRApPQP9xY3gtcNNr5MJpl6T88080pc01zy65O8+9t0IHg
+ ukobtnFg==
+X-Gm-Gg: AZFdTZchF9zJQ7lua9R0fX42rdYr5GhyhUHBysQp5AYWofUS5vofoGk4iJXNaXchNIj
+ 5tb9z8RSqVP7H+PpQ+1+0GEcYjL5aBARE/ptHGY9vrG0lYQ91EfHQznNkgK6oH4tZpGdyZs4o4Z
+ nNFpMKe6Nl56Th77IkWJRs4BWPRc7FR+C+Jkem+ffP/zzg1xSUJQ4V0NkQ6uW+INV6lJVWZ/U3I
+ tDbXI3Uombi0P+IS/UjqE0WAOyxTETU8CLOxf1T/YgBs7NlgWhFgsW1ms71St8+YkOJlZOXF1QY
+ 28O1ypZ8S0yTKAHNtH6LCQV6EBameSXZ/bIMSsBjLZbA+60ZyO1oynHa0NBnPc9HefvnxxvFRhe
+ kst+CRCR2xfizlcMB3r+cBE7SKp6fv0kjl4cOLfjLD5IAUU3Dq9L3zv4kkx6KOmzqRJx3pZkAKI
+ Svte4tnGGsyvLIUk1C1M5N6Jq436cNsbYo1cxlKg6gfqRQfBgwTSSISa369gFu0vfCWsjqVMdbw
+ fuxwqb0Xd6dJAFCi9Z6V0kxZqlkidDKZvd4rxgqfpTMh8JjJYeG3bpv/3bQidGaQOlkKQucT+14
+ IIl4hNObUW8CF+KuxQBDXk+AfAvKZplZMA3MjhzQylez1j0AfzgDDKqIC/FbIraVPco99V5D082
+ xrHWnBm8SL0mHUzvTm5edxkQkSw10iC5gqbiYbn6XYoCBxKJK0VZBtUaXBPpUMAbu4MM9niwvCV
+ +wjBIFQaWIKPiccIdR/uQJ6Dx990RZ14+1HCI=
+X-Received: by 2002:a05:6000:455a:b0:4a8:cf12:6f34 with SMTP id
+ ffacd0b85a97d-4e03fd8e80cmr3884487f8f.4.1796830970598; 
+ Wed, 09 Dec 2026 07:42:50 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc0ed61f92sm65057605e9.0.2026.12.09.07.11.35
+ ffacd0b85a97d-4e028671715sm6459894f8f.27.2026.12.09.07.42.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 07:11:36 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
+ Wed, 09 Dec 2026 07:42:50 -0800 (PST)
+X-Google-Original-From: "Marco Baffo (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 9 Dec 2026 15:11:35 +0000
-To: Aravind O R <aravindor@gmail.com>
+Date: Wed, 9 Dec 2026 15:42:49 +0000
+To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: merged
-X-Gerrit-PatchSet: 3
-X-Gerrit-Change-Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a
-X-Gerrit-Change-Number: 2410
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: Icb1658c727d464bb254a024b8ea55d0494ca23e5
+X-Gerrit-Change-Number: 2415
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2410?usp=email>
-X-Gerrit-Commit: 5e09c18a613d8c2e09f44cb7a879651802687460
-In-Reply-To: <gerrit.1796571151000.I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a@gerrit.openvpn.net>
-References: <gerrit.1796571151000.I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2NTcxMTUxMDAwLkk1YzJiM2QwZmYzYjlhOGJiYmZlNjA1YjI4MDViOWFmMTc4Yzg0ZDlhQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <3398ec8449e6751eec08eae8f6a8f8048d5a31ca-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2415?usp=email>
+X-Gerrit-Commit: d447fa2854da37a3d1a88caa1e1049509f645184
+References: <gerrit.1796830965000.Icb1658c727d464bb254a024b8ea55d0494ca23e5@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk2ODMwOTY1MDAwLkljYjE2NThjNzI3ZDQ2NGJiMjU0YTAyNGI4ZWE1NWQwNDk0Y2EyM2U1QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <9cc0e1d00719e9e92804e69ae46555f806224d59-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 0.8 (/)
-X-Headers-End: 1xbJKZ-000000005C4-1Gie
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: configure: compile
- the hardening flag test with -c first
+X-Headers-End: 1xbJon-000000007WC-26U4
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: dns: rebuild DHCP
+ fallback for dns-up
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -142,373 +139,683 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
+From: "Marco Baffo \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, aravindor@gmail.com, arne-openvpn@rfc2549.org,
- razvanc@mailbox.org, openvpn-devel@lists.sourceforge.net,
- frank@lichtenheld.com
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
- Arne Schwabe <arne-openvpn@rfc2549.org>,
+Reply-To: marco@mandelbit.com, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net
+Cc: "Marco Baffo \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1053167094962375424=="
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============8160412148947430112=="
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
+	PDS_BAD_THREAD_QP_64,SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,
+	WEIRD_PORT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1053167094962375424==
+--===============8160412148947430112==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="4k36NQ6mWG4="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="HPeDEOwlerQ="; charset=UTF-8
 
---4k36NQ6mWG4=
+--HPeDEOwlerQ=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Gert Doering has submitted this change=2E ( https://gerrit=2Eopenvpn=2Enet/=
-c/openvpn/+/2410?usp=3Demail )
+Attention is currently required from: Arne Schwabe=2E
 
-Change subject: configure: compile the hard=
-ening flag test with -c first
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E
-
-configure: compile the hardening flag test with -c first
-
+Hello Arne Schwabe,
 =
-Since fe4f98d8 ("configure: add compiler and linker hardening flags"),
-the =
-macos-15 builds on GitHub Actions fail with --enable-werror:
 
-  clang: erro=
-r: argument unused during compilation:
-  '-fstack-clash-protection' [-Werro=
-r,-Wunused-command-line-argument]
+I'd like you to do a code review=2E
+Please visit
 
-clang does not use -fstack-clash-protect=
-ion for macOS targets and
-reports it as unused=2E The configure test did no=
-t see that on macOS 15:
-it compiles and links the test program in one step,=
- with LIBS after the
-source file (-lresolv there), and older clang versions=
- do not report
-unused compile options when the last input of a link is a li=
-brary=2E
-clang 18 behaves that way, and so does Apple clang 17 on macos-15=
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2415?usp=3Demail
+
+to review the following change=2E
+=
+
+
+Change subject: dns: rebuild DHCP fallback for dns-up
+=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+
+dns: rebuild DHCP fallback for =
+dns-up
+
+The initial pull can build a DNS server list from dhcp-option DNS=
 =2E
-Newer clang reports the option in that case too: on macos-26 (Apple
-cla=
-ng 21), configure already leaves it out=2E The build compiles each
-file wit=
-h -c, where the option is always reported=2E
+A later PUSH_UPDATE carrying only dhcp-option DNS replaces from_dhcp=2E=
 
-Compile the test program with=
- -c first and link it afterwards, so a
-flag is only added if both steps suc=
-ceed without output on stderr=2E The
-program is written once with AC_LANG_C=
-ONFTEST, and AC_COMPILE_IFELSE
-and AC_LINK_IFELSE both use it=2E
+Postprocessing sees the existing server list and skips the conversion,
+so =
+the DNS script keeps receiving the old addresses=2E
 
-Tested on=
- x86_64 Linux only=2E With gcc 16 and clang 23 (also with
-ASan/UBSan, and w=
-ith LIBS=3D-lm), configure adds the same flags as
-before=2E For an arm64 ma=
-cOS target, the clang 18 driver of Ubuntu 24=2E04
-reports -fstack-clash-pro=
-tection as unused with -c and in a link that
-ends with the source file, but=
- not in a link that ends with -lresolv=2E
-Not tested on macOS itself=2E
+When the explicit --dn=
+s server list is empty, build the fallback from
+the current from_dhcp value=
+s at dns-up and save it for dns-down=2E
 
-As=
-sisted-by: Claude Code:claude-opus-5-5
-Change-Id: I5c2b3d0ff3b9a8bbbfe605b2=
-805b9af178c84d9a
-Signed-off-by: Aravind O R <aravindor@gmail=2Ecom>
-Acked-b=
-y: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit URL: https://gerrit=
-=2Eopenvpn=2Enet/c/openvpn/+/2410
-Message-Id: <20261209125630=2E3997-1-gert=
-@greenie=2Emuc=2Ede>
-URL: https://www=2Email-archive=2Ecom/openvpn-devel@li=
-sts=2Esourceforge=2Enet/msg42562=2Ehtml
-Signed-off-by: Gert Doering <gert@g=
-reenie=2Emuc=2Ede>
+Keeping the DHCP fallback out of d=
+ns->servers also preserves the new
+foreign_option_* values for legacy --up =
+scripts=2E The old server list
+made postprocessing replace those values wit=
+h stale addresses=2E
+
+Only add an entry for DOMAIN when it is set=2E An emp=
+ty first entry
+left dns_search_domain_1 unset, so the systemd resolv=2Econf=
+ fallback
+and Haiku scripts skipped the entire DOMAIN-SEARCH list=2E
+
+Chang=
+e-Id: Icb1658c727d464bb254a024b8ea55d0494ca23e5
+Signed-off-by: Marco Baffo =
+<marco@mandelbit=2Ecom>
 ---
-M configure=2Eac
-1 file changed, 17 insertions(+), 8=
- deletions(-)
+M src/openvpn/dns=2Ec
+M src/openvpn/dns=2Eh
+M s=
+rc/openvpn/options=2Ec
+3 files changed, 72 insertions(+), 48 deletions(-)
 
-
-
-
-diff --git a/configure=2Eac b/configure=2Eac
-index 2a9efc=
-3=2E=2E803498d 100644
---- a/configure=2Eac
-+++ b/configure=2Eac
-@@ -1293,12=
- +1293,17 @@
- # fortified libc functions still compiles and links with -Wer=
-ror, as in
- # ACL_CHECK_ADD_COMPILE_FLAGS, and without any output on stderr=
-: with
- # ac_c_werror_flag set (as AC_LANG_WERROR does, but only for this t=
-est),
--# AC_LINK_IFELSE fails on such output=2E That catches linker warning=
-s, which
--# -Werror does not turn into errors (GNU ld and lld only warn abo=
-ut an
--# unknown -z option)=2E If the user's flags alone make the program w=
-arn,
--# nothing is added=2E The accepted flags go in front of CFLAGS and LD=
-FLAGS,
--# so a choice made there by the user (e=2Eg=2E -fno-stack-protector=
- or
--# -Wl,-z,lazy) takes precedence=2E
-+# AC_COMPILE_IFELSE and AC_LINK_IF=
-ELSE fail on such output=2E That catches
-+# linker warnings, which -Werror =
-does not turn into errors (GNU ld and lld
-+# only warn about an unknown -z =
-option)=2E The program is compiled with -c
-+# first, like the sources: when=
- older clang versions (e=2Eg=2E clang 18, or
-+# Apple clang 17 on macOS 15)=
- compile and link in one step and the last
-+# input is a library, like -lre=
-solv from LIBS, they do not report an
-+# option the target does not use, su=
-ch as -fstack-clash-protection on
-+# macOS=2E If the user's flags alone mak=
-e the program warn, nothing is
-+# added=2E The accepted flags go in front o=
-f CFLAGS and LDFLAGS, so a choice
-+# made there by the user (e=2Eg=2E -fno-=
-stack-protector or -Wl,-z,lazy) takes
-+# precedence=2E
- AC_DEFUN([ACL_CHECK=
-_ADD_HARDENING_FLAG], [
-     AC_MSG_CHECKING([whether to add $2])
-     old_=
-hardening_flags=3D"$hardening_$1"
-@@ -1309,7 +1314,8 @@
-     CFLAGS=3D"-Wer=
-ror $hardening_cflags $CFLAGS"
-     LDFLAGS=3D"$hardening_ldflags $LDFLAGS"=
-
-     ac_c_werror_flag=3D"yes"
--    AC_LINK_IFELSE([AC_LANG_SOURCE([[$3
-+  =
-  hardening_ok=3D"no"
-+    AC_LANG_CONFTEST([AC_LANG_SOURCE([[$3
- #include =
-<stdio=2Eh>
- #include <string=2Eh>
- int main(int argc, char **argv)
-@@ -131=
-8,7 +1324,10 @@
-     snprintf(buf, sizeof(buf), "%s", argv[0]);
-     memcpy=
-(buf, argv[0], (size_t)argc);
-     return buf[0];
--}]])], [hardening_ok=3D"=
-yes"], [hardening_ok=3D"no"; hardening_$1=3D"$old_hardening_flags"])
-+}]])]=
-)
-+    AC_COMPILE_IFELSE([], [AC_LINK_IFELSE([], [hardening_ok=3D"yes"])])
 =
-+    rm -f conftest=2E$ac_ext
-+    test "${hardening_ok}" =3D "yes" || hard=
-ening_$1=3D"$old_hardening_flags"
-     AC_MSG_RESULT([$hardening_ok])
-     =
-CFLAGS=3D"$old_cflags"
-     LDFLAGS=3D"$old_ldflags"
+
+
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/15/241=
+5/1
+
+diff --git a/src/openvpn/dns=2Ec b/src/openvpn/dns=2Ec
+index 79c3ac67=
+=2E=2E637ab1b 100644
+--- a/src/openvpn/dns=2Ec
++++ b/src/openvpn/dns=2Ec
+@@=
+ -976,6 +976,53 @@
+     return true;
+ }
+ 
++#ifndef TARGET_ANDROID
++/**
++ * =
+Builds a DNS fallback from parsed DHCP options=2E
++ *
++ * @param   dns     =
+    Empty DNS options whose arena owns the fallback
++ * @param   dhcp      =
+  Parsed DHCP options
++ */
++static void
++dns_options_from_dhcp(struct dns_o=
+ptions *dns, const struct dhcp_options *dhcp)
++{
++    if (!dhcp->dns_len &&=
+ !dhcp->dns6_len)
++    {
++        return;
++    }
++
++    struct gc_arena *gc=
+ =3D &dns->gc;
++    struct dns_domain **entry =3D &dns->search_domains;
++  =
+  if (dhcp->domain)
++    {
++        ALLOC_OBJ_CLEAR_GC(*entry, struct dns_d=
+omain, gc);
++        (*entry)->name =3D string_alloc(dhcp->domain, gc);
++  =
+      entry =3D &(*entry)->next;
++    }
++
++    for (unsigned int i =3D 0; i=
+ < dhcp->domain_search_list_len; ++i)
++    {
++        ALLOC_OBJ_CLEAR_GC(*e=
+ntry, struct dns_domain, gc);
++        (*entry)->name =3D string_alloc(dhcp=
+->domain_search_list[i], gc);
++        entry =3D &(*entry)->next;
++    }
++
+=
++    struct dns_server *server =3D dns_server_get(&dns->servers, 0, gc);
++ =
+   for (unsigned int i =3D 0; i < dhcp->dns_len && server->addr_count < SIZ=
+E(server->addr); ++i)
++    {
++        struct dns_server_addr *addr =3D &ser=
+ver->addr[server->addr_count++];
++        addr->family =3D AF_INET;
++      =
+  addr->in=2Ea4=2Es_addr =3D htonl(dhcp->dns[i]);
++    }
++    for (unsigned=
+ int i =3D 0; i < dhcp->dns6_len && server->addr_count < SIZE(server->addr)=
+; ++i)
++    {
++        struct dns_server_addr *addr =3D &server->addr[serve=
+r->addr_count++];
++        addr->family =3D AF_INET6;
++        addr->in=2Ea=
+6 =3D dhcp->dns6[i];
++    }
++}
++#endif /* ifndef TARGET_ANDROID */
++
+ stati=
+c void
+ run_up_down_command(bool up, const struct dns_options *dns, const s=
+truct tuntap *tt,
+                     struct dns_updown_runner_info *updow=
+n_runner)
+@@ -1108,8 +1155,17 @@
+ {
+     struct dns_options *applied =3D &d=
+uri->applied_options;
+     const struct dns_options *dns =3D up ? &o->dns_o=
+ptions : applied;
+-    if (!dns->servers)
++    struct dns_options next =3D =
+{ =2Egc =3D gc_new() };
++#if !defined(_WIN32) && !defined(TARGET_ANDROID)
++=
+    if (up && !dns->servers)
+     {
++        dns_options_from_dhcp(&next, &=
+dns->from_dhcp);
++    }
++#endif
++    const struct dns_server *s =3D next=2E=
+servers ? next=2Eservers : dns->servers;
++    if (!s)
++    {
++        gc_fr=
+ee(&next=2Egc);
+         return;
+     }
+ #ifdef _WIN32
+@@ -1117,12 +1173,12=
+ @@
+     const struct tuntap_options *tto =3D &o->tuntap_options;
+     if (=
+up && (tto->ip_win32_type =3D=3D IPW32_SET_DHCP_MASQ || tto->ip_win32_type =
+=3D=3D IPW32_SET_ADAPTIVE))
+     {
++        gc_free(&next=2Egc);
+         r=
+eturn;
+     }
+ #endif
+ 
+     /* Warn about adding servers of unsupported AF=
+ */
+-    const struct dns_server *s =3D dns->servers;
+     while (up && s)
+=
+     {
+         size_t bad_count =3D 0;
+@@ -1156,17 +1212,21 @@
+ #ifndef _W=
+IN32
+         if (!dns->updown || (o->up_script && !dns_updown_user_set(dns=
+) && !dns_updown_forced(dns)))
+         {
++            gc_free(&next=2Egc);=
+
+             return;
+         }
+ #endif
+ 
+         /* Push processing can =
+replace these options before DNS is brought down=2E */
+-        struct gc_a=
+rena *gc =3D &applied->gc;
+-        gc_free(gc);
+-        applied->search_d=
+omains =3D clone_dns_domains(dns->search_domains, gc);
+-        applied->se=
+rvers =3D clone_dns_servers(dns->servers, gc);
+-        applied->updown =3D=
+ string_alloc(dns->updown, gc);
+-        applied->updown_flags =3D dns->upd=
+own_flags;
++        if (!next=2Eservers)
++        {
++            next=2Esea=
+rch_domains =3D clone_dns_domains(dns->search_domains, &next=2Egc);
++      =
+      next=2Eservers =3D clone_dns_servers(dns->servers, &next=2Egc);
++    =
+    }
++        next=2Eupdown =3D string_alloc(dns->updown, &next=2Egc);
++  =
+      next=2Eupdown_flags =3D dns->updown_flags;
++        gc_free(&applied-=
+>gc);
++        *applied =3D next;
+         dns =3D applied;
+     }
+ 
+diff -=
+-git a/src/openvpn/dns=2Eh b/src/openvpn/dns=2Eh
+index 63a24fa=2E=2E2a4e44f=
+ 100644
+--- a/src/openvpn/dns=2Eh
++++ b/src/openvpn/dns=2Eh
+@@ -197,6 +197,=
+8 @@
+ 
+ /**
+  * Uses the current DNS settings for dns-up and saves them for=
+ dns-down=2E
++ * When the --dns server list is empty, the DNS script can us=
+e a fallback
++ * built from --dhcp-option=2E
+  * dns-down uses the saved se=
+ttings and releases the copy=2E
+  *
+  * @param   up          Boolean to set=
+ this call to "up" when true
+diff --git a/src/openvpn/options=2Ec b/src/ope=
+nvpn/options=2Ec
+index 178bbf0=2E=2E4b98662 100644
+--- a/src/openvpn/option=
+s=2Ec
++++ b/src/openvpn/options=2Ec
+@@ -2871,8 +2871,7 @@
+  * @brief Postpr=
+ocess DNS related settings
+  *
+  * Discard existing --dhcp-options from the=
+ env if needed and possibly
+- * replace them with values from --dns=2E If n=
+o --dns servers are set copy
+- * the --dhcp-option values over for --dns-up=
+down runs=2E
++ * replace them with values from --dns=2E
+  *
+  * @param o   =
+  pointer to the options struct
+  * @param es    env set to modify potentia=
+lly
+@@ -2927,44 +2926,7 @@
+         }
+     }
+ 
+-    if (!dns->servers)
+-   =
+ {
+-        /* Copy --dhcp-options to dns_options */
+-        struct dhcp_o=
+ptions *dhcp =3D &dns->from_dhcp;
+-
+-        if (dhcp->dns_len || dhcp->dns=
+6_len)
+-        {
+-            struct dns_domain **entry =3D &dns->search_d=
+omains;
+-            ALLOC_OBJ_CLEAR_GC(*entry, struct dns_domain, &dns->gc=
+);
+-            struct dns_domain *domain =3D *entry;
+-            domain->=
+name =3D dhcp->domain;
+-            entry =3D &domain->next;
+-
+-           =
+ for (unsigned int i =3D 0; i < dhcp->domain_search_list_len; ++i)
+-       =
+     {
+-                ALLOC_OBJ_CLEAR_GC(*entry, struct dns_domain, &dns-=
+>gc);
+-                struct dns_domain *search_domain =3D *entry;
+-      =
+          search_domain->name =3D dhcp->domain_search_list[i];
+-           =
+     entry =3D &search_domain->next;
+-            }
+-
+-            struct d=
+ns_server *server =3D dns_server_get(&dns->servers, 0, &dns->gc);
+-        =
+    const size_t max_addrs =3D SIZE(server->addr);
+-            for (unsign=
+ed int i =3D 0; i < dhcp->dns_len && server->addr_count < max_addrs; ++i)
+-=
+            {
+-                server->addr[server->addr_count]=2Ein=2Ea4=
+=2Es_addr =3D htonl(dhcp->dns[i]);
+-                server->addr[server->ad=
+dr_count]=2Efamily =3D AF_INET;
+-                server->addr_count +=3D 1;=
+
+-            }
+-            for (unsigned int i =3D 0; i < dhcp->dns6_len =
+&& server->addr_count < max_addrs; ++i)
+-            {
+-                ser=
+ver->addr[server->addr_count]=2Ein=2Ea6 =3D dhcp->dns6[i];
+-               =
+ server->addr[server->addr_count]=2Efamily =3D AF_INET6;
+-                s=
+erver->addr_count +=3D 1;
+-            }
+-        }
+-    }
+-    else if (o-=
+>up_script && !dns_updown_user_set(dns) && !dns_updown_forced(dns))
++    if=
+ (dns->servers && o->up_script && !dns_updown_user_set(dns) && !dns_updown_=
+forced(dns))
+     {
+         /* Set foreign option env vars from --dns conf=
+ig */
+         const struct dns_domain *d =3D dns->search_domains;
 
 -- 
-To view, visit ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2410?usp=3Demail
-To unsubscribe, o=
-r for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/setti=
-ngs?usp=3Demail
+To =
+view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2415?usp=3Demail
+To =
+unsubscribe, or for help writing mail filters, visit https://gerrit=2Eopenv=
+pn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: merged
-Gerrit-Project: openvpn
-Gerrit-=
-Branch: master
-Gerrit-Change-Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a
-=
-Gerrit-Change-Number: 2410
-Gerrit-PatchSet: 3
-Gerrit-Owner: Aravind O R <ar=
-avindor@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2E=
-org>
-Gerrit-Reviewer: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Re=
-viewer: Gert Doering <gert@greenie=2Emuc=2Ede>
-Gerrit-Reviewer: R=C4=83zvan=
- Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-Reviewer: openvpn-devel <openvpn-d=
-evel@lists=2Esourceforge=2Enet>
+Gerrit-MessageType: newchange
+Gerrit-Project=
+: openvpn
+Gerrit-Branch: master
+Gerrit-Change-Id: Icb1658c727d464bb254a024b=
+8ea55d0494ca23e5
+Gerrit-Change-Number: 2415
+Gerrit-PatchSet: 1
+Gerrit-Owner=
+: Marco Baffo <marco@mandelbit=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-o=
+penvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourc=
+eforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---4k36NQ6mWG4=
+--HPeDEOwlerQ=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>submitted</strong> this change=2E</p><p><a href=3D"https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2410?usp=3Demail">View Change</a></p><div style=3D"w=
-hite-space:pre-wrap"></div><pre class=3D"blocks" style=3D"font-family: mono=
-space,monospace; white-space: pre-wrap;">configure: compile the hardening f=
-lag test with -c first<br><br>Since fe4f98d8 (&quot;configure: add compiler=
- and linker hardening flags&quot;),<br>the macos-15 builds on GitHub Action=
-s fail with --enable-werror:<br><br>  clang: error: argument unused during =
-compilation:<br>  &#39;-fstack-clash-protection&#39; [-Werror,-Wunused-comm=
-and-line-argument]<br><br>clang does not use -fstack-clash-protection for m=
-acOS targets and<br>reports it as unused=2E The configure test did not see =
-that on macOS 15:<br>it compiles and links the test program in one step, wi=
-th LIBS after the<br>source file (-lresolv there), and older clang versions=
- do not report<br>unused compile options when the last input of a link is a=
- library=2E<br>clang 18 behaves that way, and so does Apple clang 17 on mac=
-os-15=2E<br>Newer clang reports the option in that case too: on macos-26 (A=
-pple<br>clang 21), configure already leaves it out=2E The build compiles ea=
-ch<br>file with -c, where the option is always reported=2E<br><br>Compile t=
-he test program with -c first and link it afterwards, so a<br>flag is only =
-added if both steps succeed without output on stderr=2E The<br>program is w=
-ritten once with AC_LANG_CONFTEST, and AC_COMPILE_IFELSE<br>and AC_LINK_IFE=
-LSE both use it=2E<br><br>Tested on x86_64 Linux only=2E With gcc 16 and cl=
-ang 23 (also with<br>ASan/UBSan, and with LIBS=3D-lm), configure adds the s=
-ame flags as<br>before=2E For an arm64 macOS target, the clang 18 driver of=
- Ubuntu 24=2E04<br>reports -fstack-clash-protection as unused with -c and i=
-n a link that<br>ends with the source file, but not in a link that ends wit=
-h -lresolv=2E<br>Not tested on macOS itself=2E<br><br>Assisted-by: Claude C=
-ode:claude-opus-5-5<br>Change-Id: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a=
-<br>Signed-off-by: Aravind O R &lt;aravindor@gmail=2Ecom&gt;<br>Acked-by: F=
-rank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt;<br>Gerrit URL: https://ger=
-rit=2Eopenvpn=2Enet/c/openvpn/+/2410<br>Message-Id: &lt;20261209125630=2E39=
-97-1-gert@greenie=2Emuc=2Ede&gt;<br>URL: https://www=2Email-archive=2Ecom/o=
-penvpn-devel@lists=2Esourceforge=2Enet/msg42562=2Ehtml<br>Signed-off-by: Ge=
-rt Doering &lt;gert@greenie=2Emuc=2Ede&gt;<br>---<br>M configure=2Eac<br>1 =
-file changed, 17 insertions(+), 8 deletions(-)<br><br></pre>
-<pre style=3D"=
-font-family: monospace,monospace; white-space: pre-wrap;"><span>diff --git =
-a/configure=2Eac b/configure=2Eac</span><br><span>index 2a9efc3=2E=2E803498=
-d 100644</span><br><span>--- a/configure=2Eac</span><br><span>+++ b/configu=
-re=2Eac</span><br><span>@@ -1293,12 +1293,17 @@</span><br><span> # fortifie=
-d libc functions still compiles and links with -Werror, as in</span><br><sp=
-an> # ACL_CHECK_ADD_COMPILE_FLAGS, and without any output on stderr: with</=
-span><br><span> # ac_c_werror_flag set (as AC_LANG_WERROR does, but only fo=
-r this test),</span><br><span style=3D"color: hsl(0, 100%, 40%);">-# AC_LIN=
-K_IFELSE fails on such output=2E That catches linker warnings, which</span>=
-<br><span style=3D"color: hsl(0, 100%, 40%);">-# -Werror does not turn into=
- errors (GNU ld and lld only warn about an</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-# unknown -z option)=2E If the user&#39;s flags alone =
-make the program warn,</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--# nothing is added=2E The accepted flags go in front of CFLAGS and LDFLAGS=
-,</span><br><span style=3D"color: hsl(0, 100%, 40%);">-# so a choice made t=
-here by the user (e=2Eg=2E -fno-stack-protector or</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-# -Wl,-z,lazy) takes precedence=2E</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+# AC_COMPILE_IFELSE and AC_LINK=
-_IFELSE fail on such output=2E That catches</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+# linker warnings, which -Werror does not turn into=
- errors (GNU ld and lld</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+# only warn about an unknown -z option)=2E The program is compiled with=
- -c</span><br><span style=3D"color: hsl(120, 100%, 40%);">+# first, like th=
-e sources: when older clang versions (e=2Eg=2E clang 18, or</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+# Apple clang 17 on macOS 15) compi=
-le and link in one step and the last</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+# input is a library, like -lresolv from LIBS, they do not=
- report an</span><br><span style=3D"color: hsl(120, 100%, 40%);">+# option =
-the target does not use, such as -fstack-clash-protection on</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+# macOS=2E If the user&#39;s flags=
- alone make the program warn, nothing is</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+# added=2E The accepted flags go in front of CFLAGS an=
-d LDFLAGS, so a choice</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+# made there by the user (e=2Eg=2E -fno-stack-protector or -Wl,-z,lazy) =
-takes</span><br><span style=3D"color: hsl(120, 100%, 40%);">+# precedence=
-=2E</span><br><span> AC_DEFUN([ACL_CHECK_ADD_HARDENING_FLAG], [</span><br><=
-span>     AC_MSG_CHECKING([whether to add $2])</span><br><span>     old_har=
-dening_flags=3D&quot;$hardening_$1&quot;</span><br><span>@@ -1309,7 +1314,8=
- @@</span><br><span>     CFLAGS=3D&quot;-Werror $hardening_cflags $CFLAGS&q=
-uot;</span><br><span>     LDFLAGS=3D&quot;$hardening_ldflags $LDFLAGS&quot;=
-</span><br><span>     ac_c_werror_flag=3D&quot;yes&quot;</span><br><span st=
-yle=3D"color: hsl(0, 100%, 40%);">-    AC_LINK_IFELSE([AC_LANG_SOURCE([[$3<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    hardening_ok=3D&=
-quot;no&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    AC=
-_LANG_CONFTEST([AC_LANG_SOURCE([[$3</span><br><span> #include &lt;stdio=2Eh=
-&gt;</span><br><span> #include &lt;string=2Eh&gt;</span><br><span> int main=
-(int argc, char **argv)</span><br><span>@@ -1318,7 +1324,10 @@</span><br><s=
-pan>     snprintf(buf, sizeof(buf), &quot;%s&quot;, argv[0]);</span><br><sp=
-an>     memcpy(buf, argv[0], (size_t)argc);</span><br><span>     return buf=
-[0];</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}]])], [hardening=
-_ok=3D&quot;yes&quot;], [hardening_ok=3D&quot;no&quot;; hardening_$1=3D&quo=
-t;$old_hardening_flags&quot;])</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+}]])])</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  AC_COMPILE_IFELSE([], [AC_LINK_IFELSE([], [hardening_ok=3D&quot;yes&quot;=
-])])</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    rm -f conft=
-est=2E$ac_ext</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    te=
-st &quot;${hardening_ok}&quot; =3D &quot;yes&quot; || hardening_$1=3D&quot;=
-$old_hardening_flags&quot;</span><br><span>     AC_MSG_RESULT([$hardening_o=
-k])</span><br><span>     CFLAGS=3D&quot;$old_cflags&quot;</span><br><span> =
-    LDFLAGS=3D&quot;$old_ldflags&quot;</span><br></pre><p>To view, visit <a=
- href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2410?usp=3Demail">chang=
-e 2410</a>=2E To unsubscribe, or for help writing mail filters, visit <a hr=
-ef=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E<=
-/p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemsc=
-ope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link i=
-temprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2410?usp=
-=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe=2E </p>
+<p>Marco Baffo would like Arne S=
+chwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D"https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2415?usp=3Demail">View Change</a></p><pr=
+e class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: =
+pre-wrap;">dns: rebuild DHCP fallback for dns-up<br><br>The initial pull ca=
+n build a DNS server list from dhcp-option DNS=2E<br>A later PUSH_UPDATE ca=
+rrying only dhcp-option DNS replaces from_dhcp=2E<br>Postprocessing sees th=
+e existing server list and skips the conversion,<br>so the DNS script keeps=
+ receiving the old addresses=2E<br><br>When the explicit --dns server list =
+is empty, build the fallback from<br>the current from_dhcp values at dns-up=
+ and save it for dns-down=2E<br><br>Keeping the DHCP fallback out of dns-&g=
+t;servers also preserves the new<br>foreign_option_* values for legacy --up=
+ scripts=2E The old server list<br>made postprocessing replace those values=
+ with stale addresses=2E<br><br>Only add an entry for DOMAIN when it is set=
+=2E An empty first entry<br>left dns_search_domain_1 unset, so the systemd =
+resolv=2Econf fallback<br>and Haiku scripts skipped the entire DOMAIN-SEARC=
+H list=2E<br><br>Change-Id: Icb1658c727d464bb254a024b8ea55d0494ca23e5<br>Si=
+gned-off-by: Marco Baffo &lt;marco@mandelbit=2Ecom&gt;<br>---<br>M src/open=
+vpn/dns=2Ec<br>M src/openvpn/dns=2Eh<br>M src/openvpn/options=2Ec<br>3 file=
+s changed, 72 insertions(+), 48 deletions(-)<br><br></pre><pre class=3D"blo=
+cks" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git=
+ pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/15/2415/1</pr=
+e><pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><=
+span>diff --git a/src/openvpn/dns=2Ec b/src/openvpn/dns=2Ec</span><br><span=
+>index 79c3ac67=2E=2E637ab1b 100644</span><br><span>--- a/src/openvpn/dns=
+=2Ec</span><br><span>+++ b/src/openvpn/dns=2Ec</span><br><span>@@ -976,6 +9=
+76,53 @@</span><br><span>     return true;</span><br><span> }</span><br><sp=
+an> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifndef TARGET_=
+ANDROID</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/**</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+ * Builds a DNS fallback fro=
+m parsed DHCP options=2E</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+ *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param   =
+dns         Empty DNS options whose arena owns the fallback</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+ * @param   dhcp        Parsed DHCP=
+ options</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ */</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+dns_options_from_dhcp(struct dns_op=
+tions *dns, const struct dhcp_options *dhcp)</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    if (!dhcp-&gt;dns_len &amp;&amp; !dhcp-&gt;dns6_len)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        return;</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    str=
+uct gc_arena *gc =3D &amp;dns-&gt;gc;</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    struct dns_domain **entry =3D &amp;dns-&gt;search_dom=
+ains;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (dhcp-&=
+gt;domain)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        ALLOC_OBJ_CLEAR=
+_GC(*entry, struct dns_domain, gc);</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+        (*entry)-&gt;name =3D string_alloc(dhcp-&gt;domain,=
+ gc);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        entry =
+=3D &amp;(*entry)-&gt;next;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    for (unsigned int i =
+=3D 0; i &lt; dhcp-&gt;domain_search_list_len; ++i)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        ALLOC_OBJ_CLEAR_GC(*entry, struct dns_domain, g=
+c);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        (*entry)=
+-&gt;name =3D string_alloc(dhcp-&gt;domain_search_list[i], gc);</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        entry =3D &amp;(*entry)=
+-&gt;next;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    struct dns_server *server =3D dns_ser=
+ver_get(&amp;dns-&gt;servers, 0, gc);</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    for (unsigned int i =3D 0; i &lt; dhcp-&gt;dns_len &a=
+mp;&amp; server-&gt;addr_count &lt; SIZE(server-&gt;addr); ++i)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        struct dns_server_addr *addr =3D &amp=
+;server-&gt;addr[server-&gt;addr_count++];</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        addr-&gt;family =3D AF_INET;</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+        addr-&gt;in=2Ea4=2Es_addr =
+=3D htonl(dhcp-&gt;dns[i]);</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    fo=
+r (unsigned int i =3D 0; i &lt; dhcp-&gt;dns6_len &amp;&amp; server-&gt;add=
+r_count &lt; SIZE(server-&gt;addr); ++i)</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+        struct dns_server_addr *addr =3D &amp;server-&gt;addr[server=
+-&gt;addr_count++];</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+        addr-&gt;family =3D AF_INET6;</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+        addr-&gt;in=2Ea6 =3D dhcp-&gt;dns6[i];</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+#endif /* ifndef TARGET_ANDROID */</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span> static void</span><br><span> =
+run_up_down_command(bool up, const struct dns_options *dns, const struct tu=
+ntap *tt,</span><br><span>                     struct dns_updown_runner_inf=
+o *updown_runner)</span><br><span>@@ -1108,8 +1155,17 @@</span><br><span> {=
+</span><br><span>     struct dns_options *applied =3D &amp;duri-&gt;applied=
+_options;</span><br><span>     const struct dns_options *dns =3D up ? &amp;=
+o-&gt;dns_options : applied;</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-    if (!dns-&gt;servers)</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    struct dns_options next =3D { =2Egc =3D gc_new() };</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+#if !defined(_WIN32) &amp;=
+&amp; !defined(TARGET_ANDROID)</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    if (up &amp;&amp; !dns-&gt;servers)</span><br><span>     {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        dns_options_f=
+rom_dhcp(&amp;next, &amp;dns-&gt;from_dhcp);</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  const struct dns_server *s =3D next=2Eservers ? next=2Eservers : dns-&gt;=
+servers;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!s)=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        gc_free(&amp;next=2Egc);<=
+/span><br><span>         return;</span><br><span>     }</span><br><span> #i=
+fdef _WIN32</span><br><span>@@ -1117,12 +1173,12 @@</span><br><span>     co=
+nst struct tuntap_options *tto =3D &amp;o-&gt;tuntap_options;</span><br><sp=
+an>     if (up &amp;&amp; (tto-&gt;ip_win32_type =3D=3D IPW32_SET_DHCP_MASQ=
+ || tto-&gt;ip_win32_type =3D=3D IPW32_SET_ADAPTIVE))</span><br><span>     =
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        gc_free(&a=
+mp;next=2Egc);</span><br><span>         return;</span><br><span>     }</spa=
+n><br><span> #endif</span><br><span> </span><br><span>     /* Warn about ad=
+ding servers of unsupported AF */</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-    const struct dns_server *s =3D dns-&gt;servers;</span><br><=
+span>     while (up &amp;&amp; s)</span><br><span>     {</span><br><span>  =
+       size_t bad_count =3D 0;</span><br><span>@@ -1156,17 +1212,21 @@</spa=
+n><br><span> #ifndef _WIN32</span><br><span>         if (!dns-&gt;updown ||=
+ (o-&gt;up_script &amp;&amp; !dns_updown_user_set(dns) &amp;&amp; !dns_updo=
+wn_forced(dns)))</span><br><span>         {</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            gc_free(&amp;next=2Egc);</span><br><spa=
+n>             return;</span><br><span>         }</span><br><span> #endif</=
+span><br><span> </span><br><span>         /* Push processing can replace th=
+ese options before DNS is brought down=2E */</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-        struct gc_arena *gc =3D &amp;applied-&gt;gc;=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        gc_free(gc);<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-        applied-&gt;se=
+arch_domains =3D clone_dns_domains(dns-&gt;search_domains, gc);</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-        applied-&gt;servers =3D c=
+lone_dns_servers(dns-&gt;servers, gc);</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        applied-&gt;updown =3D string_alloc(dns-&gt;updown=
+, gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        applied=
+-&gt;updown_flags =3D dns-&gt;updown_flags;</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        if (!next=2Eservers)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            next=2Esearch_domains =3D clone_dns_dom=
+ains(dns-&gt;search_domains, &amp;next=2Egc);</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+            next=2Eservers =3D clone_dns_servers(=
+dns-&gt;servers, &amp;next=2Egc);</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        next=2Eupdown =3D string_alloc(dns-&gt;updown, &amp;next=2Egc);=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        next=2Eupdo=
+wn_flags =3D dns-&gt;updown_flags;</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        gc_free(&amp;applied-&gt;gc);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        *applied =3D next;</span><br><spa=
+n>         dns =3D applied;</span><br><span>     }</span><br><span> </span>=
+<br><span>diff --git a/src/openvpn/dns=2Eh b/src/openvpn/dns=2Eh</span><br>=
+<span>index 63a24fa=2E=2E2a4e44f 100644</span><br><span>--- a/src/openvpn/d=
+ns=2Eh</span><br><span>+++ b/src/openvpn/dns=2Eh</span><br><span>@@ -197,6 =
++197,8 @@</span><br><span> </span><br><span> /**</span><br><span>  * Uses t=
+he current DNS settings for dns-up and saves them for dns-down=2E</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+ * When the --dns server list=
+ is empty, the DNS script can use a fallback</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+ * built from --dhcp-option=2E</span><br><span>  *=
+ dns-down uses the saved settings and releases the copy=2E</span><br><span>=
+  *</span><br><span>  * @param   up          Boolean to set this call to &q=
+uot;up&quot; when true</span><br><span>diff --git a/src/openvpn/options=2Ec=
+ b/src/openvpn/options=2Ec</span><br><span>index 178bbf0=2E=2E4b98662 10064=
+4</span><br><span>--- a/src/openvpn/options=2Ec</span><br><span>+++ b/src/o=
+penvpn/options=2Ec</span><br><span>@@ -2871,8 +2871,7 @@</span><br><span>  =
+* @brief Postprocess DNS related settings</span><br><span>  *</span><br><sp=
+an>  * Discard existing --dhcp-options from the env if needed and possibly<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">- * replace them with v=
+alues from --dns=2E If no --dns servers are set copy</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">- * the --dhcp-option values over for --dns-=
+updown runs=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * re=
+place them with values from --dns=2E</span><br><span>  *</span><br><span>  =
+* @param o     pointer to the options struct</span><br><span>  * @param es =
+   env set to modify potentially</span><br><span>@@ -2927,44 +2926,7 @@</sp=
+an><br><span>         }</span><br><span>     }</span><br><span> </span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-    if (!dns-&gt;servers)</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        /* Copy --dhcp-options to dns_optio=
+ns */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        struct d=
+hcp_options *dhcp =3D &amp;dns-&gt;from_dhcp;</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-        if (dhcp-&gt;dns_len || dhcp-&gt;dns6_len)</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-            struct dns_domain **entry =3D &amp;dns-&gt;=
+search_domains;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+      ALLOC_OBJ_CLEAR_GC(*entry, struct dns_domain, &amp;dns-&gt;gc);</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-            struct dns_doma=
+in *domain =3D *entry;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-            domain-&gt;name =3D dhcp-&gt;domain;</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-            entry =3D &amp;domain-&gt;next;</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-            for (unsigned int i =3D 0; i &lt; =
+dhcp-&gt;domain_search_list_len; ++i)</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-            {</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-                ALLOC_OBJ_CLEAR_GC(*entry, struct dns_domain, &amp;=
+dns-&gt;gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-         =
+       struct dns_domain *search_domain =3D *entry;</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                search_domain-&gt;name =3D =
+dhcp-&gt;domain_search_list[i];</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-                entry =3D &amp;search_domain-&gt;next;</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-            }</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-            struct dns_server *server =3D dns_server_get(&amp=
+;dns-&gt;servers, 0, &amp;dns-&gt;gc);</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-            const size_t max_addrs =3D SIZE(server-&gt;add=
+r);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            for (u=
+nsigned int i =3D 0; i &lt; dhcp-&gt;dns_len &amp;&amp; server-&gt;addr_cou=
+nt &lt; max_addrs; ++i)</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-            {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+          server-&gt;addr[server-&gt;addr_count]=2Ein=2Ea4=2Es_addr =3D hto=
+nl(dhcp-&gt;dns[i]);</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+               server-&gt;addr[server-&gt;addr_count]=2Efamily =3D AF_INET;=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                serve=
+r-&gt;addr_count +=3D 1;</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-            }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
+       for (unsigned int i =3D 0; i &lt; dhcp-&gt;dns6_len &amp;&amp; serve=
+r-&gt;addr_count &lt; max_addrs; ++i)</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-            {</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-                server-&gt;addr[server-&gt;addr_count]=2Ein=2Ea6 =
+=3D dhcp-&gt;dns6[i];</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+                server-&gt;addr[server-&gt;addr_count]=2Efamily =3D AF_INET=
+6;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-                ser=
+ver-&gt;addr_count +=3D 1;</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-            }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+     }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    else if (o-&gt;up_script &a=
+mp;&amp; !dns_updown_user_set(dns) &amp;&amp; !dns_updown_forced(dns))</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (dns-&gt;servers =
+&amp;&amp; o-&gt;up_script &amp;&amp; !dns_updown_user_set(dns) &amp;&amp; =
+!dns_updown_forced(dns))</span><br><span>     {</span><br><span>         /*=
+ Set foreign option env vars from --dns config */</span><br><span>         =
+const struct dns_domain *d =3D dns-&gt;search_domains;</span><br></pre><p>T=
+o view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2415?us=
+p=3Demail">change 2415</a>=2E To unsubscribe, or for help writing mail filt=
+ers, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">=
+settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMess=
+age"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/Vie=
+wAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/op=
+envpn/+/2415?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/=
+></div></div>
 
-<=
-div style=3D"display:none"> Gerrit-MessageType: merged </div>
-<div style=3D=
-"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:none">=
- Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id=
-: I5c2b3d0ff3b9a8bbbfe605b2805b9af178c84d9a </div>
-<div style=3D"display:no=
-ne"> Gerrit-Change-Number: 2410 </div>
-<div style=3D"display:none"> Gerrit-=
-PatchSet: 3 </div>
-<div style=3D"display:none"> Gerrit-Owner: Aravind O R &=
-lt;aravindor@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Rev=
-iewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D=
-"display:none"> Gerrit-Reviewer: Frank Lichtenheld &lt;frank@lichtenheld=2E=
-com&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Gert Doering &=
-lt;gert@greenie=2Emuc=2Ede&gt; </div>
-<div style=3D"display:none"> Gerrit-R=
-eviewer: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<div sty=
-le=3D"display:none"> Gerrit-Reviewer: openvpn-devel &lt;openvpn-devel@lists=
-=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newchange <=
+/div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div styl=
+e=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:none=
+"> Gerrit-Change-Id: Icb1658c727d464bb254a024b8ea55d0494ca23e5 </div>
+<div =
+style=3D"display:none"> Gerrit-Change-Number: 2415 </div>
+<div style=3D"dis=
+play:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-O=
+wner: Marco Baffo &lt;marco@mandelbit=2Ecom&gt; </div>
+<div style=3D"displa=
+y:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; <=
+/div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-dev=
+el@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit=
+-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
-</body></html>
---4k36NQ6mWG4=--
+</body>=
+</html>
+--HPeDEOwlerQ=--
 
 
---===============1053167094962375424==
+--===============8160412148947430112==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1053167094962375424==
+--===============8160412148947430112==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -519,5 +826,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1053167094962375424==--
+--===============8160412148947430112==--
 
