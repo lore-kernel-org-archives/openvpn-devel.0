@@ -1,138 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C4B606A32F
-	for <openvpn-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7EE606A31A
+	for <openvpn-devel@archiver.kernel.org>; Fri, 11 Dec 2026 15:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=lmN+9VzK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=KPE8UCWA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ltXKZaSv;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=UXWC0Tgy
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IjBJB3Er;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MWaOJJBN;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EXA4FaWQ;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=BlbnVhuY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bTfbhHB2xVK2HmojfZ/jrXbo8Ew0jtHR7uLw6DZ0j5U=; b=lmN+9VzKTKu5OKEv1JhCPFtqNp
-	j8J5wcNywOds/wbs+8sassMq1CGpi07mV5zHqDYm1gLwo7IF+h+I0tZVS3r2aQ4U5FBA6eABSb/5U
-	hYj2sRSDIc1+0kKpJOqF65p2rQ+PcXra4FN1lTC1K2nmz2VoCzGgSTx2w+EUBq0ZlGaY=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=TyuMBP1KydbVW9G0XkWl7ro+dIXl4S8T6DQwL0z4CBY=; b=IjBJB3Er6xcNW7XkCQMtf/N9Ot
+	wY7duJ+kWHgyxjBmrklwa7vX3qNVcJ2dMdBGKJSoO7eD9aXo4vk9HwLDgXQihWyVfR8EJhh9qEmHa
+	A3w8eMYDR7JhcMf0HO/NuT3E05fMGt9cAeVdDDUvjWYl38yJU2MQJjisaYPOj8S1jxIs=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xc2nd-0000000047l-0fYI;
-	Fri, 11 Dec 2026 15:44:45 +0000
+	id 1xc2va-000000007Ud-0vev;
+	Fri, 11 Dec 2026 15:52:58 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xc2nZ-0000000047Z-2NFm
+ (envelope-from <gerrit@openvpn.net>) id 1xc2vZ-000000007UX-0njE
  for openvpn-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 15:44:41 +0000
+ Fri, 11 Dec 2026 15:52:57 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=V2U337UmOeXe0LWeMfc8p9sU2llLaf5cZO/fGoUJytE=; b=KPE8UCWA2rrvZNW7WKefIZ1MOY
- R4IaHlIdFSTD3/j4bbxqtpry2N0pGxUIcqSF60OV+y+VgaibhN3dQWelTUo/rfFdV5ToYjLlno1N1
- o1lbma8gtTzvznMMZCGdnM/N+J4pr6PHg7NmX1GLIk8NIjxf3GSzyolwLIjRfCAz98eM=;
+ bh=8aHyJQoYg7ELn9N+G6AsMSb9CbU4hBGQ01oJcYb1taI=; b=MWaOJJBNvvBMQ5DPnKaD3Z6Bhy
+ NfwUqlT8Ii9v0Hnsu4KjtJQ+9OU1aPg0JRFOEgUmsrRxZxwue9eEF+pc5efscMWWiN+g7PSEwoY1V
+ Tt/Z6zO6RJRScE5tYXsp5qBqBtdCH7r2NMwFCpjbsuJUS4FgWTuX1jV6KaKAwaqYbSNM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=V2U337UmOeXe0LWeMfc8p9sU2llLaf5cZO/fGoUJytE=; b=ltXKZaSvYzvBTxbF+HzBiSrOqq
- AZDgpL6tPeAirhDGkhsebo0IaGz+QB3YcEPPYV02Knh0HJ9WZBaDyIL3+51m4rKMdZq7nCBYiRyUN
- 8Je8xGvUuvbucsMnCZ5vF5+74euFEPTzn0frq1dBbOCeeWgcVDQcDGInCEPgKcNqyduE=;
-Received: from mail-wm1-f44.google.com ([209.85.128.44])
+ bh=8aHyJQoYg7ELn9N+G6AsMSb9CbU4hBGQ01oJcYb1taI=; b=EXA4FaWQlXUN8uVL5WEmkYNNAA
+ bgFQ95L2HaRhyj4se6mhoIYpyWxYwwdV+1gq8FWbHIqKNbckWkxF8wZn3lhz0jL3MuqUttBlY7pv2
+ rd6eK5SKy7XegDAHiL/1Jcu4jZZcjoqBoe20Gs7uEVi2YTsd1IlBoj/f0yW0/HXJaYFY=;
+Received: from mail-wm1-f48.google.com ([209.85.128.48])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xc2nQ-000000005L9-3DJQ for openvpn-devel@lists.sourceforge.net;
- Fri, 11 Dec 2026 15:44:36 +0000
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bc22955e6cso11363805e9.0
+ id 1xc2vX-000000005Vu-226l for openvpn-devel@lists.sourceforge.net;
+ Fri, 11 Dec 2026 15:52:57 +0000
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bb5b8ef642so10783015e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 11 Dec 2026 07:44:32 -0800 (PST)
+ Fri, 11 Dec 2026 07:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797003866; x=1797608666; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1797004369; x=1797609169; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=V2U337UmOeXe0LWeMfc8p9sU2llLaf5cZO/fGoUJytE=;
- b=UXWC0TgyWXMw0AhWPExjdwfLJ5cG4ZYzSVDNpb+8wZfdlniC+MkAr40Jxj7ORRwZiD
- 6Zib3J5ussCDA3fn8UA6PYolDRhxlusRehGG45I2i7SdN2i++IKfo9senVRQ3kv8WV3K
- KpXGGEwy1u8zcc27JL0RrtMTJqWKQG5laJ3zwCn+tdTZj3p6ACNPRqgg48OgRDB5q36+
- bTGqPUDBbA3NpQyp8XqCnzNOTfv2QR+UcUa5Ln3WKD3Q89k7HxucA49g//1H1St5JC0+
- Nm+BbC8fgdZD8l3HEClAoOgpWbVe9XCmgoG7wvXCLUk56KtzFu1rccAzxy/M//7OAIHo
- O/bw==
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=8aHyJQoYg7ELn9N+G6AsMSb9CbU4hBGQ01oJcYb1taI=;
+ b=BlbnVhuYthfQr80vvOv5wMHnJw5Wr6dnLllLzQ4Qy9cJ6f4tzhiG+L7gYEntbMG2Rx
+ JV/zpmoWdO52MpGmNqC7T0bVMuMl/5wrBKDhcOK7na4bbZL+MMnwUed7gWOCV9udcj/l
+ ag7Cu3pe4K1lZxY4fDZW9Kq+FAao5Ny/Pwbu3yvULH+uuPcIqpzpX2HR9dD02bPvt8F1
+ OsY//kCObnztXxxqY5QW4rpmxtWJ4hGsdVkgU/3OBBKNxz7JoZtvMwW4PU2XUYGCmDH4
+ fqGeLPgMLqYYOm1/P5N2Vh4Pr3vwBj2Ri4rswgeTBwicGZGHUttjGZbG7pFapbvscoAU
+ HRtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797003866; x=1797608666;
+ d=1e100.net; s=20260707; t=1797004369; x=1797609169;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=V2U337UmOeXe0LWeMfc8p9sU2llLaf5cZO/fGoUJytE=;
- b=GjxK4apjsM5QIVu6ZNNKwvpNfkBggx/mmRsebIDz/UdzrQjrJA5r9mJpGNDYuwgdt+
- f+N/oQSMgUJyHgaInb+CIirlp8IvApxilTngDVly/hxoW9SL/q5HLSZsO9PjTPwBWiYZ
- k0kroqNS744JdndZurgc1k3FLv/8iwpUaaHBGnN6hm0x6oov+V0Sml8HTkPgkYN/nrB2
- xrA03txllArc2MnlvU0cxsW4jOZUU4bZjt98y1FdaKSQIqVn+vtJPzFxKLyB4tLp8XT5
- xTmwkrhj87nYrcR3pqmKYJ/WvWPFAIZ53RMnBqkVG2wzJhVjQVnHe3ftZhbaenX9fosq
- VFiw==
-X-Gm-Message-State: APuU4Z/kDlEneiMHVpSZMkRP+jAOrEmnaP7g4sR9DQX7UtlLQvywOf1f
- dSCAyc1WHnlsHwKPUSntt9XMVmM6nCiGmdB+O7DCNPHUjXxFxyy2XZ9YCMVOECGsls+cQRkqpwx
- ObgEMPNWFV/KGip4RZfUAk2H+s/ibODMU6ouKRVoVtl4k9o2W8D0MLJVn4BQ4dpJ4IjVH
-X-Gm-Gg: AZFdTZdAexYt3lHdQ5zHzKkQOfmgJ4ztlrOqOKjwQHJzmRxpXJeUWOdr0XLmqUL0+0q
- oMGGZymXoiiLfD7oy1q2SvmW0OBfolVXePQFj6vwAv2u7ZnH0LUcw+SHPLBRlqfef/CKbIMRKCo
- Tw0JhR4rhNzbeQDZpnHwn+O2qNWu+CtreEi9PKGVv4KO1hGyiMfEAQIsrmeJ4zpkKwsVOKD13AO
- MUDdPMc60Z8yi1VpEWYmu2Yt5d7PGxBoiPMVW7WStsgjWy3BYLWtuOpK85dwW80zFqj7o+JPUX+
- 5LvO58KBWOldsPaghHTYRaIXnFEdI7UeHR7pp9ONbRSTsrApPgnXqcZ/K7YRdEceXt7Fxn2QjS3
- wGsxOMH3l8HUmnDgtvMIcEZZgHCbUGXjp1fYagz+rgj3t1gqYH/Q+a5kk8Xt77XK8C0vJnU68zv
- vGnFVI+WTX3ak5AdWnauSMDWV7XgPe4I/CwZx8V21DgQadeWLdTgBNmPmRVMGdreujnQenqCHL4
- WQXJXxXYjfTOgjGkIWBSPgelQeORiW6OPKyDHKRJybF3S4vBcpAD8XDZ7JGbnCUQM0DcCocDutC
- 9JQeYc6+Cal4d7VkrOlTCVqRIQ0spmpAC6yoAzE4Lv9hBFwK/XJAbDHPAObW3ns/1I8XaEv3EGj
- erTnSa/vcbwClHAhafgCNlPppgkMiGsNCsoTzX4px3Ti4dTbAvJhOi3bIGz0AeH/hfSP2ncC5c2
- TkMSIhX+ndgOMmTFUHKT21rqrJOrcBbWWFJgpA
-X-Received: by 2002:a05:600c:3490:b0:4bb:5de1:e90f with SMTP id
- 5b1f17b1804b1-4bc27a49b61mr65883665e9.31.1797003865980; 
- Fri, 11 Dec 2026 07:44:25 -0800 (PST)
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8aHyJQoYg7ELn9N+G6AsMSb9CbU4hBGQ01oJcYb1taI=;
+ b=j/+JCwrABUMewntPdyxTT9hfnMja9RfudQFaxC2sRj7CK58I71BVVNUJh+S4vrW3Cd
+ DXnOmmCIgXDjITlPfBJSn5nM2bWRS7MFFNtmp1TzsldAsKZO5QYwZVCwdCggFe9mI9oo
+ /BzzcmQ08tsjd21EYjq78cVFsUHtIW2Lg68gm46Q/OqI2z46SWDd/hsUj9NKAWKeONs8
+ hvivwoiB0uIXLNidWIpiqhfjVqbQCl8kUumFNLIXUm5Bf1m+n5UQwQW4egV77UheG7z3
+ p2PMwlnAtoqJoxyZTKi2lltzY2bbvuFLsmhqTT+dp4W2O1pGmwB0/aaoZgZ/ibS8pQc/
+ B4sw==
+X-Gm-Message-State: APuU4Z+LH5wHhmSTNhWLI/Bzc9U+HkYDbKq/eGRSnEru7arSVKYpEZva
+ q7FZLI6wlCYta3SYBSErgaeO1J9G5xCWuikYXXmzmb6ij2WPsbVd9avBtMADBRiubUb1HjDeVo6
+ 6UOizLjnUNaadAJldhTSOIBlGYccvfRz1Q0S5mzUwJ6h0rapYKExXmlCDH2Uov09NrZhYCeV+Gy
+ ss6n21Rw==
+X-Gm-Gg: AZFdTZc7nOij/Dl4mtfGkd2MOsFGohHYdxSsUQm3ZBCti3T/wvm14JjTes8X0gYCSZH
+ 2kbCJtQNOTowti/jYCKDVWKy0EssLQWqjJFEq0FFmghZwIfLg9sWxThvxlH5GLXOs2NQr0XZd9E
+ Y/kSEPBr2uW5KPU1AjbK4JTRyyOigAuumBAgX1hDYfmlGUn6p7Bl7GiAVaP0KqISAkSNn9yOkD6
+ yAqPt0Z1ojNUfWcDi7h8NZcoKoz7WKCi40iTrHC4077OARfmpuO0ENKBXgpqJMLnqFf6/u0p0ZM
+ QzPwTZclLuJee+w09IGC1eXe9MBmB0QHADALTD5UXJeu7ckcF1aCJ9g3aqrXbpleCfkq96e5TN+
+ p8WuLXjE5JHyXnOuEtzhe5JvK7roa2/26C0vr+A1e3rr94Vb0k0wdmv818Lki8c/SMpOMqvZBY7
+ XL4QWWbV06qKWuSbKuLOpeAy9rL5LP5CJDM98H0ir837xmGco0k/yEYUKaHukd3i/dHvwKIGK4X
+ mq5oHj/Rz+5borvOZ1O/3Osm7ixejZdTGXoiPTjc97wwyGh2Pns1parN6y2zzBhB3W8vsFwruKh
+ ni14NrP63Q1OzvF1SeVTYNqT1KHgqpMSr652SggyPZPiASDx9po4o3yU6vHxUhNouSbdqlJEt78
+ YCoMgKYfhhaqFd76fkYG0u+qPHwcvWxHo6BTQE6r653xHfbZGp3ECekHn+cDCt9pNQNneYb8fQd
+ cy2eAWj0XwOmxm1E6iM6kbm3MBpt++IMJDZCt/
+X-Received: by 2002:a05:600c:1d20:b0:4bc:1564:93f6 with SMTP id
+ 5b1f17b1804b1-4bc27a57759mr66070145e9.35.1797004368602; 
+ Fri, 11 Dec 2026 07:52:48 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e3430ba3eesm6054503f8f.59.2026.12.11.07.44.25
+ ffacd0b85a97d-4e3430b730asm6170184f8f.57.2026.12.11.07.52.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 07:44:25 -0800 (PST)
-X-Google-Original-From: "Gert Doering (Code Review)"
+ Fri, 11 Dec 2026 07:52:48 -0800 (PST)
+X-Google-Original-From: "Frank Lichtenheld (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 11 Dec 2026 15:44:24 +0000
-To: Frank Lichtenheld <frank@lichtenheld.com>,
- =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Fri, 11 Dec 2026 15:52:47 +0000
+To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 3
-X-Gerrit-Change-Id: Ic852ce88ca2a25c00c317ee89cae38a6e977773e
-X-Gerrit-Change-Number: 2393
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: I8fd3536f0d6559131b1c6e9b18a4dba750bcbb1d
+X-Gerrit-Change-Number: 2422
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2393?usp=email>
-X-Gerrit-Commit: 21fa5667101956f4d18bd837ecdcb8a1ab0e1e67
-In-Reply-To: <gerrit.1796223614000.Ic852ce88ca2a25c00c317ee89cae38a6e977773e@gerrit.openvpn.net>
-References: <gerrit.1796223614000.Ic852ce88ca2a25c00c317ee89cae38a6e977773e@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2MjIzNjE0MDAwLkljODUyY2U4OGNhMmEyNWMwMGMzMTdlZTg5Y2FlMzhhNmU5Nzc3NzNlQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <5b4690bc79ee337febc7a77bce407a134faf2740-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2422?usp=email>
+X-Gerrit-Commit: 38d71e7421e8bce31e672b653749455acee4396d
+References: <gerrit.1797004363000.I8fd3536f0d6559131b1c6e9b18a4dba750bcbb1d@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3MDA0MzYzMDAwLkk4ZmQzNTM2ZjBkNjU1OTEzMWIxYzZlOWIxOGE0ZGJhNzUwYmNiYjFkQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <5d96b2f405590ab04cd436a5a2058fb1d12e6a32-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xc2nQ-000000005L9-3DJQ
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: event: Avoid sign
- conversion warnings related to ALLOC_ARRAY_CLEAR
+X-Headers-End: 1xc2vX-000000005Vu-226l
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: push: Remove
+ push_options wrapper function
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -142,13 +139,13 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Gert Doering \(Code Review\) via Openvpn-devel"
+From: "Frank Lichtenheld \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: gert@greenie.muc.de, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
- openvpn-devel@lists.sourceforge.net, frank@lichtenheld.com
-Cc: "Gert Doering \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: frank@lichtenheld.com, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net
+Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3060485329940072319=="
+Content-Type: multipart/mixed; boundary="===============3844260943321562988=="
 X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -157,347 +154,276 @@ X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3060485329940072319==
+--===============3844260943321562988==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="alfzDKi2w6Q="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="rgXTjkWzlFk="; charset=UTF-8
 
---alfzDKi2w6Q=
+--rgXTjkWzlFk=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Gert Doering has uploaded a new patch set (#3) to the change originally cre=
-ated by Frank Lichtenheld=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2=
-393?usp=3Demail )
+Attention is currently required from: Arne Schwabe=2E
 
-The following approvals got outdated and were removed:
-C=
-ode-Review+2 by R=C4=83zvan Cojocaru
+Hello Arne Schwabe,
+=
+
+I'd like you to do a code review=2E
+Please visit
+
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2422?usp=3Demail
+
+to review the following change=2E
+=
 
 
-Change subject: event: Avoid sign co=
-nversion warnings related to ALLOC_ARRAY_CLEAR
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: push: Remove push_options wrapper function
+=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-event: Avoid sign conversion warnings re=
-lated to ALLOC_ARRAY_CLEAR
+push: Remove push_options=
+ wrapper function
 
-capacity is int, changing that is a big change =
-without
-much upside=2E We already make sure that everything is
-positive=2E =
-So just cast it when used as last argument
-to ALLOC_ARRAY_CLEAR and be done=
- with it=2E
+This was a very expensive and complex way to
+write strin=
+g_alloc=2E=2E=2E
 
-Change-Id: Ic852ce88ca2a25c00c317ee89cae38a6e977773e
-Signed-of=
-f-by: Frank Lichtenheld <frank@lichtenheld=2Ecom>
-Acked-by: Razvan Cojocaru=
- <razvanc@mailbox=2Eorg>
-Gerrit URL: https://gerrit=2Eopenvpn=2Enet/c/openv=
-pn/+/2393
-Message-Id: <20261207215143=2E23214-1-gert@greenie=2Emuc=2Ede>
-UR=
-L: https://www=2Email-archive=2Ecom/openvpn-devel@lists=2Esourceforge=2Enet=
-/msg42544=2Ehtml
-Signed-off-by: Gert Doering <gert@greenie=2Emuc=2Ede>
+This called make_extended_arg_array with an array
+of size=
+ 1 (see "!p[2]" in "push" branch in options=2Ec)
+which called "make_arg_arr=
+ay(p[0], NULL, gc)" which
+called "string_alloc(first, gc)"=2E So we can jus=
+t
+directly call string_alloc and save a lot of
+complexity=2E
+
+This might sl=
+ightly change behavior for the case
+when the string is longer than 255 char=
+acters since
+that was silently truncated by print_argv before=2E
+It will no=
+w survive this step=2E This is arguably a
+bug fix=2E Other parts of the mac=
+hinery should complain
+(i=2Ee=2E parse_line)=2E
+
+Change-Id: I8fd3536f0d6559=
+131b1c6e9b18a4dba750bcbb1d
+Signed-off-by: Frank Lichtenheld <frank@lichtenh=
+eld=2Ecom>
 ---
-=
-M src/openvpn/event=2Ec
-1 file changed, 6 insertions(+), 24 deletions(-)
+M src/openvpn/options=2Ec
+M src/openvpn/push=2Ec
+M src/openv=
+pn/push=2Eh
+3 files changed, 1 insertion(+), 11 deletions(-)
 
 
-=
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/93/2393/=
-3
 
-diff --git a/src/openvpn/event=2Ec b/src/openvpn/event=2Ec
-index 60bcf74=
-=2E=2E48ad23a 100644
---- a/src/openvpn/event=2Ec
-+++ b/src/openvpn/event=2E=
-c
-@@ -486,11 +486,6 @@
- #endif
+  git pull =
+ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/22/2422/1
+
+diff --g=
+it a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec
+index f3abd59=2E=2E2=
+3226f0 100644
+--- a/src/openvpn/options=2Ec
++++ b/src/openvpn/options=2Ec
+@=
+@ -5726,7 +5726,7 @@
+     else if (streq(p[0], "push") && p[1] && !p[2])
+  =
+   {
+         VERIFY_PERMISSION(OPT_P_PUSH);
+-        push_options(options,=
+ &p[1], msglevel, &options->gc);
++        push_option(options, string_alloc=
+(p[1], &options->gc), msglevel);
+     }
+     else if (streq(p[0], "push-res=
+et") && !p[1])
+     {
+diff --git a/src/openvpn/push=2Ec b/src/openvpn/push=
+=2Ec
+index 274f652=2E=2E99cf4e0 100644
+--- a/src/openvpn/push=2Ec
++++ b/src=
+/openvpn/push=2Ec
+@@ -978,14 +978,6 @@
+     }
  }
  
--#if defined(__GNUC__) || defined(__cla=
-ng__)
--#pragma GCC diagnostic push
--#pragma GCC diagnostic ignored "-Wsign-=
-conversion"
--#endif
+-void
+-push_options(stru=
+ct options *o, char **p, msglvl_t msglevel, struct gc_arena *gc)
+-{
+-    co=
+nst char **argv =3D make_extended_arg_array(p, false, gc);
+-    const char =
+*opt =3D print_argv(argv, gc, 0);
+-    push_option(o, opt, msglevel);
+-}
 -
- static struct event_set *
- we_init(int *maxevents, u=
-nsigned int flags)
- {
-@@ -519,27 +514,18 @@
-     *maxevents =3D min_int(*ma=
-xevents, WSA_MAXIMUM_WAIT_EVENTS);
- 
-     /* Allocate space for Win32 event=
- handles */
--    ALLOC_ARRAY_CLEAR(wes->events, HANDLE, wes->capacity);
-+  =
-  ALLOC_ARRAY_CLEAR(wes->events, HANDLE, (size_t)wes->capacity);
- 
-     /* =
-Allocate space for event_set_return objects */
--    ALLOC_ARRAY_CLEAR(wes->=
-esr, struct event_set_return, wes->capacity);
-+    ALLOC_ARRAY_CLEAR(wes->e=
-sr, struct event_set_return, (size_t)wes->capacity);
- 
-     dmsg(D_EVENT_WA=
-IT, "WE_INIT maxevents=3D%d capacity=3D%d", *maxevents, wes->capacity);
- 
- =
-    return (struct event_set *)wes;
- }
- 
--#if defined(__GNUC__) || defined(=
-__clang__)
--#pragma GCC diagnostic pop
--#endif
--
- #endif /* _WIN32 */
- 
--#i=
-f defined(__GNUC__) || defined(__clang__)
--#pragma GCC diagnostic push
--#pr=
-agma GCC diagnostic ignored "-Wsign-conversion"
--#endif
--
- #if EPOLL
- 
- str=
-uct ep_set
-@@ -695,7 +681,7 @@
-     /* allocate space for epoll_wait return=
- */
-     ASSERT(*maxevents > 0);
-     eps->maxevents =3D *maxevents;
--    A=
-LLOC_ARRAY_CLEAR(eps->events, struct epoll_event, eps->maxevents);
-+    ALL=
-OC_ARRAY_CLEAR(eps->events, struct epoll_event, (size_t)eps->maxevents);
- 
 =
-     /* set epoll control fd */
-     eps->epfd =3D fd;
-@@ -905,10 +891,10 @=
-@
-     pos->capacity =3D *maxevents;
+ static bool
+ push_option_fmt(struct gc_arena *gc, struct push_list *push_l=
+ist,
+                 msglvl_t msglevel, const char *format, =2E=2E=2E)
+dif=
+f --git a/src/openvpn/push=2Eh b/src/openvpn/push=2Eh
+index e08cd66=2E=2E4c=
+2c637 100644
+--- a/src/openvpn/push=2Eh
++++ b/src/openvpn/push=2Eh
+@@ -111,=
+8 +111,6 @@
  
-     /* Allocate space for pollfd st=
-ructures to be passed to poll() */
--    ALLOC_ARRAY_CLEAR(pos->events, stru=
-ct pollfd, pos->capacity);
-+    ALLOC_ARRAY_CLEAR(pos->events, struct pollf=
-d, (size_t)pos->capacity);
+ void push_option(struct options *o, const char *opt, msglvl_=
+t msglevel);
  
-     /* Allocate space for event_set_return ob=
-jects */
--    ALLOC_ARRAY_CLEAR(pos->args, void *, pos->capacity);
-+    ALL=
-OC_ARRAY_CLEAR(pos->args, void *, (size_t)pos->capacity);
- 
-     return (st=
-ruct event_set *)pos;
- }
-@@ -1129,16 +1115,12 @@
-     ses->capacity =3D SEL=
-ECT_MAX_FDS;
- 
-     /* Allocate space for event_set_return void * args */
--=
-    ALLOC_ARRAY_CLEAR(ses->args, void *, ses->capacity);
-+    ALLOC_ARRAY_C=
-LEAR(ses->args, void *, (size_t)ses->capacity);
- 
-     return (struct event=
-_set *)ses;
- }
- #endif /* SELECT */
- 
--#if defined(__GNUC__) || defined(__c=
-lang__)
--#pragma GCC diagnostic pop
--#endif
+-void push_options(struct options *o, char **p, msglvl_t msg=
+level, struct gc_arena *gc);
 -
- static struct event_set *
- e=
-vent_set_init_simple(int *maxevents, unsigned int flags)
- {
+ void push_reset(struct options *o);
+ 
+ void=
+ push_remove_option(struct options *o, const char *p);
 
 -- 
-To view, v=
-isit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2393?usp=3Demail
-To unsubsc=
-ribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Ene=
-t/settings?usp=3Demail
+To view, visit =
+https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2422?usp=3Demail
+To unsubscribe,=
+ or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/set=
+tings?usp=3Demail
 
-Gerrit-MessageType: newpatchset
-Gerrit-Project: ope=
-nvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Ic852ce88ca2a25c00c317ee89cae3=
-8a6e977773e
-Gerrit-Change-Number: 2393
-Gerrit-PatchSet: 3
-Gerrit-Owner: Fra=
-nk Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arn=
-e-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mai=
-lbox=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2En=
-et>
+Gerrit-MessageType: newchange
+Gerrit-Project: openvpn
+Ge=
+rrit-Branch: master
+Gerrit-Change-Id: I8fd3536f0d6559131b1c6e9b18a4dba750bc=
+bb1d
+Gerrit-Change-Number: 2422
+Gerrit-PatchSet: 1
+Gerrit-Owner: Frank Lich=
+tenheld <frank@lichtenheld=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openv=
+pn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourcefor=
+ge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---alfzDKi2w6Q=
+--rgXTjkWzlFk=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p>Gert Doering <str=
-ong>uploaded patch set #3</strong> to the change originally created by Fran=
-k Lichtenheld=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
-+/2393?usp=3Demail">View Change</a></p><p>The following approvals got outda=
-ted and were removed:
-Code-Review+2 by R=C4=83zvan Cojocaru</p><pre class=
-=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-wra=
-p;">event: Avoid sign conversion warnings related to ALLOC_ARRAY_CLEAR<br><=
-br>capacity is int, changing that is a big change without<br>much upside=2E=
- We already make sure that everything is<br>positive=2E So just cast it whe=
-n used as last argument<br>to ALLOC_ARRAY_CLEAR and be done with it=2E<br><=
-br>Change-Id: Ic852ce88ca2a25c00c317ee89cae38a6e977773e<br>Signed-off-by: F=
-rank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt;<br>Acked-by: Razvan Cojoca=
-ru &lt;razvanc@mailbox=2Eorg&gt;<br>Gerrit URL: https://gerrit=2Eopenvpn=2E=
-net/c/openvpn/+/2393<br>Message-Id: &lt;20261207215143=2E23214-1-gert@green=
-ie=2Emuc=2Ede&gt;<br>URL: https://www=2Email-archive=2Ecom/openvpn-devel@li=
-sts=2Esourceforge=2Enet/msg42544=2Ehtml<br>Signed-off-by: Gert Doering &lt;=
-gert@greenie=2Emuc=2Ede&gt;<br>---<br>M src/openvpn/event=2Ec<br>1 file cha=
-nged, 6 insertions(+), 24 deletions(-)<br><br></pre><pre class=3D"blocks" s=
-tyle=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pull =
-ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/93/2393/3</pre><pre=
- style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>d=
-iff --git a/src/openvpn/event=2Ec b/src/openvpn/event=2Ec</span><br><span>i=
-ndex 60bcf74=2E=2E48ad23a 100644</span><br><span>--- a/src/openvpn/event=2E=
-c</span><br><span>+++ b/src/openvpn/event=2Ec</span><br><span>@@ -486,11 +4=
-86,6 @@</span><br><span> #endif</span><br><span> }</span><br><span> </span>=
-<br><span style=3D"color: hsl(0, 100%, 40%);">-#if defined(__GNUC__) || def=
-ined(__clang__)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragm=
-a GCC diagnostic push</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-#pragma GCC diagnostic ignored &quot;-Wsign-conversion&quot;</span><br><spa=
-n style=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"colo=
-r: hsl(0, 100%, 40%);">-</span><br><span> static struct event_set *</span><=
-br><span> we_init(int *maxevents, unsigned int flags)</span><br><span> {</s=
-pan><br><span>@@ -519,27 +514,18 @@</span><br><span>     *maxevents =3D min=
-_int(*maxevents, WSA_MAXIMUM_WAIT_EVENTS);</span><br><span> </span><br><spa=
-n>     /* Allocate space for Win32 event handles */</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-    ALLOC_ARRAY_CLEAR(wes-&gt;events, HANDL=
-E, wes-&gt;capacity);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    ALLOC_ARRAY_CLEAR(wes-&gt;events, HANDLE, (size_t)wes-&gt;capacity);<=
-/span><br><span> </span><br><span>     /* Allocate space for event_set_retu=
-rn objects */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ALLO=
-C_ARRAY_CLEAR(wes-&gt;esr, struct event_set_return, wes-&gt;capacity);</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    ALLOC_ARRAY_CLEAR(we=
-s-&gt;esr, struct event_set_return, (size_t)wes-&gt;capacity);</span><br><s=
-pan> </span><br><span>     dmsg(D_EVENT_WAIT, &quot;WE_INIT maxevents=3D%d =
-capacity=3D%d&quot;, *maxevents, wes-&gt;capacity);</span><br><span> </span=
-><br><span>     return (struct event_set *)wes;</span><br><span> }</span><b=
-r><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-#if defined(=
-__GNUC__) || defined(__clang__)</span><br><span style=3D"color: hsl(0, 100%=
-, 40%);">-#pragma GCC diagnostic pop</span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-</span><br><span> #endif /* _WIN32 */</span><br><span> </span><br><span sty=
-le=3D"color: hsl(0, 100%, 40%);">-#if defined(__GNUC__) || defined(__clang_=
-_)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragma GCC diagnos=
-tic push</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#pragma GCC d=
-iagnostic ignored &quot;-Wsign-conversion&quot;</span><br><span style=3D"co=
-lor: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-</span><br><span> #if EPOLL</span><br><span> </span><br><span> s=
-truct ep_set</span><br><span>@@ -695,7 +681,7 @@</span><br><span>     /* al=
-locate space for epoll_wait return */</span><br><span>     ASSERT(*maxevent=
-s &gt; 0);</span><br><span>     eps-&gt;maxevents =3D *maxevents;</span><br=
-><span style=3D"color: hsl(0, 100%, 40%);">-    ALLOC_ARRAY_CLEAR(eps-&gt;e=
-vents, struct epoll_event, eps-&gt;maxevents);</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    ALLOC_ARRAY_CLEAR(eps-&gt;events, struct epo=
-ll_event, (size_t)eps-&gt;maxevents);</span><br><span> </span><br><span>   =
-  /* set epoll control fd */</span><br><span>     eps-&gt;epfd =3D fd;</spa=
-n><br><span>@@ -905,10 +891,10 @@</span><br><span>     pos-&gt;capacity =3D=
- *maxevents;</span><br><span> </span><br><span>     /* Allocate space for p=
-ollfd structures to be passed to poll() */</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-    ALLOC_ARRAY_CLEAR(pos-&gt;events, struct pollfd, p=
-os-&gt;capacity);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  ALLOC_ARRAY_CLEAR(pos-&gt;events, struct pollfd, (size_t)pos-&gt;capacity=
-);</span><br><span> </span><br><span>     /* Allocate space for event_set_r=
-eturn objects */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    A=
-LLOC_ARRAY_CLEAR(pos-&gt;args, void *, pos-&gt;capacity);</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+    ALLOC_ARRAY_CLEAR(pos-&gt;args, v=
-oid *, (size_t)pos-&gt;capacity);</span><br><span> </span><br><span>     re=
-turn (struct event_set *)pos;</span><br><span> }</span><br><span>@@ -1129,1=
-6 +1115,12 @@</span><br><span>     ses-&gt;capacity =3D SELECT_MAX_FDS;</sp=
-an><br><span> </span><br><span>     /* Allocate space for event_set_return =
-void * args */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ALL=
-OC_ARRAY_CLEAR(ses-&gt;args, void *, ses-&gt;capacity);</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    ALLOC_ARRAY_CLEAR(ses-&gt;args, voi=
-d *, (size_t)ses-&gt;capacity);</span><br><span> </span><br><span>     retu=
-rn (struct event_set *)ses;</span><br><span> }</span><br><span> #endif /* S=
-ELECT */</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-#if defined(__GNUC__) || defined(__clang__)</span><br><span style=3D"c=
-olor: hsl(0, 100%, 40%);">-#pragma GCC diagnostic pop</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">-</span><br><span> static struct event_set *</span><br><spa=
-n> event_set_init_simple(int *maxevents, unsigned int flags)</span><br><spa=
-n> {</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2393?usp=3Demail">change 2393</a>=2E To unsubscribe, or =
-for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
-net/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"htt=
-p://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=
-=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://=
-gerrit=2Eopenvpn=2Enet/c/openvpn/+/2393?usp=3Demail"/><meta itemprop=3D"nam=
-e" content=3D"View Change"/></div></div>
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe=2E </p>
+<p>Frank Lichtenheld would like =
+Arne Schwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D"ht=
+tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2422?usp=3Demail">View Change</a><=
+/p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-s=
+pace: pre-wrap;">push: Remove push_options wrapper function<br><br>This was=
+ a very expensive and complex way to<br>write string_alloc=2E=2E=2E<br><br>=
+This called make_extended_arg_array with an array<br>of size 1 (see &quot;!=
+p[2]&quot; in &quot;push&quot; branch in options=2Ec)<br>which called &quot=
+;make_arg_array(p[0], NULL, gc)&quot; which<br>called &quot;string_alloc(fi=
+rst, gc)&quot;=2E So we can just<br>directly call string_alloc and save a l=
+ot of<br>complexity=2E<br><br>This might slightly change behavior for the c=
+ase<br>when the string is longer than 255 characters since<br>that was sile=
+ntly truncated by print_argv before=2E<br>It will now survive this step=2E =
+This is arguably a<br>bug fix=2E Other parts of the machinery should compla=
+in<br>(i=2Ee=2E parse_line)=2E<br><br>Change-Id: I8fd3536f0d6559131b1c6e9b1=
+8a4dba750bcbb1d<br>Signed-off-by: Frank Lichtenheld &lt;frank@lichtenheld=
+=2Ecom&gt;<br>---<br>M src/openvpn/options=2Ec<br>M src/openvpn/push=2Ec<br=
+>M src/openvpn/push=2Eh<br>3 files changed, 1 insertion(+), 11 deletions(-)=
+<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospa=
+ce; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
+nvpn refs/changes/22/2422/1</pre><pre style=3D"font-family: monospace,monos=
+pace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/options=2Ec b/=
+src/openvpn/options=2Ec</span><br><span>index f3abd59=2E=2E23226f0 100644</=
+span><br><span>--- a/src/openvpn/options=2Ec</span><br><span>+++ b/src/open=
+vpn/options=2Ec</span><br><span>@@ -5726,7 +5726,7 @@</span><br><span>     =
+else if (streq(p[0], &quot;push&quot;) &amp;&amp; p[1] &amp;&amp; !p[2])</s=
+pan><br><span>     {</span><br><span>         VERIFY_PERMISSION(OPT_P_PUSH)=
+;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        push_options=
+(options, &amp;p[1], msglevel, &amp;options-&gt;gc);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        push_option(options, string_alloc=
+(p[1], &amp;options-&gt;gc), msglevel);</span><br><span>     }</span><br><s=
+pan>     else if (streq(p[0], &quot;push-reset&quot;) &amp;&amp; !p[1])</sp=
+an><br><span>     {</span><br><span>diff --git a/src/openvpn/push=2Ec b/src=
+/openvpn/push=2Ec</span><br><span>index 274f652=2E=2E99cf4e0 100644</span><=
+br><span>--- a/src/openvpn/push=2Ec</span><br><span>+++ b/src/openvpn/push=
+=2Ec</span><br><span>@@ -978,14 +978,6 @@</span><br><span>     }</span><br>=
+<span> }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-void</span><br><span style=3D"color: hsl(0, 100%, 40%);">-push_options=
+(struct options *o, char **p, msglvl_t msglevel, struct gc_arena *gc)</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-    const char **argv =3D make_extended_arg_arr=
+ay(p, false, gc);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+const char *opt =3D print_argv(argv, gc, 0);</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-    push_option(o, opt, msglevel);</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-</span><br><span> static bool</span><br><span> push_option_=
+fmt(struct gc_arena *gc, struct push_list *push_list,</span><br><span>     =
+            msglvl_t msglevel, const char *format, =2E=2E=2E)</span><br><sp=
+an>diff --git a/src/openvpn/push=2Eh b/src/openvpn/push=2Eh</span><br><span=
+>index e08cd66=2E=2E4c2c637 100644</span><br><span>--- a/src/openvpn/push=
+=2Eh</span><br><span>+++ b/src/openvpn/push=2Eh</span><br><span>@@ -111,8 +=
+111,6 @@</span><br><span> </span><br><span> void push_option(struct options=
+ *o, const char *opt, msglvl_t msglevel);</span><br><span> </span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-void push_options(struct options *o, =
+char **p, msglvl_t msglevel, struct gc_arena *gc);</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-</span><br><span> void push_reset(struct optio=
+ns *o);</span><br><span> </span><br><span> void push_remove_option(struct o=
+ptions *o, const char *p);</span><br></pre><p>To view, visit <a href=3D"htt=
+ps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2422?usp=3Demail">change 2422</a>=
+=2E To unsubscribe, or for help writing mail filters, visit <a href=3D"http=
+s://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div it=
+emscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itempr=
+op=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D=
+"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2422?usp=3Demail"/=
+><meta itemprop=3D"name" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerr=
-it-MessageType: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Proj=
-ect: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </di=
-v>
-<div style=3D"display:none"> Gerrit-Change-Id: Ic852ce88ca2a25c00c317ee8=
-9cae38a6e977773e </div>
-<div style=3D"display:none"> Gerrit-Change-Number: =
-2393 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
-<div sty=
-le=3D"display:none"> Gerrit-Owner: Frank Lichtenheld &lt;frank@lichtenheld=
-=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwab=
-e &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Ge=
-rrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
-<d=
-iv style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=
-=2Esourceforge=2Enet&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-MessageType: newchange </div>
+<div style=3D"displ=
+ay:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:none"> Gerri=
+t-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Change-Id: I8fd=
+3536f0d6559131b1c6e9b18a4dba750bcbb1d </div>
+<div style=3D"display:none"> G=
+errit-Change-Number: 2422 </div>
+<div style=3D"display:none"> Gerrit-PatchS=
+et: 1 </div>
+<div style=3D"display:none"> Gerrit-Owner: Frank Lichtenheld &=
+lt;frank@lichtenheld=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-R=
+eviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourc=
+eforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Arne=
+ Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
 </body></html>
---alfzDKi2w6Q=--
+--rgXTjkWzlFk=--
 
 
---===============3060485329940072319==
+--===============3844260943321562988==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============3060485329940072319==
+--===============3844260943321562988==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -508,5 +434,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============3060485329940072319==--
+--===============3844260943321562988==--
 
