@@ -1,139 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7E060A260E
-	for <openvpn-devel@archiver.kernel.org>; Mon, 14 Dec 2026 16:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272EC606A31D
+	for <openvpn-devel@archiver.kernel.org>; Mon, 14 Dec 2026 16:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=aqcHQlhW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=EUG6n8eh;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Ej/n40Hb;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=TutWnzx9
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IIA/z4M1;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=NqZoBGgW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iQk8x5Gi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=2MeTbvvI3B5KJniW7TE2rdO481uVo8ILo1dnicb4D1Q=; b=aqcHQlhWF7URmcTy1XoI78Phb/
-	UQyGvsuQB8exkMr3kaIjtQmxxmnjiKQ8UCKGzZ2COHce+B0v857ISkbwbUHAyYhGkxiDE62tBWpUQ
-	58eJWDAvYqBk9F+exn2pQA/la/2Teq724hM66bHtzAFOWDTEc9veP22BhL1tSmXSm750=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Yl6OJbn1AH5M9wmePXsTgqYoFfq7QOk/pxNOouKEJlw=; b=IIA/z4M1gLSx7G
+	GYHGxSfTy0cOlMBj8Dd7TFRy+ohwEY0tCi3Ltn7yLFkZ5nOckGX4GjQNez6xqNi7JK3rhJ1G2+TO/
+	73zkWBt/Wrkz+RVsxLNby7zN1yx9jTJ39l5CoSyOJ1ofyTbPRGzjVgsuX9cakjntScnRJN2GOceH1
+	wAE=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xd984-0000000011X-08ge;
-	Mon, 14 Dec 2026 16:42:24 +0000
+	id 1xd9MF-00000000079-3d2P;
+	Mon, 14 Dec 2026 16:57:03 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xd982-0000000011R-36bS
- for openvpn-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 16:42:22 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xd9MD-0000000006s-3xnR for openvpn-devel@lists.sourceforge.net;
+ Mon, 14 Dec 2026 16:57:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=CNrYhJzeCh2QI4jCWWpCvQhtG5lOpjcpyhexMst2qHQ=; b=EUG6n8ehKIzIzgrukBZsgcE3ez
- ioywSVUOIehrUWkGI0dGGFBUvFvXpoNSDNuKb6RrU3pJmHybG+XzbQ0mNwlOm/0zvG7kbxUaEArp+
- 6i267/8f2Blhxubx2SMVx6AyZDJflCQ0bfLUBNID8gz/khIDs7mynNTM1c7OLOarjVTE=;
+ bh=MJ6M7II4byiNQbhiWQ2NDe8jdf0vcm9ggfqpnuyJNVU=; b=NqZoBGgWlK5zy2xka/PjQXczXB
+ YvKcghoc4Rwf0gyRN8LSIJ3XueBy3y7Dwbej3CnG1FJy9Asj4v3/iCS47kM3EjLddZh6IFIAmaYMJ
+ zzNhhL2Gr4JzdY/FLRVcFGSGt7pSJ+xupdmrUJrqYhbq71ra0Vosg7iu4kkD7t/pkr6I=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=CNrYhJzeCh2QI4jCWWpCvQhtG5lOpjcpyhexMst2qHQ=; b=Ej/n40Hb/xWPW9JlfaEo+VkUFb
- 2qGf6uMoZq3LhS5+RV2JOvlsm6OBhXqt2g4MspdAtKoAh3KBzbsiceyoKTvWq9Y3g1pUm4B9XDxXh
- I6Trdp6IH7bP7sn+DLEld3zZcEP7zTvAefGiEU7LWYqw1V674N0tWgHREHK9Nwiq8guQ=;
-Received: from mail-wm1-f53.google.com ([209.85.128.53])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xd981-000000002ez-0jCv for openvpn-devel@lists.sourceforge.net;
- Mon, 14 Dec 2026 16:42:22 +0000
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bd86ee2b3cso6430025e9.1
- for <openvpn-devel@lists.sourceforge.net>;
- Mon, 14 Dec 2026 08:42:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797266535; x=1797871335; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=CNrYhJzeCh2QI4jCWWpCvQhtG5lOpjcpyhexMst2qHQ=;
- b=TutWnzx9OsYlypi6Nsk8D3vUT26Xwkhr9s5uG12KbyYJ0DR5+KYfZdlpw2ap00sCxr
- y6A2s1dmIsl/ijjAOrxTm6rO3OGGfrxK1HTKQwvRYNYYaTY67ibeAZ/a0Gdg1HgZmNwe
- 9zezYXWcFW0wvMLPWQX3lb5Qx2gKu0NV3YNgOlgE0xsT7Uo1KNnSRof4XuL5JcoDKM/S
- Nn4hb+TjHM+rtFcFTDL/+DYXteeKgb3NBodEclIGTCCNdw1Xk8wNUw7Uu1NNABz/+jh3
- iMO5I89/yxfM3ikrKwppG7NK8KYz5ndZdDISEWmuaSFMDP9joe/LmSeQFh0djWwoA//W
- lugA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797266535; x=1797871335;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=CNrYhJzeCh2QI4jCWWpCvQhtG5lOpjcpyhexMst2qHQ=;
- b=HZqshHsRJCV+MNKwq1txziVaFTW1YCTk7kJmiP0V7zBpmudKeGPjMN3WRuFGw1hg/K
- z019m6NCXp/okZcQ2wzDf5cbjuO3j9prMOv4XdiPTCEQR4Ggzp+n/B4yuAT9PMhpYzy5
- FSE+k9DDMr6k6Yq+zQJbf5gQRNjJhuk1PpLJ1yNlqoplHp9GTjv9Op1tfx44e41/UkrP
- qJso6Txt/nHnEqUzgYaydZwDmQIJvfaeFEnXIONEyqJH0KkmXx1ulPaFTd22uPCeHqAm
- gfgxR00hjDBB37sWX2oWtiBEi2Rj+2c1bPGDiYxCKion3nXHLR3BDCIZXrGqPLgBAoWy
- oEdg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFMntbK1p2yx61DNVwG4CeAMZLBSn3CK7Nqr/AM6PFlrxnSrDOVho0NbS5YALr9jIvA+OqeqGqKAXhawTI9@lists.sourceforge.net
-X-Gm-Message-State: APuU4Z+0gookvGGMEmwNsj6AfI/lSV/w5gqtP6AYilQvBjx1LtMYd3Wd
- uMFkCCw+W8/1RPlwgV4FtRjf8Jmkzk06PptoFzMpGB04jz+CIe0s36gyr6k5R4b7+PBvIKobY3G
- b7I2AxS2tdutC1ECrqACPkr+YgDOhOHpo/GYzndrOHYeuvOnIJs2Rg8fyh9pXzVX64Fp9
-X-Gm-Gg: AZFdTZfnRFyVcY4/3Mj1JWA60FC6O0L6gTFtfziqwr6wh6CKHQzMJoeLloMhcF6xnBo
- aH8fwUaY2qnNyZkckowDIkGHZN60TucAk/ImM2Edmtrdu5qXAC6y0xmfJ6Zzb7Ki1qfIwMbk0Zo
- gX44cUqLmuX6Z5SLCofdII3Eu4Nhu/8hEJ95EkoT8X1jvdXYrS/Y+9C6mu8/XTjC3BXDzz5WRDi
- c8NhbEjAdEdBx1L08iHD6D0JJxEz1DJ5Q7qseSxtv5ViQgtRCFfBnaky1eYNA0IChD0E3izxcUY
- LcbfvYyBzIkPuvATSs50Kv0aNldg/lRwWxiToCEO43BHx31eRcBcVvKqNOd1U6A2Xrj5RdD3e3u
- rdGgKJ5J2USuVyeK3/QAM52qWHcrL+FikTwbejiKiCOSKCqyDq33ix9RbGGgGhRg6haBR56Dsj9
- 3raEWf74Xb9lRs5zQypZnA9SlVQqzx8x+WELJEXc+iRNdTi7fgHdqH+cg2uS2U+axrIpt8FGyqY
- YpFgx0op8c51LjijfHMfAB5oARmZoClx0ihn2e28AGrup1rzvC5wJQFojm6+7hBcjHo+IlMPcsR
- cbnOc0KfOHVRWJv8HxlKqlD3LFaguuz+yT2pn2/+4/7ThSeLgn4I1FJtb172a8r1fmtdjgMl7rY
- T5/pzP4e6TUHRoxSn/xaBggoyNyEWQPlKANFhtMcb7ggXehYs7mHCX9t1+7X3GtFjjMzEeiJdzV
- E1LDWN6a2Tu2bKFNN5fyP0wL2pp8swEj19SDfG+w==
-X-Received: by 2002:a05:600c:e548:20b0:4bc:39f8:eae4 with SMTP id
- 5b1f17b1804b1-4bc39f8ebdbmr69332315e9.30.1797266534471; 
- Mon, 14 Dec 2026 08:42:14 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd897297ccsm12939175e9.7.2026.12.14.08.42.13
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 08:42:14 -0800 (PST)
-X-Google-Original-From: "Frank Lichtenheld (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 14 Dec 2026 16:42:12 +0000
-To: Nexory <NexoryOSS@gmail.com>
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 2
-X-Gerrit-Change-Id: Ie0f44579359d735c9a903185024f1cfb1e976dcf
-X-Gerrit-Change-Number: 2408
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2408?usp=email>
-X-Gerrit-Commit: 197c8fcb83c42bed05437eb0ace1f2dd89a844b5
-X-Gerrit-Comment-Date: Mon, 14 Dec 2026 16:42:12 +0000
-In-Reply-To: <gerrit.1796340891000.Ie0f44579359d735c9a903185024f1cfb1e976dcf@gerrit.openvpn.net>
-References: <gerrit.1796340891000.Ie0f44579359d735c9a903185024f1cfb1e976dcf@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk2MzQwODkxMDAwLkllMGY0NDU3OTM1OWQ3MzVjOWE5MDMxODUwMjRmMWNmYjFlOTc2ZGNmQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <dbd9cd1607422cafc9617bd85e31224b5cfdb03d-EmailReviewComments-HTML@gerrit.openvpn.net>
+ bh=MJ6M7II4byiNQbhiWQ2NDe8jdf0vcm9ggfqpnuyJNVU=; b=iQk8x5GiohCZXJgb/pwaHpNrQo
+ dBoSIaniS9BvsTQvL891FfcURbtFEos/qPklPDwEz4aZuWcnhSm59p8iSjIsocE76hdMxke4abbJB
+ OZ0t2mSc2lLK3EiIXmffvhenbFUfB8Cy3nvMEsGwFAzF0LhwUz+r5B+jo2WwUEJeDgkM=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
+ id 1xd9MC-000000006NG-0G0r for openvpn-devel@lists.sourceforge.net;
+ Mon, 14 Dec 2026 16:57:01 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BEGurBJ006654
+ for <openvpn-devel@lists.sourceforge.net>; Mon, 14 Dec 2026 17:56:53 +0100
+Received: (from gert@localhost)
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BEGurW9006653
+ for openvpn-devel@lists.sourceforge.net; Mon, 14 Dec 2026 17:56:53 +0100
+From: Gert Doering <gert@greenie.muc.de>
+To: openvpn-devel@lists.sourceforge.net
+Date: Mon, 14 Dec 2026 17:56:47 +0100
+Message-ID: <20261214165652.6622-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <gerrit.1793957909000.I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f@gerrit.openvpn.net>
+References: <gerrit.1793957909000.I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xd981-000000002ez-0jCv
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: ssl_ncp: match
- IV_CIPHERS and IV_COMP_STUBv2 only at the start of a line
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xd9MC-000000006NG-0G0r
+Subject: [Openvpn-devel] [PATCH v6] ssl_verify: share fingerprint and x509
+ env helpers between backends
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -143,152 +80,392 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Frank Lichtenheld \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: frank@lichtenheld.com, arne-openvpn@rfc2549.org,
- openvpn-devel@lists.sourceforge.net, NexoryOSS@gmail.com
-Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>,
- Arne Schwabe <arne-openvpn@rfc2549.org>
-Content-Type: multipart/mixed; boundary="===============0641905132071765317=="
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0641905132071765317==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="njC+2F1qTFo="; charset=UTF-8
+From: Razvan Cojocaru <razvanc@mailbox.org>
 
---njC+2F1qTFo=
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Replace x509_get_sha1_fingerprint() and x509_get_sha256_fingerprint()
+with x509_get_fingerprint(cert, algo, gc) in both backends. This also
+removes the switch in verify_cert(), whose default case could not be
+reached, as verify_hash_algo is always MD_SHA1 or MD_SHA256. The
+backends now switch over the enum without a default, so a new
+algorithm gets a -Wswitch warning, and ASSERT on unknown values.
 
-Attention is currently required from: Arne Schwabe, Nexory=2E
+Move the identical do_setenv_x509() copies from the backends to
+ssl_verify.c, with a stub for test_ssl as for verify_cert().
 
-Frank Lichte=
-nheld has posted comments on this change by Nexory=2E ( https://gerrit=2Eop=
-envpn=2Enet/c/openvpn/+/2408?usp=3Demail )
+Change-Id: I76cd424b34e91f07a6d187b23a258d9dcbf7ed0f
+Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
+Acked-by: Frank Lichtenheld <frank@lichtenheld.com>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2145
+---
 
-Change subject: ssl_ncp: match =
-IV_CIPHERS and IV_COMP_STUBv2 only at the start of a line
-=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to master.
 
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2145
+This mail reflects revision 6 of this Change.
 
-Patch Set 2: Build-Request+=
-1
+Acked-by according to Gerrit (reflected above):
+Frank Lichtenheld <frank@lichtenheld.com>
 
+        
+diff --git a/src/openvpn/ssl_verify.c b/src/openvpn/ssl_verify.c
+index 2f81968..604d5e7 100644
+--- a/src/openvpn/ssl_verify.c
++++ b/src/openvpn/ssl_verify.c
+@@ -53,6 +53,19 @@
+     string_mod(str, CC_PRINT, CC_CRLF, '_');
+ }
+ 
++void
++do_setenv_x509(struct env_set *es, const char *name, char *value, int depth)
++{
++    string_mod(value, CC_ANY, CC_CRLF, '?');
++    msg(D_X509_ATTR, "X509 ATTRIBUTE name='%s' value='%s' depth=%d", name, value, depth);
++    const size_t name_expand_size = 64 + strlen(name);
++    char *name_expand = malloc(name_expand_size);
++    check_malloc_return(name_expand);
++    snprintf(name_expand, name_expand_size, "X509_%d_%s", depth, name);
++    setenv_str(es, name_expand, value);
++    free(name_expand);
++}
++
+ /*
+  * Export the untrusted IP address and port to the environment
+  */
+@@ -433,8 +446,8 @@
+ 
+     /* export X509 cert fingerprints */
+     {
+-        struct buffer sha1 = x509_get_sha1_fingerprint(peer_cert, &gc);
+-        struct buffer sha256 = x509_get_sha256_fingerprint(peer_cert, &gc);
++        struct buffer sha1 = x509_get_fingerprint(peer_cert, MD_SHA1, &gc);
++        struct buffer sha256 = x509_get_fingerprint(peer_cert, MD_SHA256, &gc);
+ 
+         snprintf(envname, sizeof(envname), "tls_digest_%d", cert_depth);
+         setenv_str(es, envname, format_hex_ex(BPTR(&sha1), BLEN(&sha1), 0, 1, ":", &gc));
+@@ -676,31 +689,7 @@
+ 
+     if (cert_depth == opt->verify_hash_depth && opt->verify_hash)
+     {
+-        struct buffer cert_fp = { 0 };
+-
+-        switch (opt->verify_hash_algo)
+-        {
+-            case MD_SHA1:
+-                cert_fp = x509_get_sha1_fingerprint(cert, &gc);
+-                break;
+-
+-            case MD_SHA256:
+-                cert_fp = x509_get_sha256_fingerprint(cert, &gc);
+-                break;
+-
+-            default:
+-                /* This should normally not happen at all; the algorithm used
+-                 * is parsed by add_option() [options.c] and set to a predefined
+-                 * value in an enumerated type.  So if this unlikely scenario
+-                 * happens, consider this a failure
+-                 */
+-                msg(M_WARN,
+-                    "Unexpected invalid algorithm used with "
+-                    "--verify-hash (%i)",
+-                    opt->verify_hash_algo);
+-                ret = FAILURE;
+-                goto cleanup;
+-        }
++        struct buffer cert_fp = x509_get_fingerprint(cert, opt->verify_hash_algo, &gc);
+ 
+         if (BLEN(&cert_fp) == 0)
+         {
+diff --git a/src/openvpn/ssl_verify_backend.h b/src/openvpn/ssl_verify_backend.h
+index 46720d6..93916b7 100644
+--- a/src/openvpn/ssl_verify_backend.h
++++ b/src/openvpn/ssl_verify_backend.h
+@@ -75,6 +75,17 @@
+                         const struct buffer *cert_hash);
+ 
+ /*
++ * Export an X509 attribute as the X509_<depth>_<name> environment variable,
++ * replacing CR and LF in value with '?'.
++ *
++ * @param es            Environment set to add the variable to
++ * @param name          Attribute name
++ * @param value         Attribute value, modified in place
++ * @param depth         Depth of the certificate the attribute belongs to
++ */
++void do_setenv_x509(struct env_set *es, const char *name, char *value, int depth);
++
++/*
+  * Library-specific functions.
+  *
+  * The following functions must be implemented on a library-specific basis.
+@@ -91,24 +102,16 @@
+ char *x509_get_subject(openvpn_x509_cert_t *cert, struct gc_arena *gc);
+ 
+ /**
+- * Retrieve the certificate's SHA1 fingerprint.
++ * Retrieve the certificate's fingerprint.
+  *
+  * @param cert          Certificate to retrieve the fingerprint from.
++ * @param algo          Hash algorithm to use.
+  * @param gc            Garbage collection arena to use when allocating string.
+  *
+- * @return              a string containing the certificate fingerprint
++ * @return              a buffer containing the certificate fingerprint
+  */
+-struct buffer x509_get_sha1_fingerprint(openvpn_x509_cert_t *cert, struct gc_arena *gc);
+-
+-/**
+- * Retrieve the certificate's SHA256 fingerprint.
+- *
+- * @param cert          Certificate to retrieve the fingerprint from.
+- * @param gc            Garbage collection arena to use when allocating string.
+- *
+- * @return              a string containing the certificate fingerprint
+- */
+-struct buffer x509_get_sha256_fingerprint(openvpn_x509_cert_t *cert, struct gc_arena *gc);
++struct buffer x509_get_fingerprint(openvpn_x509_cert_t *cert, hash_algo_type algo,
++                                   struct gc_arena *gc);
+ 
+ /*
+  * Retrieve the certificate's username from the specified field.
+diff --git a/src/openvpn/ssl_verify_mbedtls.c b/src/openvpn/ssl_verify_mbedtls.c
+index 3e0a4ea..33fb9b0 100644
+--- a/src/openvpn/ssl_verify_mbedtls.c
++++ b/src/openvpn/ssl_verify_mbedtls.c
+@@ -76,7 +76,7 @@
+     }
+ 
+     /* Remember certificate hash */
+-    struct buffer cert_fingerprint = x509_get_sha256_fingerprint(cert, &gc);
++    const struct buffer cert_fingerprint = x509_get_fingerprint(cert, MD_SHA256, &gc);
+     cert_hash_remember(session, cert_depth, &cert_fingerprint);
+ 
+     if (session->opt->verify_hash_no_ca)
+@@ -529,9 +529,23 @@
+     return FAILURE;
+ }
+ 
+-static struct buffer
+-x509_get_fingerprint(const mbedtls_md_info_t *md_info, mbedtls_x509_crt *cert, struct gc_arena *gc)
++struct buffer
++x509_get_fingerprint(mbedtls_x509_crt *cert, hash_algo_type algo, struct gc_arena *gc)
+ {
++    mbedtls_md_type_t md_type = MBEDTLS_MD_NONE;
++    switch (algo)
++    {
++        case MD_SHA1:
++            md_type = MBEDTLS_MD_SHA1;
++            break;
++
++        case MD_SHA256:
++            md_type = MBEDTLS_MD_SHA256;
++            break;
++    }
++    ASSERT(md_type != MBEDTLS_MD_NONE);
++
++    const mbedtls_md_info_t *md_info = mbedtls_md_info_from_type(md_type);
+     const size_t md_size = mbedtls_md_get_size(md_info);
+     struct buffer fingerprint = alloc_buf_gc(md_size, gc);
+     mbedtls_md(md_info, cert->raw.p, cert->raw.len, BPTR(&fingerprint));
+@@ -539,18 +553,6 @@
+     return fingerprint;
+ }
+ 
+-struct buffer
+-x509_get_sha1_fingerprint(mbedtls_x509_crt *cert, struct gc_arena *gc)
+-{
+-    return x509_get_fingerprint(mbedtls_md_info_from_type(MBEDTLS_MD_SHA1), cert, gc);
+-}
+-
+-struct buffer
+-x509_get_sha256_fingerprint(mbedtls_x509_crt *cert, struct gc_arena *gc)
+-{
+-    return x509_get_fingerprint(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), cert, gc);
+-}
+-
+ char *
+ x509_get_subject(mbedtls_x509_crt *cert, struct gc_arena *gc)
+ {
+@@ -569,22 +571,6 @@
+     return subject;
+ }
+ 
+-static void
+-do_setenv_x509(struct env_set *es, const char *name, char *value, int depth)
+-{
+-    char *name_expand;
+-    size_t name_expand_size;
+-
+-    string_mod(value, CC_ANY, CC_CRLF, '?');
+-    msg(D_X509_ATTR, "X509 ATTRIBUTE name='%s' value='%s' depth=%d", name, value, depth);
+-    name_expand_size = 64 + strlen(name);
+-    name_expand = (char *)malloc(name_expand_size);
+-    check_malloc_return(name_expand);
+-    snprintf(name_expand, name_expand_size, "X509_%d_%s", depth, name);
+-    setenv_str(es, name_expand, value);
+-    free(name_expand);
+-}
+-
+ static char *
+ asn1_buf_to_c_string(const mbedtls_asn1_buf *orig, struct gc_arena *gc)
+ {
+@@ -728,23 +714,14 @@
+     {
+         if (depth == 0 || (xt->flags & XT_FULL_CHAIN))
+         {
+-            if (0 == strcmp(xt->name, "SHA1") || 0 == strcmp(xt->name, "SHA256"))
++            const bool is_sha1 = strcmp(xt->name, "SHA1") == 0;
++            if (is_sha1 || strcmp(xt->name, "SHA256") == 0)
+             {
+                 /* Fingerprint is not part of X509 structure */
+-                struct buffer cert_hash;
+-                char *fingerprint;
+-
+-                if (0 == strcmp(xt->name, "SHA1"))
+-                {
+-                    cert_hash = x509_get_sha1_fingerprint(cert, &gc);
+-                }
+-                else
+-                {
+-                    cert_hash = x509_get_sha256_fingerprint(cert, &gc);
+-                }
+-
+-                fingerprint =
+-                    format_hex_ex(BPTR(&cert_hash), BLEN(&cert_hash), 0, 1 | FHE_CAPS, ":", &gc);
++                const hash_algo_type algo = is_sha1 ? MD_SHA1 : MD_SHA256;
++                struct buffer cert_hash = x509_get_fingerprint(cert, algo, &gc);
++                char *fingerprint =
++                    format_hex_ex(BPTR(&cert_hash), BLENZ(&cert_hash), 0, 1 | FHE_CAPS, ":", &gc);
+                 do_setenv_x509(es, xt->name, fingerprint, depth);
+             }
+             else
+diff --git a/src/openvpn/ssl_verify_openssl.c b/src/openvpn/ssl_verify_openssl.c
+index bb5d26d..718680b 100644
+--- a/src/openvpn/ssl_verify_openssl.c
++++ b/src/openvpn/ssl_verify_openssl.c
+@@ -94,7 +94,7 @@
+         goto cleanup;
+     }
+ 
+-    struct buffer cert_hash = x509_get_sha256_fingerprint(current_cert, &gc);
++    const struct buffer cert_hash = x509_get_fingerprint(current_cert, MD_SHA256, &gc);
+     cert_hash_remember(session, X509_STORE_CTX_get_error_depth(ctx), &cert_hash);
+ 
+     /* did peer present cert which was signed by our root cert? */
+@@ -393,22 +393,25 @@
+ }
+ 
+ struct buffer
+-x509_get_sha1_fingerprint(X509 *cert, struct gc_arena *gc)
++x509_get_fingerprint(X509 *cert, hash_algo_type algo, struct gc_arena *gc)
+ {
+-    const EVP_MD *sha1 = EVP_sha1();
+-    struct buffer hash = alloc_buf_gc((size_t)EVP_MD_size(sha1), gc);
+-    X509_digest(cert, EVP_sha1(), BPTR(&hash), NULL);
+-    ASSERT(buf_inc_len(&hash, (int)EVP_MD_size(sha1)));
+-    return hash;
+-}
++    const EVP_MD *md = NULL;
++    switch (algo)
++    {
++        case MD_SHA1:
++            md = EVP_sha1();
++            break;
+ 
+-struct buffer
+-x509_get_sha256_fingerprint(X509 *cert, struct gc_arena *gc)
+-{
+-    const EVP_MD *sha256 = EVP_sha256();
+-    struct buffer hash = alloc_buf_gc((size_t)EVP_MD_size(sha256), gc);
+-    X509_digest(cert, EVP_sha256(), BPTR(&hash), NULL);
+-    ASSERT(buf_inc_len(&hash, (int)EVP_MD_size(sha256)));
++        case MD_SHA256:
++            md = EVP_sha256();
++            break;
++    }
++    ASSERT(md);
++
++    const int md_size = (int)EVP_MD_size(md);
++    struct buffer hash = alloc_buf_gc((size_t)md_size, gc);
++    X509_digest(cert, md, BPTR(&hash), NULL);
++    ASSERT(buf_inc_len(&hash, md_size));
+     return hash;
+ }
+ 
+@@ -501,23 +504,6 @@
+     }
+ }
+ 
+-/* worker method for setenv_x509_track */
+-static void
+-do_setenv_x509(struct env_set *es, const char *name, char *value, int depth)
+-{
+-    char *name_expand;
+-    size_t name_expand_size;
+-
+-    string_mod(value, CC_ANY, CC_CRLF, '?');
+-    msg(D_X509_ATTR, "X509 ATTRIBUTE name='%s' value='%s' depth=%d", name, value, depth);
+-    name_expand_size = 64 + strlen(name);
+-    name_expand = (char *)malloc(name_expand_size);
+-    check_malloc_return(name_expand);
+-    snprintf(name_expand, name_expand_size, "X509_%d_%s", depth, name);
+-    setenv_str(es, name_expand, value);
+-    free(name_expand);
+-}
+-
+ void
+ x509_setenv_track(const struct x509_track *xt, struct env_set *es, const int depth, X509 *x509)
+ {
+@@ -539,19 +525,10 @@
+                 case NID_sha1:
+                 case NID_sha256:
+                 {
+-                    struct buffer fp_buf;
+-                    char *fp_str = NULL;
+-
+-                    if (xt->nid == NID_sha1)
+-                    {
+-                        fp_buf = x509_get_sha1_fingerprint(x509, &gc);
+-                    }
+-                    else
+-                    {
+-                        fp_buf = x509_get_sha256_fingerprint(x509, &gc);
+-                    }
+-
+-                    fp_str = format_hex_ex(BPTR(&fp_buf), BLEN(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
++                    const hash_algo_type algo = xt->nid == NID_sha1 ? MD_SHA1 : MD_SHA256;
++                    struct buffer fp_buf = x509_get_fingerprint(x509, algo, &gc);
++                    char *fp_str =
++                        format_hex_ex(BPTR(&fp_buf), BLENZ(&fp_buf), 0, 1 | FHE_CAPS, ":", &gc);
+                     do_setenv_x509(es, xt->name, fp_str, depth);
+                 }
+                 break;
+diff --git a/tests/unit_tests/openvpn/mock_ssl_dependencies.c b/tests/unit_tests/openvpn/mock_ssl_dependencies.c
+index b22dd89..65e4635 100644
+--- a/tests/unit_tests/openvpn/mock_ssl_dependencies.c
++++ b/tests/unit_tests/openvpn/mock_ssl_dependencies.c
+@@ -64,3 +64,9 @@
+ {
+     return FAILURE;
+ }
++
++void
++do_setenv_x509(struct env_set *es, const char *name, char *value, int depth)
++{
++    assert_false(true);
++}
 
--- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2408?usp=
-=3Demail
-To unsubscribe, or for help writing mail filters, visit https://ge=
-rrit=2Eopenvpn=2Enet/settings?usp=3Demail
-
-Gerrit-MessageType: comment
-Gerr=
-it-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Ie0f44579359d73=
-5c9a903185024f1cfb1e976dcf
-Gerrit-Change-Number: 2408
-Gerrit-PatchSet: 2
-Ge=
-rrit-Owner: Nexory <NexoryOSS@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <a=
-rne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Frank Lichtenheld <frank@lichte=
-nheld=2Ecom>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2E=
-net>
-Gerrit-Attention: Nexory <NexoryOSS@gmail=2Ecom>
-Gerrit-Attention: Arn=
-e Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Comment-Date: Mon, 14 Dec 202=
-6 16:42:12 +0000
-Gerrit-HasComments: No
-Gerrit-Has-Labels: Yes
-
---njC+2F1qTFo=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Nexory=2E </p>
-<p>Frank Lichtenheld has=
- posted comments on this change by Nexory=2E</p><p>Patch set 2:<span style=
-=3D"border-radius: 3px; display: inline-block; margin: 0 2px; padding: 4px;=
-background-color: #d4ffd4;">Build-Request +1</span></p><p><a href=3D"https:=
-//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2408?usp=3Demail">View Change</a></p><=
-ul style=3D"list-style: none; padding: 0;"></ul><p>To view, visit <a href=
-=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2408?usp=3Demail">change 240=
-8</a>=2E To unsubscribe, or for help writing mail filters, visit <a href=3D=
-"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><d=
-iv itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope i=
-temprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link itempr=
-op=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2408?usp=3Dem=
-ail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div>
-
-<div s=
-tyle=3D"display:none"> Gerrit-MessageType: comment </div>
-<div style=3D"dis=
-play:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:none"> Ger=
-rit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id: Ie=
-0f44579359d735c9a903185024f1cfb1e976dcf </div>
-<div style=3D"display:none">=
- Gerrit-Change-Number: 2408 </div>
-<div style=3D"display:none"> Gerrit-Patc=
-hSet: 2 </div>
-<div style=3D"display:none"> Gerrit-Owner: Nexory &lt;Nexory=
-OSS@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Ar=
-ne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:=
-none"> Gerrit-Reviewer: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; <=
-/div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-dev=
-el@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit=
--Attention: Nexory &lt;NexoryOSS@gmail=2Ecom&gt; </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt;=
- </div>
-<div style=3D"display:none"> Gerrit-Comment-Date: Mon, 14 Dec 2026 =
-16:42:12 +0000 </div>
-<div style=3D"display:none"> Gerrit-HasComments: No <=
-/div>
-<div style=3D"display:none"> Gerrit-Has-Labels: Yes </div>
-
-</body></=
-html>
---njC+2F1qTFo=--
-
-
---===============0641905132071765317==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-
---===============0641905132071765317==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
-
---===============0641905132071765317==--
-
