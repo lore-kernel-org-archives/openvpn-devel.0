@@ -1,43 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB258606A32D
-	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7FE606A32D
+	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 16:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eFc4xUFJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=NTI2b21p;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=aMVYIpli;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lMuJB7va
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=bQgcWbSv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PowwNzPq;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Mn2feFqQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7uswUz56WEj1z5lrkDfAP6EVBNmS+ME2qlVyIRkQO1A=; b=eFc4xUFJo64tRQ
-	MCbRznaZkFxKU32TZcwo7SvXxFIru1bLZDqyFTpLpBKO7rge1ErpWdXWvI3NsPKNJESIohr8TrZc1
-	KRTv3fqtvVygslpWbBz5cswk6QMDgu9/PsVax6lUwQi+i/lSL1rqa2bEN9j8Y6MRTB0n4owQE7hUX
-	geA=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=xsgMtpOd+VXPL24Jzn7rPRewcsEIWGkxtG1bqLY8SEU=; b=bQgcWbSv6O1+Vy
+	K+8P14420K06jOO4accC4bHW7nmRzfV7pvxhzsdeQkel+NAHcmBEPB4v3YW2sGhhmXCUOgBAuzUUW
+	TX8e127olzSfn8KRoFTgu8PqAyYtyvD3V9M1b4Cm3BwQy/Sijt+dSqY9/zxt+jMjQWeb6nDuMGHRo
+	rao=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xea0m-0000000014Z-2CM1;
-	Fri, 18 Dec 2026 15:36:48 +0000
+	id 1xeasi-0000000018q-2qZH;
+	Fri, 18 Dec 2026 16:32:32 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xea0g-0000000013K-2QSy
- for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:42 +0000
+ (envelope-from <gert@blue4.greenie.muc.de>)
+ id 1xeash-0000000018k-1ZsF for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 16:32:31 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1a4ihXwuVaOlwTxRw/F3aFdwjt3Tf74uHdhf9F2R67c=; b=NTI2b21pHokM7E1WmlsytxhzEW
- MZ1GFuGymYh3ZK5B3vvqo/HTzmPVKFP96SUWW+4WPvwusS+4oTSgkVCQB6kmKI6JrDfyP9ipgZct8
- N86yarowFCQbzwIqVNYf1PFGkofdzo9cx+4HITAqD59D9aR/D3gbywzEj3AMcNSX1s1E=;
+ bh=ZRxFI9o3o4K59lVZw8nQRoPzA6n6Cfg9JHLA5T+rQNI=; b=PowwNzPq+uh7HwKZ8CdVoSvNw0
+ O0BKpKUgSwvouTyiHrxFHHte/UNQgZGprH4wA89xmnCJwv+STKtaF9g6xaEA1VhRjVPAHyVhsXj7r
+ jGTRRDI3mXss8i5HZ6qFHA4KIj8mmf2inRrHXFRrfclEqof1As0dUysQGxc80BmuQ8ts=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,52 +44,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1a4ihXwuVaOlwTxRw/F3aFdwjt3Tf74uHdhf9F2R67c=; b=aMVYIpliD+/mh8/LBS661wZy5z
- fFkPhP768zRdwz8M+6gxmdiekryyAItlnXNIQRw3YN3zK345rPUfz4KixvJ4JcEnM6Gl+QLCq6+9W
- embxBQpP2jFvCplQRtakpBAE2wvi+5FUj6sJE0xztNeS6RByeb1xACY21FKxhY7jS0gg=;
-Received: from mout-b-202.mailbox.org ([195.10.208.62])
+ bh=ZRxFI9o3o4K59lVZw8nQRoPzA6n6Cfg9JHLA5T+rQNI=; b=Mn2feFqQ10G7q5WU6IN/BSD6Ug
+ NtGGZSfiqZaIyrBRqUomfVDEzh+wuqygPH8hjgC8etu0MpfNYk2W5lonPBAfCn+79W78JJO5Mqwpf
+ /WeTyXDqm+c3PrUmr9Xsar2/qm3lNUDN5KRUdFZ2kVP5Y1CsL/x9VvLDgSAy4HE/v/wg=;
+Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xea0a-0000000080H-2eOn for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:42 +0000
-Received: from smtp2.mailbox.org (smtp2.mailbox.org
- [IPv6:2001:67c:2050:b231:465::2])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jrWwD5dSmzKnRR
- for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 16:36:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797608188;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=1a4ihXwuVaOlwTxRw/F3aFdwjt3Tf74uHdhf9F2R67c=;
- b=lMuJB7vaXbVY3phofXgljrtzJ9K5RHxs7hUDTYh5uczdflfihkGARjZx1FnQyOiByhFsrB
- FlS0mkh/VcECMKDJmUfKtntWghXvC1KMEztbk2DHto15oyP0ZiOJb5ilcGD9MoQr8x9/Vx
- Y5jfNPwkneCVNcthNVS6N7se9gjIPMMHG9wbX9/hSCvUV5T0y/t9uQvpdVtc9mw24FKLPo
- fZvHhmhab+lxlYGnzetQK10sDtA6uVLS5hUvYN7i6KNNG+tqpH6Wr4IHJjhbsn4JcdCiQd
- 5U/y3m7+SmtJ96EiHR/U87JGwIoqpjyfu3dsIMIvCIJt1Waceld4OMDAXf+7/w==
-Authentication-Results: outgoing_mbo_mout; dkim=none;
- spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
- 2001:67c:2050:b231:465::2 as permitted sender)
- smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
+ id 1xease-0000000012F-3drE for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 16:32:31 +0000
+Received: from blue.greenie.muc.de (localhost [127.0.0.1])
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BIGWMQm007740
+ for <openvpn-devel@lists.sourceforge.net>; Fri, 18 Dec 2026 17:32:22 +0100
+Received: (from gert@localhost)
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BIGWL2o007739
+ for openvpn-devel@lists.sourceforge.net; Fri, 18 Dec 2026 17:32:21 +0100
+From: Gert Doering <gert@greenie.muc.de>
 To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 16:36:07 +0100
-Message-ID: <903a028b8f94d3725381dd56bfc284ffb5ed7dde.1797607706.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797607706.git.ralf@mandelbit.com>
-References: <cover.1797607706.git.ralf@mandelbit.com>
+Date: Fri, 18 Dec 2026 17:32:16 +0100
+Message-ID: <20261218163221.7727-1-gert@greenie.muc.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <gerrit.1797264174000.Id6cb6e0d365b3985f6142159b8ebf9bdaafdd408@gerrit.openvpn.net>
+References: <gerrit.1797264174000.Id6cb6e0d365b3985f6142159b8ebf9bdaafdd408@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrWwD5dSmzKnRR
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xea0a-0000000080H-2eOn
-Subject: [Openvpn-devel] [PATCH ovpn net-next v2 14/15] ovpn: accept epoch
- keys from netlink
+X-Spam-Score: 1.3 (+)
+X-Headers-End: 1xease-0000000012F-3drE
+Subject: [Openvpn-devel] [PATCH v2] cmake: Document that minimum version is
+ at least 3.20
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,349 +89,60 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow KEY_NEW to receive either direct key material or epoch PRK
-material. Userspace must provide exactly one format, using the existing
-encrypt/decrypt direction attributes for direct keys or the new epoch
-attributes for epoch-derived keys.
+From: Frank Lichtenheld <frank@lichtenheld.com>
 
-Parse epoch key attributes into the common key configuration used by
-crypto slot setup, and check the derived cipher key length against the
-selected cipher. Direct key attributes keep the existing UAPI shape,
-so current userspace continues to install direct keys without any new
-format attribute.
+For cmake_path()
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Reported-by: Aravind O R <aravindor@gmail.com>
+Change-Id: Id6cb6e0d365b3985f6142159b8ebf9bdaafdd408
+Signed-off-by: Frank Lichtenheld <frank@lichtenheld.com>
+Acked-by: Razvan Cojocaru <razvanc@mailbox.org>
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2429
 ---
-No changes since v1 https://lore.kernel.org/openvpn-devel/b4835555f2c990b2c0f79077a145d4439c63da70.1797593732.git.ralf@mandelbit.com/
 
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/be33e9f7b3d3c76c0a0222872818e51dae202ff6.1782986577.git.ralf@mandelbit.com/
-- Validate the cipher key length per cipher.
-- Document the epoch key as E_1.
+This change was reviewed on Gerrit and approved by at least one
+developer. I request to merge it to master.
 
-No functional changes since RFC v1 https://lore.kernel.org/openvpn-devel/6a100e535685abf00f2b9d3982eda44ea01a2512.1782919654.git.ralf@mandelbit.com/
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2429
+This mail reflects revision 2 of this Change.
 
- Documentation/netlink/specs/ovpn.yaml |  35 ++++++++
- drivers/net/ovpn/crypto_epoch.h       |   1 -
- drivers/net/ovpn/netlink-gen.c        |   9 +-
- drivers/net/ovpn/netlink-gen.h        |   3 +-
- drivers/net/ovpn/netlink.c            | 124 ++++++++++++++++++++++----
- include/uapi/linux/ovpn.h             |  11 +++
- 6 files changed, 165 insertions(+), 18 deletions(-)
+Acked-by according to Gerrit (reflected above):
+Razvan Cojocaru <razvanc@mailbox.org>
 
-diff --git a/Documentation/netlink/specs/ovpn.yaml b/Documentation/netlink/specs/ovpn.yaml
-index 82f8d90e5d69..0d1e1e2ba24a 100644
---- a/Documentation/netlink/specs/ovpn.yaml
-+++ b/Documentation/netlink/specs/ovpn.yaml
-@@ -16,6 +16,10 @@ definitions:
-     type: const
-     name: nonce-tail-size
-     value: 8
-+  -
-+    type: const
-+    name: epoch-prk-size
-+    value: 32
-   -
-     type: enum
-     name: cipher-alg
-@@ -278,6 +282,16 @@ attribute-sets:
-         type: nest
-         doc: Key material for decrypt direction
-         nested-attributes: keydir
-+      -
-+        name: encrypt-epoch
-+        type: nest
-+        doc: Epoch PRK material used to derive encrypt data keys
-+        nested-attributes: epoch
-+      -
-+        name: decrypt-epoch
-+        type: nest
-+        doc: Epoch PRK material used to derive decrypt data keys
-+        nested-attributes: epoch
-   -
-     name: keydir
-     attributes:
-@@ -295,6 +309,27 @@ attribute-sets:
-           obtain the actual cipher IV
-         checks:
-           exact-len: nonce-tail-size
-+  -
-+    name: epoch
-+    attributes:
-+      -
-+        name: key
-+        type: binary
-+        doc: >-
-+          The direction's epoch 1 secret E_1, i.e. the first 32 bytes of the
-+          direction's data channel key material. Cipher keys and implicit
-+          IVs of all epochs are derived from it
-+        checks:
-+          exact-len: epoch-prk-size
-+      -
-+        name: cipher-key-len
-+        type: u32
-+        doc: >-
-+          Length in bytes of the AEAD cipher key derived from the epoch PRK:
-+          16, 24 or 32 for AES-GCM, 32 for ChaCha20-Poly1305
-+        checks:
-+          min: 1
-+          max: epoch-prk-size
+        
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b655d9a..97aa81b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.14)
++cmake_minimum_required(VERSION 3.20)
+ set(CMAKE_CONFIGURATION_TYPES "Release;Debug;ASAN")
+ project(openvpn)
  
-   -
-     name: keyconf-get
-diff --git a/drivers/net/ovpn/crypto_epoch.h b/drivers/net/ovpn/crypto_epoch.h
-index ec7b6c7faae7..e3ebe2ea2b51 100644
---- a/drivers/net/ovpn/crypto_epoch.h
-+++ b/drivers/net/ovpn/crypto_epoch.h
-@@ -16,7 +16,6 @@
- #include <linux/types.h>
- #include <uapi/linux/ovpn.h>
+@@ -16,7 +16,7 @@
+ include(CheckSymbolExists)
+ include(CheckIncludeFiles)
+ include(CheckCCompilerFlag)
+-include(CheckLinkerFlag OPTIONAL)
++include(CheckLinkerFlag)
+ include(CheckTypeSize)
+ include(CheckStructHasMember)
+ include(CheckCSourceCompiles)
+@@ -724,12 +724,7 @@
+     endif ()
  
--#define OVPN_EPOCH_PRK_SIZE 32
- #define OVPN_MAX_EPOCH U16_MAX
- #define OVPN_EPOCH_FUTURE_KEYS_COUNT 2
- /* ask userspace for a rekey when the TX epoch approaches the 16-bit limit,
-diff --git a/drivers/net/ovpn/netlink-gen.c b/drivers/net/ovpn/netlink-gen.c
-index 92d2fdc17c2e..707c7b194105 100644
---- a/drivers/net/ovpn/netlink-gen.c
-+++ b/drivers/net/ovpn/netlink-gen.c
-@@ -33,13 +33,20 @@ static const struct netlink_range_validation ovpn_a_keyconf_peer_id_range = {
- };
- 
- /* Common nested types */
--const struct nla_policy ovpn_keyconf_nl_policy[OVPN_A_KEYCONF_DECRYPT_DIR + 1] = {
-+const struct nla_policy ovpn_epoch_nl_policy[OVPN_A_EPOCH_CIPHER_KEY_LEN + 1] = {
-+	[OVPN_A_EPOCH_KEY] = NLA_POLICY_EXACT_LEN(OVPN_EPOCH_PRK_SIZE),
-+	[OVPN_A_EPOCH_CIPHER_KEY_LEN] = NLA_POLICY_RANGE(NLA_U32, 1, OVPN_EPOCH_PRK_SIZE),
-+};
-+
-+const struct nla_policy ovpn_keyconf_nl_policy[OVPN_A_KEYCONF_DECRYPT_EPOCH + 1] = {
- 	[OVPN_A_KEYCONF_PEER_ID] = NLA_POLICY_FULL_RANGE(NLA_U32, &ovpn_a_keyconf_peer_id_range),
- 	[OVPN_A_KEYCONF_SLOT] = NLA_POLICY_MAX(NLA_U32, 1),
- 	[OVPN_A_KEYCONF_KEY_ID] = NLA_POLICY_MAX(NLA_U32, 7),
- 	[OVPN_A_KEYCONF_CIPHER_ALG] = NLA_POLICY_MAX(NLA_U32, 2),
- 	[OVPN_A_KEYCONF_ENCRYPT_DIR] = NLA_POLICY_NESTED(ovpn_keydir_nl_policy),
- 	[OVPN_A_KEYCONF_DECRYPT_DIR] = NLA_POLICY_NESTED(ovpn_keydir_nl_policy),
-+	[OVPN_A_KEYCONF_ENCRYPT_EPOCH] = NLA_POLICY_NESTED(ovpn_epoch_nl_policy),
-+	[OVPN_A_KEYCONF_DECRYPT_EPOCH] = NLA_POLICY_NESTED(ovpn_epoch_nl_policy),
- };
- 
- const struct nla_policy ovpn_keyconf_del_input_nl_policy[OVPN_A_KEYCONF_SLOT + 1] = {
-diff --git a/drivers/net/ovpn/netlink-gen.h b/drivers/net/ovpn/netlink-gen.h
-index 67cd85f86173..72f765f574a5 100644
---- a/drivers/net/ovpn/netlink-gen.h
-+++ b/drivers/net/ovpn/netlink-gen.h
-@@ -13,7 +13,8 @@
- #include <uapi/linux/ovpn.h>
- 
- /* Common nested types */
--extern const struct nla_policy ovpn_keyconf_nl_policy[OVPN_A_KEYCONF_DECRYPT_DIR + 1];
-+extern const struct nla_policy ovpn_epoch_nl_policy[OVPN_A_EPOCH_CIPHER_KEY_LEN + 1];
-+extern const struct nla_policy ovpn_keyconf_nl_policy[OVPN_A_KEYCONF_DECRYPT_EPOCH + 1];
- extern const struct nla_policy ovpn_keyconf_del_input_nl_policy[OVPN_A_KEYCONF_SLOT + 1];
- extern const struct nla_policy ovpn_keyconf_get_nl_policy[OVPN_A_KEYCONF_CIPHER_ALG + 1];
- extern const struct nla_policy ovpn_keyconf_swap_input_nl_policy[OVPN_A_KEYCONF_PEER_ID + 1];
-diff --git a/drivers/net/ovpn/netlink.c b/drivers/net/ovpn/netlink.c
-index 67b6cbf968f3..a95f093b3828 100644
---- a/drivers/net/ovpn/netlink.c
-+++ b/drivers/net/ovpn/netlink.c
-@@ -6,6 +6,8 @@
-  *  Author:	Antonio Quartulli <antonio@openvpn.net>
-  */
- 
-+#include <crypto/aes.h>
-+#include <crypto/chacha.h>
- #include <linux/netdevice.h>
- #include <linux/types.h>
- #include <net/genetlink.h>
-@@ -945,6 +947,55 @@ static int ovpn_nl_get_key_dir(struct genl_info *info, struct nlattr *key,
- 	return 0;
- }
- 
-+static int ovpn_nl_get_epoch_key(struct genl_info *info, struct nlattr *key,
-+				 enum ovpn_cipher_alg cipher,
-+				 struct ovpn_epoch_prk *prk)
-+{
-+	struct nlattr *attrs[OVPN_A_EPOCH_MAX + 1];
-+	u32 cipher_key_len;
-+	bool valid;
-+	int ret;
-+
-+	ret = nla_parse_nested(attrs, OVPN_A_EPOCH_MAX, key,
-+			       ovpn_epoch_nl_policy, info->extack);
-+	if (ret)
-+		return ret;
-+
-+	if (NL_REQ_ATTR_CHECK(info->extack, key, attrs, OVPN_A_EPOCH_KEY) ||
-+	    NL_REQ_ATTR_CHECK(info->extack, key, attrs,
-+			      OVPN_A_EPOCH_CIPHER_KEY_LEN))
-+		return -EINVAL;
-+
-+	cipher_key_len = nla_get_u32(attrs[OVPN_A_EPOCH_CIPHER_KEY_LEN]);
-+
-+	switch (cipher) {
-+	case OVPN_CIPHER_ALG_AES_GCM:
-+		valid = cipher_key_len == AES_KEYSIZE_128 ||
-+			cipher_key_len == AES_KEYSIZE_192 ||
-+			cipher_key_len == AES_KEYSIZE_256;
-+		break;
-+	case OVPN_CIPHER_ALG_CHACHA20_POLY1305:
-+		valid = cipher_key_len == CHACHA_KEY_SIZE;
-+		break;
-+	default:
-+		NL_SET_ERR_MSG_MOD(info->extack, "unsupported cipher");
-+		return -EINVAL;
-+	}
-+
-+	if (!valid) {
-+		NL_SET_ERR_MSG_ATTR(info->extack,
-+				    attrs[OVPN_A_EPOCH_CIPHER_KEY_LEN],
-+				    "invalid cipher key length for cipher");
-+		return -EINVAL;
-+	}
-+
-+	prk->key = nla_data(attrs[OVPN_A_EPOCH_KEY]);
-+	prk->key_size = nla_len(attrs[OVPN_A_EPOCH_KEY]);
-+	prk->cipher_key_len = cipher_key_len;
-+
-+	return 0;
-+}
-+
- /**
-  * ovpn_nl_key_new_doit - configure a new key for the specified peer
-  * @skb: incoming netlink message
-@@ -975,6 +1026,7 @@ int ovpn_nl_key_new_doit(struct sk_buff *skb, struct genl_info *info)
- 	struct nlattr *attrs[OVPN_A_KEYCONF_MAX + 1];
- 	struct ovpn_priv *ovpn = info->user_ptr[0];
- 	struct ovpn_peer_key_reset pkr = {};
-+	bool direct_key, epoch_key;
- 	struct ovpn_peer *peer;
- 	u32 peer_id;
- 	int ret;
-@@ -997,28 +1049,70 @@ int ovpn_nl_key_new_doit(struct sk_buff *skb, struct genl_info *info)
- 	    NL_REQ_ATTR_CHECK(info->extack, info->attrs[OVPN_A_KEYCONF], attrs,
- 			      OVPN_A_KEYCONF_KEY_ID) ||
- 	    NL_REQ_ATTR_CHECK(info->extack, info->attrs[OVPN_A_KEYCONF], attrs,
--			      OVPN_A_KEYCONF_CIPHER_ALG) ||
--	    NL_REQ_ATTR_CHECK(info->extack, info->attrs[OVPN_A_KEYCONF], attrs,
--			      OVPN_A_KEYCONF_ENCRYPT_DIR) ||
--	    NL_REQ_ATTR_CHECK(info->extack, info->attrs[OVPN_A_KEYCONF], attrs,
--			      OVPN_A_KEYCONF_DECRYPT_DIR))
-+			      OVPN_A_KEYCONF_CIPHER_ALG))
- 		return -EINVAL;
- 
- 	pkr.slot = nla_get_u32(attrs[OVPN_A_KEYCONF_SLOT]);
- 	pkr.key.key_id = nla_get_u32(attrs[OVPN_A_KEYCONF_KEY_ID]);
- 	pkr.key.cipher_alg = nla_get_u32(attrs[OVPN_A_KEYCONF_CIPHER_ALG]);
- 
--	ret = ovpn_nl_get_key_dir(info, attrs[OVPN_A_KEYCONF_ENCRYPT_DIR],
--				  pkr.key.cipher_alg,
--				  &pkr.key.direct.encrypt);
--	if (ret < 0)
--		return ret;
-+	direct_key = attrs[OVPN_A_KEYCONF_ENCRYPT_DIR] ||
-+		     attrs[OVPN_A_KEYCONF_DECRYPT_DIR];
-+	epoch_key = attrs[OVPN_A_KEYCONF_ENCRYPT_EPOCH] ||
-+		    attrs[OVPN_A_KEYCONF_DECRYPT_EPOCH];
-+	if (direct_key == epoch_key) {
-+		NL_SET_ERR_MSG_MOD(info->extack,
-+				   "specify exactly one key format");
-+		return -EINVAL;
-+	}
- 
--	ret = ovpn_nl_get_key_dir(info, attrs[OVPN_A_KEYCONF_DECRYPT_DIR],
--				  pkr.key.cipher_alg,
--				  &pkr.key.direct.decrypt);
--	if (ret < 0)
--		return ret;
-+	if (direct_key) {
-+		if (NL_REQ_ATTR_CHECK(info->extack,
-+				      info->attrs[OVPN_A_KEYCONF], attrs,
-+				      OVPN_A_KEYCONF_ENCRYPT_DIR) ||
-+		    NL_REQ_ATTR_CHECK(info->extack,
-+				      info->attrs[OVPN_A_KEYCONF], attrs,
-+				      OVPN_A_KEYCONF_DECRYPT_DIR))
-+			return -EINVAL;
-+
-+		pkr.key.use_epoch_keys = false;
-+		ret = ovpn_nl_get_key_dir(info,
-+					  attrs[OVPN_A_KEYCONF_ENCRYPT_DIR],
-+					  pkr.key.cipher_alg,
-+					  &pkr.key.direct.encrypt);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = ovpn_nl_get_key_dir(info,
-+					  attrs[OVPN_A_KEYCONF_DECRYPT_DIR],
-+					  pkr.key.cipher_alg,
-+					  &pkr.key.direct.decrypt);
-+		if (ret < 0)
-+			return ret;
-+	} else {
-+		if (NL_REQ_ATTR_CHECK(info->extack,
-+				      info->attrs[OVPN_A_KEYCONF], attrs,
-+				      OVPN_A_KEYCONF_ENCRYPT_EPOCH) ||
-+		    NL_REQ_ATTR_CHECK(info->extack,
-+				      info->attrs[OVPN_A_KEYCONF], attrs,
-+				      OVPN_A_KEYCONF_DECRYPT_EPOCH))
-+			return -EINVAL;
-+
-+		pkr.key.use_epoch_keys = true;
-+		ret = ovpn_nl_get_epoch_key(info,
-+					    attrs[OVPN_A_KEYCONF_ENCRYPT_EPOCH],
-+					    pkr.key.cipher_alg,
-+					    &pkr.key.epoch.encrypt);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = ovpn_nl_get_epoch_key(info,
-+					    attrs[OVPN_A_KEYCONF_DECRYPT_EPOCH],
-+					    pkr.key.cipher_alg,
-+					    &pkr.key.epoch.decrypt);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- 	peer_id = nla_get_u32(attrs[OVPN_A_KEYCONF_PEER_ID]);
- 	peer = ovpn_peer_get_by_id(ovpn, peer_id);
-diff --git a/include/uapi/linux/ovpn.h b/include/uapi/linux/ovpn.h
-index 06690090a1a9..fa6436557abd 100644
---- a/include/uapi/linux/ovpn.h
-+++ b/include/uapi/linux/ovpn.h
-@@ -11,6 +11,7 @@
- #define OVPN_FAMILY_VERSION	1
- 
- #define OVPN_NONCE_TAIL_SIZE	8
-+#define OVPN_EPOCH_PRK_SIZE	32
- 
- enum ovpn_cipher_alg {
- 	OVPN_CIPHER_ALG_NONE,
-@@ -68,6 +69,8 @@ enum {
- 	OVPN_A_KEYCONF_CIPHER_ALG,
- 	OVPN_A_KEYCONF_ENCRYPT_DIR,
- 	OVPN_A_KEYCONF_DECRYPT_DIR,
-+	OVPN_A_KEYCONF_ENCRYPT_EPOCH,
-+	OVPN_A_KEYCONF_DECRYPT_EPOCH,
- 
- 	__OVPN_A_KEYCONF_MAX,
- 	OVPN_A_KEYCONF_MAX = (__OVPN_A_KEYCONF_MAX - 1)
-@@ -81,6 +84,14 @@ enum {
- 	OVPN_A_KEYDIR_MAX = (__OVPN_A_KEYDIR_MAX - 1)
- };
- 
-+enum {
-+	OVPN_A_EPOCH_KEY = 1,
-+	OVPN_A_EPOCH_CIPHER_KEY_LEN,
-+
-+	__OVPN_A_EPOCH_MAX,
-+	OVPN_A_EPOCH_MAX = (__OVPN_A_EPOCH_MAX - 1)
-+};
-+
- enum {
- 	OVPN_A_IFINDEX = 1,
- 	OVPN_A_PEER,
--- 
-2.56.1
-
+     # MSVC and Apple's LLVM ld do not support --wrap
+-    # This test requires cmake >= 3.18, so check if check_linker_flag is
+-    # available
+-    if (COMMAND check_linker_flag)
+-        check_linker_flag(C -Wl,--wrap=parse_line LD_SUPPORTS_WRAP)
+-    endif()
+-
++    check_linker_flag(C -Wl,--wrap=parse_line LD_SUPPORTS_WRAP)
+     # Clang-cl (which is also MSVC) is wrongly detected to support wrap
+     if (NOT MSVC AND "${LD_SUPPORTS_WRAP}")
+         list(APPEND unit_tests
 
 
 _______________________________________________
