@@ -1,96 +1,139 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAC4606A685
-	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B272606A32E
+	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=IL+pK0d0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=OjA/hsGZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=EUyU1WWr;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=snzd8PtU
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=cyqzKonM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=ZOB8hZu0;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=YtvQ6Xic;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=LvR+firE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hlnd0bqKq038BNZeSVa4OFqBvcIBEn/VV9peTS4w6ig=; b=IL+pK0d0rqpNGs
-	WJcfXFNC8Tj1pLFrOefRoT64wLyhWajHvxgFjS57ftIu9UcnvzQtFcuLdD2zYHmiYDtNLHK1D22wO
-	7vN9LTRX59dsgmg6cWRsWdghPkaVNVoE5DP8UNJLQERNkENGJovbQI3PzwOEROm44uGmxkfLGLsc7
-	j60=;
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ctduip29sjNxLQTZ65rKwtz7IWbBQK9AK5oy64KuUEc=; b=cyqzKonMBS33XzSxeuBOdhJyM5
+	NLM1Oac7HmjO+M/Q49y8/DgV0wzhy5fOQkviERXWh7PWl4x3YAqMykMqye9pqxSYBY0P0Fl7HCA66
+	yRjx+joi7rNoCaLyAfQhUODzzyUPYczGQAF9wy27wnDgdN3fyJDQAtW4uR2TX0Vph8eg=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xeXig-000000003fu-3fZk;
-	Fri, 18 Dec 2026 13:09:58 +0000
+	id 1xeYDd-000000006Bk-2p38;
+	Fri, 18 Dec 2026 13:41:57 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xeXif-000000003fM-1vTv
+ (envelope-from <gerrit@openvpn.net>) id 1xeYDc-000000006Bb-2tJx
  for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:09:57 +0000
+ Fri, 18 Dec 2026 13:41:56 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
+ Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1YQy/V6/KmK1HALuSlYgb9lKfaohZsYERm3r2lY7zyc=; b=OjA/hsGZg2Xq337c5awD81pAwi
- qGHA6nBsA5fVR6lEnbBnmeUSQCI1qyAIVyInZH1nF+Xu0EDqI6dsML7xz7wgssREM51hqubzzk4Jg
- W8bBiBYMNT5zvqCZ7kza2LVO+pxvWUG/GyQIN7f6FZSGnWA6zX7qo4WQV0rWzuRBp6cQ=;
+ bh=XMTptzMiWudMdY+xmIgQcn/KSETdrvH2ZAGvkksm33I=; b=ZOB8hZu0+VYEXKlqtH32EuODIL
+ 42lPMIQ1u8ak6DQFFZQxK+EOkXGjuwxvyNuIQBzK5NxxTej4IXPvvY/6zR3wuCF/mnyKz78UEQR04
+ jM5vU/OZRYXWxoezAgX7vbSUa8kE9FRhvCGXjxRoBzuFi+5Xj6wnWzrQI3mqQkryG7QY=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
+ Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=1YQy/V6/KmK1HALuSlYgb9lKfaohZsYERm3r2lY7zyc=; b=EUyU1WWrrEO5Itif1e6FTS0cuy
- M359fj49KglGSMYsapFblE74PNMl6WV0B7cXfNXtjMVZiE6GoauIuLKNGVfg216kk438OxXUchNRd
- hsVu0qY3MWEd+CTqqrt9yB+G8WrW38hcU1JFJ5EACE9dW207va7/Py/jwvojNPMg+abE=;
-Received: from mout-b-203.mailbox.org ([195.10.208.52])
+ bh=XMTptzMiWudMdY+xmIgQcn/KSETdrvH2ZAGvkksm33I=; b=YtvQ6Xic5n9ly4g1UvG0kPe46F
+ CDAaWhYPPVAWx1RAbJxtNt5w4jNFCri9eslaSvU22nPKEThVRoWH0nm8dcT6kkx+e/+XIpaHLoOj1
+ uLBZYEOON0DbZcB/ePCXUXr+JYXa2ton/DMfp2tphPLXG34GmqXxqcQ5DacEJmVxVIz0=;
+Received: from mail-wm1-f42.google.com ([209.85.128.42])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xeXiQ-000000006Rn-22QH for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:09:57 +0000
-Received: from smtp202.mailbox.org (smtp202.mailbox.org
- [IPv6:2001:67c:2050:b231:465::202])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA512) (No client certificate requested)
- by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jrSfk46FwzLmgV
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xeYDb-0000000076d-1brb for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 13:41:56 +0000
+Received: by mail-wm1-f42.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso5800545e9.0
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 14:09:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797599374;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=1YQy/V6/KmK1HALuSlYgb9lKfaohZsYERm3r2lY7zyc=;
- b=snzd8PtU4f2aiBNcm+P4SjIn4ZW7ZqqSmjGXIULxvvOQ7RGUTDF1urMGDhxPWltz2f5+04
- CxUW9JaJfjPlezvm2XEimgTgP+y4xSeNSvIv0U9/nTWSCrH71HidyaecPAFz4Xu+eljOLn
- zMfnrd+7GFqF22hTLnjtiNYgKOVhA5TdfPSIzgM4bF1S4aaM2zewRytfl0h1FMXDvuPjO1
- vKkJaC/G3enPvQm0kQ6DeHDqYcTwiW9Y7pdo/A1JNRAyO0BjyddC2ya9+fcnoTwNpE+VSd
- P4J14OP9Zh9wu3Z9+xAmTq337ZoJVfq1Nqx++V7QJw4tC7azM+a4Y4PDuisH1Q==
-Authentication-Results: outgoing_mbo_mout; dkim=none;
- spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
- 2001:67c:2050:b231:465::202 as permitted sender)
- smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 14:09:15 +0100
-Message-ID: <96635ce86fff9b57f45e2a96769d25f09e5c74c4.1797593732.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797593732.git.ralf@mandelbit.com>
-References: <cover.1797593732.git.ralf@mandelbit.com>
+ Fri, 18 Dec 2026 05:41:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=openvpn.net; s=google; t=1797601309; x=1798206109; darn=lists.sourceforge.net;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=XMTptzMiWudMdY+xmIgQcn/KSETdrvH2ZAGvkksm33I=;
+ b=LvR+firE7gblfUAK03KHQp4VMWoIDgQtZTVKSz26SPpWgKnh5+CwXPxFI9ZUaVeJjz
+ UwvLEboXxEZFjC00qSQVpAadJxGbsqt89XqfKlGj8Og3BqyPLIMt0uA/yEiCW6Bl9/iM
+ jWA/ZrOUwbruvqyR/BlZcOUikijoOC6YdjEbDjgYecpovtp9MxqHHHhQAxX4Kx1HfE1r
+ iBE6rJ1UcD+JTrjlhgSizYdP2rojwigGFyvTt3y0/kKFah5OrCqrtnF2NL5lOvl7/njN
+ +3JjLDgdT1ivro3cqp9yJICcPpLthdLvLVtb7VMMslu6j+lZkc28yvdTbZrlbhKBavnG
+ q5sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797601309; x=1798206109;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=XMTptzMiWudMdY+xmIgQcn/KSETdrvH2ZAGvkksm33I=;
+ b=v/vz0qoGwn2bSFKivSc9F5VW9oKbzAiG5zSYrYt/oMbuX7EeLSMBXii9jtU1xAj+vQ
+ x7evbO4rZ8xGmk4owo+R5TFs7ZMnrD8juVKYdlyFsvpNpMiyA5kfs2KAN73Ok/4Aafd9
+ RdNJTYx9SadmTf7VIajP8t9US8hmTSqPUgqKHkH19Kmd331qNAjblmqIzGzc8Oe6BiUc
+ 3Gxw9DHZjQPmCCKQJlJoJnrNqtPI5Nav/j40bhgjYl0MWu0q4m9rVaAlc7GFbUsa/7/c
+ 4KChTK2nO9TpDjovJtkj2Ps3L44xhBmlIyj9lDVe9N7GxQNuFj/LRIU0I0wQ3J4XIyIO
+ 5T8A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHJwg5IzVKXhg3OMBp3kfnTZ+fyAw1q3FbZLK8phhjqVYBOfEsIf4PtFLHvN3DlLMBC86woBMbTjW1W+iQe@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uETjc3wsFCnMvxIwuTX7gmzFdawjWop7Aw4T82kv7uZ8UGiuLKN
+ /HcB2gITuLpfO+RpiLrrX5whVL7rquWKEz7qRIgSklrRiFFfPmB+K06up6wjOW9Rd9TCjpXF4vr
+ 3lqhUaZmhpUVX62HUIqPzwHa1QEUCqkj0opMLOuvtTtJTLFpKOHKjEpKd+y6+V2u2zD22
+X-Gm-Gg: AZFdTZeYzZRQn8P1Hb7XZx2giSBg0NbGtBGCrn5LH66cAdyojfoZDKUlN3FHZqP9qxp
+ 72TOIFSZNxh/0Vqwc+ZvJI/ZUse5GNOKGFW4eWY/M+V609XefV44NcyVEMq6hXhO2YAaL2Ncf7U
+ ypuzwPi8pd9ZcDTjQbN0ReJjy3V7oquKp6mgnP9+vdfpKJuyA48GDuhHPsgdQNZndVss0izSHSz
+ 8VTwXtSh14tT4NJ/k3R2Dr4smGu9EMd++xBFqUP07xcv9qkVRN56bwjyETzjKMb8z2v00XCmTR+
+ mdNd5sHVEOVFP4oQH+ZaQUDaJgJ2nQNdEXoI8zbAjeoUsGC1JAznA235lg6iCUEOvjAflRgdwqK
+ 0blIGjilpzn2HWFNw/s8+RdsuFh2WaSfBphvug7FGxzgWXuWCykCxaTa0mpdQhO8KOc77QcNd3E
+ Yjct8nhWytYxCVJsB1BJZi0A18BSNOeHp26grBykgTUdBRyRpxfHQ3uPXXhMeO2eGY6huX8pC17
+ ysAdTXkYSwpbo83eu95VId8mYy74uwChNmcBlr1RI4Ekj5oF+B4RM4WKaFd5Jb8C+eW5pNqekAC
+ aysZtruu02EcgEw5Czh5qHj3l1KFfzTMx9+aiNVev/SUXptikt/uDbQiHPdnDxIWWtVLgeBe8CU
+ MdN7aSPftVsmnTwNm/L1kxVGAjqU3synumyGoqX1A9BmStXTfOH8JlLfnrRxcKs0gTWOPyX9s57
+ 7nIhmH60aQLS8UIbvly1zd8Bb6ktpeVm/VpdRRgA==
+X-Received: by 2002:a05:600c:4c17:b0:4bd:8d60:42e0 with SMTP id
+ 5b1f17b1804b1-4bd9900e904mr93725865e9.11.1797601308500; 
+ Fri, 18 Dec 2026 05:41:48 -0800 (PST)
+Received: from ip-10-18-1-162.eu-central-1.compute.internal
+ (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ea5c3280b0sm21685456f8f.39.2026.12.18.05.41.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 05:41:48 -0800 (PST)
+X-Google-Original-From: "Frank Lichtenheld (Code Review)"
+ <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
+Date: Fri, 18 Dec 2026 13:41:47 +0000
+To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>
+Auto-Submitted: auto-generated
+X-Gerrit-MessageType: comment
+X-Gerrit-PatchSet: 3
+X-Gerrit-Change-Id: I73dc52dcc1196b57d672ff2303380f5ec9215a43
+X-Gerrit-Change-Number: 2373
+X-Gerrit-Project: openvpn
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2373?usp=email>
+X-Gerrit-Commit: 1df5e2a50dc1386ec2397e099a5e4ae678cad2fb
+X-Gerrit-Comment-Date: Fri, 18 Dec 2026 13:41:47 +0000
+In-Reply-To: <gerrit.1796039507000.I73dc52dcc1196b57d672ff2303380f5ec9215a43@gerrit.openvpn.net>
+References: <gerrit.1796039507000.I73dc52dcc1196b57d672ff2303380f5ec9215a43@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk2MDM5NTA3MDAwLkk3M2RjNTJkY2MxMTk2YjU3ZDY3MmZmMjMwMzM4MGY1ZWM5MjE1YTQzQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <d5a51af1cace096f7a61619e55e5428f9bb5365d-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrSfk46FwzLmgV
+User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xeXiQ-000000006Rn-22QH
-Subject: [Openvpn-devel] [PATCH ovpn net-next 15/15] selftests: ovpn:
- exercise epoch keys
+X-Headers-End: 1xeYDb-0000000076d-1brb
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: openvpnserv: read
+ the whole SearchList in HasValidSearchList()
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -100,503 +143,201 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+From: "Frank Lichtenheld \(Code Review\) via Openvpn-devel"
+ <openvpn-devel@lists.sourceforge.net>
+Reply-To: frank@lichtenheld.com, arne-openvpn@rfc2549.org, razvanc@mailbox.org,
+ openvpn-devel@lists.sourceforge.net, heiko@ist.eigentlich.net,
+ gert@greenie.muc.de
+Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============3725128651817026932=="
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend ovpn-cli's key installation command with an explicit key type so
-that the tests can install either direct keys or epoch keys. Use the
-same selector for the TCP connect helper when it auto-installs a key.
+--===============3725128651817026932==
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+Content-Type: multipart/alternative; boundary="vGa3sNnQZZg="; charset=UTF-8
 
-Add epoch wrappers around the existing UDP and TCP data-path tests. For
-UDP, the packet capture filter also checks epoch 1 in DATA_V2 packet
-IDs, so the tests verify netlink key installation and the epoch packet
-layout without adding a separate topology.
+--vGa3sNnQZZg=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Add YNL tests for KEY_NEW attribute validation to verify that a valid
-epoch key is accepted while mixed direct and epoch material, missing key
-material, a single epoch direction, or a cipher key length that does not
-match the cipher are rejected.
+Attention is currently required from: Arne Schwabe, Heiko Hund, R=C4=83zvan=
+ Cojocaru=2E
 
-Epoch rotation and future-key refill cannot be covered here because the
-selftests use production limits, and the short traffic run does not
-consume enough packet-ID or AEAD budget to advance epochs.
+Frank Lichtenheld has posted comments on this change by R=C4=
+=83zvan Cojocaru=2E ( https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2373?usp=
+=3Demail )
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
----
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/93d28583fda6f6983e567ca9a724892478e688ad.1782986577.git.ralf@mandelbit.com/
-- Add YNL tests for KEY_NEW attribute validation.
+Change subject: openvpnserv: read the whole SearchList in HasVa=
+lidSearchList()
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E
 
-No changes since RFC v1 https://lore.kernel.org/openvpn-devel/d6fa57646d97b24e60613f8b28665610244846e8.1782919654.git.ralf@mandelbit.com/
 
- tools/testing/selftests/net/ovpn/Makefile     |   2 +
- tools/testing/selftests/net/ovpn/common.sh    |  20 ++-
- tools/testing/selftests/net/ovpn/ovpn-cli.c   | 116 +++++++++++++++---
- .../selftests/net/ovpn/test-epoch-tcp.sh      |  11 ++
- .../testing/selftests/net/ovpn/test-epoch.sh  |  10 ++
- tools/testing/selftests/net/ovpn/test-mark.sh |   3 +-
- tools/testing/selftests/net/ovpn/test.sh      |  54 +++++++-
- 7 files changed, 188 insertions(+), 28 deletions(-)
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch.sh
+Patch Set 3: -Code-Review
 
-diff --git a/tools/testing/selftests/net/ovpn/Makefile b/tools/testing/selftests/net/ovpn/Makefile
-index 35e4c9d4fc68..6fa212c6d0a3 100644
---- a/tools/testing/selftests/net/ovpn/Makefile
-+++ b/tools/testing/selftests/net/ovpn/Makefile
-@@ -36,6 +36,8 @@ TEST_PROGS := \
- 	test-chachapoly.sh \
- 	test-close-socket-tcp.sh \
- 	test-close-socket.sh \
-+	test-epoch-tcp.sh \
-+	test-epoch.sh \
- 	test-float.sh \
- 	test-large-mtu.sh \
- 	test-mark.sh \
-diff --git a/tools/testing/selftests/net/ovpn/common.sh b/tools/testing/selftests/net/ovpn/common.sh
-index da732c64ffea..43bc2ee04621 100644
---- a/tools/testing/selftests/net/ovpn/common.sh
-+++ b/tools/testing/selftests/net/ovpn/common.sh
-@@ -12,6 +12,7 @@ OVPN_TCP_PEERS_FILE=${OVPN_TCP_PEERS_FILE:-tcp_peers.txt}
- OVPN_CLI=${OVPN_CLI:-${OVPN_COMMON_DIR}/ovpn-cli}
- OVPN_YNL=${OVPN_YNL:-${OVPN_COMMON_DIR}/../../../../net/ynl/pyynl/cli.py}
- OVPN_ALG=${OVPN_ALG:-aes}
-+OVPN_KEY_TYPE=${OVPN_KEY_TYPE:-direct}
- OVPN_PROTO=${OVPN_PROTO:-UDP}
- OVPN_FLOAT=${OVPN_FLOAT:-0}
- OVPN_SYMMETRIC_ID=${OVPN_SYMMETRIC_ID:-0}
-@@ -197,8 +198,14 @@ ovpn_build_capture_filter() {
- 	# headers in the outer packet.
- 	if [[ "${2}" == *:* ]]; then
- 		printf "ip6 and ip6[6] = 17 and ip6[48:4] = %s" "${1}"
-+		if [ "${OVPN_KEY_TYPE}" == "epoch" ]; then
-+			printf " and ip6[52:2] = 0x0001"
-+		fi
- 	else
- 		printf "ip and udp[8:4] = %s" "${1}"
-+		if [ "${OVPN_KEY_TYPE}" == "epoch" ]; then
-+			printf " and udp[12:2] = 0x0001"
-+		fi
- 	fi
- }
- 
-@@ -229,8 +236,8 @@ ovpn_add_peer() {
- 
- 			for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 				ip netns exec "${server_ns}" ${OVPN_CLI} \
--					new_key tun0 ${p} 1 0 ${OVPN_ALG} 0 \
--					data64.key
-+					new_key tun0 ${p} 1 0 ${OVPN_ALG} \
-+					${OVPN_KEY_TYPE} 0 data64.key
- 			done
- 		else
- 			peer_ns="ovpn_peer${1}"
-@@ -252,7 +259,8 @@ ovpn_add_peer() {
- 				tun${1} ${PEER_ID} ${TX_ID} ${LPORT} ${RADDR} \
- 				${RPORT}
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} new_key tun${1} \
--				${PEER_ID} 1 0 ${OVPN_ALG} 1 data64.key
-+				${PEER_ID} 1 0 ${OVPN_ALG} ${OVPN_KEY_TYPE} \
-+				1 data64.key
- 		fi
- 	else
- 		if [ ${1} -eq 0 ]; then
-@@ -263,7 +271,8 @@ ovpn_add_peer() {
- 				for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 					ip netns exec "${server_ns}" \
- 						${OVPN_CLI} new_key tun0 ${p} \
--						1 0 ${OVPN_ALG} 0 data64.key \
-+						1 0 ${OVPN_ALG} \
-+						${OVPN_KEY_TYPE} 0 data64.key \
- 						|| rc=1
- 				done
- 				exit ${rc}
-@@ -281,7 +290,8 @@ ovpn_add_peer() {
- 				TX_ID=${1}
- 			fi
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} connect tun${1} \
--				${PEER_ID} ${TX_ID} 10.10.${1}.1 1 data64.key
-+				${PEER_ID} ${TX_ID} 10.10.${1}.1 1 \
-+				${OVPN_KEY_TYPE} data64.key
- 		fi
- 	fi
- }
-diff --git a/tools/testing/selftests/net/ovpn/ovpn-cli.c b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-index 00b80bc5157f..97bb12a5a9b8 100644
---- a/tools/testing/selftests/net/ovpn/ovpn-cli.c
-+++ b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-@@ -63,6 +63,11 @@ enum ovpn_key_direction {
- 	KEY_DIR_OUT,
- };
- 
-+enum ovpn_key_type {
-+	KEY_TYPE_DIRECT = 0,
-+	KEY_TYPE_EPOCH,
-+};
-+
- #define KEY_LEN (256 / 8)
- #define NONCE_LEN 8
- 
-@@ -132,6 +137,7 @@ struct ovpn_ctx {
- 	__u32 keepalive_interval;
- 	__u32 keepalive_timeout;
- 
-+	enum ovpn_key_type key_type;
- 	enum ovpn_key_direction key_dir;
- 	enum ovpn_key_slot key_slot;
- 	int key_id;
-@@ -453,6 +459,18 @@ static int ovpn_parse_cipher(const char *cipher, struct ovpn_ctx *ctx)
- 	return 0;
- }
- 
-+static int ovpn_parse_key_type(const char *type, struct ovpn_ctx *ctx)
-+{
-+	if (strcmp(type, "direct") == 0)
-+		ctx->key_type = KEY_TYPE_DIRECT;
-+	else if (strcmp(type, "epoch") == 0)
-+		ctx->key_type = KEY_TYPE_EPOCH;
-+	else
-+		return -ENOTSUP;
-+
-+	return 0;
-+}
-+
- static int ovpn_parse_key_direction(const char *dir, struct ovpn_ctx *ctx)
- {
- 	int in_dir;
-@@ -971,9 +989,38 @@ static int ovpn_get_peer(struct ovpn_ctx *ovpn)
- 	return ret;
- }
- 
-+static int ovpn_put_direct_key(struct nl_msg *msg, int attr, const __u8 *key,
-+			       const __u8 *nonce)
-+{
-+	struct nlattr *key_dir;
-+
-+	key_dir = nla_nest_start(msg, attr);
-+	NLA_PUT(msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, key);
-+	NLA_PUT(msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, nonce);
-+	nla_nest_end(msg, key_dir);
-+
-+	return 0;
-+nla_put_failure:
-+	return -1;
-+}
-+
-+static int ovpn_put_epoch_key(struct nl_msg *msg, int attr, const __u8 *key)
-+{
-+	struct nlattr *epoch;
-+
-+	epoch = nla_nest_start(msg, attr);
-+	NLA_PUT(msg, OVPN_A_EPOCH_KEY, KEY_LEN, key);
-+	NLA_PUT_U32(msg, OVPN_A_EPOCH_CIPHER_KEY_LEN, KEY_LEN);
-+	nla_nest_end(msg, epoch);
-+
-+	return 0;
-+nla_put_failure:
-+	return -1;
-+}
-+
- static int ovpn_new_key(struct ovpn_ctx *ovpn)
- {
--	struct nlattr *keyconf, *key_dir;
-+	struct nlattr *keyconf;
- 	struct nl_ctx *ctx;
- 	int ret = -1;
- 
-@@ -987,15 +1034,37 @@ static int ovpn_new_key(struct ovpn_ctx *ovpn)
- 	NLA_PUT_U32(ctx->nl_msg, OVPN_A_KEYCONF_KEY_ID, ovpn->key_id);
- 	NLA_PUT_U32(ctx->nl_msg, OVPN_A_KEYCONF_CIPHER_ALG, ovpn->cipher);
- 
--	key_dir = nla_nest_start(ctx->nl_msg, OVPN_A_KEYCONF_ENCRYPT_DIR);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, ovpn->key_enc);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, ovpn->nonce);
--	nla_nest_end(ctx->nl_msg, key_dir);
-+	switch (ovpn->key_type) {
-+	case KEY_TYPE_DIRECT:
-+		ret = ovpn_put_direct_key(ctx->nl_msg,
-+					  OVPN_A_KEYCONF_ENCRYPT_DIR,
-+					  ovpn->key_enc, ovpn->nonce);
-+		if (ret)
-+			goto nla_put_failure;
- 
--	key_dir = nla_nest_start(ctx->nl_msg, OVPN_A_KEYCONF_DECRYPT_DIR);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, ovpn->key_dec);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, ovpn->nonce);
--	nla_nest_end(ctx->nl_msg, key_dir);
-+		ret = ovpn_put_direct_key(ctx->nl_msg,
-+					  OVPN_A_KEYCONF_DECRYPT_DIR,
-+					  ovpn->key_dec, ovpn->nonce);
-+		if (ret)
-+			goto nla_put_failure;
-+		break;
-+	case KEY_TYPE_EPOCH:
-+		ret = ovpn_put_epoch_key(ctx->nl_msg,
-+					 OVPN_A_KEYCONF_ENCRYPT_EPOCH,
-+					 ovpn->key_enc);
-+		if (ret)
-+			goto nla_put_failure;
-+
-+		ret = ovpn_put_epoch_key(ctx->nl_msg,
-+					 OVPN_A_KEYCONF_DECRYPT_EPOCH,
-+					 ovpn->key_dec);
-+		if (ret)
-+			goto nla_put_failure;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto nla_put_failure;
-+	}
- 
- 	nla_nest_end(ctx->nl_msg, keyconf);
- 
-@@ -1741,7 +1810,7 @@ static void usage(const char *cmd)
- 		"\tipv6: whether the socket should listen to the IPv6 wildcard address\n");
- 
- 	fprintf(stderr,
--		"* connect <iface> <peer_id> <tx_id> <raddr> <rport> [key_file]: start connecting peer of TCP-based VPN session\n");
-+		"* connect <iface> <peer_id> <tx_id> <raddr> <rport> [key_type key_file]: start connecting peer of TCP-based VPN session\n");
- 	fprintf(stderr, "\tiface: ovpn interface name\n");
- 	fprintf(stderr,
- 		"\tpeer_id: peer ID found in data packets received from this peer\n");
-@@ -1749,8 +1818,8 @@ static void usage(const char *cmd)
- 		"\ttx_id: peer ID to be used when sending to this peer, 'none' for symmetric peer ID\n");
- 	fprintf(stderr, "\traddr: peer IP address to connect to\n");
- 	fprintf(stderr, "\trport: peer TCP port to connect to\n");
--	fprintf(stderr,
--		"\tkey_file: file containing the symmetric key for encryption\n");
-+	fprintf(stderr, "\tkey_type: key type, supported: direct, epoch\n");
-+	fprintf(stderr, "\tkey_file: file containing the pre-shared key\n");
- 
- 	fprintf(stderr,
- 		"* new_peer <iface> <peer_id> <tx_id> <lport> <raddr> <rport> [vpnaddr]: add new peer\n");
-@@ -1799,7 +1868,7 @@ static void usage(const char *cmd)
- 		"\tpeer_id: peer ID of the peer to query. All peers are returned if omitted\n");
- 
- 	fprintf(stderr,
--		"* new_key <iface> <peer_id> <slot> <key_id> <cipher> <key_dir> <key_file>: set data channel key\n");
-+		"* new_key <iface> <peer_id> <slot> <key_id> <cipher> <key_type> <key_dir> <key_file>: set data channel key\n");
- 	fprintf(stderr, "\tiface: ovpn interface name\n");
- 	fprintf(stderr,
- 		"\tpeer_id: peer ID of the peer to configure the key for\n");
-@@ -1807,6 +1876,7 @@ static void usage(const char *cmd)
- 	fprintf(stderr, "\tkey_id: an ID from 0 to 7\n");
- 	fprintf(stderr,
- 		"\tcipher: cipher to use, supported: aes (AES-GCM), chachapoly (CHACHA20POLY1305)\n");
-+	fprintf(stderr, "\tkey_type: key type, supported: direct, epoch\n");
- 	fprintf(stderr,
- 		"\tkey_dir: key direction, must 0 on one host and 1 on the other\n");
- 	fprintf(stderr, "\tkey_file: file containing the pre-shared key\n");
-@@ -2302,12 +2372,19 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		}
- 
- 		if (argc > 7) {
-+			if (argc < 9)
-+				return -EINVAL;
-+
- 			ovpn->key_slot = OVPN_KEY_SLOT_PRIMARY;
- 			ovpn->key_id = 0;
- 			ovpn->cipher = OVPN_CIPHER_ALG_AES_GCM;
- 			ovpn->key_dir = KEY_DIR_OUT;
- 
--			ret = ovpn_parse_key(argv[7], ovpn);
-+			ret = ovpn_parse_key_type(argv[7], ovpn);
-+			if (ret < 0)
-+				return -1;
-+
-+			ret = ovpn_parse_key(argv[8], ovpn);
- 			if (ret)
- 				return -1;
- 		}
-@@ -2412,7 +2489,7 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		}
- 		break;
- 	case CMD_NEW_KEY:
--		if (argc < 9)
-+		if (argc < 10)
- 			return -EINVAL;
- 
- 		ovpn->peer_id = strtoul(argv[3], NULL, 10);
-@@ -2435,11 +2512,15 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		if (ret < 0)
- 			return -1;
- 
--		ret = ovpn_parse_key_direction(argv[7], ovpn);
-+		ret = ovpn_parse_key_type(argv[7], ovpn);
- 		if (ret < 0)
- 			return -1;
- 
--		ret = ovpn_parse_key(argv[8], ovpn);
-+		ret = ovpn_parse_key_direction(argv[8], ovpn);
-+		if (ret < 0)
-+			return -1;
-+
-+		ret = ovpn_parse_key(argv[9], ovpn);
- 		if (ret)
- 			return -1;
- 		break;
-@@ -2503,6 +2584,7 @@ int main(int argc, char *argv[])
- 	memset(&ovpn, 0, sizeof(ovpn));
- 	ovpn.sa_family = AF_UNSPEC;
- 	ovpn.cipher = OVPN_CIPHER_ALG_NONE;
-+	ovpn.key_type = KEY_TYPE_DIRECT;
- 
- 	ovpn.cmd = ovpn_parse_cmd(argv[1]);
- 	if (ovpn.cmd == CMD_INVALID) {
-diff --git a/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh b/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
-new file mode 100755
-index 000000000000..ec7b243d1923
---- /dev/null
-+++ b/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
-@@ -0,0 +1,11 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (C) 2026 OpenVPN, Inc.
-+#
-+#	Author:	Ralf Lici <ralf@mandelbit.com>
-+#		Antonio Quartulli <antonio@openvpn.net>
-+
-+OVPN_KEY_TYPE="epoch"
-+OVPN_PROTO="TCP"
-+
-+source test.sh
-diff --git a/tools/testing/selftests/net/ovpn/test-epoch.sh b/tools/testing/selftests/net/ovpn/test-epoch.sh
-new file mode 100755
-index 000000000000..17641dad87c4
---- /dev/null
-+++ b/tools/testing/selftests/net/ovpn/test-epoch.sh
-@@ -0,0 +1,10 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (C) 2026 OpenVPN, Inc.
-+#
-+#	Author:	Ralf Lici <ralf@mandelbit.com>
-+#		Antonio Quartulli <antonio@openvpn.net>
-+
-+OVPN_KEY_TYPE="epoch"
-+
-+source test.sh
-diff --git a/tools/testing/selftests/net/ovpn/test-mark.sh b/tools/testing/selftests/net/ovpn/test-mark.sh
-index 7c1d56e9c525..43b4798fefde 100755
---- a/tools/testing/selftests/net/ovpn/test-mark.sh
-+++ b/tools/testing/selftests/net/ovpn/test-mark.sh
-@@ -43,7 +43,8 @@ ovpn_mark_prepare_network() {
- 	for p in $(seq 1 3); do
- 		ovpn_cmd_ok "install server key for peer ${p}" \
- 			ip netns exec ovpn_peer0 "${OVPN_CLI}" new_key tun0 \
--				"${p}" 1 0 "${OVPN_ALG}" 0 data64.key
-+				"${p}" 1 0 "${OVPN_ALG}" "${OVPN_KEY_TYPE}" \
-+				0 data64.key
- 	done
- 
- 	for p in $(seq 1 3); do
-diff --git a/tools/testing/selftests/net/ovpn/test.sh b/tools/testing/selftests/net/ovpn/test.sh
-index 0762fa83e4b5..cd0a2231cd76 100755
---- a/tools/testing/selftests/net/ovpn/test.sh
-+++ b/tools/testing/selftests/net/ovpn/test.sh
-@@ -147,6 +147,7 @@ ovpn_run_basic_traffic() {
- 			#     - with asymmetric ID: "${p}" one way and "${p} + 9" the
- 			#	other way
- 			#     - with symmetric ID: "${p}" both ways
-+			# - epoch keys: 2 bytes for epoch ("1" at this point)
- 			header1=$(printf "0x4800000%x" ${p})
- 			header2=$(printf "0x4800000%x" $((p + OVPN_ID_OFFSET)))
- 			raddr=$(awk "NR == ${p} {print \$3}" \
-@@ -214,6 +215,47 @@ ovpn_run_iperf() {
- 	wait "${iperf_pid}" || return 1
- }
- 
-+ovpn_key_new_raw() {
-+	local cipher="$1"
-+	local keys="${2:+, $2}"
-+	local ifindex
-+
-+	ifindex=$(ip netns exec ovpn_peer0 cat /sys/class/net/tun0/ifindex)
-+	ip netns exec ovpn_peer0 "${OVPN_YNL}" --family ovpn --do key-new \
-+		--json "{\"ifindex\": ${ifindex}, \"keyconf\": {
-+			\"peer-id\": 1, \"slot\": \"secondary\",
-+			\"key-id\": 1, \"cipher-alg\": \"${cipher}\"${keys}}}"
-+}
-+
-+ovpn_epoch_dir() {
-+	printf '"%s-epoch": {"key": "%064x", "cipher-key-len": %u}' "$1" 1 "$2"
-+}
-+
-+ovpn_direct_dir() {
-+	printf '"%s-dir": {"cipher-key": "%064x", "nonce-tail": "%016x"}' \
-+		"$1" 1 1
-+}
-+
-+ovpn_run_key_new_validation() {
-+	# the secondary slot is replaced by the key rollout stage
-+	ovpn_cmd_ok "accept epoch key" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_epoch_dir encrypt 32), $(ovpn_epoch_dir decrypt 32)"
-+	ovpn_cmd_fail "reject direct and epoch keys together" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_direct_dir encrypt), $(ovpn_epoch_dir decrypt 32)"
-+	ovpn_cmd_fail "reject key without key material" \
-+		ovpn_key_new_raw aes-gcm
-+	ovpn_cmd_fail "reject epoch key with one direction" \
-+		ovpn_key_new_raw aes-gcm "$(ovpn_epoch_dir encrypt 32)"
-+	ovpn_cmd_fail "reject AES-GCM epoch key with bad cipher key length" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_epoch_dir encrypt 20), $(ovpn_epoch_dir decrypt 20)"
-+	ovpn_cmd_fail "reject ChaCha20-Poly1305 epoch key with short key" \
-+		ovpn_key_new_raw chacha20-poly1305 \
-+			"$(ovpn_epoch_dir encrypt 16), $(ovpn_epoch_dir decrypt 16)"
-+}
-+
- ovpn_run_key_rollover() {
- 	local p
- 	local peer_ns
-@@ -224,11 +266,12 @@ ovpn_run_key_rollover() {
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "add secondary key on peer0 for peer ${p}" \
- 			ip netns exec ovpn_peer0 ${OVPN_CLI} new_key tun0 \
--				${p} 2 1 ${OVPN_ALG} 0 data64.key
-+				${p} 2 1 ${OVPN_ALG} ${OVPN_KEY_TYPE} \
-+				0 data64.key
- 		ovpn_cmd_ok "add secondary key on peer${p} for peer ${p}" \
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} new_key tun${p} \
--				$((p + OVPN_ID_OFFSET)) 2 1 ${OVPN_ALG} 1 \
--				data64.key
-+				$((p + OVPN_ID_OFFSET)) 2 1 ${OVPN_ALG} \
-+				${OVPN_KEY_TYPE} 1 data64.key
- 		ovpn_cmd_ok "swap keys on peer${p}" \
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} swap_keys \
- 				tun${p} $((p + OVPN_ID_OFFSET))
-@@ -365,9 +408,9 @@ trap ovpn_stage_err ERR
- 
- ktap_print_header
- if [ "${OVPN_FLOAT}" == "1" ]; then
--	ktap_set_plan 14
-+	ktap_set_plan 15
- else
--	ktap_set_plan 13
-+	ktap_set_plan 14
- fi
- 
- ovpn_cleanup
-@@ -380,6 +423,7 @@ ovpn_run_stage "run LAN traffic behind peer1" ovpn_run_lan_traffic
- [ "${OVPN_FLOAT}" == "1" ] && ovpn_run_stage "run floating peer checks" \
- 	ovpn_run_float_mode
- ovpn_run_stage "run iperf throughput" ovpn_run_iperf
-+ovpn_run_stage "validate KEY_NEW key formats" ovpn_run_key_new_validation
- ovpn_run_stage "run key rollout" ovpn_run_key_rollover
- ovpn_run_stage "query peers" ovpn_run_queries
- ovpn_run_stage "query missing peer fails" ovpn_query_peer_missing
+(1 comment)
+
+File src/openvpnserv/interact=
+ive=2Ec:
+
+https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2373/comment/0347f154_=
+9b41b8ac?usp=3Demail :
+PS3, Line 1306:             if (isalnum((unsigned ch=
+ar)data[i]) || data[i] =3D=3D '-' || data[i] =3D=3D '=2E')
+> Yes, but the v=
+alue must be `EOF` or representable as `unsigned char`, otherwise behaviour=
+ is undefin [=E2=80=A6]
+Acknowledged
+
+
+
 -- 
-2.56.1
+To view, visit https://gerrit=
+=2Eopenvpn=2Enet/c/openvpn/+/2373?usp=3Demail
+To unsubscribe, or for help w=
+riting mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Dem=
+ail
+
+Gerrit-MessageType: comment
+Gerrit-Project: openvpn
+Gerrit-Branch: mas=
+ter
+Gerrit-Change-Id: I73dc52dcc1196b57d672ff2303380f5ec9215a43
+Gerrit-Chan=
+ge-Number: 2373
+Gerrit-PatchSet: 3
+Gerrit-Owner: R=C4=83zvan Cojocaru <razv=
+anc@mailbox=2Eorg>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eor=
+g>
+Gerrit-Reviewer: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Gerrit-Revi=
+ewer: Heiko Hund <heiko@ist=2Eeigentlich=2Enet>
+Gerrit-CC: Gert Doering <ge=
+rt@greenie=2Emuc=2Ede>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esour=
+ceforge=2Enet>
+Gerrit-Attention: Heiko Hund <heiko@ist=2Eeigentlich=2Enet>
+=
+Gerrit-Attention: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-Atten=
+tion: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Comment-Date: Fri, 1=
+8 Dec 2026 13:41:47 +0000
+Gerrit-HasComments: Yes
+Gerrit-Has-Labels: Yes
+Co=
+mment-In-Reply-To: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Comment-In-=
+Reply-To: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+
+--vGa3sNnQZZg=
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe, Heiko Hund, R=C4=83zvan Cojocaru=2E </p=
+>
+<p>Frank Lichtenheld has posted comments on this change by R=C4=83zvan Co=
+jocaru=2E</p><p>Patch set 3:<span style=3D"border-radius: 3px; display: inl=
+ine-block; margin: 0 2px; padding: 4px;background-color: #ddd;">-Code-Revie=
+w</span></p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2373?u=
+sp=3Demail">View Change</a></p><p>1 comment:</p><ul style=3D"list-style: no=
+ne; padding: 0;"><li style=3D"margin: 0; padding: 0;"><p>File src/openvpnse=
+rv/interactive=2Ec:</p><ul style=3D"list-style: none; padding: 0;"><li styl=
+e=3D"margin: 0; padding: 0 0 0 16px;"><p style=3D"margin-bottom: 4px;"><a h=
+ref=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2373/comment/0347f154_9b4=
+1b8ac?usp=3Demail">Patch Set #3, Line 1306:</a> <code style=3D"font-family:=
+monospace,monospace">            if (isalnum((unsigned char)data[i]) || dat=
+a[i] =3D=3D &#39;-&#39; || data[i] =3D=3D &#39;=2E&#39;)</code></p><p><bloc=
+kquote style=3D"border-left: 1px solid #aaa; margin: 10px 0; padding: 0 10p=
+x;">Yes, but the value must be `EOF` or representable as `unsigned char`, o=
+therwise behaviour is undefin [=E2=80=A6]</blockquote></p><p class=3D"block=
+s" style=3D"white-space: pre-wrap; word-wrap: break-word;">Acknowledged</p>=
+</li></ul></li></ul><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2373?usp=3Demail">change 2373</a>=2E To unsubscribe, or =
+for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
+net/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"htt=
+p://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=
+=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2373?usp=3Demail"/><meta itemprop=3D"nam=
+e" content=3D"View Change"/></div></div>
+
+<div style=3D"display:none"> Gerr=
+it-MessageType: comment </div>
+<div style=3D"display:none"> Gerrit-Project:=
+ openvpn </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<=
+div style=3D"display:none"> Gerrit-Change-Id: I73dc52dcc1196b57d672ff230338=
+0f5ec9215a43 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2373=
+ </div>
+<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
+<div style=
+=3D"display:none"> Gerrit-Owner: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=
+=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwab=
+e &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Ge=
+rrit-Reviewer: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
+<di=
+v style=3D"display:none"> Gerrit-Reviewer: Heiko Hund &lt;heiko@ist=2Eeigen=
+tlich=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: Gert Doering=
+ &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+<div style=3D"display:none"> Gerrit=
+-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<=
+div style=3D"display:none"> Gerrit-Attention: Heiko Hund &lt;heiko@ist=2Eei=
+gentlich=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: R=
+=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"disp=
+lay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt=
+; </div>
+<div style=3D"display:none"> Gerrit-Comment-Date: Fri, 18 Dec 2026=
+ 13:41:47 +0000 </div>
+<div style=3D"display:none"> Gerrit-HasComments: Yes=
+ </div>
+<div style=3D"display:none"> Gerrit-Has-Labels: Yes </div>
+<div sty=
+le=3D"display:none"> Comment-In-Reply-To: R=C4=83zvan Cojocaru &lt;razvanc@=
+mailbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Comment-In-Reply-To: =
+Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&gt; </div>
+
+</body></html>
+--vGa3sNnQZZg=--
 
 
+--===============3725128651817026932==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+
+--===============3725128651817026932==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
+
+--===============3725128651817026932==--
+
