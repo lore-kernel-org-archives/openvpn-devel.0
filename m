@@ -1,75 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C01606A32D
-	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC45606A32D
+	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 14:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=SUTBqpJP;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=mL7fKnBG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=CCqU1c8Q
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dH4NNCwV;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=e9nYdUwM;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=LVdYkwJs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:References:In-Reply-To:To:From:Message-Id:
+	Date:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pSD+aQ7z1kvDwiA3dKtXZ/Dcf0u/bSAxWa3U8JWOwZY=; b=SUTBqpJPBMEI1X
-	MXzEC6ReKXJ9yga9I2v1b7J+Iryv2vSUB8+gsX4a1lf89qjOtfRQFZm4wvryhmTJhZOOHjriVg2on
-	yV4W6+z3iKOF02AdPcfBlQGLezn/+AM5jLofCVyVvdzURZiQb9FyblHX5qGByn8IaMLgkRbO2LGY/
-	quU=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=qGCET66vxziDo1wQKHBMa5XZkNu0ZNSu4EIsOMzDVIk=; b=dH4NNCwV3QbvA7
+	BInGdUsGydfuLeT6PrZ77l9CdUZzwogqYyAwG682Gu7XHzwyf5oinFUOweYf7Vm+mENLJ6+SA2+kE
+	iOIRAEhKHwone+HEAcTxlP9UtrbDzC2z/BTP9aWCta8vd99E9vFz9QKr/fdvXsBR5Rc8szBzTfN77
+	n3U=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xeYQU-000000005sh-1imw;
-	Fri, 18 Dec 2026 13:55:14 +0000
+	id 1xeYgp-000000000T2-0AHR;
+	Fri, 18 Dec 2026 14:12:07 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xeYQT-000000005sa-3IjJ for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:55:13 +0000
+ (envelope-from <gert@chekov.greenie.muc.de>)
+ id 1xeYgn-000000000So-1X0A for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 14:12:05 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=WCoIikCgByCrr77pvSkaW7zbQmw87mMCU1dJMZYZu60=; b=mL7fKnBGpkAb7D4E4PnlOE4ItM
- AfI4uBhFiE9y83h72Bv5qGC/JHMDRxdfCzks2UY0nrWF+CqOQZddp7JroXjgytWe8kCTuc1nY7+TM
- WdYVIozSBwm+oiFCoug5YrmkkSNxW7HgcwTelHSYxQG9Hf4ojhZzz+Qjjs+ES4IKS2d4=;
+ d=sourceforge.net; s=x; h=References:In-Reply-To:Subject:Cc:To:From:
+ Message-Id:Date:Sender:Reply-To:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=Fu+ZOZ07pJUw3eifAwCDZuGDPG3Gex+x0Xz1Af3G7Hk=; b=e
+ 9nYdUwMpvqap8/oe9t+JjXxsyX8zMGD8GkCzT7NHqZG5hcHm+W72RGg12gJ6aV+/eJyS6M2AvEU60
+ OkIsP0d2jLeErUZlND4R7fe9MmO3mqEzM/Up8L7RvSf7gzgChpO61LgI5o0O5jlkgr3H96GjuQvaK
+ bBrD8RUlnfFEb+/4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ h=References:In-Reply-To:Subject:Cc:To:From:Message-Id:Date:Sender:Reply-To
+ :MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=WCoIikCgByCrr77pvSkaW7zbQmw87mMCU1dJMZYZu60=; b=CCqU1c8QNjfHbPOjscyOgVwTHE
- hvHJsXCsoc+Cf4WtntANu2rBFmHJfeS6RDX17kFII7UIOV8FaMXui9FoYtjwraTKeQUzxQfPUwBG5
- mDsBvbeCnSe+NGBU+yRMnjdOgboC3bzHgrr1LsJld+GEU4XBaNiCNkhwPQCGjCzSty4M=;
-Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ bh=Fu+ZOZ07pJUw3eifAwCDZuGDPG3Gex+x0Xz1Af3G7Hk=; b=LVdYkwJsCFbcQr0JqvyJ6lyWvB
+ UkuIU8d19PpcBnEVYZMwJD0nvLmGChYXDkVWdHHeuku/DxvJG84ZIi2mpudzyI2iiN2aGf0zKjFfe
+ ONIL2gkRRG/rY9c8X4dTG9AFRFiTPlhtkja9SlRZrid3cLJG3eSnZ3Wius5MicRoo/YM=;
+Received: from chekov.greenie.muc.de ([193.149.48.178])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xeYQS-000000005QH-0B4j for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:55:13 +0000
-Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BIDt5lN023370
- for <openvpn-devel@lists.sourceforge.net>; Fri, 18 Dec 2026 14:55:05 +0100
+ id 1xeYgl-000000005oj-00fT for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 14:12:05 +0000
+Received: from chekov.greenie.muc.de (localhost [IPv6:0:0:0:0:0:0:0:1])
+ by chekov.greenie.muc.de (8.18.2/8.18.1) with ESMTP id 6BIEBuAU021678;
+ Fri, 18 Dec 2026 15:11:56 +0100 (CET)
+ (envelope-from gert@chekov.greenie.muc.de)
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BIDt5gx023369
- for openvpn-devel@lists.sourceforge.net; Fri, 18 Dec 2026 14:55:05 +0100
+ by chekov.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BIEBuBX021677;
+ Fri, 18 Dec 2026 15:11:56 +0100 (CET) (envelope-from gert)
+Date: Fri, 18 Dec 2026 15:11:56 +0100 (CET)
+Message-Id: <202612181411.6BIEBuBX021677@chekov.greenie.muc.de>
 From: Gert Doering <gert@greenie.muc.de>
-To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 14:54:57 +0100
-Message-ID: <20261218135502.23356-1-gert@greenie.muc.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1797424618000.I96aa3a680b3acdf53b28ee379a99570329650e35@gerrit.openvpn.net>
-References: <gerrit.1797424618000.I96aa3a680b3acdf53b28ee379a99570329650e35@gerrit.openvpn.net>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xeYQS-000000005QH-0B4j
-Subject: [Openvpn-devel] [PATCH v1] Fix --show-tls output with Mbed TLS
+To: Max Fillinger <maximilian.fillinger@sentyron.com>
+X-Patchwork-State: Accepted
+In-Reply-To: <20261218135502.23356-1-gert@greenie.muc.de>
+References: <20261218135502.23356-1-gert@greenie.muc.de>
+X-Spam-Score: 0.0 (/)
+X-Headers-End: 1xeYgl-000000005oj-00fT
+Subject: [Openvpn-devel] [PATCH applied] Re: Fix --show-tls output with Mbed
+ TLS
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,83 +80,76 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
+Cc: openvpn-devel@lists.sourceforge.net
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Max Fillinger <maximilian.fillinger@sentyron.com>
+Confirm... 
 
-Change-Id: I96aa3a680b3acdf53b28ee379a99570329650e35
-Signed-off-by: Max Fillinger <maximilian.fillinger@sentyron.com>
-Acked-by: Arne Schwabe <arne-openvpn@rfc2549.org>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2442
----
+Without the patch
 
-This change was reviewed on Gerrit and approved by at least one
-developer. I request to merge it to master.
+	For TLS 1.3 and newer (--tls-ciphersuites):
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2442
-This mail reflects revision 1 of this Change.
 
-Acked-by according to Gerrit (reflected above):
-Arne Schwabe <arne-openvpn@rfc2549.org>
+	For TLS 1.2 and older (--tls-cipher):
 
-        
-diff --git a/src/openvpn/ssl_mbedtls.c b/src/openvpn/ssl_mbedtls.c
-index dbc1b9d..b679fb7 100644
---- a/src/openvpn/ssl_mbedtls.c
-+++ b/src/openvpn/ssl_mbedtls.c
-@@ -1204,11 +1204,6 @@
- void
- show_available_tls_ciphers_list(const char *cipher_list, const char *tls_cert_profile, bool tls13)
- {
--    if (tls13)
--    {
--        /* mbed TLS has no TLS 1.3 support currently */
--        return;
--    }
-     struct tls_root_ctx tls_ctx;
-     const int *ciphers = mbedtls_ssl_list_ciphersuites();
- 
-@@ -1221,10 +1216,30 @@
-         ciphers = tls_ctx.allowed_ciphers;
-     }
- 
--    while (*ciphers != 0)
-+    const char *tls13_prefix = "TLS1-3";
-+    if (tls13)
-     {
--        printf("%s\n", mbedtls_ssl_get_ciphersuite_name(*ciphers));
--        ciphers++;
-+        while (*ciphers != 0)
-+        {
-+            const char *ciphersuite_name = mbedtls_ssl_get_ciphersuite_name(*ciphers);
-+            if (strncmp(ciphersuite_name, tls13_prefix, strlen(tls13_prefix)) == 0)
-+            {
-+                printf("%s\n", ciphersuite_name);
-+            }
-+            ciphers++;
-+        }
-+    }
-+    else
-+    {
-+        while (*ciphers != 0)
-+        {
-+            const char *ciphersuite_name = mbedtls_ssl_get_ciphersuite_name(*ciphers);
-+            if (strncmp(ciphersuite_name, tls13_prefix, strlen(tls13_prefix)) != 0)
-+            {
-+                printf("%s\n", ciphersuite_name);
-+            }
-+            ciphers++;
-+        }
-     }
-     tls_ctx_free(&tls_ctx);
- }
+	TLS1-3-CHACHA20-POLY1305-SHA256
+	TLS1-3-AES-256-GCM-SHA384
+	TLS1-3-AES-128-GCM-SHA256
+	TLS1-3-AES-128-CCM-SHA256
+	TLS1-3-AES-128-CCM-8-SHA256
+	TLS-ECDHE-RSA-WITH-CHACHA20-POLY1305-SHA256
+	...
+
+With the patch
+
+	For TLS 1.3 and newer (--tls-ciphersuites):
+
+	TLS1-3-CHACHA20-POLY1305-SHA256
+	TLS1-3-AES-256-GCM-SHA384
+	TLS1-3-AES-128-GCM-SHA256
+	TLS1-3-AES-128-CCM-SHA256
+	TLS1-3-AES-128-CCM-8-SHA256
+
+	For TLS 1.2 and older (--tls-cipher):
+
+	TLS-ECDHE-RSA-WITH-CHACHA20-POLY1305-SHA256
+	...
+
+"much better" (but see Arne's comment about setting them).
+
+
+Your patch has been applied to the master and release/2.7 branch
+(bugfix / long-term compat)
+
+commit 16111c423adba386a550d3f791d784c8da8fb8ef (master)
+commit 02067b0bc4a1a9c54c6357449108983c90e5e8b9 (release/2.7)
+Author: Max Fillinger
+Date:   Fri Dec 18 14:54:57 2026 +0100
+
+     Fix --show-tls output with Mbed TLS
+
+     Signed-off-by: Max Fillinger <maximilian.fillinger@sentyron.com>
+     Acked-by: Arne Schwabe <arne-openvpn@rfc2549.org>
+     Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2442
+     Message-Id: <20261218135502.23356-1-gert@greenie.muc.de>
+     URL: https://lore.kernel.org/openvpn-devel/20261218135502.23356-1-gert@greenie.muc.de
+     Signed-off-by: Gert Doering <gert@greenie.muc.de>
+
+
+--
+kind regards,
+
+Gert Doering
+
 
 
 _______________________________________________
