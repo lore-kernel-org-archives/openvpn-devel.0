@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A84606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A598606A691
 	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 13:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=kWlmzUNz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=dp5E4DCW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=W8bdHJ1L;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Nsg7Y1Qi
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=C91Yxw5C;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=H3fzktbs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=b7UgG1DG;
+	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=JwbyduIX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=71Ito/1uNMLrY0bBjZN6UwoqlewkI5ZFHaJa3Ha1ils=; b=kWlmzUNz1ox1Hd
-	MMu/lpHJr4lQcrwnwd0UdCs11Vrax4awujqlcAYBOVcXbl5e5p0iCVqEkyJL8rHlx/hfdj54PcVO8
-	b25d2z1NTWSqckEg9veiSWQDVQ+ng2WVDZWWntuPxna38o0Hyya9CYTdtoAaDJy/2aNYbr8+fhyak
-	2sM=;
+	List-Owner; bh=D9NnnvUMvJyDg+hs6x9gO3ufPpgRGQyN5UY3JYNf7sY=; b=C91Yxw5CbDAAAh
+	oEvsIE1/Gnd1Iu5XypuJjAHZb1VwsgVNz8R/ILB867HZF0qWZHMOSpcKS53xHlYLa/I2gGX87ggTz
+	B+gVvZ77IP54ugXVF/Gg1YKEv2YiIAfNd5sFgYgYOqKLuqswF9DT7nko2wqBM+OjmHBuUAG7ffwrV
+	N+s=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xeXiZ-000000003bC-2SRx;
+	id 1xeXiZ-000000003ac-1Hm0;
 	Fri, 18 Dec 2026 13:09:51 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xeXiV-000000003a4-1O1O
+ (envelope-from <ralf@mandelbit.com>) id 1xeXiR-000000003Zb-41pZ
  for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:09:47 +0000
+ Fri, 18 Dec 2026 13:09:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5BXEe9dDAt4FkoN7H3V6kzwGpX+pUnRdQo/rj4vb0Zs=; b=dp5E4DCWxRMHucyBEG3mqi5Cu3
- /fiSR7Xz17yJtV1De7xPU8YxBgqHsP2H8Wx9Hks4kKdnwiEYvF0RuxvKS8QgJr4sDUdC/BAYa7AC0
- W7mZCJ/B6Qz+L1iRX3Cthrk601RqmQxh8NEY+lycEy4YRCB+XGXYiYQFnvO4WZhsozeY=;
+ bh=UzYEJfVrkZzCDiN638ybrbRsqdbpershUqXiKcLF7wU=; b=H3fzktbsNhzhi+oOMsIPgR5jL/
+ f1LiRM3sH5VUOfldkPfCz2c1bScWhEkW6Preb2JPWZ/8GSMrkZFujbtzptmnDQnFFkXnEjrGR65b+
+ hys1jCMBNGOV3FoSEvgZvH8PrgEoESmHtarLU0fFDcjRyWVLR1z5z7wcGv//IEYSnc1M=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,52 +45,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5BXEe9dDAt4FkoN7H3V6kzwGpX+pUnRdQo/rj4vb0Zs=; b=W8bdHJ1LbD7kdaTmenQwVJs2ZQ
- kxpUYuj+h8nQUg+tUnw0jJBkAlO9KTpI1+uOdOwfw7bDQM1KnnvdkPZ32Bq2IXyk3WhLvcR/B3yJs
- iy1T21vWqsW5hQVIzuv9AA0FxlHDb+/DEzXT/LpUA5Qh+YHkzgnbg9RPGS3q3DzL5Pfo=;
-Received: from mout-b-202.mailbox.org ([195.10.208.62])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=UzYEJfVrkZzCDiN638ybrbRsqdbpershUqXiKcLF7wU=; b=b7UgG1DGuk9cpcPYa7a1TWsYlm
+ K7krolahXPzLsw0M0TuiiVB1owy7mDPiEEoqmlt2RFVNH/XXOSwlX9maIKkQzS8TxkvllLAY+pLi8
+ k9QobApmyi6anj5y4O3hGIMIvTlfbhZM3IkydKF1zz+bt/JGxMHLJkjv8HqE1J9XxWS8=;
+Received: from mout-b-106.mailbox.org ([195.10.208.46])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xeXiP-000000006Rm-3cgy for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 13:09:47 +0000
+ id 1xeXiO-000000004Rc-1tiH for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 13:09:43 +0000
 Received: from smtp202.mailbox.org (smtp202.mailbox.org
  [IPv6:2001:67c:2050:b231:465::202])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jrSfj4kqJzKn87
+ by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jrSfh2RMqzNlc9
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 14:09:33 +0100 (CET)
+ Fri, 18 Dec 2026 14:09:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797599373;
+ s=MBO0001; t=1797599372;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=5BXEe9dDAt4FkoN7H3V6kzwGpX+pUnRdQo/rj4vb0Zs=;
- b=Nsg7Y1Qi4GD615SXb+GxVZxlXs/lA6GVSJqfodw7rK5CWe7bCi1b/qbnAB6aVMLcAaipXD
- EsMcwnezoRT9TDz33z/7Sop7l1TkgvkndHy8+fSx0wwrcLrRu8cxRkSj50R3hIc2L9TNC7
- P+buTvGvtmdFXEOiJGa2U8QHXpPQ59wyxIkLNtP435GgPkoaX0GsatzlKwyNuEz1EiDedM
- UyLGzAMeUYIQ8T3RDQAsJqFscDTj2D2as0Gj4WRWknIlUg/x1GoNk3IaXG0dqUNDORQEIy
- ACxfXGPGKBIcS1O1Iz6d2dET6M43I5kC9zBE6NJPBKTYBigkie30ZZPrL562RA==
+ bh=UzYEJfVrkZzCDiN638ybrbRsqdbpershUqXiKcLF7wU=;
+ b=JwbyduIX4dmhDHacZe4Ui4s1eL6YLHSy8klwdmh62uUjcmZqtsqzTP4IuPfsmT/wQY8IVv
+ Or7nekDj690kGDjeSHe2LDd0au3djZPAvIbILvmXnrrcc6u1Eo80XLDwx9oZxnGaMF1oSB
+ IOqOt0YWUyI019wxVwi0TYcsjAua8O0bVQnQoyVKlJNT0m26Kbsdeplw8497P0CZ/wJOM8
+ dBt0tJPK8GdZzW56PoTEzqjwDK/cmfxQzq1DdQqsJT4FB35hXsw1Y5XKTjd6RfmY+Q7T9o
+ Qx/yPwwcm/CSvOEW6+uC83WfU5cqamt108OL1y+0FMW3GMzxt/3++D/EpRHWKQ==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
  2001:67c:2050:b231:465::202 as permitted sender)
  smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 14:09:12 +0100
-Message-ID: <df767a2bc3a09a8e7ec9872981b52cc1a92bcfac.1797593732.git.ralf@mandelbit.com>
+Date: Fri, 18 Dec 2026 14:09:08 +0100
+Message-ID: <07a45f17ed2a3a9bbb5cc03755859be6b2c77baf.1797593732.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797593732.git.ralf@mandelbit.com>
 References: <cover.1797593732.git.ralf@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrSfj4kqJzKn87
+X-Rspamd-Queue-Id: 4jrSfh2RMqzNlc9
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xeXiP-000000006Rm-3cgy
-Subject: [Openvpn-devel] [PATCH ovpn net-next 12/15] ovpn: handle epoch AEAD
- packet format
+X-Headers-End: 1xeXiO-000000004Rc-1tiH
+Subject: [Openvpn-devel] [PATCH ovpn net-next 08/15] ovpn: generalize AEAD
+ packet ID handling
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,850 +109,180 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the epoch packet layout to the AEAD path. Epoch packets carry the
-authentication tag at the tail and an 8-byte packet ID made of a 16-bit
-epoch and a 48-bit counter. Let the transmit packet-ID state take its
-limits from the key format, as the epoch counter is 48 bits wide.
+Prepare the data path for packet ID spaces larger than the direct-key
+32-bit counter.
 
-Select the current RX key through RCU without serializing readers. When
-a packet needs a retiring or future key, use a sequence counter to
-obtain a coherent view of RX key state while keeping rx_lock on the
-writer side. RCU and per-CPU context references protect the selected key
-across concurrent replacement.
+Widen packet ID accounting to u64 and store the packet-ID soft and hard
+limits in the transmit packet-ID state. This keeps wrap and
+rekey-notification policy with the packet-ID allocator instead of
+hardcoding the direct-key thresholds in it.
 
-The receiver accepts packets up to two epochs ahead, whereas the
-protocol draft suggests four. With AES-GCM an epoch covers about 1 TB,
-so a peer only gets more than two epochs ahead after minutes of one-way
-traffic at 100 Gbit/s with no return traffic, as reverse packets such as
-TCP or QUIC ACKs advance both sides one epoch at a time. Keeping two
-future keys per direction halves the number of prederived key contexts
-held per key slot.
-
-Direct packets keep the existing layout. Epoch keys are still not
-accepted through netlink, and key promotion is added separately.
+Allocate transmit packet IDs with a relaxed 64-bit fetch-and-increment.
+Packet-ID allocation only requires uniqueness, and a 64-bit counter
+cannot wrap, so IDs past the hard limit are simply rejected.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/2cc52c1ed08c310a554f800f4bf1bf0b3d78712f.1782986577.git.ralf@mandelbit.com/
-- Look up the current RX key through RCU and retiring/future keys
-  through a sequence counter instead of taking rx_lock for every epoch
-  packet.
-- Accept packets up to two epochs ahead instead of 16 and document why.
-- Retrieve the replay state only after a packet has authenticated.
-- Take the TX packet-ID limits from the key format.
-- Move the epoch packet-ID helpers and layout constants here from 8/15.
-- Drop redundant length checks in ovpn_decrypt_post.
+Changes since RFC v2 https://lore.kernel.org/openvpn-devel/b98b04bd71269954e3906a02f9ecce41acff8a61.1782986577.git.ralf@mandelbit.com/
+- Allocate TX packet IDs with atomic64_fetch_inc_relaxed.
+- Move the epoch-only packet-ID helpers and layout fields to 12/15.
 
-Changes since RFC v1 https://lore.kernel.org/openvpn-devel/6536c6ad31267534d8daefb08b44f904ba7112da.1782919654.git.ralf@mandelbit.com/
-- Size AEAD scatterlists from the actual direct/epoch entry count and
-  mark the end on the last populated entry, avoiding an empty trailing
-  SG entry for the epoch tail-tag layout.
+No functional changes since RFC v1 https://lore.kernel.org/openvpn-devel/ca32807ed19fe093ee611254a551bba6a5552e2d.1782919654.git.ralf@mandelbit.com/
 
- drivers/net/ovpn/crypto.h      |   8 +-
- drivers/net/ovpn/crypto_aead.c | 412 ++++++++++++++++++++-------------
- drivers/net/ovpn/crypto_key.c  |  16 +-
- drivers/net/ovpn/io.c          |  15 +-
- drivers/net/ovpn/pktid.c       |  11 +-
- drivers/net/ovpn/pktid.h       |  58 ++++-
- drivers/net/ovpn/proto.h       |   8 +
- 7 files changed, 354 insertions(+), 174 deletions(-)
+ drivers/net/ovpn/crypto_aead.c |  4 ++--
+ drivers/net/ovpn/pktid.c       | 10 ++++++----
+ drivers/net/ovpn/pktid.h       | 33 +++++++++++++++++++--------------
+ 3 files changed, 27 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/ovpn/crypto.h b/drivers/net/ovpn/crypto.h
-index b56256c5aa0f..8415ee99f675 100644
---- a/drivers/net/ovpn/crypto.h
-+++ b/drivers/net/ovpn/crypto.h
-@@ -13,6 +13,7 @@
- #include <linux/kref.h>
- #include <linux/percpu-refcount.h>
- #include <linux/rcupdate.h>
-+#include <linux/seqlock.h>
- #include <linux/workqueue.h>
- 
- #include "crypto_epoch.h"
-@@ -84,6 +85,9 @@ struct ovpn_crypto_key_slot {
- 	struct ovpn_limit xmit_limit;
- 	const char *alg_name;
- 	bool epoch_format;
-+	unsigned int aad_size;
-+	unsigned int payload_offset;
-+	unsigned int tail_tag_size;
- 
- 	struct ovpn_epoch_key epoch_key_send;
- 	struct ovpn_epoch_key epoch_key_recv;
-@@ -98,8 +102,10 @@ struct ovpn_crypto_key_slot {
- 
- 	/* protects encrypt and future_tx_keys */
- 	spinlock_t tx_lock;
--	/* protects decrypt, retiring_key and future_rx_keys */
-+	/* serializes updates to decrypt, retiring_key and future_rx_keys */
- 	spinlock_t rx_lock;
-+	/* detects concurrent updates during lockless RX key lookup */
-+	seqcount_spinlock_t rx_seqcount;
- 
- 	struct kref refcount;
- };
 diff --git a/drivers/net/ovpn/crypto_aead.c b/drivers/net/ovpn/crypto_aead.c
-index 483f2426c7d1..3f240b6329be 100644
+index 1dc9b93aa725..a94e70b1812e 100644
 --- a/drivers/net/ovpn/crypto_aead.c
 +++ b/drivers/net/ovpn/crypto_aead.c
-@@ -41,17 +41,12 @@ bool ovpn_aead_decrypt_failure_record(struct ovpn_key_ctx *key)
- 	       atomic_cmpxchg(&key->decrypt_failure_notified, 0, 1) == 0;
- }
- 
--static int ovpn_aead_encap_overhead(const struct ovpn_key_ctx *key)
--{
--	return OVPN_AEAD_DIRECT_AAD_SIZE + crypto_aead_authsize(key->tfm);
--}
--
- /**
-  * ovpn_aead_crypto_tmp_size - compute the size of a temporary object containing
-  *			       an AEAD request structure with extra space for SG
-  *			       and IV.
-  * @tfm: the AEAD cipher handle
-- * @nfrags: the number of fragments in the skb
-+ * @sg_nents: the number of scatterlist entries
-  *
-  * This function calculates the size of a contiguous memory block that includes
-  * the initialization vector (IV), the AEAD request, and an array of scatterlist
-@@ -63,7 +58,7 @@ static int ovpn_aead_encap_overhead(const struct ovpn_key_ctx *key)
-  * Return: the size of the temporary memory that needs to be allocated
-  */
- static unsigned int ovpn_aead_crypto_tmp_size(struct crypto_aead *tfm,
--					      const unsigned int nfrags)
-+					      const unsigned int sg_nents)
- {
- 	unsigned int len = OVPN_NONCE_SIZE;
- 
-@@ -79,8 +74,8 @@ static unsigned int ovpn_aead_crypto_tmp_size(struct crypto_aead *tfm,
- 	/* round up to the next multiple of the scatterlist alignment */
- 	len = ALIGN(len, __alignof__(struct scatterlist));
- 
--	/* add enough space for nfrags + 2 scatterlist entries */
--	len += array_size(sizeof(struct scatterlist), nfrags + 2);
-+	/* add enough space for the scatterlist entries */
-+	len += array_size(sizeof(struct scatterlist), sg_nents);
- 	return len;
- }
- 
-@@ -147,11 +142,11 @@ static struct scatterlist *ovpn_aead_crypto_req_sg(struct crypto_aead *aead,
- int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 		      struct sk_buff *skb)
- {
--	unsigned int plaintext_len, tag_size;
-+	unsigned int plaintext_len, payload_sg_len, sg_nents, tag_size;
+@@ -151,12 +151,12 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
  	struct ovpn_key_ctx *key = NULL;
-+	u64 aead_blocks, pktid, seq;
  	struct aead_request *req;
  	struct sk_buff *trailer;
--	u64 aead_blocks, pktid;
++	u64 aead_blocks, pktid;
  	struct scatterlist *sg;
  	bool notify = false;
+-	u64 aead_blocks;
  	int nfrags, ret;
-@@ -163,6 +158,18 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 	ovpn_skb_cb(skb)->ks = ks;
- 	plaintext_len = skb->len;
+-	u32 pktid, op;
+ 	void *tmp;
++	u32 op;
+ 	u8 *iv;
  
-+	/* direct-key DATA_V2 wire format:
-+	 * 48000001 00000005 7e7046bd 444a7e28 cc6387b1 64a4d6c1 380275a...
-+	 * [ OP32 ] [seq # ] [             auth tag            ] [ payload ... ]
-+	 *          [4-byte
-+	 *          IV head]
-+	 *
-+	 * epoch-key DATA_V2 wire format:
-+	 * 48000001 0001 000000000005 38.. 7e7046bd 444a7e28 cc6387b1 64a4d6c1
-+	 * [ OP32 ] [ep] [  seq #   ] [pl] [             auth tag            ]
-+	 *          [ 8B packet ID  ]
-+	 */
-+
- 	key = ovpn_key_ctx_get(&ks->encrypt);
- 	if (unlikely(!key))
- 		return -ENOKEY;
-@@ -170,68 +177,12 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 
- 	tag_size = crypto_aead_authsize(key->tfm);
- 
--	/* Sample AEAD header format:
--	 * 48000001 00000005 7e7046bd 444a7e28 cc6387b1 64a4d6c1 380275a...
--	 * [ OP32 ] [seq # ] [             auth tag            ] [ payload ... ]
--	 *          [4-byte
--	 *          IV head]
--	 */
--
--	/* check that there's enough headroom in the skb for packet
--	 * encapsulation
--	 */
--	if (unlikely(skb_cow_head(skb, OVPN_HEAD_ROOM)))
--		return -ENOBUFS;
--
--	/* get number of skb frags and ensure that packet data is writable */
--	nfrags = skb_cow_data(skb, 0, &trailer);
--	if (unlikely(nfrags < 0))
--		return nfrags;
--
--	if (unlikely(nfrags + 2 > (MAX_SKB_FRAGS + 2)))
--		return -ENOSPC;
--
--	/* allocate temporary memory for iv, sg and req */
--	tmp = kmalloc(ovpn_aead_crypto_tmp_size(key->tfm, nfrags),
--		      GFP_ATOMIC);
--	if (unlikely(!tmp))
--		return -ENOMEM;
--
--	ovpn_skb_cb(skb)->crypto_tmp = tmp;
--
--	iv = ovpn_aead_crypto_tmp_iv(key->tfm, tmp);
--	req = ovpn_aead_crypto_tmp_req(key->tfm, iv);
--	sg = ovpn_aead_crypto_req_sg(key->tfm, req);
--
--	/* sg table:
--	 * 0: op, wire nonce (AD, len=OVPN_AEAD_DIRECT_AAD_SIZE),
--	 * 1, 2, 3, ..., n: payload,
--	 * n+1: auth_tag (len=tag_size)
--	 */
--	sg_init_table(sg, nfrags + 2);
--
--	/* build scatterlist to encrypt packet payload */
--	ret = skb_to_sgvec_nomark(skb, sg + 1, 0, skb->len);
--	if (unlikely(ret < 0)) {
--		netdev_err(peer->ovpn->dev,
--			   "encrypt: cannot map skb to sg: %d\n", ret);
--		return ret;
--	}
--
--	/* append auth_tag onto scatterlist */
--	__skb_push(skb, tag_size);
--	sg_set_buf(sg + ret + 1, skb->data, tag_size);
--
--	/* obtain packet ID, which is used both as a first
--	 * 4 bytes of nonce and last 4 bytes of associated data.
--	 */
--	ret = ovpn_pktid_xmit_next(&key->pktid_xmit, &pktid);
-+	ret = ovpn_pktid_xmit_next(&key->pktid_xmit, &seq);
- 	if (unlikely(ret < 0))
- 		return ret;
- 	notify = ret > 0;
- 
--	aead_blocks = ovpn_aead_limit_blocks(ks->cipher_alg,
--					     OVPN_AEAD_DIRECT_AAD_SIZE,
-+	aead_blocks = ovpn_aead_limit_blocks(ks->cipher_alg, ks->aad_size,
- 					     plaintext_len);
- 	ret = ovpn_key_usage_xmit(&key->xmit_usage, &ks->xmit_limit,
- 				  aead_blocks);
-@@ -242,91 +193,34 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 	/* notify userspace once when either the packet-ID space or AEAD usage
- 	 * limit is crossed, or retry with a later packet if sending fails
- 	 */
--	if (unlikely(notify) &&
-+	if (unlikely(notify) && !ks->epoch_format &&
- 	    !atomic_read(&key->xmit_rekey_notified) &&
- 	    !atomic_xchg(&key->xmit_rekey_notified, 1) &&
- 	    ovpn_nl_key_swap_notify(peer, ks->key_id))
- 		atomic_set(&key->xmit_rekey_notified, 0);
- 
--	/* concat 4 bytes packet id and 8 bytes nonce tail into 12 bytes
--	 * nonce
-+	/* check that there's enough headroom in the skb for packet
-+	 * encapsulation
- 	 */
--	ovpn_pktid_aead_write(pktid, key->implicit_iv, iv);
-+	if (unlikely(skb_cow_head(skb, OVPN_HEAD_ROOM)))
-+		return -ENOBUFS;
- 
--	/* make space for packet id and push it to the front */
--	__skb_push(skb, OVPN_NONCE_WIRE_SIZE);
--	memcpy(skb->data, iv, OVPN_NONCE_WIRE_SIZE);
--
--	/* add packet op as head of additional data */
--	op = ovpn_opcode_compose(OVPN_DATA_V2, ks->key_id, peer->tx_id);
--	__skb_push(skb, OVPN_OPCODE_SIZE);
--	BUILD_BUG_ON(sizeof(op) != OVPN_OPCODE_SIZE);
--	*((__force __be32 *)skb->data) = htonl(op);
--
--	/* AEAD Additional data */
--	sg_set_buf(sg, skb->data, OVPN_AEAD_DIRECT_AAD_SIZE);
--
--	/* setup async crypto operation */
--	aead_request_set_tfm(req, key->tfm);
--	aead_request_set_callback(req, 0, ovpn_encrypt_post, skb);
--	aead_request_set_crypt(req, sg, sg,
--			       skb->len - ovpn_aead_encap_overhead(key), iv);
--	aead_request_set_ad(req, OVPN_AEAD_DIRECT_AAD_SIZE);
--
--	/* encrypt it */
--	return crypto_aead_encrypt(req);
--}
--
--int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
--		      struct sk_buff *skb)
--{
--	unsigned int payload_offset, tag_size;
--	struct ovpn_key_ctx *key = NULL;
--	int ret, payload_len, nfrags;
--	struct aead_request *req;
--	struct sk_buff *trailer;
--	struct scatterlist *sg;
--	void *tmp;
--	u8 *iv;
--
--	ovpn_skb_cb(skb)->peer = peer;
--	ovpn_skb_cb(skb)->ks = ks;
--
--	key = ovpn_key_ctx_get(&ks->decrypt);
--	if (unlikely(!key))
--		return -ENOKEY;
--	ovpn_skb_cb(skb)->key = key;
--
--	tag_size = crypto_aead_authsize(key->tfm);
--	payload_offset = OVPN_AEAD_DIRECT_TAG_OFFSET + tag_size;
--	payload_len = skb->len - payload_offset;
--
--	ovpn_skb_cb(skb)->payload_offset = payload_offset;
--
--	/* sanity check on packet size, payload size must be >= 0 */
--	if (unlikely(payload_len < 0))
--		return -EINVAL;
--
--	if (unlikely(ovpn_aead_decrypt_failure_exceeded(key)))
--		return -EKEYREJECTED;
--
--	/* Prepare the skb data buffer to be accessed up until the auth tag.
--	 * This is required because this area is directly mapped into the sg
--	 * list.
--	 */
--	if (unlikely(!pskb_may_pull(skb, payload_offset)))
--		return -ENODATA;
--
--	/* get number of skb frags and ensure that packet data is writable */
--	nfrags = skb_cow_data(skb, 0, &trailer);
-+	/* ensure packet data is writable and epoch tag tailroom exists */
-+	nfrags = skb_cow_data(skb, ks->tail_tag_size, &trailer);
- 	if (unlikely(nfrags < 0))
- 		return nfrags;
- 
--	if (unlikely(nfrags + 2 > (MAX_SKB_FRAGS + 2)))
-+	sg_nents = nfrags + 1 + !ks->tail_tag_size;
-+	if (unlikely(sg_nents > MAX_SKB_FRAGS + 2))
- 		return -ENOSPC;
- 
-+	/* epoch packets place the authentication tag after payload */
-+	if (ks->tail_tag_size)
-+		pskb_put(skb, trailer, ks->tail_tag_size);
-+	payload_sg_len = plaintext_len + ks->tail_tag_size;
-+
- 	/* allocate temporary memory for iv, sg and req */
--	tmp = kmalloc(ovpn_aead_crypto_tmp_size(key->tfm, nfrags),
-+	tmp = kmalloc(ovpn_aead_crypto_tmp_size(key->tfm, sg_nents),
- 		      GFP_ATOMIC);
- 	if (unlikely(!tmp))
- 		return -ENOMEM;
-@@ -338,39 +232,245 @@ int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 	sg = ovpn_aead_crypto_req_sg(key->tfm, req);
- 
- 	/* sg table:
--	 * 0: op, wire nonce (AD, len=OVPN_AEAD_DIRECT_AAD_SIZE),
--	 * 1, 2, 3, ..., n: payload,
--	 * n+1: auth_tag (len=tag_size)
-+	 * 0: op, packet ID (AD, len=ks->aad_size),
-+	 * 1, 2, 3, ..., n: payload and epoch auth_tag,
-+	 * n+1: direct auth_tag (len=tag_size)
- 	 */
--	sg_init_table(sg, nfrags + 2);
-+	sg_init_table(sg, sg_nents);
-+
-+	/* build scatterlist to encrypt packet payload */
-+	ret = skb_to_sgvec_nomark(skb, sg + 1, 0, payload_sg_len);
-+	if (unlikely(ret < 0)) {
-+		netdev_err(peer->ovpn->dev,
-+			   "encrypt: cannot map skb to sg: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (!ks->tail_tag_size) {
-+		/* direct packets prepend the tag before payload */
-+		__skb_push(skb, tag_size);
-+		sg_set_buf(sg + ret + 1, skb->data, tag_size);
-+	}
-+	sg_mark_end(sg + ret + !ks->tail_tag_size);
-+
-+	/* create the AEAD IV from packet ID and implicit IV */
-+	pktid = ovpn_pktid_aead_write(ks->epoch_format, key->epoch, seq,
-+				      key->implicit_iv, iv);
-+
-+	/* prepend the associated data */
-+	__skb_push(skb, ks->aad_size);
-+	op = ovpn_opcode_compose(OVPN_DATA_V2, ks->key_id, peer->tx_id);
-+	BUILD_BUG_ON(sizeof(op) != OVPN_OPCODE_SIZE);
-+	*((__force __be32 *)skb->data) = htonl(op);
-+	/* packet ID is 64 bits for epoch packets and 32 bits otherwise */
-+	ovpn_pktid_wire_write(skb->data + OVPN_OPCODE_SIZE,
-+			      ks->epoch_format, pktid);
-+
-+	/* AEAD Additional data */
-+	sg_set_buf(sg, skb->data, ks->aad_size);
-+
-+	/* setup async crypto operation */
-+	aead_request_set_tfm(req, key->tfm);
-+	aead_request_set_callback(req, 0, ovpn_encrypt_post, skb);
-+	aead_request_set_crypt(req, sg, sg, plaintext_len, iv);
-+	aead_request_set_ad(req, ks->aad_size);
-+
-+	/* encrypt it */
-+	return crypto_aead_encrypt(req);
-+}
-+
-+/**
-+ * ovpn_aead_decrypt_key - get the decrypt key matching a packet epoch
-+ * @ks: key slot containing RX epoch state
-+ * @pkt_epoch: epoch decoded from the packet ID
-+ *
-+ * Direct-key packets must carry epoch 0. Epoch RX first tries the current key,
-+ * then the retiring key for reordered packets, and finally the future ring. A
-+ * future key is returned only for authentication; promotion happens after the
-+ * packet has authenticated.
-+ *
-+ * Return: referenced key context or an error pointer.
-+ */
-+static struct ovpn_key_ctx *
-+ovpn_aead_decrypt_key(struct ovpn_crypto_key_slot *ks, u16 pkt_epoch)
-+{
-+	u16 current_epoch, epoch_diff, index;
-+	struct ovpn_key_ctx *key;
-+	unsigned int sequence;
-+
-+	/* direct packet decoding always reports epoch 0 */
-+	if (!ks->epoch_format) {
-+		key = ovpn_key_ctx_get(&ks->decrypt);
-+		return key ?: ERR_PTR(-ENOKEY);
-+	}
-+
-+	/* current epoch needs no multi-pointer snapshot */
-+	key = ovpn_key_ctx_get(&ks->decrypt);
-+	if (key) {
-+		if (likely(key->epoch == pkt_epoch))
-+			return key;
-+		ovpn_key_ctx_put(key);
-+	}
-+
-+	/* RCU protects candidates while the seqcount validates the snapshot */
-+	rcu_read_lock();
-+retry:
-+	sequence = read_seqcount_begin(&ks->rx_seqcount);
-+	key = rcu_dereference(ks->decrypt);
-+	if (unlikely(!key)) {
-+		key = ERR_PTR(-ENOKEY);
-+		goto validate;
-+	}
-+	/* current key is the expected RX path */
-+	if (likely(key->epoch == pkt_epoch))
-+		goto validate;
-+	current_epoch = key->epoch;
-+
-+	key = rcu_dereference(ks->retiring_key);
-+	/* retiring key accepts late packets from the previous epoch */
-+	if (unlikely(key && key->epoch == pkt_epoch))
-+		goto validate;
-+
-+	key = ERR_PTR(-ERANGE);
-+	if (unlikely(pkt_epoch < current_epoch))
-+		goto validate;
-+	/* stay away from the epoch range where future refill wraps */
-+	if (unlikely(pkt_epoch >
-+		     OVPN_MAX_EPOCH - OVPN_EPOCH_FUTURE_KEYS_COUNT - 1))
-+		goto validate;
-+
-+	epoch_diff = pkt_epoch - current_epoch;
-+	if (unlikely(epoch_diff > OVPN_EPOCH_FUTURE_KEYS_COUNT))
-+		goto validate;
-+
-+	/* future keys start at tail/current_epoch + 1 */
-+	index = (READ_ONCE(ks->future_rx_keys.tail) + epoch_diff - 1) %
-+		OVPN_EPOCH_FUTURE_KEYS_COUNT;
-+	key = rcu_dereference(ks->future_rx_keys.keys[index]);
-+	if (unlikely(!key || key->epoch != pkt_epoch))
-+		key = ERR_PTR(-ENOKEY);
-+
-+validate:
-+	if (read_seqcount_retry(&ks->rx_seqcount, sequence))
-+		goto retry;
-+	/* the candidate may have been retired after validating the snapshot */
-+	if (!IS_ERR(key) &&
-+	    unlikely(!percpu_ref_tryget_live_rcu(&key->refcount)))
-+		goto retry;
-+
-+	rcu_read_unlock();
-+	return key;
-+}
-+
-+int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
-+		      struct sk_buff *skb)
-+{
-+	unsigned int payload_offset, payload_sg_len, sg_nents, tag_size;
-+	int ret, payload_len, nfrags;
-+	struct ovpn_key_ctx *key;
-+	struct aead_request *req;
-+	struct sk_buff *trailer;
-+	struct scatterlist *sg;
-+	u16 pkt_epoch;
-+	u64 pkt_seq;
-+	void *tmp;
-+	u8 *iv;
-+
-+	payload_offset = ks->payload_offset;
-+	ovpn_skb_cb(skb)->payload_offset = payload_offset;
-+	ovpn_skb_cb(skb)->peer = peer;
-+	ovpn_skb_cb(skb)->ks = ks;
-+
-+	if (unlikely(skb->len < payload_offset))
-+		return -EINVAL;
-+	payload_len = skb->len - payload_offset;
-+	if (ks->tail_tag_size) {
-+		if (unlikely(payload_len < ks->tail_tag_size))
-+			return -EINVAL;
-+		payload_len -= ks->tail_tag_size;
-+	}
-+
-+	/* sanity check on packet size, payload size must be >= 0 */
-+	if (unlikely(payload_len < 0))
-+		return -EINVAL;
-+
-+	/* make additional data contiguous for sg[0] */
-+	if (unlikely(!pskb_may_pull(skb, payload_offset)))
-+		return -ENODATA;
-+
-+	/* epoch packet ID includes both epoch and per-epoch counter */
-+	pkt_seq = ovpn_pktid_read(skb->data + OVPN_OPCODE_SIZE,
-+				  ks->epoch_format, &pkt_epoch);
-+	key = ovpn_aead_decrypt_key(ks, pkt_epoch);
-+	if (IS_ERR(key))
-+		return PTR_ERR(key);
-+	ovpn_skb_cb(skb)->key = key;
-+
-+	if (unlikely(ovpn_aead_decrypt_failure_exceeded(key)))
-+		return -EKEYREJECTED;
-+
-+	tag_size = crypto_aead_authsize(key->tfm);
-+	/* epoch tag is at the tail and remains in the crypto input */
-+	payload_sg_len = payload_len + ks->tail_tag_size;
-+
-+	/* get number of skb frags and ensure that packet data is writable */
-+	nfrags = skb_cow_data(skb, 0, &trailer);
-+	if (unlikely(nfrags < 0))
-+		return nfrags;
-+
-+	sg_nents = nfrags + 1 + !ks->tail_tag_size;
-+	if (unlikely(sg_nents > MAX_SKB_FRAGS + 2))
-+		return -ENOSPC;
-+
-+	/* allocate temporary memory for iv, sg and req */
-+	tmp = kmalloc(ovpn_aead_crypto_tmp_size(key->tfm, sg_nents),
-+		      GFP_ATOMIC);
-+	if (unlikely(!tmp))
-+		return -ENOMEM;
-+
-+	ovpn_skb_cb(skb)->crypto_tmp = tmp;
-+
-+	iv = ovpn_aead_crypto_tmp_iv(key->tfm, tmp);
-+	req = ovpn_aead_crypto_tmp_req(key->tfm, iv);
-+	sg = ovpn_aead_crypto_req_sg(key->tfm, req);
-+
-+	/* sg table:
-+	 * 0: op, packet ID (AD, len=ks->aad_size),
-+	 * 1, 2, 3, ..., n: payload and epoch auth_tag,
-+	 * n+1: direct auth_tag (len=tag_size)
-+	 */
-+	sg_init_table(sg, sg_nents);
- 
- 	/* packet op is head of additional data */
--	sg_set_buf(sg, skb->data, OVPN_AEAD_DIRECT_AAD_SIZE);
-+	sg_set_buf(sg, skb->data, ks->aad_size);
- 
- 	/* build scatterlist to decrypt packet payload */
--	ret = skb_to_sgvec_nomark(skb, sg + 1, payload_offset, payload_len);
-+	ret = skb_to_sgvec_nomark(skb, sg + 1, payload_offset,
-+				  payload_sg_len);
- 	if (unlikely(ret < 0)) {
- 		netdev_err(peer->ovpn->dev,
- 			   "decrypt: cannot map skb to sg: %d\n", ret);
- 		return ret;
- 	}
- 
--	/* append auth_tag onto scatterlist */
--	sg_set_buf(sg + ret + 1, skb->data + OVPN_AEAD_DIRECT_TAG_OFFSET,
--		   tag_size);
-+	if (!ks->tail_tag_size) {
-+		/* direct tag is prepended; epoch tag is in payload sg */
-+		sg_set_buf(sg + ret + 1,
-+			   skb->data + OVPN_AEAD_DIRECT_TAG_OFFSET,
-+			   tag_size);
-+	}
-+	sg_mark_end(sg + ret + !ks->tail_tag_size);
- 
--	/* copy nonce into IV buffer */
--	memcpy(iv, skb->data + OVPN_AEAD_DIRECT_PKTID_OFFSET,
--	       OVPN_NONCE_WIRE_SIZE);
--	memcpy(iv + OVPN_NONCE_WIRE_SIZE,
--	       key->implicit_iv + OVPN_NONCE_WIRE_SIZE, OVPN_NONCE_TAIL_SIZE);
-+	/* rebuild the AEAD IV from packet ID and implicit IV */
-+	ovpn_pktid_aead_write(ks->epoch_format, pkt_epoch, pkt_seq,
-+			      key->implicit_iv, iv);
- 
- 	/* setup async crypto operation */
- 	aead_request_set_tfm(req, key->tfm);
- 	aead_request_set_callback(req, 0, ovpn_decrypt_post, skb);
- 	aead_request_set_crypt(req, sg, sg, payload_len + tag_size, iv);
- 
--	aead_request_set_ad(req, OVPN_AEAD_DIRECT_AAD_SIZE);
-+	aead_request_set_ad(req, ks->aad_size);
- 
- 	/* decrypt it */
- 	return crypto_aead_decrypt(req);
-diff --git a/drivers/net/ovpn/crypto_key.c b/drivers/net/ovpn/crypto_key.c
-index 89b319534e4b..d0a1d8245873 100644
---- a/drivers/net/ovpn/crypto_key.c
-+++ b/drivers/net/ovpn/crypto_key.c
-@@ -153,7 +153,8 @@ struct ovpn_pktid_recv *ovpn_key_ctx_replay_state(struct ovpn_key_ctx *key)
- static struct ovpn_key_ctx *
- ovpn_key_ctx_new(const char *title, const char *alg_name,
- 		 const u8 *cipher_key, unsigned int cipher_key_len,
--		 const u8 *implicit_iv, u16 epoch, bool encrypt)
-+		 const u8 *implicit_iv, u16 epoch, bool epoch_format,
-+		 bool encrypt)
- {
- 	struct ovpn_key_ctx *key;
- 	int ret;
-@@ -178,7 +179,7 @@ ovpn_key_ctx_new(const char *title, const char *alg_name,
- 	INIT_WORK(&key->free_work, ovpn_key_ctx_free_work);
- 	/* RX replay state is allocated on first authenticated use */
- 	if (encrypt)
--		ovpn_pktid_xmit_init(&key->pktid_xmit);
-+		ovpn_pktid_xmit_init(&key->pktid_xmit, epoch_format);
- 
- 	ret = percpu_ref_init(&key->refcount, ovpn_key_ctx_release, 0,
- 			      GFP_KERNEL);
-@@ -212,7 +213,7 @@ ovpn_key_ctx_create_direct(bool encrypt, const char *alg_name,
- 
- 	key = ovpn_key_ctx_new(encrypt ? "encrypt" : "decrypt", alg_name,
- 			       dir->cipher_key, dir->cipher_key_size,
--			       implicit_iv, 0, encrypt);
-+			       implicit_iv, 0, false, encrypt);
- 	memzero_explicit(implicit_iv, sizeof(implicit_iv));
- 
- 	return key;
-@@ -234,7 +235,7 @@ ovpn_key_ctx_create_epoch(bool encrypt, const char *alg_name,
- 
- 	key = ovpn_key_ctx_new(encrypt ? "encrypt" : "decrypt", alg_name,
- 			       cipher_key, epoch_key->cipher_key_len,
--			       implicit_iv, epoch_key->epoch, encrypt);
-+			       implicit_iv, epoch_key->epoch, true, encrypt);
- 
- out:
- 	memzero_explicit(cipher_key, sizeof(cipher_key));
-@@ -393,10 +394,17 @@ ovpn_crypto_key_slot_new(const struct ovpn_key_config *kc)
- 	kref_init(&ks->refcount);
- 	spin_lock_init(&ks->tx_lock);
- 	spin_lock_init(&ks->rx_lock);
-+	seqcount_spinlock_init(&ks->rx_seqcount, &ks->rx_lock);
- 	ks->key_id = kc->key_id;
- 	ks->cipher_alg = kc->cipher_alg;
- 	ks->alg_name = alg_name;
- 	ks->epoch_format = kc->use_epoch_keys;
-+	ks->aad_size = kc->use_epoch_keys ? OVPN_AEAD_EPOCH_AAD_SIZE :
-+					     OVPN_AEAD_DIRECT_AAD_SIZE;
-+	ks->payload_offset = kc->use_epoch_keys ?
-+			     OVPN_AEAD_EPOCH_AAD_SIZE :
-+			     OVPN_AEAD_DIRECT_TAG_OFFSET + OVPN_AEAD_TAG_SIZE;
-+	ks->tail_tag_size = kc->use_epoch_keys ? OVPN_AEAD_TAG_SIZE : 0;
- 	ovpn_key_usage_limit_init(&ks->xmit_limit, kc->cipher_alg);
- 
- 	if (kc->use_epoch_keys) {
-diff --git a/drivers/net/ovpn/io.c b/drivers/net/ovpn/io.c
-index 13ee3d4636c6..4d6502c4f93e 100644
---- a/drivers/net/ovpn/io.c
-+++ b/drivers/net/ovpn/io.c
-@@ -114,8 +114,9 @@ void ovpn_decrypt_post(void *data, int ret)
- 	struct ovpn_socket *sock;
- 	struct ovpn_key_ctx *key;
- 	struct ovpn_peer *peer;
-+	u16 pkt_epoch;
- 	__be16 proto;
--	__be32 *pid;
-+	u64 pktid;
- 
- 	/* crypto is happening asynchronously. this function will be called
- 	 * again later by the crypto callback with a proper return code
-@@ -134,6 +135,7 @@ void ovpn_decrypt_post(void *data, int ret)
- 	if (unlikely(ret == -EBADMSG)) {
- 		/* retry with a later failure if sending fails */
- 		if (key && unlikely(ovpn_aead_decrypt_failure_record(key)) &&
-+		    !ks->epoch_format &&
- 		    ovpn_nl_key_swap_notify(peer, ks->key_id))
- 			atomic_set(&key->decrypt_failure_notified, 0);
- 		goto drop;
-@@ -147,9 +149,9 @@ void ovpn_decrypt_post(void *data, int ret)
- 	if (unlikely(!pktid_recv))
- 		goto drop;
- 
--	/* PID sits after the op */
--	pid = (__force __be32 *)(skb->data + OVPN_AEAD_DIRECT_PKTID_OFFSET);
--	ret = ovpn_pktid_recv(pktid_recv, ntohl(*pid), 0);
-+	pktid = ovpn_pktid_read(skb->data + OVPN_OPCODE_SIZE,
-+				ks->epoch_format, &pkt_epoch);
-+	ret = ovpn_pktid_recv(pktid_recv, pktid, 0);
- 	if (unlikely(ret < 0)) {
- 		net_err_ratelimited("%s: PKT ID RX error for peer %u: %d\n",
- 				    netdev_name(peer->ovpn->dev), peer->id,
-@@ -157,6 +159,11 @@ void ovpn_decrypt_post(void *data, int ret)
- 		goto drop;
- 	}
- 
-+	/* drop the epoch-format tail tag */
-+	if (ks->tail_tag_size &&
-+	    unlikely(pskb_trim(skb, skb->len - ks->tail_tag_size)))
-+		goto drop;
-+
- 	/* keep track of last received authenticated packet for keepalive */
- 	WRITE_ONCE(peer->last_recv, ktime_get_boottime_seconds());
- 
+ 	ovpn_skb_cb(skb)->peer = peer;
 diff --git a/drivers/net/ovpn/pktid.c b/drivers/net/ovpn/pktid.c
-index e9b5e0f7f53d..fcdd8f18d45d 100644
+index f1c243b84463..e9b5e0f7f53d 100644
 --- a/drivers/net/ovpn/pktid.c
 +++ b/drivers/net/ovpn/pktid.c
-@@ -17,11 +17,16 @@
- #include "main.h"
- #include "pktid.h"
+@@ -19,7 +19,9 @@
  
--void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid)
-+void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid, bool epoch_format)
+ void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid)
  {
- 	atomic64_set(&pid->seq_num, 1);
--	pid->limit.soft = PKTID_XMIT_REKEY_NOTIFY;
--	pid->limit.hard = PKTID_DIRECT_MAX;
-+	if (epoch_format) {
-+		pid->limit.soft = U64_MAX;
-+		pid->limit.hard = PKTID_EPOCH_SEQ_MAX;
-+	} else {
-+		pid->limit.soft = PKTID_XMIT_REKEY_NOTIFY;
-+		pid->limit.hard = PKTID_DIRECT_MAX;
-+	}
+-	atomic_set(&pid->seq_num, 1);
++	atomic64_set(&pid->seq_num, 1);
++	pid->limit.soft = PKTID_XMIT_REKEY_NOTIFY;
++	pid->limit.hard = PKTID_DIRECT_MAX;
  }
  
  void ovpn_pktid_recv_init(struct ovpn_pktid_recv *pr)
+@@ -31,7 +33,7 @@ void ovpn_pktid_recv_init(struct ovpn_pktid_recv *pr)
+ /* Packet replay detection.
+  * Allows ID backtrack of up to REPLAY_WINDOW_SIZE - 1.
+  */
+-int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u32 pkt_id, u32 pkt_time)
++int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u64 pkt_id, u32 pkt_time)
+ {
+ 	const unsigned long now = jiffies;
+ 	int ret;
+@@ -71,7 +73,7 @@ int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u32 pkt_id, u32 pkt_time)
+ 		pr->id = pkt_id;
+ 	} else if (pkt_id > pr->id) {
+ 		/* ID jumped forward by more than one */
+-		const unsigned int delta = pkt_id - pr->id;
++		const u64 delta = pkt_id - pr->id;
+ 
+ 		if (delta < REPLAY_WINDOW_SIZE) {
+ 			unsigned int i;
+@@ -95,7 +97,7 @@ int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u32 pkt_id, u32 pkt_time)
+ 		pr->id = pkt_id;
+ 	} else {
+ 		/* ID backtrack */
+-		const unsigned int delta = pr->id - pkt_id;
++		const u64 delta = pr->id - pkt_id;
+ 
+ 		if (delta > pr->max_backtrack)
+ 			pr->max_backtrack = delta;
 diff --git a/drivers/net/ovpn/pktid.h b/drivers/net/ovpn/pktid.h
-index b4757f33a184..102506981509 100644
+index 299e55161442..b4757f33a184 100644
 --- a/drivers/net/ovpn/pktid.h
 +++ b/drivers/net/ovpn/pktid.h
-@@ -13,6 +13,9 @@
- #include "crypto_limits.h"
+@@ -10,6 +10,7 @@
+ #ifndef _NET_OVPN_OVPNPKTID_H_
+ #define _NET_OVPN_OVPNPKTID_H_
+ 
++#include "crypto_limits.h"
  #include "proto.h"
  
-+#include <linux/bitfield.h>
-+#include <linux/unaligned.h>
-+
  /* If no packets received for this length of time, set a backtrack floor
-  * at highest received packet ID thus far.
-  */
-@@ -23,6 +26,9 @@
+@@ -21,10 +22,12 @@
+  * threshold as OpenVPN's PACKET_ID_WRAP_TRIGGER
   */
  #define PKTID_XMIT_REKEY_NOTIFY 0xff000000U
- #define PKTID_DIRECT_MAX U32_MAX
-+#define PKTID_EPOCH_SEQ_MAX GENMASK_ULL(47, 0)
-+#define PKTID_EPOCH_MASK GENMASK_ULL(63, 48)
-+#define PKTID_EPOCH_SEQ_MASK GENMASK_ULL(47, 0)
++#define PKTID_DIRECT_MAX U32_MAX
  
  /* Packet-ID state for transmitter */
  struct ovpn_pktid_xmit {
-@@ -89,19 +95,59 @@ static inline int ovpn_pktid_xmit_next(struct ovpn_pktid_xmit *pid, u64 *pktid)
- 	return seq_num >= pid->limit.soft;
- }
+-	atomic_t seq_num;
++	atomic64_t seq_num;
++	struct ovpn_limit limit;
+ };
  
--/* write the direct-key AEAD IV to dest */
--static inline void ovpn_pktid_aead_write(const u32 pktid,
--					 const u8 implicit_iv[],
--					 unsigned char *dest)
-+/* write the AEAD IV to dest and return the wire packet ID */
-+static inline u64 ovpn_pktid_aead_write(bool epoch_format, u16 epoch, u64 seq,
-+					const u8 implicit_iv[],
-+					unsigned char *dest)
+ /* replay window sizing in bytes = 2^REPLAY_WINDOW_ORDER */
+@@ -47,12 +50,12 @@ struct ovpn_pktid_recv {
+ 	/* expiration of history in jiffies */
+ 	unsigned long expire;
+ 	/* highest sequence number received */
+-	u32 id;
++	u64 id;
+ 	/* highest time stamp received */
+ 	u32 time;
+ 	/* we will only accept backtrack IDs > id_floor */
+-	u32 id_floor;
+-	unsigned int max_backtrack;
++	u64 id_floor;
++	u64 max_backtrack;
+ 	/* protects entire pktd ID state */
+ 	spinlock_t lock;
+ };
+@@ -62,26 +65,28 @@ struct ovpn_pktid_recv {
+  * @pid: transmit packet ID state
+  * @pktid: location where the generated packet ID is stored
+  *
+- * The returned packet ID becomes part of the AEAD nonce, so the helper rejects
+- * the packet before the 32-bit packet-ID space wraps.
++ * The returned packet ID becomes part of the AEAD nonce. Reusing it would
++ * reuse an IV, so the helper rejects the packet once the configured packet-ID
++ * space is exhausted.
+  *
+- * Crossing the soft threshold does not reject the packet. It returns 1 so the
+- * caller can request a rekey while packet-ID space remains.
++ * The hard limit stops TX. Crossing the soft limit returns 1 so the caller can
++ * arrange a fresh key before that happens.
+  *
+  * Return: 1 if userspace should be notified, 0 if no notification is needed,
+  * or a negative error code otherwise.
+  */
+-static inline int ovpn_pktid_xmit_next(struct ovpn_pktid_xmit *pid, u32 *pktid)
++static inline int ovpn_pktid_xmit_next(struct ovpn_pktid_xmit *pid, u64 *pktid)
  {
--	*(__force __be32 *)(dest) = htonl(pktid);
-+	u64 pktid;
-+
-+	if (epoch_format) {
-+		/* epoch packets carry a 16-bit epoch and 48-bit counter */
-+		pktid = FIELD_PREP(PKTID_EPOCH_MASK, epoch) |
-+			FIELD_PREP(PKTID_EPOCH_SEQ_MASK, seq);
-+		put_unaligned_be64(pktid ^ get_unaligned_be64(implicit_iv),
-+				   dest);
-+		memcpy(dest + OVPN_EPOCH_NONCE_WIRE_SIZE,
-+		       implicit_iv + OVPN_EPOCH_NONCE_WIRE_SIZE,
-+		       OVPN_NONCE_SIZE - OVPN_EPOCH_NONCE_WIRE_SIZE);
-+		return pktid;
-+	}
-+
-+	put_unaligned_be32(seq, dest);
- 	BUILD_BUG_ON(OVPN_NONCE_WIRE_SIZE + OVPN_NONCE_TAIL_SIZE !=
- 		     OVPN_NONCE_SIZE);
- 	memcpy(dest + OVPN_NONCE_WIRE_SIZE,
- 	       implicit_iv + OVPN_NONCE_WIRE_SIZE, OVPN_NONCE_TAIL_SIZE);
-+
-+	return seq;
+-	const u32 seq_num = atomic_fetch_add_unless(&pid->seq_num, 1, 0);
++	/* ID allocation only requires atomicity, not ordering */
++	u64 seq_num = atomic64_fetch_inc_relaxed(&pid->seq_num);
+ 
+-	/* packet IDs are used to create cipher IVs and must not wrap */
+-	if (unlikely(!seq_num))
++	/* a 64-bit counter cannot wrap: IDs past the limit are only rejected */
++	if (unlikely(seq_num > pid->limit.hard))
+ 		return -ERANGE;
+ 
+ 	*pktid = seq_num;
+ 
+-	return seq_num >= PKTID_XMIT_REKEY_NOTIFY;
++	return seq_num >= pid->limit.soft;
  }
  
--void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid);
-+static inline u64 ovpn_pktid_read(const u8 *buf, bool epoch_format,
-+				  u16 *epoch)
-+{
-+	u64 pktid;
-+
-+	if (epoch_format) {
-+		pktid = get_unaligned_be64(buf);
-+		*epoch = FIELD_GET(PKTID_EPOCH_MASK, pktid);
-+		return FIELD_GET(PKTID_EPOCH_SEQ_MASK, pktid);
-+	}
-+
-+	*epoch = 0;
-+	return get_unaligned_be32(buf);
-+}
-+
-+static inline void ovpn_pktid_wire_write(u8 *buf, bool epoch_format,
-+					 u64 pktid)
-+{
-+	if (epoch_format)
-+		put_unaligned_be64(pktid, buf);
-+	else
-+		put_unaligned_be32(pktid, buf);
-+}
-+
-+void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid, bool epoch_format);
+ /* write the direct-key AEAD IV to dest */
+@@ -99,6 +104,6 @@ static inline void ovpn_pktid_aead_write(const u32 pktid,
+ void ovpn_pktid_xmit_init(struct ovpn_pktid_xmit *pid);
  void ovpn_pktid_recv_init(struct ovpn_pktid_recv *pr);
  
- int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u64 pkt_id, u32 pkt_time);
-diff --git a/drivers/net/ovpn/proto.h b/drivers/net/ovpn/proto.h
-index 3e09c30b473c..ea1e4f07d3b9 100644
---- a/drivers/net/ovpn/proto.h
-+++ b/drivers/net/ovpn/proto.h
-@@ -37,6 +37,7 @@
-  * and is normally the head of the IV
-  */
- #define OVPN_NONCE_WIRE_SIZE (OVPN_NONCE_SIZE - OVPN_NONCE_TAIL_SIZE)
-+#define OVPN_EPOCH_NONCE_WIRE_SIZE	8
+-int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u32 pkt_id, u32 pkt_time);
++int ovpn_pktid_recv(struct ovpn_pktid_recv *pr, u64 pkt_id, u32 pkt_time);
  
- #define OVPN_OPCODE_SIZE		4 /* DATA_V2 opcode size */
- #define OVPN_OPCODE_KEYID_MASK		0x07000000
-@@ -56,6 +57,13 @@
- 					 OVPN_NONCE_WIRE_SIZE)
- #define OVPN_AEAD_DIRECT_AAD_SIZE	OVPN_AEAD_DIRECT_TAG_OFFSET
- 
-+/* epoch-key AEAD packet layout */
-+#define OVPN_AEAD_EPOCH_OP_OFFSET	0
-+#define OVPN_AEAD_EPOCH_PKTID_OFFSET	(OVPN_AEAD_EPOCH_OP_OFFSET + \
-+					 OVPN_OPCODE_SIZE)
-+#define OVPN_AEAD_EPOCH_AAD_SIZE	(OVPN_AEAD_EPOCH_PKTID_OFFSET + \
-+					 OVPN_EPOCH_NONCE_WIRE_SIZE)
-+
- #define OVPN_PEER_ID_UNDEF		0x00FFFFFF
- 
- /**
+ #endif /* _NET_OVPN_OVPNPKTID_H_ */
 -- 
 2.56.1
 
