@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5AB606A32D
-	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68232606A32F
+	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Po9VPJFY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=FkATaOzq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ByVJvGuT;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=K1DSvbvt
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=f03eFw5f;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Ej7HzdqG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=FsYAw5aM;
+	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bYkjGlc3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nXaREdnMz5RKVfrSN3Lr/MjIODTC8rnudpePsZP0RfA=; b=Po9VPJFYPmHNhQ
-	E7nom9hpJ7bpKqxyX4TMfOJ8QEUr8crGSuMlHHn+3+RiDmvc4+GpnwT0+07iQrhq44AtFgbF1JwTU
-	XsN8pagGGXontScFmoCceYqEBHZjFprkw6Zy2qNApK6RutadjstvsQIJMuUEa01VuQRwpr/i64rDV
-	jqU=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=BSqGN5f3AojWX+cIAMMQAOkNERAged4buEFUp8zXkJ0=; b=f03eFw5fFMpiZO
+	2BqB6AbdBIMEm9v7j6p9dIEIaIVApUMChZCVkRsHv9SI/AJ5C1f3Pp4qrsSxHkCBG9yimYpVTp2WV
+	xiCpFx3l8LyuDChskKvKEHadc8chVSpQRv4wXbs6FGdObDl3QxgX+3uGInqJFK3gv4hRaJG8hbpc0
+	48A=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xea0f-0000000012P-1gfQ;
-	Fri, 18 Dec 2026 15:36:41 +0000
+	id 1xea0i-000000007Zv-0UC2;
+	Fri, 18 Dec 2026 15:36:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xea0e-0000000011z-0hOM
+ (envelope-from <ralf@mandelbit.com>) id 1xea0g-000000007ZD-1tyV
  for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:40 +0000
+ Fri, 18 Dec 2026 15:36:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=G34vKDclLeB4SMrUSATBFSQ/PtaRaoAR21UZzliJTwE=; b=FkATaOzq6JiuTaqw/AvIL3iRnu
- ArHlN5WKF6pZi9QhaFR0SR8N3dhDsUAcLPsCkkY3jd8cGTCdCu3TsTWyXSBwACITQgyBEbSADB5E2
- 57F3cDLBfPZor0ZLLIyaFjzEdiMysZFUva4n6Ctlu6nm6VoQnhhHwRyBaRTz/RoSIx5Y=;
+ bh=kxsT24K2jrbE2wl76MKUkgcdRu1LHQOR+PpNkjK51y4=; b=Ej7HzdqGTb99XJ2kw4PhqU5qGY
+ q73T0QlbbJVpXXxZQ0/eOONOyPG740xHJkt0lEitJ3xP4HHxn18VFoQHk6vyFr0wTSs+3txWyH67y
+ r47gtL0ceKc1JKuGzj3fYsXZoV2PiCastRUf8EKnViWSb4IIke6x2hS4+s2g6wnvOCuk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,52 +45,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=G34vKDclLeB4SMrUSATBFSQ/PtaRaoAR21UZzliJTwE=; b=ByVJvGuTRpukgaFjd+myAhA6cp
- l7ik1nj1OQTrfKCfF0bWipTk9DEGzQLOCad/0qowb1Rlz/lIgDbL3nM96GxwYRLmilUZLAckY3LWt
- JAy0PAk1okHCeNOY3Su0GRc2I1482eJ/1/XX5BGpu0h/wh9OmT/yHDTN6KElaGnoSRko=;
-Received: from mout-b-210.mailbox.org ([195.10.208.40])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=kxsT24K2jrbE2wl76MKUkgcdRu1LHQOR+PpNkjK51y4=; b=FsYAw5aM3RVxzz/Sc+JubBzWKi
+ HGlZDrjzqqIlmyikYPEVrWj/yv+xpwbcWWGJydKb0uj11LvuO8bHoVOznPS3Pcf4+Djz1CWdOe/yp
+ O11NJScyPc9pvm94BiErYqNlYHPOT7Hwjq+Pn+4AIx4b4YFKoK6hg9NWl2bdPNCpk4Xo=;
+Received: from mout-b-203.mailbox.org ([195.10.208.52])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xea0c-000000001tH-0z99 for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:40 +0000
+ id 1xea0Z-0000000080D-0pZl for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 15:36:42 +0000
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jrWwF0nWszFq3C
+ SHA512) (No client certificate requested)
+ by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jrWwC1z4wzLmcD
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 16:36:29 +0100 (CET)
+ Fri, 18 Dec 2026 16:36:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797608189;
+ s=MBO0001; t=1797608187;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=G34vKDclLeB4SMrUSATBFSQ/PtaRaoAR21UZzliJTwE=;
- b=K1DSvbvt2njdscrWWeOqpnxd7OL+UfyoWepC6bURWr+MGkoJuRpRrEV06kCzvXWnrCb9LZ
- +wa9XDD98wUiPQG48MwRg6SZrmAM+fYRUiUX7qHWbkdJzTuBwMrbQv2CJGMUFpYtK8GWD3
- BXvV4L5L024IFc43LEu6Fnal7ra6iBB6XbCuU427NFQu3+7KTx1mo9nr25dKvfJIAvvGlP
- zCx9NZ/yFqqWmMCL+LNlV9xKFrn7iUN30rOvn4Z6QbIVNq0SwvmpJKkW7QJh/1/nVR1MvD
- hjnGvmSQ2Y0B0ZLFLM3qr/1/Mze5Z3LxW8mrA59V1lJ9aWW6j3k3Q1fM/RYgDA==
+ bh=kxsT24K2jrbE2wl76MKUkgcdRu1LHQOR+PpNkjK51y4=;
+ b=bYkjGlc3bGv9XvdFU1iaCZFU5uN7ZkaDZ2eLFhnrti8gjS2scZtqRoQL1LAoRk3h5AwTNC
+ hW86ebLyzSY/cr308TmhRUOTvTQ5DtkRkxQpzeVxkjEjbXA2Jib8IkwPldpvsaNot2bDl+
+ JJhv2LgEbd1GLTD2GN1LpYdJH6aplP1mNJMYHe3xD96rNgazx9Bk1RNdgBBsECuqJPrFeO
+ huo5whDj/Vcx2rf37dAd+cHMAjv/TUsvr36oLyAIAv1qZn0gMgY405WXox+1iC9eQgTb9E
+ hWbzNZf9xy9Y5BcKZZbp18kug/JQbnQEkQ/cW2wAwhun8q0nob8kXIU+I3lOAQ==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
  2001:67c:2050:b231:465::2 as permitted sender)
  smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 16:36:08 +0100
-Message-ID: <e26421ca65ad687df74d504375437da179650bb8.1797607706.git.ralf@mandelbit.com>
+Date: Fri, 18 Dec 2026 16:36:04 +0100
+Message-ID: <117a91052e17770c5f2bce75baa506bf796da2cd.1797607706.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797607706.git.ralf@mandelbit.com>
 References: <cover.1797607706.git.ralf@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrWwF0nWszFq3C
+X-Rspamd-Queue-Id: 4jrWwC1z4wzLmcD
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xea0c-000000001tH-0z99
-Subject: [Openvpn-devel] [PATCH ovpn net-next v2 15/15] selftests: ovpn:
- exercise epoch keys
+X-Headers-End: 1xea0Z-0000000080D-0pZl
+Subject: [Openvpn-devel] [PATCH ovpn net-next v2 11/15] ovpn: add epoch key
+ slot state
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,490 +109,521 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend ovpn-cli's key installation command with an explicit key type so
-that the tests can install either direct keys or epoch keys. Use the
-same selector for the TCP connect helper when it auto-installs a key.
+Unlike direct keys, epoch keys do not import ready-to-use AEAD keys.
+Instead, userspace provides per-direction PRKs and the kernel derives
+the AEAD key context and implicit IV for each epoch.
 
-Add epoch wrappers around the existing UDP and TCP data-path tests. For
-UDP, the packet capture filter also checks epoch 1 in DATA_V2 packet
-IDs, so the tests verify netlink key installation and the epoch packet
-layout without adding a separate topology.
+Add the slot state needed to keep TX and RX epoch derivation separate,
+track the current encrypt and decrypt key contexts, and prederive future
+key rings for both directions so the data path can advance epochs
+without deriving keys on the fast path.
 
-Add YNL tests for KEY_NEW attribute validation to verify that a valid
-epoch key is accepted while mixed direct and epoch material, missing key
-material, a single epoch direction, or a cipher key length that does not
-match the cipher are rejected.
+Initialize each derived context's per-CPU reference at creation time,
+including future contexts. RX may authenticate packets with a future
+context before promotion, and promotion itself can run in
+packet-processing context where allocating reference state is not
+allowed. Destroy contexts directly if they are discarded before
+publication, and kill published ones when their slot or ring drops
+ownership.
 
-Epoch rotation and future-key refill cannot be covered here because the
-selftests use production limits, and the short traffic run does not
-consume enough packet-ID or AEAD budget to advance epochs.
+Keep the direct-key path creating one AEAD context per direction via an
+explicit direct-key helper alongside the new epoch helper, sharing the
+same underlying key-context initialization.
+
+Packet layout handling and epoch key promotion are added in later
+patches.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-No changes since v1 https://lore.kernel.org/openvpn-devel/96635ce86fff9b57f45e2a96769d25f09e5c74c4.1797593732.git.ralf@mandelbit.com/
+Changes since v1 https://lore.kernel.org/openvpn-devel/7f54b5f395aefa6b1e726066965862cb58db3fc0.1797593732.git.ralf@mandelbit.com/
+- Keep the key slot fields used for every packet in the first
+  cacheline. (Sashiko)
+- Allow different cipher key lengths per direction, as for direct keys.
+  (Sashiko)
 
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/93d28583fda6f6983e567ca9a724892478e688ad.1782986577.git.ralf@mandelbit.com/
-- Add YNL tests for KEY_NEW attribute validation.
+Changes since RFC v2 https://lore.kernel.org/openvpn-devel/89168cc93435b0d954e136a9bea55460813fd6a4.1782986577.git.ralf@mandelbit.com/
+- Reduce the future-key rings from 16 to 2 entries per direction.
+- Adapt epoch key contexts to the lazily allocated replay state (9/15).
+- Move the refill machinery to 13/15.
+- Allocate key contexts with kzalloc_obj, initialize locks
+  unconditionally and make the key-context constructors static.
 
-No changes since RFC v1 https://lore.kernel.org/openvpn-devel/d6fa57646d97b24e60613f8b28665610244846e8.1782919654.git.ralf@mandelbit.com/
+Changes since RFC v1 https://lore.kernel.org/openvpn-devel/d0034ab911faf74ba4bb658f9f13fa97dd7a274c.1782919654.git.ralf@mandelbit.com/
+- Derive future keys from scratch PRK state and only commit the slot PRK
+  after all future keys are created, keeping failed refills retryable.
+- Zero temporary epoch key material on all key-context creation paths,
+  including failures.
+- Queue refill work on an ovpn-owned workqueue that is drained during
+  module exit, so refill workers cannot outlive module text.
 
- tools/testing/selftests/net/ovpn/Makefile     |   2 +
- tools/testing/selftests/net/ovpn/common.sh    |  20 ++-
- tools/testing/selftests/net/ovpn/ovpn-cli.c   | 116 +++++++++++++++---
- .../selftests/net/ovpn/test-epoch-tcp.sh      |  11 ++
- .../testing/selftests/net/ovpn/test-epoch.sh  |  10 ++
- tools/testing/selftests/net/ovpn/test-mark.sh |   3 +-
- tools/testing/selftests/net/ovpn/test.sh      |  54 +++++++-
- 7 files changed, 188 insertions(+), 28 deletions(-)
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch.sh
+ drivers/net/ovpn/crypto.h       |  39 +++++-
+ drivers/net/ovpn/crypto_epoch.h |  22 ++++
+ drivers/net/ovpn/crypto_key.c   | 216 ++++++++++++++++++++++++++++----
+ drivers/net/ovpn/netlink.c      |   8 +-
+ 4 files changed, 255 insertions(+), 30 deletions(-)
 
-diff --git a/tools/testing/selftests/net/ovpn/Makefile b/tools/testing/selftests/net/ovpn/Makefile
-index 35e4c9d4fc68..6fa212c6d0a3 100644
---- a/tools/testing/selftests/net/ovpn/Makefile
-+++ b/tools/testing/selftests/net/ovpn/Makefile
-@@ -36,6 +36,8 @@ TEST_PROGS := \
- 	test-chachapoly.sh \
- 	test-close-socket-tcp.sh \
- 	test-close-socket.sh \
-+	test-epoch-tcp.sh \
-+	test-epoch.sh \
- 	test-float.sh \
- 	test-large-mtu.sh \
- 	test-mark.sh \
-diff --git a/tools/testing/selftests/net/ovpn/common.sh b/tools/testing/selftests/net/ovpn/common.sh
-index da732c64ffea..43bc2ee04621 100644
---- a/tools/testing/selftests/net/ovpn/common.sh
-+++ b/tools/testing/selftests/net/ovpn/common.sh
-@@ -12,6 +12,7 @@ OVPN_TCP_PEERS_FILE=${OVPN_TCP_PEERS_FILE:-tcp_peers.txt}
- OVPN_CLI=${OVPN_CLI:-${OVPN_COMMON_DIR}/ovpn-cli}
- OVPN_YNL=${OVPN_YNL:-${OVPN_COMMON_DIR}/../../../../net/ynl/pyynl/cli.py}
- OVPN_ALG=${OVPN_ALG:-aes}
-+OVPN_KEY_TYPE=${OVPN_KEY_TYPE:-direct}
- OVPN_PROTO=${OVPN_PROTO:-UDP}
- OVPN_FLOAT=${OVPN_FLOAT:-0}
- OVPN_SYMMETRIC_ID=${OVPN_SYMMETRIC_ID:-0}
-@@ -197,8 +198,14 @@ ovpn_build_capture_filter() {
- 	# headers in the outer packet.
- 	if [[ "${2}" == *:* ]]; then
- 		printf "ip6 and ip6[6] = 17 and ip6[48:4] = %s" "${1}"
-+		if [ "${OVPN_KEY_TYPE}" == "epoch" ]; then
-+			printf " and ip6[52:2] = 0x0001"
-+		fi
- 	else
- 		printf "ip and udp[8:4] = %s" "${1}"
-+		if [ "${OVPN_KEY_TYPE}" == "epoch" ]; then
-+			printf " and udp[12:2] = 0x0001"
-+		fi
- 	fi
- }
+diff --git a/drivers/net/ovpn/crypto.h b/drivers/net/ovpn/crypto.h
+index ad1b28f2dabf..888dd8299051 100644
+--- a/drivers/net/ovpn/crypto.h
++++ b/drivers/net/ovpn/crypto.h
+@@ -15,6 +15,7 @@
+ #include <linux/rcupdate.h>
+ #include <linux/workqueue.h>
  
-@@ -229,8 +236,8 @@ ovpn_add_peer() {
- 
- 			for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 				ip netns exec "${server_ns}" ${OVPN_CLI} \
--					new_key tun0 ${p} 1 0 ${OVPN_ALG} 0 \
--					data64.key
-+					new_key tun0 ${p} 1 0 ${OVPN_ALG} \
-+					${OVPN_KEY_TYPE} 0 data64.key
- 			done
- 		else
- 			peer_ns="ovpn_peer${1}"
-@@ -252,7 +259,8 @@ ovpn_add_peer() {
- 				tun${1} ${PEER_ID} ${TX_ID} ${LPORT} ${RADDR} \
- 				${RPORT}
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} new_key tun${1} \
--				${PEER_ID} 1 0 ${OVPN_ALG} 1 data64.key
-+				${PEER_ID} 1 0 ${OVPN_ALG} ${OVPN_KEY_TYPE} \
-+				1 data64.key
- 		fi
- 	else
- 		if [ ${1} -eq 0 ]; then
-@@ -263,7 +271,8 @@ ovpn_add_peer() {
- 				for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 					ip netns exec "${server_ns}" \
- 						${OVPN_CLI} new_key tun0 ${p} \
--						1 0 ${OVPN_ALG} 0 data64.key \
-+						1 0 ${OVPN_ALG} \
-+						${OVPN_KEY_TYPE} 0 data64.key \
- 						|| rc=1
- 				done
- 				exit ${rc}
-@@ -281,7 +290,8 @@ ovpn_add_peer() {
- 				TX_ID=${1}
- 			fi
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} connect tun${1} \
--				${PEER_ID} ${TX_ID} 10.10.${1}.1 1 data64.key
-+				${PEER_ID} ${TX_ID} 10.10.${1}.1 1 \
-+				${OVPN_KEY_TYPE} data64.key
- 		fi
- 	fi
- }
-diff --git a/tools/testing/selftests/net/ovpn/ovpn-cli.c b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-index 00b80bc5157f..97bb12a5a9b8 100644
---- a/tools/testing/selftests/net/ovpn/ovpn-cli.c
-+++ b/tools/testing/selftests/net/ovpn/ovpn-cli.c
-@@ -63,6 +63,11 @@ enum ovpn_key_direction {
- 	KEY_DIR_OUT,
++#include "crypto_epoch.h"
+ #include "crypto_limits.h"
+ #include "pktid.h"
+ #include "proto.h"
+@@ -27,12 +28,28 @@ struct ovpn_key_direction {
+ 	size_t nonce_tail_size; /* only needed for GCM modes */
  };
  
-+enum ovpn_key_type {
-+	KEY_TYPE_DIRECT = 0,
-+	KEY_TYPE_EPOCH,
+-/* direct-key material for a primary or secondary slot */
++/* PRK material imported from userspace to derive epoch data keys */
++struct ovpn_epoch_prk {
++	const u8 *key;
++	size_t key_size;
++	unsigned int cipher_key_len;
 +};
 +
- #define KEY_LEN (256 / 8)
- #define NONCE_LEN 8
++/* key material for a primary or secondary slot */
+ struct ovpn_key_config {
+ 	enum ovpn_cipher_alg cipher_alg;
+ 	u8 key_id;
+-	struct ovpn_key_direction encrypt;
+-	struct ovpn_key_direction decrypt;
++	bool use_epoch_keys;
++	union {
++		struct {
++			struct ovpn_key_direction encrypt;
++			struct ovpn_key_direction decrypt;
++		} direct;
++		struct {
++			struct ovpn_epoch_prk encrypt;
++			struct ovpn_epoch_prk decrypt;
++		} epoch;
++	};
+ };
  
-@@ -132,6 +137,7 @@ struct ovpn_ctx {
- 	__u32 keepalive_interval;
- 	__u32 keepalive_timeout;
+ /* used to pass settings from netlink to the crypto engine */
+@@ -43,6 +60,7 @@ struct ovpn_peer_key_reset {
  
-+	enum ovpn_key_type key_type;
- 	enum ovpn_key_direction key_dir;
- 	enum ovpn_key_slot key_slot;
- 	int key_id;
-@@ -453,6 +459,18 @@ static int ovpn_parse_cipher(const char *cipher, struct ovpn_ctx *ctx)
- 	return 0;
+ /* state for one concrete AEAD key direction */
+ struct ovpn_key_ctx {
++	u16 epoch;
+ 	struct crypto_aead *tfm;
+ 	u8 implicit_iv[OVPN_NONCE_SIZE];
+ 	/* taken for every packet, keep it in the cacheline of tfm */
+@@ -63,11 +81,26 @@ struct ovpn_key_ctx {
+ 
+ struct ovpn_crypto_key_slot {
+ 	u8 key_id;
++	bool epoch_format;
+ 	enum ovpn_cipher_alg cipher_alg;
+ 	struct ovpn_limit xmit_limit;
+ 	struct ovpn_key_ctx __rcu *encrypt;
+ 	struct ovpn_key_ctx __rcu *decrypt;
++	struct ovpn_key_ctx __rcu *retiring_key;
++
++	const char *alg_name;
++	struct ovpn_epoch_key epoch_key_send;
++	struct ovpn_epoch_key epoch_key_recv;
+ 	struct rcu_work free_work;
++
++	struct ovpn_future_keys future_tx_keys;
++	struct ovpn_future_keys future_rx_keys;
++
++	/* protects encrypt and future_tx_keys */
++	spinlock_t tx_lock;
++	/* protects decrypt, retiring_key and future_rx_keys */
++	spinlock_t rx_lock;
++
+ 	struct kref refcount;
+ };
+ 
+diff --git a/drivers/net/ovpn/crypto_epoch.h b/drivers/net/ovpn/crypto_epoch.h
+index b3195354950f..fffc4cc3c6b8 100644
+--- a/drivers/net/ovpn/crypto_epoch.h
++++ b/drivers/net/ovpn/crypto_epoch.h
+@@ -12,11 +12,15 @@
+ 
+ #include <crypto/sha2.h>
+ #include <linux/limits.h>
++#include <linux/rcupdate.h>
+ #include <linux/types.h>
+ #include <uapi/linux/ovpn.h>
+ 
+ #define OVPN_EPOCH_PRK_SIZE 32
+ #define OVPN_MAX_EPOCH U16_MAX
++#define OVPN_EPOCH_FUTURE_KEYS_COUNT 2
++
++struct ovpn_key_ctx;
+ 
+ /* PRK used for key derivation through HKDF-Expand-Label */
+ struct ovpn_epoch_key {
+@@ -25,6 +29,24 @@ struct ovpn_epoch_key {
+ 	struct hmac_sha256_key prk;
+ };
+ 
++/* ring buffer of prederived future epoch data keys */
++struct ovpn_future_keys {
++	struct ovpn_key_ctx __rcu *keys[OVPN_EPOCH_FUTURE_KEYS_COUNT];
++	u16 head;
++	u16 tail;
++	bool full;
++};
++
++static inline u16
++ovpn_epoch_future_keys_count(const struct ovpn_future_keys *fk)
++{
++	if (fk->full)
++		return OVPN_EPOCH_FUTURE_KEYS_COUNT;
++
++	return (fk->head - fk->tail + OVPN_EPOCH_FUTURE_KEYS_COUNT) %
++	       OVPN_EPOCH_FUTURE_KEYS_COUNT;
++}
++
+ void ovpn_epoch_key_init(struct ovpn_epoch_key *epoch_key, const u8 prk[],
+ 			 unsigned int cipher_key_len);
+ int ovpn_epoch_iterate(struct ovpn_epoch_key *epoch_key);
+diff --git a/drivers/net/ovpn/crypto_key.c b/drivers/net/ovpn/crypto_key.c
+index 16b2d8c9c78e..1255fc7b7530 100644
+--- a/drivers/net/ovpn/crypto_key.c
++++ b/drivers/net/ovpn/crypto_key.c
+@@ -13,6 +13,7 @@
+ 
+ #include "ovpnpriv.h"
+ #include "crypto.h"
++#include "crypto_epoch.h"
+ #include "pktid.h"
+ #include "proto.h"
+ 
+@@ -151,10 +152,10 @@ struct ovpn_pktid_recv *ovpn_key_ctx_replay_state(struct ovpn_key_ctx *key)
+ 
+ static struct ovpn_key_ctx *
+ ovpn_key_ctx_new(const char *title, const char *alg_name,
+-		 const struct ovpn_key_direction *dir, bool encrypt)
++		 const u8 *cipher_key, unsigned int cipher_key_len,
++		 const u8 *implicit_iv, u16 epoch, bool encrypt)
+ {
+ 	struct ovpn_key_ctx *key;
+-	size_t tail_offset;
+ 	int ret;
+ 
+ 	key = kzalloc_obj(*key);
+@@ -162,8 +163,7 @@ ovpn_key_ctx_new(const char *title, const char *alg_name,
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	/* create the concrete AEAD transform first */
+-	key->tfm = ovpn_aead_init(title, alg_name, dir->cipher_key,
+-				  dir->cipher_key_size);
++	key->tfm = ovpn_aead_init(title, alg_name, cipher_key, cipher_key_len);
+ 	if (IS_ERR(key->tfm)) {
+ 		ret = PTR_ERR(key->tfm);
+ 		key->tfm = NULL;
+@@ -172,9 +172,8 @@ ovpn_key_ctx_new(const char *title, const char *alg_name,
+ 	}
+ 
+ 	/* store the implicit IV in a full nonce-sized buffer */
+-	tail_offset = OVPN_NONCE_SIZE - dir->nonce_tail_size;
+-	memcpy(key->implicit_iv + tail_offset, dir->nonce_tail,
+-	       dir->nonce_tail_size);
++	key->epoch = epoch;
++	memcpy(key->implicit_iv, implicit_iv, sizeof(key->implicit_iv));
+ 
+ 	INIT_WORK(&key->free_work, ovpn_key_ctx_free_work);
+ 	/* RX replay state is allocated on first authenticated use */
+@@ -191,22 +190,145 @@ ovpn_key_ctx_new(const char *title, const char *alg_name,
+ 	return key;
  }
  
-+static int ovpn_parse_key_type(const char *type, struct ovpn_ctx *ctx)
+-/* destroy initialized contexts while unwinding an unpublished slot */
++/* destroy an initialized context which has never been published */
++static void ovpn_key_ctx_destroy(struct ovpn_key_ctx *key)
 +{
-+	if (strcmp(type, "direct") == 0)
-+		ctx->key_type = KEY_TYPE_DIRECT;
-+	else if (strcmp(type, "epoch") == 0)
-+		ctx->key_type = KEY_TYPE_EPOCH;
-+	else
-+		return -ENOTSUP;
-+
-+	return 0;
++	percpu_ref_exit(&key->refcount);
++	ovpn_key_ctx_free(key);
 +}
 +
- static int ovpn_parse_key_direction(const char *dir, struct ovpn_ctx *ctx)
++static struct ovpn_key_ctx *
++ovpn_key_ctx_create_direct(bool encrypt, const char *alg_name,
++			   const struct ovpn_key_direction *dir)
++{
++	u8 implicit_iv[OVPN_NONCE_SIZE];
++	struct ovpn_key_ctx *key;
++	size_t tail_offset;
++
++	tail_offset = OVPN_NONCE_SIZE - dir->nonce_tail_size;
++	memset(implicit_iv, 0, sizeof(implicit_iv));
++	memcpy(implicit_iv + tail_offset, dir->nonce_tail,
++	       dir->nonce_tail_size);
++
++	key = ovpn_key_ctx_new(encrypt ? "encrypt" : "decrypt", alg_name,
++			       dir->cipher_key, dir->cipher_key_size,
++			       implicit_iv, 0, encrypt);
++	memzero_explicit(implicit_iv, sizeof(implicit_iv));
++
++	return key;
++}
++
++static struct ovpn_key_ctx *
++ovpn_key_ctx_create_epoch(bool encrypt, const char *alg_name,
++			  struct ovpn_epoch_key *epoch_key)
++{
++	u8 cipher_key[OVPN_EPOCH_PRK_SIZE], implicit_iv[OVPN_NONCE_SIZE];
++	struct ovpn_key_ctx *key;
++	int ret;
++
++	ret = ovpn_epoch_derive_key(epoch_key, cipher_key, implicit_iv);
++	if (ret) {
++		key = ERR_PTR(ret);
++		goto out;
++	}
++
++	key = ovpn_key_ctx_new(encrypt ? "encrypt" : "decrypt", alg_name,
++			       cipher_key, epoch_key->cipher_key_len,
++			       implicit_iv, epoch_key->epoch, encrypt);
++
++out:
++	memzero_explicit(cipher_key, sizeof(cipher_key));
++	memzero_explicit(implicit_iv, sizeof(implicit_iv));
++
++	return key;
++}
++
++static int ovpn_epoch_init_future_keys(bool encrypt, const char *alg_name,
++				       struct ovpn_epoch_key *epoch_key,
++				       struct ovpn_future_keys *future_keys)
++{
++	struct ovpn_key_ctx *key;
++	int ret;
++	u16 i;
++
++	future_keys->head = 0;
++	future_keys->tail = 0;
++	future_keys->full = false;
++
++	/* each generated key advances the PRK and stores the next epoch */
++	for (i = 0; i < OVPN_EPOCH_FUTURE_KEYS_COUNT; i++) {
++		ret = ovpn_epoch_iterate(epoch_key);
++		if (ret)
++			goto err;
++
++		key = ovpn_key_ctx_create_epoch(encrypt, alg_name, epoch_key);
++		if (IS_ERR(key)) {
++			ret = PTR_ERR(key);
++			goto err;
++		}
++
++		RCU_INIT_POINTER(future_keys->keys[future_keys->head], key);
++		future_keys->head = (future_keys->head + 1) %
++				    OVPN_EPOCH_FUTURE_KEYS_COUNT;
++	}
++
++	future_keys->full = true;
++	return 0;
++
++err:
++	for (i = 0; i < OVPN_EPOCH_FUTURE_KEYS_COUNT; i++) {
++		key = rcu_access_pointer(future_keys->keys[i]);
++		RCU_INIT_POINTER(future_keys->keys[i], NULL);
++		if (key)
++			ovpn_key_ctx_destroy(key);
++	}
++	future_keys->head = 0;
++	future_keys->tail = 0;
++	future_keys->full = false;
++
++	return ret;
++}
++
++static void ovpn_crypto_key_slot_free_state(struct ovpn_crypto_key_slot *ks)
++{
++	memzero_explicit(&ks->epoch_key_send, sizeof(ks->epoch_key_send));
++	memzero_explicit(&ks->epoch_key_recv, sizeof(ks->epoch_key_recv));
++}
++
++/* apply @fn to the epoch-only contexts: retiring and future keys */
++static void ovpn_epoch_keys_apply(struct ovpn_crypto_key_slot *ks,
++				  void (*fn)(struct ovpn_key_ctx *key))
++{
++	struct ovpn_key_ctx *key;
++	u8 i;
++
++	key = rcu_access_pointer(ks->retiring_key);
++	if (key)
++		fn(key);
++	for (i = 0; i < OVPN_EPOCH_FUTURE_KEYS_COUNT; i++) {
++		key = rcu_access_pointer(ks->future_tx_keys.keys[i]);
++		if (key)
++			fn(key);
++		key = rcu_access_pointer(ks->future_rx_keys.keys[i]);
++		if (key)
++			fn(key);
++	}
++}
++
++/* destroy contexts while unwinding a slot which was never published */
+ static void ovpn_crypto_key_slot_destroy(struct ovpn_crypto_key_slot *ks)
  {
- 	int in_dir;
-@@ -971,9 +989,38 @@ static int ovpn_get_peer(struct ovpn_ctx *ovpn)
- 	return ret;
+ 	struct ovpn_key_ctx *key;
+ 
+ 	key = rcu_access_pointer(ks->encrypt);
+-	if (key) {
+-		percpu_ref_exit(&key->refcount);
+-		ovpn_key_ctx_free(key);
+-	}
+-
++	if (key)
++		ovpn_key_ctx_destroy(key);
+ 	key = rcu_access_pointer(ks->decrypt);
+-	if (key) {
+-		percpu_ref_exit(&key->refcount);
+-		ovpn_key_ctx_free(key);
+-	}
++	if (key)
++		ovpn_key_ctx_destroy(key);
++	ovpn_epoch_keys_apply(ks, ovpn_key_ctx_destroy);
++
++	ovpn_crypto_key_slot_free_state(ks);
  }
  
-+static int ovpn_put_direct_key(struct nl_msg *msg, int attr, const __u8 *key,
-+			       const __u8 *nonce)
-+{
-+	struct nlattr *key_dir;
-+
-+	key_dir = nla_nest_start(msg, attr);
-+	NLA_PUT(msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, key);
-+	NLA_PUT(msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, nonce);
-+	nla_nest_end(msg, key_dir);
-+
-+	return 0;
-+nla_put_failure:
-+	return -1;
-+}
-+
-+static int ovpn_put_epoch_key(struct nl_msg *msg, int attr, const __u8 *key)
-+{
-+	struct nlattr *epoch;
-+
-+	epoch = nla_nest_start(msg, attr);
-+	NLA_PUT(msg, OVPN_A_EPOCH_KEY, KEY_LEN, key);
-+	NLA_PUT_U32(msg, OVPN_A_EPOCH_CIPHER_KEY_LEN, KEY_LEN);
-+	nla_nest_end(msg, epoch);
-+
-+	return 0;
-+nla_put_failure:
-+	return -1;
-+}
-+
- static int ovpn_new_key(struct ovpn_ctx *ovpn)
+ /* the slot's final release proves that no context users remain */
+@@ -214,6 +336,7 @@ void ovpn_crypto_key_slot_kill_contexts(struct ovpn_crypto_key_slot *ks)
  {
--	struct nlattr *keyconf, *key_dir;
-+	struct nlattr *keyconf;
- 	struct nl_ctx *ctx;
- 	int ret = -1;
+ 	ovpn_key_ctx_kill(rcu_access_pointer(ks->encrypt));
+ 	ovpn_key_ctx_kill(rcu_access_pointer(ks->decrypt));
++	ovpn_epoch_keys_apply(ks, ovpn_key_ctx_kill);
+ }
  
-@@ -987,15 +1034,37 @@ static int ovpn_new_key(struct ovpn_ctx *ovpn)
- 	NLA_PUT_U32(ctx->nl_msg, OVPN_A_KEYCONF_KEY_ID, ovpn->key_id);
- 	NLA_PUT_U32(ctx->nl_msg, OVPN_A_KEYCONF_CIPHER_ALG, ovpn->cipher);
+ static void ovpn_crypto_key_slot_free_work(struct work_struct *work)
+@@ -222,6 +345,7 @@ static void ovpn_crypto_key_slot_free_work(struct work_struct *work)
  
--	key_dir = nla_nest_start(ctx->nl_msg, OVPN_A_KEYCONF_ENCRYPT_DIR);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, ovpn->key_enc);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, ovpn->nonce);
--	nla_nest_end(ctx->nl_msg, key_dir);
-+	switch (ovpn->key_type) {
-+	case KEY_TYPE_DIRECT:
-+		ret = ovpn_put_direct_key(ctx->nl_msg,
-+					  OVPN_A_KEYCONF_ENCRYPT_DIR,
-+					  ovpn->key_enc, ovpn->nonce);
-+		if (ret)
-+			goto nla_put_failure;
+ 	ks = container_of(to_rcu_work(work), struct ovpn_crypto_key_slot,
+ 			  free_work);
++	ovpn_crypto_key_slot_free_state(ks);
+ 	kfree(ks);
+ }
  
--	key_dir = nla_nest_start(ctx->nl_msg, OVPN_A_KEYCONF_DECRYPT_DIR);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_CIPHER_KEY, KEY_LEN, ovpn->key_dec);
--	NLA_PUT(ctx->nl_msg, OVPN_A_KEYDIR_NONCE_TAIL, NONCE_LEN, ovpn->nonce);
--	nla_nest_end(ctx->nl_msg, key_dir);
-+		ret = ovpn_put_direct_key(ctx->nl_msg,
-+					  OVPN_A_KEYCONF_DECRYPT_DIR,
-+					  ovpn->key_dec, ovpn->nonce);
-+		if (ret)
-+			goto nla_put_failure;
-+		break;
-+	case KEY_TYPE_EPOCH:
-+		ret = ovpn_put_epoch_key(ctx->nl_msg,
-+					 OVPN_A_KEYCONF_ENCRYPT_EPOCH,
-+					 ovpn->key_enc);
-+		if (ret)
-+			goto nla_put_failure;
-+
-+		ret = ovpn_put_epoch_key(ctx->nl_msg,
-+					 OVPN_A_KEYCONF_DECRYPT_EPOCH,
-+					 ovpn->key_dec);
-+		if (ret)
-+			goto nla_put_failure;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto nla_put_failure;
+@@ -245,37 +369,81 @@ ovpn_crypto_key_slot_new(const struct ovpn_key_config *kc)
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 	}
+ 
+-	if (kc->encrypt.nonce_tail_size != OVPN_NONCE_TAIL_SIZE ||
+-	    kc->decrypt.nonce_tail_size != OVPN_NONCE_TAIL_SIZE)
++	if (!kc->use_epoch_keys) {
++		if (kc->direct.encrypt.nonce_tail_size !=
++		    OVPN_NONCE_TAIL_SIZE ||
++		    kc->direct.decrypt.nonce_tail_size !=
++		    OVPN_NONCE_TAIL_SIZE)
++			return ERR_PTR(-EINVAL);
++	} else if (kc->epoch.encrypt.key_size != OVPN_EPOCH_PRK_SIZE ||
++		   kc->epoch.decrypt.key_size != OVPN_EPOCH_PRK_SIZE ||
++		   !kc->epoch.encrypt.cipher_key_len ||
++		   kc->epoch.encrypt.cipher_key_len > OVPN_EPOCH_PRK_SIZE ||
++		   !kc->epoch.decrypt.cipher_key_len ||
++		   kc->epoch.decrypt.cipher_key_len > OVPN_EPOCH_PRK_SIZE) {
+ 		return ERR_PTR(-EINVAL);
 +	}
  
- 	nla_nest_end(ctx->nl_msg, keyconf);
+ 	/* build the key slot */
+-	ks = kmalloc_obj(*ks);
++	ks = kzalloc_obj(*ks);
+ 	if (!ks)
+ 		return ERR_PTR(-ENOMEM);
  
-@@ -1741,7 +1810,7 @@ static void usage(const char *cmd)
- 		"\tipv6: whether the socket should listen to the IPv6 wildcard address\n");
+-	ks->encrypt = NULL;
+-	ks->decrypt = NULL;
+ 	INIT_RCU_WORK(&ks->free_work, ovpn_crypto_key_slot_free_work);
+ 	kref_init(&ks->refcount);
++	spin_lock_init(&ks->tx_lock);
++	spin_lock_init(&ks->rx_lock);
+ 	ks->key_id = kc->key_id;
+ 	ks->cipher_alg = kc->cipher_alg;
++	ks->alg_name = alg_name;
++	ks->epoch_format = kc->use_epoch_keys;
+ 	ovpn_key_usage_limit_init(&ks->xmit_limit, kc->cipher_alg);
  
- 	fprintf(stderr,
--		"* connect <iface> <peer_id> <tx_id> <raddr> <rport> [key_file]: start connecting peer of TCP-based VPN session\n");
-+		"* connect <iface> <peer_id> <tx_id> <raddr> <rport> [key_type key_file]: start connecting peer of TCP-based VPN session\n");
- 	fprintf(stderr, "\tiface: ovpn interface name\n");
- 	fprintf(stderr,
- 		"\tpeer_id: peer ID found in data packets received from this peer\n");
-@@ -1749,8 +1818,8 @@ static void usage(const char *cmd)
- 		"\ttx_id: peer ID to be used when sending to this peer, 'none' for symmetric peer ID\n");
- 	fprintf(stderr, "\traddr: peer IP address to connect to\n");
- 	fprintf(stderr, "\trport: peer TCP port to connect to\n");
--	fprintf(stderr,
--		"\tkey_file: file containing the symmetric key for encryption\n");
-+	fprintf(stderr, "\tkey_type: key type, supported: direct, epoch\n");
-+	fprintf(stderr, "\tkey_file: file containing the pre-shared key\n");
+-	key = ovpn_key_ctx_new("encrypt", alg_name, &kc->encrypt, true);
++	if (kc->use_epoch_keys) {
++		/* tx and rx PRKs advance independently */
++		ovpn_epoch_key_init(&ks->epoch_key_send, kc->epoch.encrypt.key,
++				    kc->epoch.encrypt.cipher_key_len);
++		key = ovpn_key_ctx_create_epoch(true, alg_name,
++						&ks->epoch_key_send);
++	} else {
++		key = ovpn_key_ctx_create_direct(true, alg_name,
++						 &kc->direct.encrypt);
++	}
+ 	if (IS_ERR(key)) {
+ 		ret = PTR_ERR(key);
+ 		goto destroy_ks;
+ 	}
+ 	RCU_INIT_POINTER(ks->encrypt, key);
  
- 	fprintf(stderr,
- 		"* new_peer <iface> <peer_id> <tx_id> <lport> <raddr> <rport> [vpnaddr]: add new peer\n");
-@@ -1799,7 +1868,7 @@ static void usage(const char *cmd)
- 		"\tpeer_id: peer ID of the peer to query. All peers are returned if omitted\n");
+-	key = ovpn_key_ctx_new("decrypt", alg_name, &kc->decrypt, false);
++	if (kc->use_epoch_keys) {
++		ovpn_epoch_key_init(&ks->epoch_key_recv, kc->epoch.decrypt.key,
++				    kc->epoch.decrypt.cipher_key_len);
++		key = ovpn_key_ctx_create_epoch(false, alg_name,
++						&ks->epoch_key_recv);
++	} else {
++		key = ovpn_key_ctx_create_direct(false, alg_name,
++						 &kc->direct.decrypt);
++	}
+ 	if (IS_ERR(key)) {
+ 		ret = PTR_ERR(key);
+ 		goto destroy_ks;
+ 	}
+ 	RCU_INIT_POINTER(ks->decrypt, key);
  
- 	fprintf(stderr,
--		"* new_key <iface> <peer_id> <slot> <key_id> <cipher> <key_dir> <key_file>: set data channel key\n");
-+		"* new_key <iface> <peer_id> <slot> <key_id> <cipher> <key_type> <key_dir> <key_file>: set data channel key\n");
- 	fprintf(stderr, "\tiface: ovpn interface name\n");
- 	fprintf(stderr,
- 		"\tpeer_id: peer ID of the peer to configure the key for\n");
-@@ -1807,6 +1876,7 @@ static void usage(const char *cmd)
- 	fprintf(stderr, "\tkey_id: an ID from 0 to 7\n");
- 	fprintf(stderr,
- 		"\tcipher: cipher to use, supported: aes (AES-GCM), chachapoly (CHACHA20POLY1305)\n");
-+	fprintf(stderr, "\tkey_type: key type, supported: direct, epoch\n");
- 	fprintf(stderr,
- 		"\tkey_dir: key direction, must 0 on one host and 1 on the other\n");
- 	fprintf(stderr, "\tkey_file: file containing the pre-shared key\n");
-@@ -2302,12 +2372,19 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		}
- 
- 		if (argc > 7) {
-+			if (argc < 9)
-+				return -EINVAL;
++	if (kc->use_epoch_keys) {
++		ret = ovpn_epoch_init_future_keys(true, alg_name,
++						  &ks->epoch_key_send,
++						  &ks->future_tx_keys);
++		if (ret)
++			goto destroy_ks;
 +
- 			ovpn->key_slot = OVPN_KEY_SLOT_PRIMARY;
- 			ovpn->key_id = 0;
- 			ovpn->cipher = OVPN_CIPHER_ALG_AES_GCM;
- 			ovpn->key_dir = KEY_DIR_OUT;
++		ret = ovpn_epoch_init_future_keys(false, alg_name,
++						  &ks->epoch_key_recv,
++						  &ks->future_rx_keys);
++		if (ret)
++			goto destroy_ks;
++	}
++
+ 	return ks;
  
--			ret = ovpn_parse_key(argv[7], ovpn);
-+			ret = ovpn_parse_key_type(argv[7], ovpn);
-+			if (ret < 0)
-+				return -1;
-+
-+			ret = ovpn_parse_key(argv[8], ovpn);
- 			if (ret)
- 				return -1;
- 		}
-@@ -2412,7 +2489,7 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		}
- 		break;
- 	case CMD_NEW_KEY:
--		if (argc < 9)
-+		if (argc < 10)
- 			return -EINVAL;
+ destroy_ks:
+diff --git a/drivers/net/ovpn/netlink.c b/drivers/net/ovpn/netlink.c
+index 8f275017257e..67b6cbf968f3 100644
+--- a/drivers/net/ovpn/netlink.c
++++ b/drivers/net/ovpn/netlink.c
+@@ -974,7 +974,7 @@ int ovpn_nl_key_new_doit(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct nlattr *attrs[OVPN_A_KEYCONF_MAX + 1];
+ 	struct ovpn_priv *ovpn = info->user_ptr[0];
+-	struct ovpn_peer_key_reset pkr;
++	struct ovpn_peer_key_reset pkr = {};
+ 	struct ovpn_peer *peer;
+ 	u32 peer_id;
+ 	int ret;
+@@ -1009,12 +1009,14 @@ int ovpn_nl_key_new_doit(struct sk_buff *skb, struct genl_info *info)
+ 	pkr.key.cipher_alg = nla_get_u32(attrs[OVPN_A_KEYCONF_CIPHER_ALG]);
  
- 		ovpn->peer_id = strtoul(argv[3], NULL, 10);
-@@ -2435,11 +2512,15 @@ static int ovpn_parse_cmd_args(struct ovpn_ctx *ovpn, int argc, char *argv[])
- 		if (ret < 0)
- 			return -1;
+ 	ret = ovpn_nl_get_key_dir(info, attrs[OVPN_A_KEYCONF_ENCRYPT_DIR],
+-				  pkr.key.cipher_alg, &pkr.key.encrypt);
++				  pkr.key.cipher_alg,
++				  &pkr.key.direct.encrypt);
+ 	if (ret < 0)
+ 		return ret;
  
--		ret = ovpn_parse_key_direction(argv[7], ovpn);
-+		ret = ovpn_parse_key_type(argv[7], ovpn);
- 		if (ret < 0)
- 			return -1;
+ 	ret = ovpn_nl_get_key_dir(info, attrs[OVPN_A_KEYCONF_DECRYPT_DIR],
+-				  pkr.key.cipher_alg, &pkr.key.decrypt);
++				  pkr.key.cipher_alg,
++				  &pkr.key.direct.decrypt);
+ 	if (ret < 0)
+ 		return ret;
  
--		ret = ovpn_parse_key(argv[8], ovpn);
-+		ret = ovpn_parse_key_direction(argv[8], ovpn);
-+		if (ret < 0)
-+			return -1;
-+
-+		ret = ovpn_parse_key(argv[9], ovpn);
- 		if (ret)
- 			return -1;
- 		break;
-@@ -2503,6 +2584,7 @@ int main(int argc, char *argv[])
- 	memset(&ovpn, 0, sizeof(ovpn));
- 	ovpn.sa_family = AF_UNSPEC;
- 	ovpn.cipher = OVPN_CIPHER_ALG_NONE;
-+	ovpn.key_type = KEY_TYPE_DIRECT;
- 
- 	ovpn.cmd = ovpn_parse_cmd(argv[1]);
- 	if (ovpn.cmd == CMD_INVALID) {
-diff --git a/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh b/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
-new file mode 100755
-index 000000000000..ec7b243d1923
---- /dev/null
-+++ b/tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
-@@ -0,0 +1,11 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (C) 2026 OpenVPN, Inc.
-+#
-+#	Author:	Ralf Lici <ralf@mandelbit.com>
-+#		Antonio Quartulli <antonio@openvpn.net>
-+
-+OVPN_KEY_TYPE="epoch"
-+OVPN_PROTO="TCP"
-+
-+source test.sh
-diff --git a/tools/testing/selftests/net/ovpn/test-epoch.sh b/tools/testing/selftests/net/ovpn/test-epoch.sh
-new file mode 100755
-index 000000000000..17641dad87c4
---- /dev/null
-+++ b/tools/testing/selftests/net/ovpn/test-epoch.sh
-@@ -0,0 +1,10 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (C) 2026 OpenVPN, Inc.
-+#
-+#	Author:	Ralf Lici <ralf@mandelbit.com>
-+#		Antonio Quartulli <antonio@openvpn.net>
-+
-+OVPN_KEY_TYPE="epoch"
-+
-+source test.sh
-diff --git a/tools/testing/selftests/net/ovpn/test-mark.sh b/tools/testing/selftests/net/ovpn/test-mark.sh
-index 7c1d56e9c525..43b4798fefde 100755
---- a/tools/testing/selftests/net/ovpn/test-mark.sh
-+++ b/tools/testing/selftests/net/ovpn/test-mark.sh
-@@ -43,7 +43,8 @@ ovpn_mark_prepare_network() {
- 	for p in $(seq 1 3); do
- 		ovpn_cmd_ok "install server key for peer ${p}" \
- 			ip netns exec ovpn_peer0 "${OVPN_CLI}" new_key tun0 \
--				"${p}" 1 0 "${OVPN_ALG}" 0 data64.key
-+				"${p}" 1 0 "${OVPN_ALG}" "${OVPN_KEY_TYPE}" \
-+				0 data64.key
- 	done
- 
- 	for p in $(seq 1 3); do
-diff --git a/tools/testing/selftests/net/ovpn/test.sh b/tools/testing/selftests/net/ovpn/test.sh
-index 0762fa83e4b5..cd0a2231cd76 100755
---- a/tools/testing/selftests/net/ovpn/test.sh
-+++ b/tools/testing/selftests/net/ovpn/test.sh
-@@ -147,6 +147,7 @@ ovpn_run_basic_traffic() {
- 			#     - with asymmetric ID: "${p}" one way and "${p} + 9" the
- 			#	other way
- 			#     - with symmetric ID: "${p}" both ways
-+			# - epoch keys: 2 bytes for epoch ("1" at this point)
- 			header1=$(printf "0x4800000%x" ${p})
- 			header2=$(printf "0x4800000%x" $((p + OVPN_ID_OFFSET)))
- 			raddr=$(awk "NR == ${p} {print \$3}" \
-@@ -214,6 +215,47 @@ ovpn_run_iperf() {
- 	wait "${iperf_pid}" || return 1
- }
- 
-+ovpn_key_new_raw() {
-+	local cipher="$1"
-+	local keys="${2:+, $2}"
-+	local ifindex
-+
-+	ifindex=$(ip netns exec ovpn_peer0 cat /sys/class/net/tun0/ifindex)
-+	ip netns exec ovpn_peer0 "${OVPN_YNL}" --family ovpn --do key-new \
-+		--json "{\"ifindex\": ${ifindex}, \"keyconf\": {
-+			\"peer-id\": 1, \"slot\": \"secondary\",
-+			\"key-id\": 1, \"cipher-alg\": \"${cipher}\"${keys}}}"
-+}
-+
-+ovpn_epoch_dir() {
-+	printf '"%s-epoch": {"key": "%064x", "cipher-key-len": %u}' "$1" 1 "$2"
-+}
-+
-+ovpn_direct_dir() {
-+	printf '"%s-dir": {"cipher-key": "%064x", "nonce-tail": "%016x"}' \
-+		"$1" 1 1
-+}
-+
-+ovpn_run_key_new_validation() {
-+	# the secondary slot is replaced by the key rollout stage
-+	ovpn_cmd_ok "accept epoch key" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_epoch_dir encrypt 32), $(ovpn_epoch_dir decrypt 32)"
-+	ovpn_cmd_fail "reject direct and epoch keys together" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_direct_dir encrypt), $(ovpn_epoch_dir decrypt 32)"
-+	ovpn_cmd_fail "reject key without key material" \
-+		ovpn_key_new_raw aes-gcm
-+	ovpn_cmd_fail "reject epoch key with one direction" \
-+		ovpn_key_new_raw aes-gcm "$(ovpn_epoch_dir encrypt 32)"
-+	ovpn_cmd_fail "reject AES-GCM epoch key with bad cipher key length" \
-+		ovpn_key_new_raw aes-gcm \
-+			"$(ovpn_epoch_dir encrypt 20), $(ovpn_epoch_dir decrypt 20)"
-+	ovpn_cmd_fail "reject ChaCha20-Poly1305 epoch key with short key" \
-+		ovpn_key_new_raw chacha20-poly1305 \
-+			"$(ovpn_epoch_dir encrypt 16), $(ovpn_epoch_dir decrypt 16)"
-+}
-+
- ovpn_run_key_rollover() {
- 	local p
- 	local peer_ns
-@@ -224,11 +266,12 @@ ovpn_run_key_rollover() {
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "add secondary key on peer0 for peer ${p}" \
- 			ip netns exec ovpn_peer0 ${OVPN_CLI} new_key tun0 \
--				${p} 2 1 ${OVPN_ALG} 0 data64.key
-+				${p} 2 1 ${OVPN_ALG} ${OVPN_KEY_TYPE} \
-+				0 data64.key
- 		ovpn_cmd_ok "add secondary key on peer${p} for peer ${p}" \
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} new_key tun${p} \
--				$((p + OVPN_ID_OFFSET)) 2 1 ${OVPN_ALG} 1 \
--				data64.key
-+				$((p + OVPN_ID_OFFSET)) 2 1 ${OVPN_ALG} \
-+				${OVPN_KEY_TYPE} 1 data64.key
- 		ovpn_cmd_ok "swap keys on peer${p}" \
- 			ip netns exec "${peer_ns}" ${OVPN_CLI} swap_keys \
- 				tun${p} $((p + OVPN_ID_OFFSET))
-@@ -365,9 +408,9 @@ trap ovpn_stage_err ERR
- 
- ktap_print_header
- if [ "${OVPN_FLOAT}" == "1" ]; then
--	ktap_set_plan 14
-+	ktap_set_plan 15
- else
--	ktap_set_plan 13
-+	ktap_set_plan 14
- fi
- 
- ovpn_cleanup
-@@ -380,6 +423,7 @@ ovpn_run_stage "run LAN traffic behind peer1" ovpn_run_lan_traffic
- [ "${OVPN_FLOAT}" == "1" ] && ovpn_run_stage "run floating peer checks" \
- 	ovpn_run_float_mode
- ovpn_run_stage "run iperf throughput" ovpn_run_iperf
-+ovpn_run_stage "validate KEY_NEW key formats" ovpn_run_key_new_validation
- ovpn_run_stage "run key rollout" ovpn_run_key_rollover
- ovpn_run_stage "query peers" ovpn_run_queries
- ovpn_run_stage "query missing peer fails" ovpn_query_peer_missing
 -- 
 2.56.1
 
