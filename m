@@ -1,92 +1,96 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B424606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647B8606A331
 	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=fkUqnybr;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=biXewXdw;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=XHDeNmih;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=uDhmzlbt
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=UZkqznCz;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=St60iVyF;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Lu6CrO3M;
+	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WejvENGy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:Date:To:From:Sender:Reply-To:Cc:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=jS+MVHQLgqzMFyz4bvXpCSruXj9QaT5PlU/ot8J37Y8=; b=fkUqnybruuWkFE3h6QK9xjpzN7
-	j9qxTa2nZQEN+a2RkktnkY1N7Kr2z/ZuRU6jxyMVmKa7Fv7wO8iFnuE7v2j2HTRuZKW/dcGm3zUHa
-	x/8g2KP3o8isjs6PvrC2CXfcXniqLWiWd3JxhTXWpnFJJyPdwEVbfdRFjSGrtQAHgCUQ=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=v4r+W1OjX1r4/C3qyJojKiXjPvxz3xt/qReWyKuT96k=; b=UZkqznCzX7IwRf
+	v0MTT34dHuoHOF69XUbD5Lue+dULjk+RSl6M4mN3zZv2dA3fny+jLN/HgjIe732va6S0bOiQiLY76
+	ks1/66Goz6f3MmsdN89tOmGNnAH0GdvAkFL39feORjYpwZc3Ym3lHu+Q9fcPb4mSk864ASJpXBr5v
+	6Jg=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xea0c-0000000088K-3uFX;
-	Fri, 18 Dec 2026 15:36:38 +0000
+	id 1xea0d-0000000010t-0QYx;
+	Fri, 18 Dec 2026 15:36:39 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xea0X-0000000087w-16Gd
+ (envelope-from <ralf@mandelbit.com>) id 1xea0Z-0000000010c-2CAH
  for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:34 +0000
+ Fri, 18 Dec 2026 15:36:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
+ In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=drLUnC2t0hh+j1gHv3AsgF98ZkQm545zDcC+7+/HAWI=; b=biXewXdw3SnDpSx1eh6nh/0sRF
- KwpCv5JSvitSG04et4NunxNWX/Rv6Ei4YAPvc0+4u+c0fHpigm8sq9zZ85WGBiu+P8XD+RslmBRWS
- +HE+MwLUci0UtSZ1ML27mbx4zlMw2B8YS7rnV5U5LbKZMM3OsCRCslxa9+dPGS+sDBaA=;
+ bh=OQLdjMY79AeesvP3i07DcP1e9Tm4ofuOC/TGhJf68nI=; b=St60iVyFqvLuLs1CDTvSrqIMlG
+ dVYG+DXL0shKtgeBkzYPhcSrS6L9xSXTo3/vXMs2rqSKYL2bx9Od3XiL7IBsd6CNFFdjzIBbRdbXD
+ w4TQ/dm6prW1S3WH6Zqa76eeVoqfyXtrwYwFosxEgmSx7AZucU7if1+4FpEQ9hXgQyTQ=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From:
- Sender:Reply-To:Cc:Content-Type:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
+ Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=drLUnC2t0hh+j1gHv3AsgF98ZkQm545zDcC+7+/HAWI=; b=XHDeNmihGOeohj6UHRCjDTFLSS
- VEommHv17SPHsDNftaQ3LKXtqnvG/Xt2dmeqRhhOVl4OFNyrzRvvkb1Ymt77bAE6R8SrWBIu0pzm4
- PSqEY/gA6CMvtnweUCBGJazcv5l30RjAW3cjpldXWZoKW8J1e/FmXPsz9pHJEo36vsio=;
-Received: from mout-b-106.mailbox.org ([195.10.208.46])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=OQLdjMY79AeesvP3i07DcP1e9Tm4ofuOC/TGhJf68nI=; b=Lu6CrO3MNcVQqIkrMax3DV7VWo
+ SSf0gA0OKQBULtcWmACo8GBOMFu4LaBG3CGUc8KOZc1FI+n2jpnfPki8RzxPywiEICKnefip0C8Yu
+ ZkL+/RN/zbSTF+YLg/7illaBjFYulKp0jMcHzzkgSkMRERj3auCw4tp0HMJuAajlMlqQ=;
+Received: from mout-b-203.mailbox.org ([195.10.208.52])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xea0U-000000007zW-2wnT for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:33 +0000
+ id 1xea0V-000000001sv-3upU for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 15:36:35 +0000
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jrWw624GYzNlZv
+ SHA512) (No client certificate requested)
+ by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jrWw736k3zLmGF
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 16:36:22 +0100 (CET)
+ Fri, 18 Dec 2026 16:36:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797608182;
+ s=MBO0001; t=1797608183;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=drLUnC2t0hh+j1gHv3AsgF98ZkQm545zDcC+7+/HAWI=;
- b=uDhmzlbt7zaAJW63geufbs919xO5M+nCWlSYzDE2gW71ab5hwcfkc7t4PklUEZipIOqACh
- Kl0y9XBf3Xgj8sCPR6kigJsYF1TVKOuOHPWmEDIj6Xd03W3KW+LZF7/LJL62ShpwM6Bjna
- HIk75M60rD6CmTnFjNHdNCNrsN5wv6dseDgpkjQiANm5jg3mV4E8pKVnu3rS+GP0ROepGg
- lT62rs/tnwP8jbe2wOEMlBsUxt4pjFHDJewRNMb7pa+r0X/O4w77rvGAD4/ABnn7BbcmPh
- z+irkJMl7e425wGMJ+rlnxHu2DC/mfa6G4yCJBGXRYZHwx6hX8fy99/7IEcx+Q==
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=OQLdjMY79AeesvP3i07DcP1e9Tm4ofuOC/TGhJf68nI=;
+ b=WejvENGykwLiSNbEC3PfVYWQmAEmkSMALoXhpruJh6OlU1WhMohq9/+uYCM6iXlS5E06u9
+ CyvXXUaFuC2ld42iMH/FwV2JODxcPjTqaknjwfZJ9Mwe/ldHVZQcNx6J+quKgg9B+wR5nc
+ auc4c6E6owiu9WWW6y0LIq8/qadCyphsonqhwCYywucaSBmGS8wMILb9z7sCwO9ZDLrI3c
+ KQOF1AGUs7U+ih1+gEnvDTccrGcaSFviH/V5LwWudvUGieIGRTGOCl2iVZdnMtRQJhAK89
+ F6L9HpIbj+ixM/voUG5ltA+IhAOKdsrxjWXt+C1tPMCScNf0tknqaPyiBTvPag==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
  2001:67c:2050:b231:465::2 as permitted sender)
  smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 16:35:53 +0100
-Message-ID: <cover.1797607706.git.ralf@mandelbit.com>
+Date: Fri, 18 Dec 2026 16:35:55 +0100
+Message-ID: <92a9ed59c46c7d5c542785b5f595eec039345c88.1797607706.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797607706.git.ralf@mandelbit.com>
+References: <cover.1797607706.git.ralf@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrWw624GYzNlZv
+X-Rspamd-Queue-Id: 4jrWw736k3zLmGF
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xea0U-000000007zW-2wnT
-Subject: [Openvpn-devel] [PATCH ovpn net-next v2 00/15] ovpn: add epoch data
- channel keys
+X-Headers-End: 1xea0V-000000001sv-3upU
+Subject: [Openvpn-devel] [PATCH ovpn net-next v2 02/15] ovpn: enforce
+ AES-GCM usage limits on TX
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -98,180 +102,253 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>,
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+AES-GCM has a finite per-key usage bound expressed as the sum of
+protected packets and processed blocks. ovpn already stops before
+packet-ID wrap, but it did not account for this tighter limit, so a
+large-volume key could exceed the AES-GCM usage budget without any
+kernel-side action.
 
-This series adds support for OpenVPN epoch data channel keys to the ovpn
-kernel module, as specified in the OpenVPN wire protocol draft:
+Keep the configured cipher in the key slot and convert authenticated
+data and plaintext length to AES block units for AES-GCM. The block
+helper is cipher-specific rather than based on crypto_aead_blocksize,
+since GCM implementations can advertise a provider block size that is
+not the GCM accounting block.
 
-  https://openvpn.github.io/openvpn-rfc/openvpn-wire-protocol.html#section-7.2
-  https://openvpn.github.io/openvpn-rfc/openvpn-wire-protocol.html#section-7.5
+On TX, reserve each packet and its blocks together in one atomic usage
+counter. Keep this accounting independent from packet-ID allocation.
+Either limit can request a rekey, and the existing notification record
+ensures userspace is notified once. Stop before the hard usage limit is
+crossed and notify userspace at 7/8 of that limit so it can rekey first.
 
-Epoch keys allow OpenVPN to rotate data-channel AEAD keys without a full
-userspace renegotiation whenever a key approaches a packet-ID or cipher
-usage limit. Instead of installing a ready-to-use AEAD key and nonce
-tail, userspace installs per-direction epoch PRKs and the kernel derives
-per-epoch keys and implicit IVs with OVPN-Expand-Label. Conceptually
-this matches (D)TLS 1.3, where OVPN-Expand-Label mirrors TLS 1.3's
-HKDF-Expand-Label with an "ovpn " prefix and advancing an epoch is the
-data-channel analogue of a TLS 1.3 key update or DTLS 1.3 epoch
-increment. Epoch packets keep the DATA_V2 opcode with an 8-byte packet
-ID (16-bit epoch and 48-bit sequence number), an XOR-based IV, and the
-AEAD tag at the tail so payload and tag form one contiguous scatterlist.
+Only the encryptor has a complete view of the packets protected with a
+key. A receiver cannot account for packets lost before arrival, so keep
+usage enforcement on TX where the q + s calculation is exact.
 
-The first three patches add TX packet-ID and AES-GCM usage-limit
-accounting along with AEAD decrypt verification failure limits. Patches
-4-9 refactor direct-key state into per-CPU refcounted key contexts, make
-packet layout and packet-ID handling explicit, and allocate RX replay
-state lazily on first authentication. Patches 10-15 add epoch key
-derivation, key-slot state, packet layout handling, rotation and
-workqueue refill, netlink UAPI, and selftests.
-
-Each epoch slot holds current TX/RX contexts, one retiring RX context,
-and two future contexts per direction (up to seven contexts total)
-rather than the four future keys suggested by the draft. With AES-GCM an
-epoch covers about 1 TB, so a peer only falls more than two epochs
-behind after minutes of 100 Gbit/s one-way traffic with no return
-traffic or keepalives, and two future keys halve the pre-derived context
-footprint. When RX advances, TX follows at most one epoch per packet
-sent so a quiet sender does not jump past the peer's receive window, and
-userspace is notified once TX reaches epoch 0xF000. Key contexts use
-percpu_ref because a reference is taken per packet across TX CPUs; patch
-7/15 follows the per-CPU conversion series [1].
-
-The selftests verify epoch key installation, UDP/TCP packet layout, and
-KEY_NEW attribute validation. They do not exercise rotation or refill
-since the production thresholds are cryptographic safety limits and
-should not gain test-only knobs. Rotation was tested instead with a
-local debug patch lowering those limits on a KASAN, lockdep and kmemleak
-kernel (where the kselftests also pass), running iperf3 without splats
-or leaks across:
-- TCP rotations driven by packet-ID and AES-GCM usage limits (50-80
-  epochs);
-- one-way UDP where only one side sends, with no loss;
-- reordering with netem;
-- injected garbage hitting decrypt-failure limits;
-- userspace rekeys and key swaps under traffic;
-- reaching the end of the epoch space;
-- peer and interface teardown under traffic.
-
-Some pre-existing issues also came up during review and are handled
-separately:
-- ovpn_nl_key_swap_notify puts OVPN_A_KEYCONF_KEY_ID as u16 instead of
-  u32 (fix already posted on openvpn-devel).
-- ovpn_crypto_kill_key looks up the slot by key ID, so an in-flight
-  packet from an old slot can kill a newer slot with the same ID.
-- cs->primary_idx is read without READ_ONCE.
-- ovpn-cli ovpn_parse_key returns success without copying the key when
-  the key file is too short.
-
-[1] https://lore.kernel.org/openvpn-devel/20261012163333.60389-1-marco@mandelbit.com/
-
-Thanks,
-
-Ralf Lici
-Mandelbit Srl
-
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since v1 https://lore.kernel.org/openvpn-devel/cover.1797593732.git.ralf@mandelbit.com/
-- Retry the rekey notification when its multicast fails. (Sashiko)
-- Skip usage accounting for ciphers without a usage limit. (Sashiko)
-- Keep the per-packet key context and key slot fields in the first
-  cacheline. (Sashiko)
-- Allow different epoch cipher key lengths per direction. (Sashiko)
-- Loop in the refill worker instead of requeueing it, so that module
-  cleanup flushes every refill. (Sashiko)
+Changes since v1 https://lore.kernel.org/openvpn-devel/b87e99c7611586b362346a7efb4446de74f56e98.1797593732.git.ralf@mandelbit.com/
+- Skip usage accounting for ciphers without a usage limit and update
+  the counter with a relaxed atomic. (Sashiko)
 
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/cover.1782986577.git.ralf@mandelbit.com/
-- Rebase onto the current ovpn net-next main tree.
-- Enforce AES-GCM usage limits on TX only and drop RX accounting.
-- Retry rekey, usage and decrypt-failure notifications that could not be
-  sent.
-- Refcount key contexts with a percpu_ref and free them from ovpn_wq.
-  (Sashiko)
-- New patch 9/15 allocates receive replay state only after a key
-  authenticates its first packet.
-- Derive epoch keys with the HMAC-SHA256 library.
-- Reduce the future-key rings from 16 to 2 entries per direction, so the
-  receiver accepts packets up to two epochs ahead.
-- Look up retiring and future RX keys without taking rx_lock in the
-  packet path.
-- Promote TX one epoch per packet sent when following RX.
-- Notify userspace at TX epoch 0xF000 and stop at the last epoch the
-  peer accepts.
-- Validate the epoch cipher key length per cipher and add KEY_NEW
-  validation selftests.
+Changes since RFC v2 https://lore.kernel.org/openvpn-devel/039bea1f79025e6374c6d3237f4f6e003060a996.1782986577.git.ralf@mandelbit.com/
+- Enforce the usage limit on TX only and drop RX accounting, as a
+  receiver cannot account for packets lost before arrival.
+- Count packets and blocks together in one atomic counter, independent
+  of packet-ID allocation.
+- Retry the usage notification with a later packet if it cannot be sent.
+- Attribute the AES-GCM limit to the CFRG usage limits draft.
 
-Changes since RFC v1 https://lore.kernel.org/openvpn-devel/cover.1782919654.git.ralf@mandelbit.com/
-- Address review findings by avoiding PRK advancement on failed
-  future-key refill, zeroing derived key material on all epoch key
-  creation paths, fixing epoch scatterlist sizing/termination, and
-  preventing refill work from outliving module text.
-- Expand the cover letter based on Arne's suggestion.
-- Mention in the cover letter that we're aiming for a unified
-  HKDF-Expand implementation as follow-up work.
+No functional changes since RFC v1 https://lore.kernel.org/openvpn-devel/bee985b879f9e5b740921e448fa024500ac1340c.1782919654.git.ralf@mandelbit.com/
 
-Ralf Lici (15):
-  ovpn: prepare packet ID state for usage limits
-  ovpn: enforce AES-GCM usage limits on TX
-  ovpn: limit AEAD decrypt verification failures
-  ovpn: make direct-key AEAD layout explicit
-  ovpn: move key slot lifecycle out of AEAD
-  ovpn: move direct key state into key contexts
-  ovpn: make key contexts per-CPU refcounted
-  ovpn: generalize AEAD packet ID handling
-  ovpn: allocate replay state after authentication
-  ovpn: add epoch key derivation support
-  ovpn: add epoch key slot state
-  ovpn: handle epoch AEAD packet format
-  ovpn: rotate epoch data keys
-  ovpn: accept epoch keys from netlink
-  selftests: ovpn: exercise epoch keys
-
- Documentation/netlink/specs/ovpn.yaml         |  40 +-
- drivers/net/Kconfig                           |   1 +
- drivers/net/ovpn/Makefile                     |   2 +
- drivers/net/ovpn/crypto.c                     |   7 +-
- drivers/net/ovpn/crypto.h                     | 137 +++-
- drivers/net/ovpn/crypto_aead.c                | 629 +++++++++++-------
- drivers/net/ovpn/crypto_aead.h                |   8 +-
- drivers/net/ovpn/crypto_epoch.c               | 161 +++++
- drivers/net/ovpn/crypto_epoch.h               |  59 ++
- drivers/net/ovpn/crypto_key.c                 | 595 +++++++++++++++++
- drivers/net/ovpn/crypto_limits.h              |  87 +++
- drivers/net/ovpn/io.c                         | 213 +++++-
- drivers/net/ovpn/io.h                         |   8 +-
- drivers/net/ovpn/netlink-gen.c                |   9 +-
- drivers/net/ovpn/netlink-gen.h                |   3 +-
- drivers/net/ovpn/netlink.c                    | 137 +++-
- drivers/net/ovpn/pktid.c                      |  17 +-
- drivers/net/ovpn/pktid.h                      | 113 +++-
- drivers/net/ovpn/proto.h                      |  17 +
- drivers/net/ovpn/skb.h                        |   2 +
- include/uapi/linux/ovpn.h                     |  11 +
- tools/testing/selftests/net/ovpn/Makefile     |   2 +
- tools/testing/selftests/net/ovpn/common.sh    |  20 +-
- tools/testing/selftests/net/ovpn/ovpn-cli.c   | 116 +++-
- .../selftests/net/ovpn/test-epoch-tcp.sh      |  11 +
- .../testing/selftests/net/ovpn/test-epoch.sh  |  10 +
- tools/testing/selftests/net/ovpn/test-mark.sh |   3 +-
- tools/testing/selftests/net/ovpn/test.sh      |  54 +-
- 28 files changed, 2127 insertions(+), 345 deletions(-)
- create mode 100644 drivers/net/ovpn/crypto_epoch.c
- create mode 100644 drivers/net/ovpn/crypto_epoch.h
- create mode 100644 drivers/net/ovpn/crypto_key.c
+ drivers/net/ovpn/crypto.h        |  4 ++
+ drivers/net/ovpn/crypto_aead.c   | 23 ++++++++-
+ drivers/net/ovpn/crypto_limits.h | 87 ++++++++++++++++++++++++++++++++
+ drivers/net/ovpn/io.c            |  4 +-
+ 4 files changed, 114 insertions(+), 4 deletions(-)
  create mode 100644 drivers/net/ovpn/crypto_limits.h
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch-tcp.sh
- create mode 100755 tools/testing/selftests/net/ovpn/test-epoch.sh
 
-
-base-commit: 7ccc5e05043b1bb84326b19a2b05938d8f7a2ae6
+diff --git a/drivers/net/ovpn/crypto.h b/drivers/net/ovpn/crypto.h
+index aeac63dbcf68..f7b8bbe94b6f 100644
+--- a/drivers/net/ovpn/crypto.h
++++ b/drivers/net/ovpn/crypto.h
+@@ -12,6 +12,7 @@
+ 
+ #include <linux/workqueue.h>
+ 
++#include "crypto_limits.h"
+ #include "pktid.h"
+ #include "proto.h"
+ 
+@@ -39,6 +40,8 @@ struct ovpn_peer_key_reset {
+ 
+ struct ovpn_crypto_key_slot {
+ 	u8 key_id;
++	enum ovpn_cipher_alg cipher_alg;
++	struct ovpn_limit xmit_limit;
+ 
+ 	struct crypto_aead *encrypt;
+ 	struct crypto_aead *decrypt;
+@@ -47,6 +50,7 @@ struct ovpn_crypto_key_slot {
+ 
+ 	struct ovpn_pktid_recv pid_recv ____cacheline_aligned_in_smp;
+ 	struct ovpn_pktid_xmit pid_xmit ____cacheline_aligned_in_smp;
++	atomic64_t xmit_usage;
+ 	/* whether userspace was notified that TX should rekey */
+ 	atomic_t xmit_rekey_notified;
+ 	struct rcu_work free_work;
+diff --git a/drivers/net/ovpn/crypto_aead.c b/drivers/net/ovpn/crypto_aead.c
+index 9ea1c6ab49b9..428c84ffbe33 100644
+--- a/drivers/net/ovpn/crypto_aead.c
++++ b/drivers/net/ovpn/crypto_aead.c
+@@ -140,9 +140,12 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 		      struct sk_buff *skb)
+ {
+ 	const unsigned int tag_size = crypto_aead_authsize(ks->encrypt);
++	unsigned int plaintext_len;
+ 	struct aead_request *req;
+ 	struct sk_buff *trailer;
+ 	struct scatterlist *sg;
++	bool notify = false;
++	u64 aead_blocks;
+ 	int nfrags, ret;
+ 	u32 pktid, op;
+ 	void *tmp;
+@@ -150,6 +153,7 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 
+ 	ovpn_skb_cb(skb)->peer = peer;
+ 	ovpn_skb_cb(skb)->ks = ks;
++	plaintext_len = skb->len;
+ 
+ 	/* Sample AEAD header format:
+ 	 * 48000001 00000005 7e7046bd 444a7e28 cc6387b1 64a4d6c1 380275a...
+@@ -209,8 +213,20 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 	ret = ovpn_pktid_xmit_next(&ks->pid_xmit, &pktid);
+ 	if (unlikely(ret < 0))
+ 		return ret;
+-	/* notify userspace once, retry with a later packet if sending fails */
+-	if (unlikely(ret > 0) &&
++	notify = ret > 0;
++
++	aead_blocks = ovpn_aead_limit_blocks(ks->cipher_alg, OVPN_AAD_SIZE,
++					     plaintext_len);
++	ret = ovpn_key_usage_xmit(&ks->xmit_usage, &ks->xmit_limit,
++				  aead_blocks);
++	if (unlikely(ret < 0))
++		return ret;
++	notify |= ret > 0;
++
++	/* notify userspace once when either the packet-ID space or AEAD usage
++	 * limit is crossed, or retry with a later packet if sending fails
++	 */
++	if (unlikely(notify) &&
+ 	    !atomic_read(&ks->xmit_rekey_notified) &&
+ 	    !atomic_xchg(&ks->xmit_rekey_notified, 1) &&
+ 	    ovpn_nl_key_swap_notify(peer, ks->key_id))
+@@ -437,6 +453,9 @@ ovpn_aead_crypto_key_slot_new(const struct ovpn_key_config *kc)
+ 	INIT_RCU_WORK(&ks->free_work, ovpn_aead_crypto_key_slot_free_work);
+ 	kref_init(&ks->refcount);
+ 	ks->key_id = kc->key_id;
++	ks->cipher_alg = kc->cipher_alg;
++	ovpn_key_usage_limit_init(&ks->xmit_limit, kc->cipher_alg);
++	atomic64_set(&ks->xmit_usage, 0);
+ 	atomic_set(&ks->xmit_rekey_notified, 0);
+ 
+ 	ks->encrypt = ovpn_aead_init("encrypt", alg_name,
+diff --git a/drivers/net/ovpn/crypto_limits.h b/drivers/net/ovpn/crypto_limits.h
+new file mode 100644
+index 000000000000..0ba300733421
+--- /dev/null
++++ b/drivers/net/ovpn/crypto_limits.h
+@@ -0,0 +1,87 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*  OpenVPN data channel offload
++ *
++ *  Copyright (C) 2026 OpenVPN, Inc.
++ *
++ *  Author:	Ralf Lici <ralf@mandelbit.com>
++ *		Antonio Quartulli <antonio@openvpn.net>
++ */
++
++#ifndef _NET_OVPN_CRYPTO_LIMITS_H_
++#define _NET_OVPN_CRYPTO_LIMITS_H_
++
++#include <crypto/aes.h>
++#include <linux/atomic.h>
++#include <linux/limits.h>
++#include <linux/math.h>
++#include <linux/types.h>
++#include <uapi/linux/ovpn.h>
++
++/* AES-GCM usage limit (q + s) from the CFRG AEAD usage limits draft, as
++ * adopted by the OpenVPN data channel draft
++ */
++#define OVPN_AES_GCM_USAGE_LIMIT ((1ULL << 36) - 1)
++
++/* notify userspace at 7/8 of the AES-GCM hard limit */
++#define OVPN_AES_GCM_USAGE_NOTIFY (OVPN_AES_GCM_USAGE_LIMIT / 8 * 7)
++
++struct ovpn_limit {
++	u64 soft;
++	u64 hard;
++};
++
++static inline void ovpn_key_usage_limit_init(struct ovpn_limit *limit,
++					     enum ovpn_cipher_alg cipher_alg)
++{
++	limit->soft = U64_MAX;
++	limit->hard = U64_MAX;
++
++	switch (cipher_alg) {
++	case OVPN_CIPHER_ALG_AES_GCM:
++		limit->soft = OVPN_AES_GCM_USAGE_NOTIFY;
++		limit->hard = OVPN_AES_GCM_USAGE_LIMIT;
++		break;
++	case OVPN_CIPHER_ALG_CHACHA20_POLY1305:
++	default:
++		break;
++	}
++}
++
++static inline int ovpn_key_usage_xmit(atomic64_t *usage,
++				      const struct ovpn_limit *limit,
++				      u64 blocks)
++{
++	u64 total;
++
++	/* ciphers without a usage limit need no accounting */
++	if (limit->hard == U64_MAX)
++		return 0;
++
++	/* count protected packets and their plaintext blocks, the counter
++	 * orders no other memory access
++	 */
++	total = atomic64_add_return_relaxed(1 + blocks, usage);
++
++	/* tx must stop before the hard limit is crossed */
++	if (unlikely(total > limit->hard))
++		return -ERANGE;
++
++	/* soft limits ask the caller to rekey before tx must stop */
++	return total > limit->soft;
++}
++
++static inline u64 ovpn_aead_limit_blocks(enum ovpn_cipher_alg cipher_alg,
++					 unsigned int aad,
++					 unsigned int bytes)
++{
++	switch (cipher_alg) {
++	case OVPN_CIPHER_ALG_AES_GCM:
++		return DIV_ROUND_UP_ULL(aad, AES_BLOCK_SIZE) +
++		       DIV_ROUND_UP_ULL(bytes, AES_BLOCK_SIZE);
++	case OVPN_CIPHER_ALG_CHACHA20_POLY1305:
++	default:
++		return 0;
++	}
++}
++
++#endif /* _NET_OVPN_CRYPTO_LIMITS_H_ */
+diff --git a/drivers/net/ovpn/io.c b/drivers/net/ovpn/io.c
+index f14eb4e6c46a..0ab4c0212579 100644
+--- a/drivers/net/ovpn/io.c
++++ b/drivers/net/ovpn/io.c
+@@ -255,8 +255,8 @@ void ovpn_encrypt_post(void *data, int ret)
+ 	kfree(ovpn_skb_cb(skb)->crypto_tmp);
+ 
+ 	if (unlikely(ret == -ERANGE)) {
+-		/* we ran out of IVs and we must kill the key as it can't be
+-		 * use anymore
++		/* the key reached a hard usage limit (packet IDs or AEAD
++		 * usage) and must not be used anymore
+ 		 */
+ 		netdev_warn(peer->ovpn->dev,
+ 			    "killing key %u for peer %u\n", ks->key_id,
 -- 
 2.56.1
 
