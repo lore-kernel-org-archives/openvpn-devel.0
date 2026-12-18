@@ -1,43 +1,43 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FE0606A336
-	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B27606A32E
+	for <openvpn-devel@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=H4DDdeKe;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=S/6KjT7E;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Lu4w+RyB;
-	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ZM4uPPe2
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=VgOB0xxc;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TivxQB+w;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=jbEfJ+JJ;
+	dkim=neutral header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DYPKzkI9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7CTiBh08MWiZx0bMWvtWCsI2v6egLtJMLh2Dzqz8YT8=; b=H4DDdeKeQSEqbl
-	7eZcNN+G3sJz8QQVabH4xbab4hHJS+eVTuagwNykvn1Ehfgtokzs+04v1p3FPjh6FqLnHc1HWlhhP
-	vz2wBo+MjgiTXasRZt0ub69Vb9c/AyQVrCNOFgtqdzkXsQLOmWthcPtVv6m3Hv6SYJIWv4LyUtM/c
-	AhM=;
+	List-Owner; bh=HMtlK6HCEniSxqqVvDPehnnM1QjJcdRSjYkEyzDh2l0=; b=VgOB0xxc4kY3do
+	NCRx3Ut1GsWEAT2OMQA9drGCjCdmorODXkQGoX7eoMBdIyUiIVprcN9FdhMKxD3qes6x5sIvI78sp
+	rjBJ4Dc+nEMDqh+3+WBh+/S1MTDeIvAcVolhWTs8+YorNYSEUFOf5Pfepkuhiz6w7Q/tnIuyjl1Mq
+	h18=;
 Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
 	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xea0i-000000005RQ-2JSF;
-	Fri, 18 Dec 2026 15:36:44 +0000
+	id 1xea0j-000000005SB-3gZl;
+	Fri, 18 Dec 2026 15:36:45 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <ralf@mandelbit.com>) id 1xea0f-000000005Qd-22dx
+ (envelope-from <ralf@mandelbit.com>) id 1xea0i-000000005RE-0NqD
  for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:41 +0000
+ Fri, 18 Dec 2026 15:36:44 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nL4Fh2teLDEhj4aG5FGISpi0/oPN1pSuIjoFIqQVrhY=; b=S/6KjT7EGQRu37oBbV6Nv25Fh9
- pMRi38xAF+3vhccB2X2Jp5VNtyPEG5g7NTc0p5OxBJ1SH2Wu8XKZUhSIkvMtpqimfasD4fRXVVTPS
- jAiZwDymhqrJ77+ZaEq1qqovudW5YJ87kviWkpf5Svo+3J52d3Mk3phzgD62fszRfm7s=;
+ bh=b9NSMQYyr3Naev69oAEuTy0ThcCzdp/XLtDAdhv0kZw=; b=TivxQB+wK/pldVhNbRnh8+xw40
+ 5WDQrLaudUFSR9rQHzIsUL/opaHI33wrh/ipkBWphNophxaZ9me9AQtWzaOy/Yb44IkNiO9ZYyvDp
+ DslFNJf9Fdx0zlwjUMNxxgSXHdREVBFRI0uWt3XgWDjpjLuOT6JgiIx9vBbSrhTLz7BI=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -45,52 +45,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=nL4Fh2teLDEhj4aG5FGISpi0/oPN1pSuIjoFIqQVrhY=; b=Lu4w+RyBUD6CR2nLkonZIhh2wn
- OXwKf8IqGn7RkkpM2/S9t/7kr4MZrTeFaLmQjoFETM/3z8En2Do0kuFDuPnRnrE/07XYgXRYxKuZp
- qx5LRZ7cQKNTRQzYofTzNYB4PgwEaUL9TgwOou/ATcrXs0XAEzpS/r9/nVHbFiXzPlMM=;
-Received: from mout-b-106.mailbox.org ([195.10.208.46])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=b9NSMQYyr3Naev69oAEuTy0ThcCzdp/XLtDAdhv0kZw=; b=jbEfJ+JJiF2cGuHVB3fsdbY+iz
+ d4yldlZQC5qAnMxkgnk/xW3UR8pHsr+JRvpEzfg3GBXX3/lE6FtoAcR1hfi9ogWb5tGbG8ThOacQh
+ r0lPHRFdxLUMvhtC5lFFl9k/LGtYAqoYflCvyuU8+wCKph+j5GzOu4IPBCB8LdcrGCZw=;
+Received: from mout-b-105.mailbox.org ([195.10.208.50])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xea0X-000000007zs-3ras for openvpn-devel@lists.sourceforge.net;
- Fri, 18 Dec 2026 15:36:41 +0000
+ id 1xea0a-000000001tB-1hHV for openvpn-devel@lists.sourceforge.net;
+ Fri, 18 Dec 2026 15:36:44 +0000
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jrWw954JjzNl1V
+ by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jrWwC6dxjz9tML
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 16:36:25 +0100 (CET)
+ Fri, 18 Dec 2026 16:36:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
- s=MBO0001; t=1797608185;
+ s=MBO0001; t=1797608188;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=nL4Fh2teLDEhj4aG5FGISpi0/oPN1pSuIjoFIqQVrhY=;
- b=ZM4uPPe2kJYo1yQ3+N9PCaaCYbYslOxjro5XXtWFVcuYLt21BJSJ9ttJB63r7qlDJQxxtZ
- eAH04ZdA8V+u2v7pyFO1ylOyPJS12s80tiiFI/DHxbAEcq04V6olcSLzFfM3csINomVJFA
- 1f+x5GSb85lrjK0jBnv3oUDnCsMToG9sZp8GhIjHnKG0yGYdjIzfp474qX5VlarzPi8Xgh
- EtJtaPwj0HmXS21TJaLCzFNaKit0Ukt3NoY5L5r9EEqeILeBk9Y2ZRnzXNUpT2M3Rmk3al
- 7mBKwHPLelIuu4xURcY7I903WDuCjfU6m14IshE3bXHIA1lbkgOmAtrwA6z52A==
+ bh=b9NSMQYyr3Naev69oAEuTy0ThcCzdp/XLtDAdhv0kZw=;
+ b=DYPKzkI9/WpPX7cMadEsS3mtNxA3FgPr+2ugG+hzcCu7fB9xnq7flZhGkgHp88MOA0vHvS
+ 5dPQdd8JzRcPtwnZlnXSolA5SNaFPIJ/w0Gx+/QzZCJ0WoJ2pbNd7SIFtnXRV1p2vtNntt
+ fImUBEW1xoqsUqI+8XEgEdjMQG/svsZ6kRsr0bEXA+LC8neDq1lomVPFWUbLlH/MOr8lA8
+ dqPxnGtqn9dGGUcBWNrv6Lt3peat9YnoZlZKV02x/j9dXMTTKzIhDZalVQ8pr7+XE7RTLM
+ DGRK2OrK3XHQ/pLT2B9yplwPoid72Bwl5Wp+vIDpQ7dOMiwkLZrJkb8HlJayqA==
 Authentication-Results: outgoing_mbo_mout; dkim=none;
  spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates
  2001:67c:2050:b231:465::2 as permitted sender)
  smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: openvpn-devel@lists.sourceforge.net
-Date: Fri, 18 Dec 2026 16:36:00 +0100
-Message-ID: <f380a90c26ea754095951f2a7a80ae0e38fe5a5a.1797607706.git.ralf@mandelbit.com>
+Date: Fri, 18 Dec 2026 16:36:06 +0100
+Message-ID: <4b0a6dab8f86196efb62ff383967f121161ffb1a.1797607706.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797607706.git.ralf@mandelbit.com>
 References: <cover.1797607706.git.ralf@mandelbit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jrWw954JjzNl1V
+X-Rspamd-Queue-Id: 4jrWwC6dxjz9tML
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xea0X-000000007zs-3ras
-Subject: [Openvpn-devel] [PATCH ovpn net-next v2 07/15] ovpn: make key
- contexts per-CPU refcounted
+X-Headers-End: 1xea0a-000000001tB-1hHV
+Subject: [Openvpn-devel] [PATCH ovpn net-next v2 13/15] ovpn: rotate epoch
+ data keys
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -109,459 +109,755 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Epoch key rotation needs to replace encrypt and decrypt key contexts
-while packets may still hold references from the asynchronous AEAD path.
+Epoch keys derive per-epoch AEAD keys. TX must move to a fresh epoch
+before the current sequence space or AEAD usage budget is exhausted to
+avoid reusing nonces or exceeding the cipher usage limit.
 
-Publish key contexts through RCU and let each encrypt or decrypt request
-hold a reference to its key context until completion. Because these
-references are taken per packet and TX flows on different CPUs share the
-same context, use a percpu_ref instead of a shared atomic counter, at
-the cost of one per-CPU counter and percpu_ref bookkeeping per context.
+Add TX promotion from the prederived future-key ring. Mandatory
+rotations retry encryption with the new key and stop the packet if the
+next key cannot be promoted. Optional rotations are requested when TX
+crosses a soft limit or RX asks the peer to leave a failing current
+decrypt epoch, and the packet that promotes still goes out with the
+current key. Record the highest requested TX epoch in the slot so failed
+immediate promotions are retried and concurrent requests cannot be lost.
 
-Every context user also holds a reference to the enclosing key slot.
-When the final slot reference is dropped, no context users remain, so
-its contexts can be killed before the slot itself is deferred through
-RCU. This also starts context teardown before the module-cleanup RCU
-barrier rather than from the slot's free worker.
+On RX, promote to a future key only after a packet from that epoch has
+authenticated. Keep the previous current key as the retiring key because
+late packets still arrive from the epoch the peer just left, including
+after a multi-epoch jump.
 
-The final context release can run in packet completion context, where
-freeing an AEAD transform is not guaranteed to be safe. Record the RCU
-state when unpublishing a context and queue its teardown on ovpn_wq,
-where cond_synchronize_rcu waits for a grace period only if readers that
-could have seen the old pointer are still active.
+Refill consumed future-key slots in workqueue context, and schedule a
+refill again when a needed future key is missing so a failed refill does
+not leave the ring empty. Refill work items hold a key-slot reference,
+which protects the slot object but not module text. Queue them on the
+module-owned ovpn workqueue so no refill work can outlive the module.
+A refill loops until the ring is full instead of requeueing itself, as
+module cleanup only flushes work queued before the last peer is gone.
 
-Direct-key behavior is otherwise unchanged.
+When RX observes that the peer has moved forward, ask local TX to follow
+so outbound packets signal the peer to leave the old epoch. TX moves one
+epoch per packet sent, so a quiet TX never runs past the receive window
+of the peer.
+
+Userspace cannot see the TX epoch while the data channel is offloaded,
+so notify it once when TX is promoted to epoch 0xF000 or later, the
+threshold at which OpenVPN starts a renegotiation. TX stops at the last
+epoch the peer accepts and keeps using that key until it is exhausted.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since v1 https://lore.kernel.org/openvpn-devel/1ffa44bd6f2f312cf91c3e21a0b2f1987ce70ab0.1797593732.git.ralf@mandelbit.com/
-- Move the context refcount to the first cacheline. (Sashiko)
-- Make ovpn_key_ctx_release static. (Sashiko)
+Changes since v1 https://lore.kernel.org/openvpn-devel/1be459859a7610a07ec2cd21a7644026025c1b8c.1797593732.git.ralf@mandelbit.com/
+- Loop in the refill worker instead of requeueing it, so that module
+  cleanup flushes every refill. (Sashiko)
 
-Changes since RFC v2 https://lore.kernel.org/openvpn-devel/cc179c678d26e116d5d63cce58ae741de6dd78ab.1782986577.git.ralf@mandelbit.com/
-- Use a percpu_ref instead of a kref, as references are taken per
-  packet.
-- Kill the contexts of a slot when its final reference is dropped.
-- Free key contexts from an ovpn_wq worker rather than from an RCU
-  callback, as freeing an AEAD transform may sleep. (Sashiko)
-- Make ovpn_key_ctx_get return the key context.
+Changes since RFC v2 https://lore.kernel.org/openvpn-devel/cefff8406c2af4caccb09aba655c6d5a1357467f.1782986577.git.ralf@mandelbit.com/
+- Move the future-key refill machinery here from 11/15.
+- Promote TX one epoch per packet sent, taking the oldest future key.
+  RX promotion only records the TX epoch to follow, so a quiet TX never
+  runs past the receive window of the peer.
+- Send the packet that triggers an optional rotation with the current
+  key, and retry encryption only for mandatory rotations.
+- Keep the previous current key as the retiring key after multi-epoch
+  jumps.
+- Reschedule the RX refill when a needed future key is missing.
+- Notify userspace once TX reaches epoch 0xF000 and stop at the last
+  epoch the peer accepts.
+- Request a TX rotation for decrypt failures latched before promotion.
+- Drop the unreachable epoch-exhaustion path on RX.
+- Retry ovpn_key_ctx_get if the key was replaced during retirement, and
+  publish the new key before the old one is killed.
+- Fix CONFIG_LOCKDEP=n builds.
 
-The per-CPU refcount follows the conversion of the other per-packet
-references in the data path to per-CPU counters:
-https://lore.kernel.org/openvpn-devel/20261012163333.60389-1-marco@mandelbit.com/
+Changes since RFC v1 https://lore.kernel.org/openvpn-devel/52f95fd94d4093c784820ecd46e28d0cb1784916.1782919654.git.ralf@mandelbit.com/
+- Hoist loop-local declarations to function scope and clarify the
+  comment explaining why the TX rotate-request clear race is harmless
+  (no functional change).
 
-No functional changes since RFC v1 https://lore.kernel.org/openvpn-devel/4ae05d37fc69c2c29d83f824616b1aee6315ab6b.1782919654.git.ralf@mandelbit.com/
+ drivers/net/ovpn/crypto.h       |  19 ++-
+ drivers/net/ovpn/crypto_aead.c  | 200 ++++++++++++++++++++++++++++----
+ drivers/net/ovpn/crypto_aead.h  |   3 +
+ drivers/net/ovpn/crypto_epoch.h |   4 +
+ drivers/net/ovpn/crypto_key.c   | 126 ++++++++++++++++++++
+ drivers/net/ovpn/io.c           | 184 ++++++++++++++++++++++++++++-
+ 6 files changed, 508 insertions(+), 28 deletions(-)
 
- drivers/net/ovpn/crypto.c      |  2 +
- drivers/net/ovpn/crypto.h      | 47 +++++++++++++++-
- drivers/net/ovpn/crypto_aead.c | 20 +++++--
- drivers/net/ovpn/crypto_key.c  | 99 ++++++++++++++++++++++++----------
- drivers/net/ovpn/io.c          |  8 ++-
- drivers/net/ovpn/skb.h         |  2 +
- 6 files changed, 141 insertions(+), 37 deletions(-)
-
-diff --git a/drivers/net/ovpn/crypto.c b/drivers/net/ovpn/crypto.c
-index 1e3cedff066c..80fcfc8f4281 100644
---- a/drivers/net/ovpn/crypto.c
-+++ b/drivers/net/ovpn/crypto.c
-@@ -22,6 +22,8 @@ void ovpn_crypto_key_slot_release(struct kref *kref)
- 	struct ovpn_crypto_key_slot *ks;
- 
- 	ks = container_of(kref, struct ovpn_crypto_key_slot, refcount);
-+	/* key-context users also hold a reference to this slot */
-+	ovpn_crypto_key_slot_kill_contexts(ks);
- 	queue_rcu_work(ovpn_wq, &ks->free_work);
- }
- 
 diff --git a/drivers/net/ovpn/crypto.h b/drivers/net/ovpn/crypto.h
-index 88ec950ab9bb..116cd42e2608 100644
+index 7af8e2701d3a..b2f0bd3f29f5 100644
 --- a/drivers/net/ovpn/crypto.h
 +++ b/drivers/net/ovpn/crypto.h
-@@ -10,6 +10,9 @@
- #ifndef _NET_OVPN_OVPNCRYPTO_H_
- #define _NET_OVPN_OVPNCRYPTO_H_
+@@ -91,6 +91,10 @@ struct ovpn_crypto_key_slot {
+ 	unsigned int aad_size;
+ 	unsigned int payload_offset;
+ 	unsigned int tail_tag_size;
++	/* highest epoch requested by either the TX or RX path */
++	atomic_t tx_epoch_request;
++	/* userspace was asked to rekey before the epoch space runs out */
++	atomic_t epoch_rekey_notified;
  
-+#include <linux/kref.h>
-+#include <linux/percpu-refcount.h>
-+#include <linux/rcupdate.h>
- #include <linux/workqueue.h>
+ 	const char *alg_name;
+ 	struct ovpn_epoch_key epoch_key_send;
+@@ -100,6 +104,9 @@ struct ovpn_crypto_key_slot {
+ 	struct ovpn_future_keys future_tx_keys;
+ 	struct ovpn_future_keys future_rx_keys;
  
- #include "crypto_limits.h"
-@@ -42,6 +45,8 @@ struct ovpn_peer_key_reset {
- struct ovpn_key_ctx {
- 	struct crypto_aead *tfm;
- 	u8 implicit_iv[OVPN_NONCE_SIZE];
-+	/* taken for every packet, keep it in the cacheline of tfm */
-+	struct percpu_ref refcount;
- 	union {
- 		struct ovpn_pktid_recv recv;
- 		struct ovpn_pktid_xmit xmit;
-@@ -52,14 +57,17 @@ struct ovpn_key_ctx {
- 	atomic64_t decrypt_failures;
- 	/* whether userspace was notified of excessive decrypt failures */
- 	atomic_t decrypt_failure_notified;
-+	struct work_struct free_work;
-+	/* RCU state recorded when this context is unpublished */
-+	unsigned long rcu_state;
- };
++	struct work_struct tx_refill;
++	struct work_struct rx_refill;
++
+ 	/* protects encrypt and future_tx_keys */
+ 	spinlock_t tx_lock;
+ 	/* serializes updates to decrypt, retiring_key and future_rx_keys */
+@@ -212,9 +219,17 @@ ovpn_key_ctx_get(struct ovpn_key_ctx __rcu **rcu_ptr)
+ 	struct ovpn_key_ctx *key;
  
- struct ovpn_crypto_key_slot {
- 	u8 key_id;
- 	enum ovpn_cipher_alg cipher_alg;
- 	struct ovpn_limit xmit_limit;
--	struct ovpn_key_ctx *encrypt;
--	struct ovpn_key_ctx *decrypt;
-+	struct ovpn_key_ctx __rcu *encrypt;
-+	struct ovpn_key_ctx __rcu *decrypt;
- 	struct rcu_work free_work;
- 	struct kref refcount;
- };
-@@ -141,6 +149,41 @@ static inline void ovpn_crypto_key_slot_put(struct ovpn_crypto_key_slot *ks)
- 	kref_put(&ks->refcount, ovpn_crypto_key_slot_release);
- }
+ 	rcu_read_lock();
++retry:
+ 	key = rcu_dereference(*rcu_ptr);
+-	if (unlikely(key && !percpu_ref_tryget_live_rcu(&key->refcount)))
++	if (unlikely(key && !percpu_ref_tryget_live_rcu(&key->refcount))) {
++		/* The key was replaced while being retired: use the new one.
++		 * Pairs with smp_wmb before the old key is killed.
++		 */
++		smp_rmb();
++		if (key != rcu_access_pointer(*rcu_ptr))
++			goto retry;
+ 		key = NULL;
++	}
+ 	rcu_read_unlock();
  
-+static inline void ovpn_key_ctx_put(struct ovpn_key_ctx *key)
-+{
-+	if (key)
-+		percpu_ref_put(&key->refcount);
-+}
-+
-+/**
-+ * ovpn_key_ctx_kill - stop new users and drop the initial reference
-+ * @key: key context which has already been unpublished
-+ *
-+ * Save the current RCU state so the final worker only waits when readers that
-+ * could still have seen this context have not completed yet.
-+ */
-+static inline void ovpn_key_ctx_kill(struct ovpn_key_ctx *key)
-+{
-+	key->rcu_state = get_state_synchronize_rcu();
-+	percpu_ref_kill(&key->refcount);
-+}
-+
-+static inline struct ovpn_key_ctx *
-+ovpn_key_ctx_get(struct ovpn_key_ctx __rcu **rcu_ptr)
-+{
-+	struct ovpn_key_ctx *key;
-+
-+	rcu_read_lock();
-+	key = rcu_dereference(*rcu_ptr);
-+	if (unlikely(key && !percpu_ref_tryget_live_rcu(&key->refcount)))
-+		key = NULL;
-+	rcu_read_unlock();
-+
-+	return key;
-+}
-+
-+void ovpn_crypto_key_slot_kill_contexts(struct ovpn_crypto_key_slot *ks);
-+
- int ovpn_crypto_state_reset(struct ovpn_crypto_state *cs,
- 			    const struct ovpn_peer_key_reset *pkr);
+ 	return key;
+@@ -244,4 +259,6 @@ int ovpn_crypto_config_get(struct ovpn_crypto_state *cs,
  
+ bool ovpn_crypto_kill_key(struct ovpn_crypto_state *cs, u8 key_id);
+ 
++void ovpn_schedule_refill(struct ovpn_crypto_key_slot *ks, bool encrypt);
++
+ #endif /* _NET_OVPN_OVPNCRYPTO_H_ */
 diff --git a/drivers/net/ovpn/crypto_aead.c b/drivers/net/ovpn/crypto_aead.c
-index 7ff567833935..1dc9b93aa725 100644
+index 3f240b6329be..e3ab562045ad 100644
 --- a/drivers/net/ovpn/crypto_aead.c
 +++ b/drivers/net/ovpn/crypto_aead.c
-@@ -147,8 +147,8 @@ static struct scatterlist *ovpn_aead_crypto_req_sg(struct crypto_aead *aead,
+@@ -139,17 +139,179 @@ static struct scatterlist *ovpn_aead_crypto_req_sg(struct crypto_aead *aead,
+ 			     __alignof__(struct scatterlist));
+ }
+ 
++/**
++ * ovpn_aead_advance_encrypt_key - promote TX to the next epoch
++ * @peer: peer using the key slot
++ * @ks: key slot containing TX epoch state
++ * @encrypt: TX key context held by the caller
++ *
++ * Replace @encrypt with the oldest prederived future key, which belongs to the
++ * next epoch, unless another context already replaced it. If another context
++ * is updating TX state or the ring is empty, the caller decides whether to
++ * keep using @encrypt or stop processing the packet. Once TX reaches
++ * OVPN_EPOCH_REKEY_NOTIFY, userspace is asked for fresh key material.
++ *
++ * Return:
++ * - 0 if TX moved past @encrypt,
++ * - -EBUSY if the TX lock is busy,
++ * - -ENOKEY if the future ring is empty.
++ */
++static int ovpn_aead_advance_encrypt_key(struct ovpn_peer *peer,
++					 struct ovpn_crypto_key_slot *ks,
++					 struct ovpn_key_ctx *encrypt)
++{
++	struct ovpn_key_ctx *new_encrypt;
++	struct ovpn_key_ctx __rcu **slot;
++
++	/* concurrent promotion or refill means another context is moving tx */
++	if (unlikely(!spin_trylock_bh(&ks->tx_lock)))
++		return -EBUSY;
++
++	if (unlikely(rcu_access_pointer(ks->encrypt) != encrypt)) {
++		spin_unlock_bh(&ks->tx_lock);
++		return 0;
++	}
++
++	/* refill can lag behind packet processing under pressure */
++	if (unlikely(!ovpn_epoch_future_keys_count(&ks->future_tx_keys))) {
++		spin_unlock_bh(&ks->tx_lock);
++		ovpn_schedule_refill(ks, true);
++		return -ENOKEY;
++	}
++
++	/* the oldest future key belongs to the next epoch */
++	slot = &ks->future_tx_keys.keys[ks->future_tx_keys.tail];
++	new_encrypt = rcu_dereference_protected(*slot,
++						lockdep_is_held(&ks->tx_lock));
++	if (WARN_ON_ONCE(!new_encrypt ||
++			 new_encrypt->epoch != encrypt->epoch + 1)) {
++		spin_unlock_bh(&ks->tx_lock);
++		return -ENOKEY;
++	}
++
++	/* each concrete key carries fresh packet-ID state */
++	RCU_INIT_POINTER(*slot, NULL);
++	rcu_assign_pointer(ks->encrypt, new_encrypt);
++	ks->future_tx_keys.tail = (ks->future_tx_keys.tail + 1) %
++				  OVPN_EPOCH_FUTURE_KEYS_COUNT;
++	ks->future_tx_keys.full = false;
++	spin_unlock_bh(&ks->tx_lock);
++
++	/* order the new key before the old one dies, pairs with smp_rmb in
++	 * ovpn_key_ctx_get
++	 */
++	smp_wmb();
++	ovpn_key_ctx_kill(encrypt);
++
++	ovpn_schedule_refill(ks, true);
++
++	/* userspace cannot see the TX epoch: ask it once for fresh key
++	 * material before the epoch space runs out, or retry with a later
++	 * promotion if sending fails
++	 */
++	if (unlikely(encrypt->epoch + 1 >= OVPN_EPOCH_REKEY_NOTIFY) &&
++	    !atomic_xchg(&ks->epoch_rekey_notified, 1) &&
++	    ovpn_nl_key_swap_notify(peer, ks->key_id))
++		atomic_set(&ks->epoch_rekey_notified, 0);
++
++	return 0;
++}
++
++void ovpn_aead_request_encrypt_epoch(struct ovpn_crypto_key_slot *ks,
++				     unsigned int target_epoch)
++{
++	int requested = atomic_read(&ks->tx_epoch_request);
++
++	/* concurrent requests can only move the target epoch forward */
++	while (requested < target_epoch &&
++	       !atomic_try_cmpxchg_relaxed(&ks->tx_epoch_request, &requested,
++					    target_epoch))
++		;
++}
++
++static int ovpn_aead_encrypt_next_seq(struct ovpn_peer *peer,
++				      struct ovpn_crypto_key_slot *ks,
++				      struct ovpn_key_ctx *encrypt,
++				      unsigned int pkt_len, u64 *seq)
++{
++	unsigned int max_epoch;
++	bool must_rotate = false;
++	bool notify = false;
++	u64 aead_blocks;
++	int ret;
++
++	/* hard packet-ID exhaustion requires fresh key material */
++	ret = ovpn_pktid_xmit_next(&encrypt->pktid_xmit, seq);
++	if (unlikely(ret < 0)) {
++		if (!ks->epoch_format)
++			return ret;
++		must_rotate = true;
++	} else {
++		notify = ret > 0;
++		aead_blocks = ovpn_aead_limit_blocks(ks->cipher_alg,
++						     ks->aad_size, pkt_len);
++		ret = ovpn_key_usage_xmit(&encrypt->xmit_usage,
++					  &ks->xmit_limit, aead_blocks);
++		if (unlikely(ret < 0)) {
++			/* epoch keys rotate at the hard limit */
++			if (!ks->epoch_format)
++				return ret;
++			must_rotate = true;
++		} else {
++			notify |= ret > 0;
++		}
++	}
++
++	if (!ks->epoch_format) {
++		/* notify userspace once when either the packet-ID space or
++		 * AEAD usage limit is crossed, or retry with a later packet if
++		 * sending fails
++		 */
++		if (unlikely(notify) &&
++		    !atomic_read(&encrypt->xmit_rekey_notified) &&
++		    !atomic_xchg(&encrypt->xmit_rekey_notified, 1) &&
++		    ovpn_nl_key_swap_notify(peer, ks->key_id))
++			atomic_set(&encrypt->xmit_rekey_notified, 0);
++		return 0;
++	}
++
++	if (unlikely(must_rotate || notify))
++		ovpn_aead_request_encrypt_epoch(ks, encrypt->epoch + 1);
++
++	if (likely(atomic_read(&ks->tx_epoch_request) <= encrypt->epoch))
++		return 0;
++
++	/* never promote to an epoch the peer rejects because its future keys
++	 * would run past the epoch space: keep the last usable key until it
++	 * is exhausted
++	 */
++	max_epoch = OVPN_MAX_EPOCH - OVPN_EPOCH_FUTURE_KEYS_COUNT - 1;
++	if (unlikely(encrypt->epoch >= max_epoch))
++		return must_rotate ? -ERANGE : 0;
++
++	/* move one epoch per packet, so that each packet lands right after
++	 * the last epoch the peer may have seen
++	 */
++	ret = ovpn_aead_advance_encrypt_key(peer, ks, encrypt);
++	if (unlikely(ret))
++		return must_rotate ? ret : 0;
++
++	/* an exhausted key needs the new one, otherwise send this packet with
++	 * the current key
++	 */
++	return must_rotate ? -EAGAIN : 0;
++}
++
  int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
  		      struct sk_buff *skb)
  {
--	struct ovpn_key_ctx *key = ks->encrypt;
- 	unsigned int plaintext_len, tag_size;
-+	struct ovpn_key_ctx *key = NULL;
+ 	unsigned int plaintext_len, payload_sg_len, sg_nents, tag_size;
+ 	struct ovpn_key_ctx *key = NULL;
+-	u64 aead_blocks, pktid, seq;
  	struct aead_request *req;
  	struct sk_buff *trailer;
  	struct scatterlist *sg;
-@@ -162,6 +162,12 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 	ovpn_skb_cb(skb)->peer = peer;
- 	ovpn_skb_cb(skb)->ks = ks;
- 	plaintext_len = skb->len;
-+
-+	key = ovpn_key_ctx_get(&ks->encrypt);
-+	if (unlikely(!key))
-+		return -ENOKEY;
-+	ovpn_skb_cb(skb)->key = key;
-+
- 	tag_size = crypto_aead_authsize(key->tfm);
- 
- 	/* Sample AEAD header format:
-@@ -274,8 +280,8 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
- 		      struct sk_buff *skb)
- {
--	struct ovpn_key_ctx *key = ks->decrypt;
- 	unsigned int payload_offset, tag_size;
-+	struct ovpn_key_ctx *key = NULL;
- 	int ret, payload_len, nfrags;
- 	struct aead_request *req;
- 	struct sk_buff *trailer;
-@@ -283,13 +289,19 @@ int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+-	bool notify = false;
+ 	int nfrags, ret;
++	u64 pktid, seq;
  	void *tmp;
+ 	u32 op;
  	u8 *iv;
+@@ -170,6 +332,7 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 	 *          [ 8B packet ID  ]
+ 	 */
  
-+	ovpn_skb_cb(skb)->peer = peer;
-+	ovpn_skb_cb(skb)->ks = ks;
-+
-+	key = ovpn_key_ctx_get(&ks->decrypt);
-+	if (unlikely(!key))
-+		return -ENOKEY;
-+	ovpn_skb_cb(skb)->key = key;
-+
++retry:
+ 	key = ovpn_key_ctx_get(&ks->encrypt);
+ 	if (unlikely(!key))
+ 		return -ENOKEY;
+@@ -177,27 +340,16 @@ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 
  	tag_size = crypto_aead_authsize(key->tfm);
- 	payload_offset = OVPN_AEAD_DIRECT_TAG_OFFSET + tag_size;
- 	payload_len = skb->len - payload_offset;
  
- 	ovpn_skb_cb(skb)->payload_offset = payload_offset;
--	ovpn_skb_cb(skb)->peer = peer;
--	ovpn_skb_cb(skb)->ks = ks;
+-	ret = ovpn_pktid_xmit_next(&key->pktid_xmit, &seq);
++	ret = ovpn_aead_encrypt_next_seq(peer, ks, key, plaintext_len, &seq);
++	if (unlikely(ret == -EAGAIN)) {
++		/* retry with the promoted epoch key */
++		ovpn_skb_cb(skb)->key = NULL;
++		ovpn_key_ctx_put(key);
++		key = NULL;
++		goto retry;
++	}
+ 	if (unlikely(ret < 0))
+ 		return ret;
+-	notify = ret > 0;
+-
+-	aead_blocks = ovpn_aead_limit_blocks(ks->cipher_alg, ks->aad_size,
+-					     plaintext_len);
+-	ret = ovpn_key_usage_xmit(&key->xmit_usage, &ks->xmit_limit,
+-				  aead_blocks);
+-	if (unlikely(ret < 0))
+-		return ret;
+-	notify |= ret > 0;
+-
+-	/* notify userspace once when either the packet-ID space or AEAD usage
+-	 * limit is crossed, or retry with a later packet if sending fails
+-	 */
+-	if (unlikely(notify) && !ks->epoch_format &&
+-	    !atomic_read(&key->xmit_rekey_notified) &&
+-	    !atomic_xchg(&key->xmit_rekey_notified, 1) &&
+-	    ovpn_nl_key_swap_notify(peer, ks->key_id))
+-		atomic_set(&key->xmit_rekey_notified, 0);
  
- 	/* sanity check on packet size, payload size must be >= 0 */
- 	if (unlikely(payload_len < 0))
+ 	/* check that there's enough headroom in the skb for packet
+ 	 * encapsulation
+@@ -402,8 +554,12 @@ int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 	pkt_seq = ovpn_pktid_read(skb->data + OVPN_OPCODE_SIZE,
+ 				  ks->epoch_format, &pkt_epoch);
+ 	key = ovpn_aead_decrypt_key(ks, pkt_epoch);
+-	if (IS_ERR(key))
++	if (IS_ERR(key)) {
++		/* an in-window future key is missing until refill catches up */
++		if (PTR_ERR(key) == -ENOKEY && ks->epoch_format)
++			ovpn_schedule_refill(ks, false);
+ 		return PTR_ERR(key);
++	}
+ 	ovpn_skb_cb(skb)->key = key;
+ 
+ 	if (unlikely(ovpn_aead_decrypt_failure_exceeded(key)))
+diff --git a/drivers/net/ovpn/crypto_aead.h b/drivers/net/ovpn/crypto_aead.h
+index 4f83a3aa37fd..3b8f0fd7fa4d 100644
+--- a/drivers/net/ovpn/crypto_aead.h
++++ b/drivers/net/ovpn/crypto_aead.h
+@@ -15,6 +15,9 @@
+ #include <asm/types.h>
+ #include <linux/skbuff.h>
+ 
++void ovpn_aead_request_encrypt_epoch(struct ovpn_crypto_key_slot *ks,
++				     unsigned int target_epoch);
++
+ int ovpn_aead_encrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+ 		      struct sk_buff *skb);
+ int ovpn_aead_decrypt(struct ovpn_peer *peer, struct ovpn_crypto_key_slot *ks,
+diff --git a/drivers/net/ovpn/crypto_epoch.h b/drivers/net/ovpn/crypto_epoch.h
+index fffc4cc3c6b8..ec7b6c7faae7 100644
+--- a/drivers/net/ovpn/crypto_epoch.h
++++ b/drivers/net/ovpn/crypto_epoch.h
+@@ -19,6 +19,10 @@
+ #define OVPN_EPOCH_PRK_SIZE 32
+ #define OVPN_MAX_EPOCH U16_MAX
+ #define OVPN_EPOCH_FUTURE_KEYS_COUNT 2
++/* ask userspace for a rekey when the TX epoch approaches the 16-bit limit,
++ * same threshold as OpenVPN userspace
++ */
++#define OVPN_EPOCH_REKEY_NOTIFY 0xF000
+ 
+ struct ovpn_key_ctx;
+ 
 diff --git a/drivers/net/ovpn/crypto_key.c b/drivers/net/ovpn/crypto_key.c
-index 59f36488c3b7..89f82ae10851 100644
+index fb4ff9b864fd..76e40730dbb6 100644
 --- a/drivers/net/ovpn/crypto_key.c
 +++ b/drivers/net/ovpn/crypto_key.c
-@@ -75,17 +75,42 @@ static struct crypto_aead *ovpn_aead_init(const char *title,
- 	return ERR_PTR(ret);
+@@ -290,6 +290,130 @@ static int ovpn_epoch_init_future_keys(bool encrypt, const char *alg_name,
+ 	return ret;
  }
  
-+static void ovpn_key_ctx_free_crypto(struct ovpn_key_ctx *key)
++void ovpn_schedule_refill(struct ovpn_crypto_key_slot *ks, bool encrypt)
 +{
-+	if (key->tfm)
-+		crypto_free_aead(key->tfm);
-+	memzero_explicit(key->implicit_iv, sizeof(key->implicit_iv));
++	struct work_struct *work = encrypt ? &ks->tx_refill : &ks->rx_refill;
++
++	if (!ovpn_crypto_key_slot_hold(ks))
++		return;
++
++	if (!queue_work(ovpn_wq, work))
++		ovpn_crypto_key_slot_put(ks);
 +}
 +
- static void ovpn_key_ctx_free(struct ovpn_key_ctx *key)
- {
- 	if (!key)
- 		return;
- 
--	if (key->tfm)
--		crypto_free_aead(key->tfm);
--	memzero_explicit(key->implicit_iv, sizeof(key->implicit_iv));
-+	ovpn_key_ctx_free_crypto(key);
- 	kfree(key);
- }
- 
-+static void ovpn_key_ctx_free_work(struct work_struct *work)
++static void ovpn_refill_future_buffer(struct ovpn_crypto_key_slot *ks,
++				      bool encrypt)
 +{
-+	struct ovpn_key_ctx *key;
++	struct ovpn_key_ctx *new_futures[OVPN_EPOCH_FUTURE_KEYS_COUNT];
++	struct ovpn_key_ctx *old_futures[OVPN_EPOCH_FUTURE_KEYS_COUNT];
++	u16 replaced = 0, created = 0, free_slots, i;
++	struct ovpn_future_keys *future_keys;
++	struct ovpn_epoch_key *epoch_key;
++	struct ovpn_epoch_key scratch_key;
++	struct ovpn_key_ctx __rcu **slot;
++	/* selected tx/rx future-key ring lock */
++	spinlock_t *lock;
++	bool full;
 +
-+	key = container_of(work, struct ovpn_key_ctx, free_work);
-+	/* the context may have been replaced independently of its key slot */
-+	cond_synchronize_rcu(key->rcu_state);
-+	percpu_ref_exit(&key->refcount);
-+	ovpn_key_ctx_free_crypto(key);
-+	kfree(key);
-+}
-+
-+static void ovpn_key_ctx_release(struct percpu_ref *ref)
-+{
-+	struct ovpn_key_ctx *key;
-+
-+	key = container_of(ref, struct ovpn_key_ctx, refcount);
-+	queue_work(ovpn_wq, &key->free_work);
-+}
-+
- static struct ovpn_key_ctx *
- ovpn_key_ctx_new(const char *title, const char *alg_name,
- 		 const struct ovpn_key_direction *dir, bool encrypt)
-@@ -113,19 +138,46 @@ ovpn_key_ctx_new(const char *title, const char *alg_name,
- 	memcpy(key->implicit_iv + tail_offset, dir->nonce_tail,
- 	       dir->nonce_tail_size);
- 
-+	INIT_WORK(&key->free_work, ovpn_key_ctx_free_work);
- 	/* initialize only the packet ID direction this context owns */
- 	if (encrypt)
- 		ovpn_pktid_xmit_init(&key->pid.xmit);
- 	else
- 		ovpn_pktid_recv_init(&key->pid.recv);
- 
-+	ret = percpu_ref_init(&key->refcount, ovpn_key_ctx_release, 0,
-+			      GFP_KERNEL);
-+	if (ret) {
-+		ovpn_key_ctx_free(key);
-+		return ERR_PTR(ret);
++	/* select the tx or rx future-key state */
++	if (encrypt) {
++		future_keys = &ks->future_tx_keys;
++		epoch_key = &ks->epoch_key_send;
++		lock = &ks->tx_lock;
++	} else {
++		future_keys = &ks->future_rx_keys;
++		epoch_key = &ks->epoch_key_recv;
++		lock = &ks->rx_lock;
 +	}
 +
- 	return key;
- }
- 
--static void ovpn_crypto_key_slot_free(struct ovpn_crypto_key_slot *ks)
-+/* destroy initialized contexts while unwinding an unpublished slot */
-+static void ovpn_crypto_key_slot_destroy(struct ovpn_crypto_key_slot *ks)
- {
--	ovpn_key_ctx_free(ks->encrypt);
--	ovpn_key_ctx_free(ks->decrypt);
-+	struct ovpn_key_ctx *key;
++again:
++	/* calculate how many keys are needed to refill the ring */
++	spin_lock_bh(lock);
++	free_slots = OVPN_EPOCH_FUTURE_KEYS_COUNT -
++		     ovpn_epoch_future_keys_count(future_keys);
++	spin_unlock_bh(lock);
 +
-+	key = rcu_access_pointer(ks->encrypt);
-+	if (key) {
-+		percpu_ref_exit(&key->refcount);
-+		ovpn_key_ctx_free(key);
++	if (!free_slots)
++		return;
++
++	/* derive new keys without holding the ring lock, advancing a copy of
++	 * the PRK so the slot only moves forward once all keys exist
++	 */
++	scratch_key = *epoch_key;
++	for (created = 0; created < free_slots; created++) {
++		if (ovpn_epoch_iterate(&scratch_key))
++			goto err;
++
++		new_futures[created] =
++			ovpn_key_ctx_create_epoch(encrypt, ks->alg_name,
++						  &scratch_key);
++		if (IS_ERR(new_futures[created]))
++			goto err;
 +	}
 +
-+	key = rcu_access_pointer(ks->decrypt);
-+	if (key) {
-+		percpu_ref_exit(&key->refcount);
-+		ovpn_key_ctx_free(key);
++	*epoch_key = scratch_key;
++	memzero_explicit(&scratch_key, sizeof(scratch_key));
++
++	/* insert generated keys under the selected ring lock */
++	spin_lock_bh(lock);
++	if (!encrypt)
++		write_seqcount_begin(&ks->rx_seqcount);
++	for (replaced = 0; replaced < created; replaced++) {
++		if (WARN_ON_ONCE(future_keys->full))
++			break;
++
++		/* the ring remains monotonic and consecutive */
++		slot = &future_keys->keys[future_keys->head];
++		old_futures[replaced] =
++			rcu_dereference_protected(*slot, lockdep_is_held(lock));
++		rcu_assign_pointer(*slot, new_futures[replaced]);
++		future_keys->head = (future_keys->head + 1) %
++				    OVPN_EPOCH_FUTURE_KEYS_COUNT;
++		if (future_keys->head == future_keys->tail)
++			future_keys->full = true;
 +	}
++	full = future_keys->full;
++	if (!encrypt)
++		write_seqcount_end(&ks->rx_seqcount);
++	spin_unlock_bh(lock);
++
++	for (i = 0; i < replaced; i++) {
++		if (old_futures[i])
++			ovpn_key_ctx_kill(old_futures[i]);
++	}
++	for (i = replaced; i < created; i++)
++		ovpn_key_ctx_destroy(new_futures[i]);
++
++	/* keep refilling until the ring is full */
++	if (!full)
++		goto again;
++
++	return;
++
++err:
++	for (i = 0; i < created; i++)
++		ovpn_key_ctx_destroy(new_futures[i]);
++	memzero_explicit(&scratch_key, sizeof(scratch_key));
 +}
 +
-+/* the slot's final release proves that no context users remain */
-+void ovpn_crypto_key_slot_kill_contexts(struct ovpn_crypto_key_slot *ks)
++static void ovpn_refill_future_buffer_tx(struct work_struct *work)
 +{
-+	ovpn_key_ctx_kill(rcu_access_pointer(ks->encrypt));
-+	ovpn_key_ctx_kill(rcu_access_pointer(ks->decrypt));
- }
- 
- static void ovpn_crypto_key_slot_free_work(struct work_struct *work)
-@@ -134,7 +186,6 @@ static void ovpn_crypto_key_slot_free_work(struct work_struct *work)
- 
- 	ks = container_of(to_rcu_work(work), struct ovpn_crypto_key_slot,
- 			  free_work);
--	ovpn_crypto_key_slot_free(ks);
- 	kfree(ks);
- }
- 
-@@ -142,6 +193,7 @@ struct ovpn_crypto_key_slot *
- ovpn_crypto_key_slot_new(const struct ovpn_key_config *kc)
++	struct ovpn_crypto_key_slot *ks;
++
++	ks = container_of(work, struct ovpn_crypto_key_slot, tx_refill);
++	ovpn_refill_future_buffer(ks, true);
++	ovpn_crypto_key_slot_put(ks);
++}
++
++static void ovpn_refill_future_buffer_rx(struct work_struct *work)
++{
++	struct ovpn_crypto_key_slot *ks;
++
++	ks = container_of(work, struct ovpn_crypto_key_slot, rx_refill);
++	ovpn_refill_future_buffer(ks, false);
++	ovpn_crypto_key_slot_put(ks);
++}
++
+ static void ovpn_crypto_key_slot_free_state(struct ovpn_crypto_key_slot *ks)
  {
- 	struct ovpn_crypto_key_slot *ks = NULL;
-+	struct ovpn_key_ctx *key;
- 	const char *alg_name;
- 	int ret;
- 
-@@ -174,43 +226,32 @@ ovpn_crypto_key_slot_new(const struct ovpn_key_config *kc)
+ 	memzero_explicit(&ks->epoch_key_send, sizeof(ks->epoch_key_send));
+@@ -395,6 +519,8 @@ ovpn_crypto_key_slot_new(const struct ovpn_key_config *kc)
+ 	spin_lock_init(&ks->tx_lock);
+ 	spin_lock_init(&ks->rx_lock);
+ 	seqcount_spinlock_init(&ks->rx_seqcount, &ks->rx_lock);
++	INIT_WORK(&ks->tx_refill, ovpn_refill_future_buffer_tx);
++	INIT_WORK(&ks->rx_refill, ovpn_refill_future_buffer_rx);
+ 	ks->key_id = kc->key_id;
  	ks->cipher_alg = kc->cipher_alg;
- 	ovpn_key_usage_limit_init(&ks->xmit_limit, kc->cipher_alg);
- 
--	ks->encrypt = ovpn_key_ctx_new("encrypt", alg_name, &kc->encrypt,
--				       true);
--	if (IS_ERR(ks->encrypt)) {
--		ret = PTR_ERR(ks->encrypt);
--		ks->encrypt = NULL;
-+	key = ovpn_key_ctx_new("encrypt", alg_name, &kc->encrypt, true);
-+	if (IS_ERR(key)) {
-+		ret = PTR_ERR(key);
- 		goto destroy_ks;
- 	}
-+	RCU_INIT_POINTER(ks->encrypt, key);
- 
--	ks->decrypt = ovpn_key_ctx_new("decrypt", alg_name, &kc->decrypt,
--				       false);
--	if (IS_ERR(ks->decrypt)) {
--		ret = PTR_ERR(ks->decrypt);
--		ks->decrypt = NULL;
-+	key = ovpn_key_ctx_new("decrypt", alg_name, &kc->decrypt, false);
-+	if (IS_ERR(key)) {
-+		ret = PTR_ERR(key);
- 		goto destroy_ks;
- 	}
-+	RCU_INIT_POINTER(ks->decrypt, key);
- 
- 	return ks;
- 
- destroy_ks:
--	ovpn_crypto_key_slot_free(ks);
-+	ovpn_crypto_key_slot_destroy(ks);
- 	kfree(ks);
- 	return ERR_PTR(ret);
- }
- 
- enum ovpn_cipher_alg ovpn_crypto_key_slot_alg(struct ovpn_crypto_key_slot *ks)
- {
--	const char *alg_name;
--
--	if (!ks->encrypt || !ks->encrypt->tfm)
-+	if (!ks)
- 		return OVPN_CIPHER_ALG_NONE;
- 
--	alg_name = crypto_tfm_alg_name(crypto_aead_tfm(ks->encrypt->tfm));
--
--	if (!strcmp(alg_name, ALG_NAME_AES))
--		return OVPN_CIPHER_ALG_AES_GCM;
--	else if (!strcmp(alg_name, ALG_NAME_CHACHAPOLY))
--		return OVPN_CIPHER_ALG_CHACHA20_POLY1305;
--	else
--		return OVPN_CIPHER_ALG_NONE;
-+	return ks->cipher_alg;
- }
+ 	ks->alg_name = alg_name;
 diff --git a/drivers/net/ovpn/io.c b/drivers/net/ovpn/io.c
-index cc90bb182caa..33aa5ace61a8 100644
+index 4d6502c4f93e..e9d9446e9daf 100644
 --- a/drivers/net/ovpn/io.c
 +++ b/drivers/net/ovpn/io.c
-@@ -124,7 +124,7 @@ void ovpn_decrypt_post(void *data, int ret)
+@@ -105,6 +105,174 @@ static void ovpn_netdev_write(struct ovpn_peer *peer, struct sk_buff *skb)
+ 	local_bh_enable();
+ }
  
- 	payload_offset = ovpn_skb_cb(skb)->payload_offset;
- 	ks = ovpn_skb_cb(skb)->ks;
--	key = ks->decrypt;
-+	key = ovpn_skb_cb(skb)->key;
- 	peer = ovpn_skb_cb(skb)->peer;
- 
- 	/* crypto is done, cleanup skb CB and its members */
-@@ -132,7 +132,7 @@ void ovpn_decrypt_post(void *data, int ret)
++static void ovpn_rx_request_tx_rotation(struct ovpn_crypto_key_slot *ks,
++					const struct ovpn_key_ctx *decrypt)
++{
++	struct ovpn_key_ctx *current_decrypt, *encrypt;
++
++	rcu_read_lock();
++	current_decrypt = rcu_dereference(ks->decrypt);
++	encrypt = rcu_dereference(ks->encrypt);
++	/* only current rx key usage can ask the peer to move forward */
++	if (decrypt == current_decrypt &&
++	    (!encrypt || decrypt->epoch >= encrypt->epoch))
++		ovpn_aead_request_encrypt_epoch(ks, decrypt->epoch + 1);
++	rcu_read_unlock();
++}
++
++/**
++ * ovpn_advance_decrypt_key - promote RX to a target epoch
++ * @ks: key slot containing RX epoch state
++ * @target_epoch: authenticated epoch to promote RX to
++ *
++ * RX promotion consumes future keys up to @target_epoch, keeps the previous
++ * current key as retiring key for reordered packets, and schedules refill for
++ * the consumed future-key slots. Local TX is asked to follow, one epoch per
++ * packet sent.
++ *
++ * Return: 0 on success, -EINPROGRESS if the RX lock is busy, -EALREADY if RX
++ * is already at or beyond @target_epoch, or -EINVAL if the future ring cannot
++ * provide @target_epoch.
++ */
++static int ovpn_advance_decrypt_key(struct ovpn_crypto_key_slot *ks,
++				    u16 target_epoch)
++{
++	u16 stale_count = 0, advance, count, index, stale_index, i;
++	struct ovpn_key_ctx *stale[OVPN_EPOCH_FUTURE_KEYS_COUNT];
++	struct ovpn_key_ctx *old_decrypt, *new_decrypt, *future;
++	struct ovpn_key_ctx *old_retiring;
++	struct ovpn_key_ctx __rcu **slot;
++
++	/* a busy lock means concurrent promotion or refill; the next packet
++	 * from this epoch retries
++	 */
++	if (unlikely(!spin_trylock_bh(&ks->rx_lock)))
++		return -EINPROGRESS;
++
++	old_retiring = rcu_dereference_protected(ks->retiring_key,
++						 lockdep_is_held(&ks->rx_lock));
++	old_decrypt = rcu_dereference_protected(ks->decrypt,
++						lockdep_is_held(&ks->rx_lock));
++	/* current decrypt key is always installed while the slot is alive */
++	if (unlikely(target_epoch <= old_decrypt->epoch)) {
++		spin_unlock_bh(&ks->rx_lock);
++		return -EALREADY;
++	}
++
++	count = ovpn_epoch_future_keys_count(&ks->future_rx_keys);
++	advance = target_epoch - old_decrypt->epoch;
++	/* authenticated epoch must be available in the future ring */
++	if (unlikely(count < advance)) {
++		spin_unlock_bh(&ks->rx_lock);
++		return -EINVAL;
++	}
++
++	/* get the authenticated future key from the ring */
++	index = (ks->future_rx_keys.tail + advance - 1) %
++		OVPN_EPOCH_FUTURE_KEYS_COUNT;
++	slot = &ks->future_rx_keys.keys[index];
++	new_decrypt = rcu_dereference_protected(*slot,
++						lockdep_is_held(&ks->rx_lock));
++	if (WARN_ON_ONCE(!new_decrypt ||
++			 new_decrypt->epoch != target_epoch)) {
++		spin_unlock_bh(&ks->rx_lock);
++		return -EINVAL;
++	}
++
++	write_seqcount_begin(&ks->rx_seqcount);
++	for (i = 0; i < advance; i++) {
++		/* drop skipped future keys when advancing past them */
++		stale_index = (ks->future_rx_keys.tail + i) %
++			      OVPN_EPOCH_FUTURE_KEYS_COUNT;
++		slot = &ks->future_rx_keys.keys[stale_index];
++		future = rcu_replace_pointer(*slot, NULL,
++					     lockdep_is_held(&ks->rx_lock));
++		if (future != new_decrypt)
++			stale[stale_count++] = future;
++	}
++
++	/* late packets after a jump come from the old current epoch */
++	rcu_assign_pointer(ks->retiring_key, old_decrypt);
++	rcu_assign_pointer(ks->decrypt, new_decrypt);
++	WRITE_ONCE(ks->future_rx_keys.tail,
++		   (ks->future_rx_keys.tail + advance) %
++		   OVPN_EPOCH_FUTURE_KEYS_COUNT);
++	ks->future_rx_keys.full = false;
++	write_seqcount_end(&ks->rx_seqcount);
++	spin_unlock_bh(&ks->rx_lock);
++
++	ovpn_schedule_refill(ks, false);
++	/* order the new keys before the old ones die, pairs with smp_rmb in
++	 * ovpn_key_ctx_get
++	 */
++	smp_wmb();
++	if (old_retiring)
++		ovpn_key_ctx_kill(old_retiring);
++	for (i = 0; i < stale_count; i++)
++		ovpn_key_ctx_kill(stale[i]);
++
++	/* tx follows the peer one epoch per packet sent, so that a quiet tx
++	 * never runs past the peer's receive window
++	 */
++	ovpn_aead_request_encrypt_epoch(ks, target_epoch);
++
++	return 0;
++}
++
++/**
++ * ovpn_check_rotate_keys - promote RX after authenticating a future epoch
++ * @peer: peer that supplied the authenticated packet
++ * @ks: key slot containing RX epoch state
++ * @decrypt: key that authenticated the packet
++ *
++ * Current and retiring keys do not move RX state. A future key is promoted only
++ * after authentication has completed, which prevents unauthenticated packets
++ * from forcing epoch advancement.
++ */
++static void ovpn_check_rotate_keys(struct ovpn_peer *peer,
++				   struct ovpn_crypto_key_slot *ks,
++				   struct ovpn_key_ctx *decrypt)
++{
++	struct ovpn_key_ctx *current_decrypt;
++	u16 current_epoch;
++	int ret;
++
++	if (!ks->epoch_format)
++		return;
++
++	/* current key means no promotion is needed */
++	current_decrypt = rcu_access_pointer(ks->decrypt);
++	if (likely(decrypt == current_decrypt))
++		return;
++
++	/* reading the epoch needs no reference because a context is freed only
++	 * after the RCU readers that could have seen it have completed
++	 */
++	rcu_read_lock();
++	current_epoch = rcu_dereference(ks->decrypt)->epoch;
++	rcu_read_unlock();
++	/* retiring or older packets do not move rx forward */
++	if (likely(decrypt->epoch <= current_epoch))
++		return;
++
++	/* a future key is promoted only after successful authentication */
++	ret = ovpn_advance_decrypt_key(ks, decrypt->epoch);
++	if (unlikely(ret == -EALREADY || ret == -EINPROGRESS))
++		return;
++	if (unlikely(ret)) {
++		net_warn_ratelimited("%s: decrypt: cannot advance key to epoch %u\n",
++				     netdev_name(peer->ovpn->dev),
++				     decrypt->epoch);
++		return;
++	}
++
++	/* failures latched while the key was in the future ring still ask
++	 * the peer to leave its epoch
++	 */
++	if (unlikely(atomic_read(&decrypt->decrypt_failure_notified)))
++		ovpn_rx_request_tx_rotation(ks, decrypt);
++}
++
+ void ovpn_decrypt_post(void *data, int ret)
+ {
+ 	struct ovpn_pktid_recv *pktid_recv;
+@@ -133,11 +301,15 @@ void ovpn_decrypt_post(void *data, int ret)
+ 	kfree(ovpn_skb_cb(skb)->crypto_tmp);
  
  	if (unlikely(ret == -EBADMSG)) {
- 		/* retry with a later failure if sending fails */
--		if (unlikely(ovpn_aead_decrypt_failure_record(key)) &&
-+		if (key && unlikely(ovpn_aead_decrypt_failure_record(key)) &&
- 		    ovpn_nl_key_swap_notify(peer, ks->key_id))
- 			atomic_set(&key->decrypt_failure_notified, 0);
+-		/* retry with a later failure if sending fails */
+-		if (key && unlikely(ovpn_aead_decrypt_failure_record(key)) &&
+-		    !ks->epoch_format &&
+-		    ovpn_nl_key_swap_notify(peer, ks->key_id))
+-			atomic_set(&key->decrypt_failure_notified, 0);
++		if (key && unlikely(ovpn_aead_decrypt_failure_record(key))) {
++			/* epoch keys ask the peer to rotate; direct keys retry
++			 * with a later failure if sending fails
++			 */
++			if (ks->epoch_format)
++				ovpn_rx_request_tx_rotation(ks, key);
++			else if (ovpn_nl_key_swap_notify(peer, ks->key_id))
++				atomic_set(&key->decrypt_failure_notified, 0);
++		}
  		goto drop;
-@@ -214,6 +214,7 @@ void ovpn_decrypt_post(void *data, int ret)
- 		ovpn_dev_dstats_rx_dropped(peer->ovpn->dev);
- 	kfree_skb(skb);
- drop_nocount:
-+	ovpn_key_ctx_put(key);
- 	if (likely(ks))
- 		ovpn_crypto_key_slot_put(ks);
- 	ovpn_peer_put(peer);
-@@ -249,6 +250,7 @@ void ovpn_encrypt_post(void *data, int ret)
- 	struct ovpn_crypto_key_slot *ks;
- 	struct sk_buff *skb = data;
- 	struct ovpn_socket *sock;
-+	struct ovpn_key_ctx *key;
- 	struct ovpn_peer *peer;
- 	unsigned int orig_len;
+ 	}
  
-@@ -260,6 +262,7 @@ void ovpn_encrypt_post(void *data, int ret)
+@@ -159,6 +331,8 @@ void ovpn_decrypt_post(void *data, int ret)
+ 		goto drop;
+ 	}
  
- 	ks = ovpn_skb_cb(skb)->ks;
- 	peer = ovpn_skb_cb(skb)->peer;
-+	key = ovpn_skb_cb(skb)->key;
- 
- 	/* crypto is done, cleanup skb CB and its members */
- 	kfree(ovpn_skb_cb(skb)->crypto_tmp);
-@@ -312,6 +315,7 @@ void ovpn_encrypt_post(void *data, int ret)
- 	if (unlikely(skb))
- 		ovpn_dev_dstats_tx_dropped(peer->ovpn->dev);
- 	kfree_skb(skb);
-+	ovpn_key_ctx_put(key);
- 	if (likely(ks))
- 		ovpn_crypto_key_slot_put(ks);
- 	ovpn_peer_put(peer);
-diff --git a/drivers/net/ovpn/skb.h b/drivers/net/ovpn/skb.h
-index 4fb7ea025426..75d64161d774 100644
---- a/drivers/net/ovpn/skb.h
-+++ b/drivers/net/ovpn/skb.h
-@@ -22,6 +22,7 @@
-  * struct ovpn_cb - ovpn skb control block
-  * @peer: the peer this skb was received from/sent to
-  * @ks: the crypto key slot used to encrypt/decrypt this skb
-+ * @key: the key context used to encrypt/decrypt this skb
-  * @crypto_tmp: pointer to temporary memory used for crypto operations
-  *		containing the IV, the scatter gather list and the aead request
-  * @payload_offset: offset in the skb where the payload starts
-@@ -30,6 +31,7 @@
- struct ovpn_cb {
- 	struct ovpn_peer *peer;
- 	struct ovpn_crypto_key_slot *ks;
-+	struct ovpn_key_ctx *key;
- 	void *crypto_tmp;
- 	unsigned int payload_offset;
- 	bool nosignal;
++	ovpn_check_rotate_keys(peer, ks, key);
++
+ 	/* drop the epoch-format tail tag */
+ 	if (ks->tail_tag_size &&
+ 	    unlikely(pskb_trim(skb, skb->len - ks->tail_tag_size)))
 -- 
 2.56.1
 
