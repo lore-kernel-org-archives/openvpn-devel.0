@@ -1,137 +1,130 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F70606A686
-	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 16:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CD2606A32F
+	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 20:13:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=E3cBPNQE;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RSnS19p9;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BNwf05tN;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fgEnyyvJ
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=DQhvQtR/;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TTpIrQqb;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Tvpq8M4Q;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEDlhPvt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Subject:To:Message-ID:Date:
-	MIME-Version:References:In-Reply-To:From:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=A3+9NU52c9nM3ERcUsr/oU4UBwm+q66WsUQUX4zJqzc=; b=E3cBPNQEDXt810knPe1XThBZF0
-	wUEKEgwsYTQch9+3DjiROQZVgxBavUYQrd5x3doGyvizB2ZWhvJQirzXbmk4XDkndnvABX2B1bECg
-	7t0aS61pymW1Yfr39CwqEvtHy8NIa0XlBKpe/iYkzOcjhzTcEALtsJAtDdeCtA7E4H5E=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	d=lists.sourceforge.net; s=beta; h=List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Content-Type:To:Message-ID:Date
+	:From:MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=cATrrGzi1KLBLXLojHg0SEBo/x9xrOMTJddR7LB01GA=; b=DQhvQtR/p+9/yPZJxK6A/c7rvq
+	BKa1USLMrYLO4bFfJ3m/d9nxiJ/jiEpLqgcUPvGFS5Qz7/rlUU6IiZ8dCDwv6+0rHZl2ZX+yFFaaM
+	M24l7MBE0sR8ASQipSf08P+KfAjKx7e5BPQy1x9vJG+st1rfZI/yNk05iSf765uYgvEk=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xex2z-0000000057L-3hiK;
-	Sat, 19 Dec 2026 16:12:37 +0000
+	id 1xf0ni-000000003A4-3Mgo;
+	Sat, 19 Dec 2026 20:13:06 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <robsonapwork@gmail.com>) id 1xex2y-0000000057D-0oyX
+ (envelope-from <robsonapwork@gmail.com>) id 1xf0nh-0000000039x-22lz
  for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 16:12:36 +0000
+ Sat, 19 Dec 2026 20:13:05 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Cc:To:Subject:Message-ID:Date:
- MIME-Version:References:In-Reply-To:From:Sender:Reply-To:
- Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
- List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
- List-Owner:List-Archive; bh=VA6M4kS9Yor01S0lDuEUpn03rri7u8/DGRuJeT3lI78=; b=R
- SnS19p9Lj78Sjs12L3xD0wGnr9cKR0ZwAhwBGDrdEp+/aDFtZnv4Tiq2A5b6KQhp+33iWp+KtNXOP
- GAq8i4AYevdeLv/3213xTLewgrxdI4d4tHU+BbX6RcxT3kdrjc4K4TAn/eWDU3ZeDvFYYBmj+BT+d
- 3EhN5qWXgqMTB5cY=;
+ d=sourceforge.net; s=x; h=Content-Type:To:Subject:Message-ID:Date:From:
+ MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=tGuqslVCmTWUi7uA9ChbxEqNHBErgJU6sb0r9a+mNYs=; b=TTpIrQqbXKZMssotQDEEZgd/cb
+ mjWAaPPKd/OTydRjkuVUz4RCUBTkvprPFTseXNer2oDLgxPXTurn2lpsDKABHeUGzdKEW0oq+93KU
+ cNERl/wYXdXJT8du8p07Dv00PfQ8FMkO2Pe52nxZZKZd2rvxWAcvTKjAOkX98EGDdFnU=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Cc:To:Subject:Message-ID:Date:MIME-Version:References:
- In-Reply-To:From:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:To:Subject:Message-ID:Date:From:MIME-Version:Sender:Reply-To
+ :Cc:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=VA6M4kS9Yor01S0lDuEUpn03rri7u8/DGRuJeT3lI78=; b=BNwf05tNP2DbKNykGk3xXxaHti
- 76g/+AgJTfbLgO+34OLfvHStUsnp8c35bzaev42qQfMqlz+atoKn6gD7yB/AwXT6xlGln6Eeeyypu
- pkicZJMPQaqTm93ienJI9Kp+TZdXOxOpSMZBvSP0sXNfd9ctsst+++nvPogklf2zohUs=;
-Received: from mail-ej1-f41.google.com ([209.85.218.41])
+ bh=tGuqslVCmTWUi7uA9ChbxEqNHBErgJU6sb0r9a+mNYs=; b=Tvpq8M4QOwxAgqv1FEpatH9Yrl
+ qGbzKSPLHY0i8TfnpXqfDr5kpPQ2/RYJKYLAnZhB0C3oCQLH9PxVRLBantq0eg4treXoCmFa1LAv6
+ UNme8Ju4QIuELxAWU5TCNWYCQwX7mABttG+s7/pTjxNhzntHMwzIyQnOvMtDoJtmztfw=;
+Received: from mail-ed1-f50.google.com ([209.85.208.50])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xex2x-000000001Bp-0Nmu for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 16:12:36 +0000
-Received: by mail-ej1-f41.google.com with SMTP id
- a640c23a62f3a-c566cf8359cso452919166b.0
+ id 1xf0ng-000000006Q0-3sLh for openvpn-devel@lists.sourceforge.net;
+ Sat, 19 Dec 2026 20:13:05 +0000
+Received: by mail-ed1-f50.google.com with SMTP id
+ 4fb4d7f45d1cf-6b587538a37so3613181a12.2
  for <openvpn-devel@lists.sourceforge.net>;
- Sat, 19 Dec 2026 08:12:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797696748; cv=none;
+ Sat, 19 Dec 2026 12:13:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797711178; cv=none;
  d=google.com; s=arc-20260327;
- b=dJH+27AFupn//m993qAV52qrU+RIqWoSou01wRDUDqi5o3htj+F9IkOb1YSf8ws+hB
- MCm1SBgEusFdZb8HZEiMUgzI3BqeSI1++5UcRVJChtfrmgxnlGit/9NEriUXIi35G1bN
- 0IHsKynP4AgKj0mF9BdXI2q+8s2kzzmqcCivS2jp7C25t4R6kgbkgVCJie+UENdndxTV
- WPa71x7nvQbq43ztPGbU2oLME49cd430f9KmQ2QXhzlHENmhghZeNui6+1y7YNKCepdQ
- CDXBJ/a9Fq4JuAuidTCSffKjL58sGSq2ePGcz5Z7QpNvZBgFeo1tYV76s9MGzv+qwTwB
- yosQ==
+ b=IeHMq4sz4dbWjmjnf1DbT7JuYkBGEl31+yMnpOSsE5uIHWu9e7Tcr13tcJWlGlHhQ5
+ QfyVFvf02Ghw9IQT0wNmRMTOwuJU74z0Q8nQN7a8XT004CoRauju1DZHjxnigWRUWJrM
+ pT6IodSy3SCtzbc9+esH447IiJBcESYkdhYo5RhRcVr5EnywbAiuouJQ4kmuiUpJ33yp
+ S3OAtA7T58jbuC3R3Qa9p7EKO5yDddHuJ+WxxrukPjan/qjYlhp/rSHkvMNNGnI02e6P
+ rg5b+nmxW4Ikpa86iSOgWsHNL6NQFfQDhiJPwNzy47eTwD5ugjSHqYaunBjZJKoZq+gT
+ J/cg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
- :from:dkim-signature;
- bh=VA6M4kS9Yor01S0lDuEUpn03rri7u8/DGRuJeT3lI78=;
- fh=X4gWKCsZdZ4xExncWJB0odHHvfrv+kiTda4Nl9MpRZk=;
- b=hdvPtagxO1CrTLxLbTB7UfheyqWRTGlPRaN+O6oImLUeRiAz9AQfIGfmXuXB3bBVsQ
- 6hF6/mnInGWMA5PCM7jAjScMPz40ADTJqaoIsKZnDgsZA4I7EnU3OctX7ZRFcgTCdvM2
- 6VS53StVuyXYdfZscMdsluxa9CPZbem1MWU3Br/XVJ/mmCvYa9H3wms4zkDDmQGDNX3K
- y5wxNf8XeVLjBpefR4ycYuzsR9iTufS4OySNxLfH1rZPlIjsbkloI74zPJmChSQRRDYq
- 6rKgwcknkFzH7vVVa9OtFYq5Hxl+LGfvjTISlfZIJc4OGgZgD6GsO+zQBexzSyCEx08Q
- r7rg==; darn=lists.sourceforge.net
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=tGuqslVCmTWUi7uA9ChbxEqNHBErgJU6sb0r9a+mNYs=;
+ fh=4NbAC/LsuMLI0S0hprUlLSLCiHwg6SCAifhH718Jh0Q=;
+ b=F+3h8wiHPI8+bwA7gyJnSjsq+K0PH0Joau9225Xanrsbr9TdYJfcZbwBEWiuhDno4B
+ 8d8PKICc4DhyWcKDPGHk0SjILksZzV6+FKEFTM8gNL5YvPxiFwrb8YU62blo+uKMk9RE
+ ZK69aeLNy8QGQUNtjxAp/mqV4Vs0HNaXuuripCEm+3Fm5MMGBry9n/pVa2WtZcLDWfyK
+ 37tZ0KXarUQNGAaJOopJfWMj+EuO63ToiccbJSsogcXXp1Iuq30/qufSG2ttDqomuHB/
+ OZkit0u6eEKIcfwevZlyI/fUku4NbPXHnNVqV108lTyas092h+Ac2NN64XyW3m7u6rvd
+ OIWg==; darn=lists.sourceforge.net
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797696748; x=1798301548; darn=lists.sourceforge.net;
- h=content-type:cc:to:subject:message-id:date:mime-version:references
- :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=VA6M4kS9Yor01S0lDuEUpn03rri7u8/DGRuJeT3lI78=;
- b=fgEnyyvJdrgE4bMvRWl0cxdXbwq5uYw4SkHh5zhJJ9BgLh4C8SATyJJFNuWu4P6tXu
- zq/Zj9eytp1ntXJFsVOuIsk3lePcQCjMKOGSGdmauFIMJNoa24q0h8el3wH6isY5wa2B
- ox7j3dEfYYw8k6ZHTuJw2coTCTlxWwjkkEYNIVRlOljNrUnPdNmynWj/dM0oJHOxEgMf
- HfSywa4Vd1+K6LeguR2zQuqj0JSgZRZhNNiFv2PT4eTj5/WGM0FXCdq/DX/ywhnsLQpW
- VZzDVfv1DffTHba3LnT2FiNWq/t24Fc6OBuI2aFHyuvrgLT0lfNc1YlRS0ztZhoFt+6S
- RshA==
+ d=gmail.com; s=20260707; t=1797711178; x=1798315978; darn=lists.sourceforge.net;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=tGuqslVCmTWUi7uA9ChbxEqNHBErgJU6sb0r9a+mNYs=;
+ b=gEDlhPvtZADVec7D05sUU5JC/JC8fg/T/+1oU+wT4nmJs27wGgrxofROWn19aVveYv
+ YXo7aGRlBKyNsMpSN3nUWqB/C5hmjb+DPB++Y0ZnwOkbD/FQ8eVPv8bqiY8xudQRNNso
+ ZPYdBT5fdqikRiEJt300Iy9o2mGNk9htuX/xVwB9Uys5pbOwZG3Ikgnb/SLV59vSU0OM
+ tPH9ZA8sypumohLQBXma96V2/+LiHlHS243+5F+g7vzOoBmPkx4isE+bnNuwX025jhAX
+ ianXKKnIC1SB/eUACLhgDWfW2fL7hX09wolCZkiyZwEAGLmchZg9xnNgDzTM02/Vyp9W
+ ZKyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797696748; x=1798301548;
- h=content-type:cc:to:subject:message-id:date:mime-version:references
- :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=VA6M4kS9Yor01S0lDuEUpn03rri7u8/DGRuJeT3lI78=;
- b=2pZE0thAOMWnYH0y/EBTLsa2W+jHSGEhgEOBw7hVxCl/8RU27A1auEHeFU4F4uGf0Q
- 9H9kl/uZb3f4fydzfRdQxe17I4ekMgQaASN+ehgCLyP/w0cKcca1axHkogrxE6h47NVW
- woqQN7LWxM6QXiWZ2r3hKY7bDiYOgRZ8kzXBu8XPDDfDkt11YauPLpDtPxxnR1jO10wI
- 8jtIp6Yjm1Gckey2hJtETCi14YSNgfMs6PAsF3+/DzGxDe9z6BkaiYcHxSnqlpH+owqB
- dwVHnGK9nd7709uZcrTbi1I5FNvfxlArgzOHR0wolErVWphiHNGYJglc7TK9VsxN03VK
- PUqQ==
-X-Gm-Message-State: AB4q+uEp32hYv5bKqJJdka7IUTXp0GPt62uS0w3hofS7wRkqZ0Qy1Awh
- tcROFxdJ3WmRk4qHHhOF4eo1CK63jKpYfHCnYIWB4eeQIyN1zkJ4JoftS0uhjq/JzQr0rqziePD
- 6nYuSqp7gsGwrdZJZ4EFy6GoZ9Zw1etvhCg==
-X-Gm-Gg: AZFdTZfRSzWCa5kQzOPQ2whL+SjgPR7EmfKJKos4RMtmrRYFiL3cvCzbDTqW2eZIkS+
- P3EbUu0+6NNI0a9OgOGnl81r6Z/6AyPkudQQb/2fT+tE2vNX1Ch1kV15p9V6FHUMCJt3NutVn1+
- vVw3jPGH3/GxDyPDlcDBV4pMxLax8VFxVvEZtojTj8HwLu89r6M7FQ2KH9cQff8XMBz0G8gi+23
- tB7mxTiHd5N/F5Hn4l3Jdrmg0a9earSp7/9EQDbOIPN7PFdbo9SYpCxXY5oWOtiWxd/gcNuXk2f
- 0jBDetqc7/zQV5RP1bO+HlbLM4PQbxtsYL8DONGh1jdlJLBPayX6Q2h/5iucnutk96G1RMAr/Fo
- 7Ol+jGUJOwsb6h8Tf1sgEctJuIvDMt2CMEj6PPBnWgTVbE3n41tKXcjfCqg80IBVWmzlQkSz90r
- JeXnNmCFI9Xg==
-X-Received: by 2002:a17:906:c112:b0:c51:24ea:2bd with SMTP id
- a640c23a62f3a-c599c7695afmr101540566b.39.1797696748029; Sat, 19 Dec 2026
- 08:12:28 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797711178; x=1798315978;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=tGuqslVCmTWUi7uA9ChbxEqNHBErgJU6sb0r9a+mNYs=;
+ b=YAu4o+2XV6xZ3rJqT17q/fOdsK20DLplvMInAn+JQu5Fa2/kMr70ZcW5ZTXcnXzz+B
+ WLFdz+w+ZBNLJfcIczI3vfZur2xfrU7Cz8GVSFT2U3XGDxbRZb4xv9DRtKdin9tsgkPT
+ BgwGpB1GybcxoZvBa/7Adg+qprdgLKXAxlUSIzEjhI3H1BT7owxp4BwbZLlpQSG4NdCU
+ 2GBu/QrEgPuEW4Ftm72m40Yt2gMJKQcGG4Fr6MImBIBuNiaj27e8HXmdoUKkHizr3qTd
+ dJM9o+L1Ouz9j0Yes9vlAKYtbKToKWAdXbXgfrkW6S1QgM5iD8g0VOJqmURPAGyZTzDq
+ /ZLg==
+X-Gm-Message-State: AB4q+uGp5ineIe6GBdv43TL4bv5jwQSdp6DcUj5gnMUf4VHu/1kucnQk
+ sVFG7QEsEuM49YAwChEYFdu71sY9SZk+x+vFXRX2YSZuorjInV8CCQBrPYOCYZUXXlTTzaFMtWk
+ Okq0I90v1qpNyGjlPfAHN5/VmUP9DZ7L6Cw==
+X-Gm-Gg: AZFdTZfnfF3Q/GpdYA02XuXDTirXwvdeuzZw0JuzqTyjqlcEy8Gd5PWW86KeRPAl1wy
+ B6lAcbZ5BldjQ6D4GhYfWewGHM+vdwr76nhUCAo2kEcr2vCqQWNUsJC0CYzea3Fn09r4YEmiPxU
+ lW+KfFGMI7YkyWbKBBi7Qm/0g67BfPUGrfayr7r6Jo1etUENQXXH7IeTiXVUjROtwp7BF4Tgbk+
+ p9EzK7vaYUi/BuTmOhhX5a20cw6jCd9ZSLDbZn6uGxBPYSEgkJGzDdU11XK6iohU/XUcUNeyGrm
+ 2IJ0PABoiopZFnvHv3DNpn05CVr/IokSUWhZOFlTeKSFHDWKbA/5AMF6tY77ZwXiY84r87kn3+y
+ wEhVkQ7P+vLxW6pNr0877kcK2QpHFy2fYgu7lgff/1jKAggwtRcs46MWThdM=
+X-Received: by 2002:a05:6402:3254:20b0:6ba:3738:aa76 with SMTP id
+ 4fb4d7f45d1cf-6ce6505a007mr886455a12.28.1797711178167; Sat, 19 Dec 2026
+ 12:12:58 -0800 (PST)
 Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 19 Dec 2026 08:12:27 -0800
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 19 Dec 2026 10:12:27 -0600
-From: Robson Pereira <robsonapwork@gmail.com>
-In-Reply-To: <CAKcchat-GOCROKFHMiqYd=MKJDxpkaMR13H4wpkb7yLP=cfy0Q@mail.gmail.com>
-References: <CAKcchat-GOCROKFHMiqYd=MKJDxpkaMR13H4wpkb7yLP=cfy0Q@mail.gmail.com>
+ HTTPREST; Sat, 19 Dec 2026 12:12:55 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 08:12:27 -0800
-X-Gm-Features: Aa3M54rZQlPzyS_4XHVG0lWTnNT8SiXnUyBV9CfKqQpLM2hf0G__lt8F3Sbjg30
-Message-ID: <CAKcchauiHTgyWDSLZvr=aaFE4k3eENEXeSE1+EnUdNxGqOoSTQ@mail.gmail.com>
+From: Robson Pereira <robsonapwork@gmail.com>
+Date: Sat, 19 Dec 2026 12:12:55 -0800
+X-Gm-Features: Aa3M54q7VNUuJrBtBfxilyujqh5tFpNWbJjZhj4kicPIP76G1FOvth82HLGvLUw
+Message-ID: <CAKcchas-5iULqOVx0OUBSnBuU65G_vFV_oj7_DUC+4G15b_hhw@mail.gmail.com>
 To: openvpn-devel@lists.sourceforge.net
+Content-Type: multipart/mixed; boundary="0000000000002f33f906630240c0"
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xex2x-000000001Bp-0Nmu
-Subject: Re: [Openvpn-devel] [PATCH] Add optional Landlock filesystem
- sandbox (--sandbox landlock)
+X-Headers-End: 1xf0ng-000000006Q0-3sLh
+Subject: [Openvpn-devel] [PATCH] dco: let --client-nat and --block-ipv6
+ disable data channel offload
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -141,291 +134,131 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-Cc: gert@greenie.muc.de
-Content-Type: multipart/mixed; boundary="===============7613685030340057238=="
-X-Spam-Status: No, score=1.9 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Spam-Level: *
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7613685030340057238==
-Content-Type: multipart/alternative; boundary="000000000000148c3f0662fee461"
+--0000000000002f33f906630240c0
+Content-Type: multipart/alternative; boundary="0000000000002f33f806630240be"
 
---000000000000148c3f0662fee461
+--0000000000002f33f806630240be
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Gert, Frank,
+Hi,
 
-A gentle ping on this one. It still applies cleanly to current master
-(1564f92). Frank, if it helps, could you put it into Gerrit like the
-crl-verify and dhcp-option patches, so it gets the CI builds? I'll
-follow the review there.
+This is for GitHub #1165: --client-nat only works in userspace, so
+with DCO it silently does nothing. The patch adds it to
+dco_check_option(), next to --fragment and compression, so OpenVPN
+falls back to the userspace data path and prints a note saying why.
 
-I know it's a much bigger patch than those two, so no rush. If you'd
-rather I split it differently or send a rebased v2, just say.
+I added --block-ipv6 as well, since it is in the same situation (the
+ICMPv6 answer is built in process_ip_header()), and there it means
+IPv6 goes into the tunnel even though the config asks to block it.
+Happy to drop that half if you'd rather keep this to client-nat.
+(It doesn't touch the server-side direction problem from #1191, which
+PR #1197 is working on.)
 
-Thanks,
+I don't have a kernel with ovpn here, so I tested with a DCO-enabled
+build and gdb forcing dco_available() to return true: before the
+patch OpenVPN kept DCO on with either option, now it turns it off and
+prints the note. Without the options nothing changes. make check
+passes, apart from t_net, which needs a dummy interface my test box
+doesn't have.
+
+One thing I left alone: a server can also push both options, and a
+DCO client still ignores them then. Rejecting them in
+dco_check_pull_options() would stop clients that connect fine today,
+so that seemed like your call. I can add it if you want.
+
+Patch attached (git format-patch). Frank, if Gerrit is easier, feel
+free to push it there like last time. It was written with help from
+Claude, as the Assisted-by line says.
+
 Robson
 
-On Wed, Dec 02, 2026 02:16 PM, Robson Pereira <robsonapwork@gmail.com>
-wrote:
-
-> Hi Gert, hi all,
->
-> This follows up on the "[RFC] Optional Landlock filesystem sandbox after
-> privilege drop (Linux)" thread. Following Gert's feedback, the option is
-> named "--sandbox landlock" rather than --landlock, the change is a single
-> patch, the man page and Changes.md are updated, and the structure follows
-> OpenSSH (one sandbox interface with per-platform backends, privileged work
-> kept outside the sandbox, and a hard failure if the sandbox can't be
-> applied).
->
-> The patch is attached as git format-patch output (applies with git am on
-> current master), so that the mail client can't mangle whitespace. I'm
-> happy to resend it with git send-email or push it to Gerrit if you
-> prefer.
->
-> For the three open questions in the RFC:
-> 1. Scripts and plugins: refused for now, with a clear error.
-> 2. Kernels without Landlock: fatal error.
-> 3. SIGHUP: supported. The config file stays readable, and edits saved
-> by rename (editors, sed -i) are handled.
->
-> Two things came up during testing that changed the design compared to
-> the RFC:
-> - In 2.7+ the default dns-updown command is executed directly when
-> running as root. Inside the sandbox it could not run, so DNS settings
-> would not be reverted on disconnect. With --sandbox, the existing
-> privileged dns-updown runner is now always used, and it is forked
-> before privileges are dropped.
-> - Landlock rules are bound to inodes. A renewed CRL installed via
-> mv makes OpenVPN see the change, fail to reopen the file and then
-> reject every client. Read access is therefore granted to the directory
-> that holds each file (never / or /etc itself). The man page explains
-> this and recommends a dedicated directory.
->
-> Testing (Linux 6.18, Landlock ABI 7):
-> - "make check" passes, including the new test_sandbox. CMake builds
-> pass with and without <linux/landlock.h>, and a build without it
-> rejects the option.
-> - The Landlock part of test_sandbox fails as expected when
-> landlock_restrict_self() is stubbed out.
-> - End-to-end test with a server, and a client in a separate network
-> namespace, both run with --sandbox landlock, the client with --user
-> nobody: tunnel traffic, status and ifconfig-pool-persist updates,
-> a revoked client rejected via the CRL, client SIGUSR1, the CRL
-> replaced via mv while valid clients keep connecting, a config edited
-> with sed -i followed by SIGHUP, dns-updown up and down through the
-> runner (exit status 0), and a SIGHUP that points --ca at a file
-> outside the allowed paths, which fails with "Permission denied" from
-> the kernel. All 25 checks pass; I can send the script if useful.
->
-> Possible follow-ups, if this one is accepted: Landlock network rules
-> (ABI 4) to limit TCP bind/connect, Landlock scoping (ABI 6), and
-> script support.
->
-> Disclosure, as in the RFC: this was written with substantial help from
-> an AI coding assistant (Claude). I have reviewed every line and am
-> responsible for it, and I'm happy to answer questions on any part.
->
-> Thanks,
-> Robson
->
-> 15 files changed, 1356 insertions(+)
->
-> On Wed, Dec 02, 2026 02:11 AM, Gert Doering <gert@greenie.muc.de> wrote:
->
->> Hi,
->>
->> On Tue, Dec 01, 2026 at 07:40:20PM -0500, Robson Pereira wrote:
->> > Before writing any code I'd like to ask whether an optional, Linux-only
->> > sandbox based on Landlock would be welcome, and if so, how you'd want it
->> > scoped.
->>
->> I think the suggested approach is reasonable, and would like to see
->> it happen.  I'd go along with most of your suggestions for the first
->> round :-)
->>
->> A few notes
->>
->>  - have a look at OpenSSH, how they do their sandboxing across various
->>    OSes, and if we can learn about it
->>
->>  - please do not make the option "--landlock", but more something
->>    extensible for when we add, say, macOS sandboxing - so maybe
->>    "--sandbox landlock"?  Not sure this is the best way, but creating
->>    very platform specific options is generally making later extensibility
->>    more painful.
->>
->>  - use of AI is fine, but you(!) own the code, and take responsibility,
->>    so please be sure you fully understand what you submit.
->>
->>  - patch granularity - please don't go for a many-patches set, because
->>    "more patches = more work for me".  I think this can be done with just
->>    one larger patch - you need configure & unit test to test the actual
->>    code, so the only thing that could be reasonably split off is
->>    "options.c for the generic parts", and those are just a few lines
->>    which doesn't make much sense.
->>
->>  - documentation, of course ;-)
->>
->> gert
->>
->> --
->> "If was one thing all people took for granted, was conviction that if you
->>  feed honest figures into a computer, honest figures come out. Never
->> doubted
->>  it myself till I met a computer with a sense of humor."
->>                              Robert A. Heinlein, The Moon is a Harsh
->> Mistress
->>
->> Gert Doering - Munich, Germany
->> gert@greenie.muc.de
->>
->
-
---000000000000148c3f0662fee461
+--0000000000002f33f806630240be
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<html><body><div dir=3D"auto">Hi Gert, Frank,<br><br>A gentle ping on this =
-one. It still applies cleanly to current master<br>(1564f92). Frank, if it =
-helps, could you put it into Gerrit like the<br>crl-verify and dhcp-option =
-patches, so it gets the CI builds? I&#39;ll<br>follow the review there.<br>=
-<br>I know it&#39;s a much bigger patch than those two, so no rush. If you&=
-#39;d<br>rather I split it differently or send a rebased v2, just say.<br><=
-br>Thanks,<br>Robson</div></body></html><br><div class=3D"gmail_extra"><div=
->On Wed, Dec 02, 2026 02:16 PM, Robson Pereira &lt;<a href=3D"mailto:robson=
-apwork@gmail.com">robsonapwork@gmail.com</a>&gt; wrote:<br><blockquote clas=
-s=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pad=
-ding-left:1ex"><div><div dir=3D"auto">Hi Gert, hi all,<br><br>This follows =
-up on the &quot;[RFC] Optional Landlock filesystem sandbox after<br>privile=
-ge drop (Linux)&quot; thread. Following Gert&#39;s feedback, the option is<=
-br>named &quot;--sandbox landlock&quot; rather than --landlock, the change =
-is a single<br>patch, the man page and Changes.md are updated, and the stru=
-cture follows<br>OpenSSH (one sandbox interface with per-platform backends,=
- privileged work<br>kept outside the sandbox, and a hard failure if the san=
-dbox can&#39;t be<br>applied).<br><br>The patch is attached as git format-p=
-atch output (applies with git am on<br>current master), so that the mail cl=
-ient can&#39;t mangle whitespace. I&#39;m<br>happy to resend it with git se=
-nd-email or push it to Gerrit if you<br>prefer.<br><br>For the three open q=
-uestions in the RFC:<br> 1. Scripts and plugins: refused for now, with a cl=
-ear error.<br> 2. Kernels without Landlock: fatal error.<br> 3. SIGHUP: sup=
-ported. The config file stays readable, and edits saved<br>    by rename (e=
-ditors, sed -i) are handled.<br><br>Two things came up during testing that =
-changed the design compared to<br>the RFC:<br> - In 2.7+ the default dns-up=
-down command is executed directly when<br>   running as root. Inside the sa=
-ndbox it could not run, so DNS settings<br>   would not be reverted on disc=
-onnect. With --sandbox, the existing<br>   privileged dns-updown runner is =
-now always used, and it is forked<br>   before privileges are dropped.<br> =
-- Landlock rules are bound to inodes. A renewed CRL installed via<br>   mv =
-makes OpenVPN see the change, fail to reopen the file and then<br>   reject=
- every client. Read access is therefore granted to the directory<br>   that=
- holds each file (never / or /etc itself). The man page explains<br>   this=
- and recommends a dedicated directory.<br><br>Testing (Linux 6.18, Landlock=
- ABI 7):<br> - &quot;make check&quot; passes, including the new test_sandbo=
-x. CMake builds<br>   pass with and without &lt;linux/landlock.h&gt;, and a=
- build without it<br>   rejects the option.<br> - The Landlock part of test=
-_sandbox fails as expected when<br>   landlock_restrict_self() is stubbed o=
-ut.<br> - End-to-end test with a server, and a client in a separate network=
-<br>   namespace, both run with --sandbox landlock, the client with --user<=
-br>   nobody: tunnel traffic, status and ifconfig-pool-persist updates,<br>=
-   a revoked client rejected via the CRL, client SIGUSR1, the CRL<br>   rep=
-laced via mv while valid clients keep connecting, a config edited<br>   wit=
-h sed -i followed by SIGHUP, dns-updown up and down through the<br>   runne=
-r (exit status 0), and a SIGHUP that points --ca at a file<br>   outside th=
-e allowed paths, which fails with &quot;Permission denied&quot; from<br>   =
-the kernel. All 25 checks pass; I can send the script if useful.<br><br>Pos=
-sible follow-ups, if this one is accepted: Landlock network rules<br>(ABI 4=
-) to limit TCP bind/connect, Landlock scoping (ABI 6), and<br>script suppor=
-t.<br><br>Disclosure, as in the RFC: this was written with substantial help=
- from<br>an AI coding assistant (Claude). I have reviewed every line and am=
-<br>responsible for it, and I&#39;m happy to answer questions on any part.<=
-br><br>Thanks,<br>Robson<br><br> 15 files changed, 1356 insertions(+)<br></=
-div></div><br><div class=3D"gmail_extra"><div>On Wed, Dec 02, 2026 02:11 AM=
-, Gert Doering &lt;<a href=3D"mailto:gert@greenie.muc.de" target=3D"_blank"=
->gert@greenie.muc.de</a>&gt; wrote:<br><blockquote class=3D"gmail_quote" st=
-yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<b=
-r>
-<br>
-On Tue, Dec 01, 2026 at 07:40:20PM -0500, Robson Pereira wrote:<br>
-&gt; Before writing any code I&#39;d like to ask whether an optional, Linux=
--only<br>
-&gt; sandbox based on Landlock would be welcome, and if so, how you&#39;d w=
-ant it<br>
-&gt; scoped.<br>
-<br>
-I think the suggested approach is reasonable, and would like to see<br>
-it happen.=C2=A0 I&#39;d go along with most of your suggestions for the fir=
-st<br>
-round :-)<br>
-<br>
-A few notes<br>
-<br>
-=C2=A0- have a look at OpenSSH, how they do their sandboxing across various=
-<br>
-=C2=A0 =C2=A0OSes, and if we can learn about it<br>
-<br>
-=C2=A0- please do not make the option &quot;--landlock&quot;, but more some=
-thing <br>
-=C2=A0 =C2=A0extensible for when we add, say, macOS sandboxing - so maybe <=
-br>
-=C2=A0 =C2=A0&quot;--sandbox landlock&quot;?=C2=A0 Not sure this is the bes=
-t way, but creating<br>
-=C2=A0 =C2=A0very platform specific options is generally making later exten=
-sibility<br>
-=C2=A0 =C2=A0more painful.<br>
-<br>
-=C2=A0- use of AI is fine, but you(!) own the code, and take responsibility=
-,<br>
-=C2=A0 =C2=A0so please be sure you fully understand what you submit.<br>
-<br>
-=C2=A0- patch granularity - please don&#39;t go for a many-patches set, bec=
-ause<br>
-=C2=A0 =C2=A0&quot;more patches =3D more work for me&quot;.=C2=A0 I think t=
-his can be done with just<br>
-=C2=A0 =C2=A0one larger patch - you need configure &amp; unit test to test =
-the actual<br>
-=C2=A0 =C2=A0code, so the only thing that could be reasonably split off is<=
-br>
-=C2=A0 =C2=A0&quot;options.c for the generic parts&quot;, and those are jus=
-t a few lines<br>
-=C2=A0 =C2=A0which doesn&#39;t make much sense.<br>
-<br>
-=C2=A0- documentation, of course ;-)<br>
-<br>
-gert<br>
-<br>
--- <br>
-&quot;If was one thing all people took for granted, was conviction that if =
-you <br>
-=C2=A0feed honest figures into a computer, honest figures come out. Never d=
-oubted <br>
-=C2=A0it myself till I met a computer with a sense of humor.&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Robert A. Heinlein, The Moon is a Harsh Mist=
-ress<br>
-<br>
-Gert Doering - Munich, Germany=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0<a href=3D"mailt=
-o:gert@greenie.muc.de" target=3D"_blank">gert@greenie.muc.de</a><br>
-</blockquote></div></div></blockquote></div></div>
+<html><body><div dir=3D"auto">Hi,<br><br>This is for GitHub #1165: --client=
+-nat only works in userspace, so<br>with DCO it silently does nothing. The =
+patch adds it to<br>dco_check_option(), next to --fragment and compression,=
+ so OpenVPN<br>falls back to the userspace data path and prints a note sayi=
+ng why.<br><br>I added --block-ipv6 as well, since it is in the same situat=
+ion (the<br>ICMPv6 answer is built in process_ip_header()), and there it me=
+ans<br>IPv6 goes into the tunnel even though the config asks to block it.<b=
+r>Happy to drop that half if you&#39;d rather keep this to client-nat.<br>(=
+It doesn&#39;t touch the server-side direction problem from #1191, which<br=
+>PR #1197 is working on.)<br><br>I don&#39;t have a kernel with ovpn here, =
+so I tested with a DCO-enabled<br>build and gdb forcing dco_available() to =
+return true: before the<br>patch OpenVPN kept DCO on with either option, no=
+w it turns it off and<br>prints the note. Without the options nothing chang=
+es. make check<br>passes, apart from t_net, which needs a dummy interface m=
+y test box<br>doesn&#39;t have.<br><br>One thing I left alone: a server can=
+ also push both options, and a<br>DCO client still ignores them then. Rejec=
+ting them in<br>dco_check_pull_options() would stop clients that connect fi=
+ne today,<br>so that seemed like your call. I can add it if you want.<br><b=
+r>Patch attached (git format-patch). Frank, if Gerrit is easier, feel<br>fr=
+ee to push it there like last time. It was written with help from<br>Claude=
+, as the Assisted-by line says.<br><br>Robson<br></div></body></html>
 
---000000000000148c3f0662fee461--
+--0000000000002f33f806630240be--
+--0000000000002f33f906630240c0
+Content-Type: text/x-patch; charset="UTF-8"; 
+	name="0001-dco-let-client-nat-and-block-ipv6-disable-data-chann.patch"
+Content-Disposition: attachment; 
+	filename="0001-dco-let-client-nat-and-block-ipv6-disable-data-chann.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: ab37002bee42da2c_0.1
 
-
---===============7613685030340057238==
+RnJvbSA0N2FjZmQyMzk1Y2RlODkzNjBiM2NmNzg3ZDQ2ODFkM2FmYjQxZTc1IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2Jzb24gUGVyZWlyYSA8cm9ic29uYXB3b3JrQGdtYWlsLmNv
+bT4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAyMDowODoxMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hd
+IGRjbzogbGV0IC0tY2xpZW50LW5hdCBhbmQgLS1ibG9jay1pcHY2IGRpc2FibGUgZGF0YSBjaGFu
+bmVsCiBvZmZsb2FkCgpCb3RoIG9wdGlvbnMgd29yayBvbiB0aGUgZGF0YSBwYWNrZXRzIGluIHVz
+ZXJzcGFjZTogLS1jbGllbnQtbmF0CnJld3JpdGVzIGFkZHJlc3NlcyBpbiBwcm9jZXNzX2lwX2hl
+YWRlcigpLCBhbmQgLS1ibG9jay1pcHY2IGFuc3dlcnMKSVB2NiBwYWNrZXRzIHdpdGggYW4gSUNN
+UHY2IGVycm9yIHRoZXJlLiBXaXRoIG92cG4tZGNvIHRoZSBkYXRhCnBhY2tldHMgbmV2ZXIgcmVh
+Y2ggdXNlcnNwYWNlLCBzbyBib3RoIG9wdGlvbnMgYXJlIHNpbGVudGx5IGlnbm9yZWQuCkZvciAt
+LWJsb2NrLWlwdjYgdGhhdCBtZWFucyBJUHY2IGdvZXMgaW50byB0aGUgdHVubmVsIGV2ZW4gdGhv
+dWdoIHRoZQpjb25maWcgYXNrcyBmb3IgaXQgdG8gYmUgYmxvY2tlZC4KCkFkZCB0aGVtIHRvIGRj
+b19jaGVja19vcHRpb24oKSwgbGlrZSAtLWZyYWdtZW50IGFuZCBjb21wcmVzc2lvbiwgc28KT3Bl
+blZQTiBmYWxscyBiYWNrIHRvIHRoZSB1c2Vyc3BhY2UgZGF0YSBwYXRoIGFuZCBzYXlzIHdoeS4K
+ClRlc3RlZCBvbiBhIGNsaWVudCB3aXRoIGEgRENPLWVuYWJsZWQgYnVpbGQsIHdpdGggZ2RiIG1h
+a2luZwpkY29fYXZhaWxhYmxlKCkgcmV0dXJuIHRydWUgdG8gc3RhbmQgaW4gZm9yIGEga2VybmVs
+IHdpdGggb3ZwbjoKYmVmb3JlLCBPcGVuVlBOIGtlcHQgRENPIG9uIHdpdGggZWl0aGVyIG9wdGlv
+bjsgbm93IGl0IHByaW50cwoiTm90ZTogLS1jbGllbnQtbmF0IGRpc2FibGVzIGRhdGEgY2hhbm5l
+bCBvZmZsb2FkLiIgKG9yIHRoZQotLWJsb2NrLWlwdjYgb25lKSBhbmQgdHVybnMgRENPIG9mZi4g
+V2l0aG91dCBlaXRoZXIgb3B0aW9uIERDTyBzdGF5cwpvbiBhcyBiZWZvcmUuCgpHaXRIdWI6IGNs
+b3NlcyBPcGVuVlBOL29wZW52cG4jMTE2NQpBc3Npc3RlZC1ieTogQ2xhdWRlIENvZGU6Y2xhdWRl
+LW9wdXMtNS01ClNpZ25lZC1vZmYtYnk6IFJvYnNvbiBQZXJlaXJhIDxyb2Jzb25hcHdvcmtAZ21h
+aWwuY29tPgotLS0KIHNyYy9vcGVudnBuL2Rjby5jIHwgMTQgKysrKysrKysrKysrKysKIDEgZmls
+ZSBjaGFuZ2VkLCAxNCBpbnNlcnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvc3JjL29wZW52cG4vZGNv
+LmMgYi9zcmMvb3BlbnZwbi9kY28uYwppbmRleCAzYzg1YzExZC4uYTU1ZjBkMWEgMTAwNjQ0Ci0t
+LSBhL3NyYy9vcGVudnBuL2Rjby5jCisrKyBiL3NyYy9vcGVudnBuL2Rjby5jCkBAIC00ODIsNiAr
+NDgyLDIwIEBAIGRjb19jaGVja19vcHRpb24obXNnbHZsX3QgbXNnbGV2ZWwsIGNvbnN0IHN0cnVj
+dCBvcHRpb25zICpvKQogICAgIH0KICNlbmRpZgogCisgICAgLyogdGhlc2UgcmV3cml0ZSBvciBh
+bnN3ZXIgcGFja2V0cyBpbiB1c2Vyc3BhY2UsIHdoaWNoIG5ldmVyIHNlZXMgdGhlCisgICAgICog
+ZGF0YSBwYWNrZXRzIHdoZW4gb3Zwbi1kY28gaXMgaW4gdXNlICovCisgICAgaWYgKG8tPmNsaWVu
+dF9uYXQpCisgICAgeworICAgICAgICBtc2cobXNnbGV2ZWwsICJOb3RlOiAtLWNsaWVudC1uYXQg
+ZGlzYWJsZXMgZGF0YSBjaGFubmVsIG9mZmxvYWQuIik7CisgICAgICAgIHJldHVybiBmYWxzZTsK
+KyAgICB9CisKKyAgICBpZiAoby0+YmxvY2tfaXB2NikKKyAgICB7CisgICAgICAgIG1zZyhtc2ds
+ZXZlbCwgIk5vdGU6IC0tYmxvY2staXB2NiBkaXNhYmxlcyBkYXRhIGNoYW5uZWwgb2ZmbG9hZC4i
+KTsKKyAgICAgICAgcmV0dXJuIGZhbHNlOworICAgIH0KKwogICAgIHN0cnVjdCBnY19hcmVuYSBn
+YyA9IGdjX25ldygpOwogICAgIGNoYXIgKnRtcF9jaXBoZXJzID0gc3RyaW5nX2FsbG9jKG8tPm5j
+cF9jaXBoZXJzLCAmZ2MpOwogICAgIGNvbnN0IGNoYXIgKnRva2VuOwotLSAKMi40My4wCgo=
+--0000000000002f33f906630240c0
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============7613685030340057238==
+--0000000000002f33f906630240c0
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -436,5 +269,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============7613685030340057238==--
+--0000000000002f33f906630240c0--
 
