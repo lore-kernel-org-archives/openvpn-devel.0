@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA5C606A32D
-	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EF7606A32D
+	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=c2Sava5n;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=V7OinjvG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=DaUAPaAB;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=WrS+wdU8
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=FVJOCDKs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=BOHeE8ku;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hejDJYq2;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=XZE2pU/z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qn5iR8ft2hd7JopS4NWZOoO+eLJqnn7O4Lw+3PfFAJ8=; b=c2Sava5n2/Bch+MK68DF8XTRL/
-	kSlCIrP9RNn69YYDKS2W6MJGgV1F3PKlme7HT87xH0mKtk3/wjecNcknxpI6YzFeDzwsNF+PZd5H7
-	G4NNd2VP1V/MQOwrKCtDPWxO79Hzph7QJjKBRapW/pC6ybG4b9earMQHN7pTDnMS0yOU=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=LKLAI2mOLzqeqTCoXPUOCWWpKVQBtAvTXBPzzfM4pkc=; b=FVJOCDKsoLpbHXNE4d98MfCHX7
+	cFifZWdgO7wuplSXYFsL2PboYXljlSAsLOlrmuIg0cKNixVnbN+W0SzJXVfgkJOY6/ic2MrYsd74v
+	YA3dPQ+9ldB5FjAgApzN1hpFRBgOVxVLinY/McoPVqFjInalOcyFNkKcF9/fTIT2DB/k=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xejE6-0000000073b-1inV;
-	Sat, 19 Dec 2026 01:27:10 +0000
+	id 1xejEK-000000004Z1-3RjS;
+	Sat, 19 Dec 2026 01:27:24 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xejDy-000000006vi-1zx1
+ (envelope-from <gerrit@openvpn.net>) id 1xejEI-000000004Xc-1Uv6
  for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 01:27:02 +0000
+ Sat, 19 Dec 2026 01:27:22 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gtzkpMxrEr9BUhELqw9GJc5dI7SuWVNk+VxsX+4WdSs=; b=V7OinjvGI+huo3Nn8AUariF5Gm
- frjri1IOCazSVoerbGDD0ZW9nOZY9ynS5P1RbKrfny6DXCJcH2SRUj9xW+uPJLTM2ZYMi6NRD4wHY
- ZbpL0igK17d9J1iM0LPrMKBUGJq0BtPAZe8PWxXucsaQ2E9BVHuQva+ol8phLP9M8JnI=;
+ bh=V5yNHUd9X7+htjryKCHQTtWJ6CkpM/gxN97qSXmZNrY=; b=BOHeE8kuLY7MKs7OaPeUQk6SXR
+ fSyzqoS5kvZr+qMc21dsdLNdWSrZE8yhMNpM+y6Baj2O5oG7s9ZxGKWC+AANEQKS5xQc4pIkLk0W7
+ 9DoO8bzjhYbVUIPKf5bunPLu2wEdcIdNKHrwJ0uPrpGg/TgSwY+jXxzGUhK7Ml6o4ED4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=gtzkpMxrEr9BUhELqw9GJc5dI7SuWVNk+VxsX+4WdSs=; b=DaUAPaABDlQtrQFl0K9HB+hEKp
- y8uQ7yn7+/zeljd4kGnDESmf36iKq5ZeBLTCgekAGLebl5tigCs4xrHBfLnfQ4aFeTaCyTkCw+Z4s
- aVIrLw+pQDsO6P++qvf23hgbHAbXQsN51/U9wJe8qL84ish6hhG5ZxmCbAdajc7D1j04=;
-Received: from mail-wm1-f44.google.com ([209.85.128.44])
+ bh=V5yNHUd9X7+htjryKCHQTtWJ6CkpM/gxN97qSXmZNrY=; b=hejDJYq2v/jR5NJPCvG4ufwVni
+ rpEwxhkHSsdhnQmGZafITftMIDGqB3MKfnC043CMFYw9AaQ9qglkbxMkiYi+cyZ/oXofxPS5cKXsh
+ uDH4MQtGW01JfJBT9kp5OLx9xIpn36RhCp7gRFHsVQP/xkmO1aAGDKXdFyCcrdq5YPFA=;
+Received: from mail-wr1-f54.google.com ([209.85.221.54])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xejDx-000000004Qk-3XI3 for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 01:27:02 +0000
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a14so24947185e9.1
+ id 1xejE2-000000004Qo-3zBt for openvpn-devel@lists.sourceforge.net;
+ Sat, 19 Dec 2026 01:27:07 +0000
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso1637398f8f.2
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 17:27:01 -0800 (PST)
+ Fri, 18 Dec 2026 17:27:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797643615; x=1798248415; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1797643620; x=1798248420; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=gtzkpMxrEr9BUhELqw9GJc5dI7SuWVNk+VxsX+4WdSs=;
- b=WrS+wdU8HhSafQLHt5pfw1xx94I+WkuQAx6apWj7njgzZixi+6DD1IbzBi0sgZUfX0
- eJcxEBtlOTaYbZL6KODJnfbQb5zLB8Z/34supKtoobEqeAHyMtpD8pce5Hluonn1fxwQ
- QEk9D3t9qrWF+sszJtKn8ZX9SspuFtffmUS/L5qFK/LlojX1R6vtxGlHqIl5eeOz2KRb
- b/2pP0Y4Mjqvmy/FlGyfxt8vVf0W35v7f+kcZTdAoYxt24y6WoEJiY/1Cv+YV6hrPRWc
- 0r2Q13t7KA3xGN0z2AzrDQJirlzizv3n/bvW/TMM5FIhrlgfvcyMYZCoVz/+bh0GXfgV
- E63Q==
+ :content-type; bh=V5yNHUd9X7+htjryKCHQTtWJ6CkpM/gxN97qSXmZNrY=;
+ b=XZE2pU/zPRTmSft8LvLhSTEO46Fo9vP9SmF1QsCFGoQpwjEGrWJNX/1WJZHQTLC4cw
+ H5YR9IX54Pu+833MTThXbc2TyxzclakFlGmZb8yabsLy/yc3HD0JZjBxv0hmxLYxvPOx
+ Yz+qGxNlcobKwDXwhv5s6I/WpEqHfLBqLnJ6v4mGsWdHMp89ounjgbQ9mNr/ZAgNUc9E
+ d2eb9wmcq+622nHWIUCXuPxQ4iAd1fAfBPsmNNKDFTR1KJu6PafJMQU++R5kSsJ1UGa3
+ iNd0rzwRlDvr49le7d2PIJN8eyDmsAIiRBVex5UlTHepFmzGb42ZsqHpd2R+T7EjztGq
+ bawg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797643615; x=1798248415;
+ d=1e100.net; s=20260707; t=1797643620; x=1798248420;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gtzkpMxrEr9BUhELqw9GJc5dI7SuWVNk+VxsX+4WdSs=;
- b=pThQ4oWfmV9fmD+tqUDGzkj5Gqcp2Jhkmt6mJYNynvBZlZUaJKJS4vsbEOCcc2DedW
- zB6a261XqSQt1Ck55t80VcI7/OPqYCS9PUVe8jstAITT0P8hPaonhQA6ij8YkUQ3LVzF
- 5exmuUur2NTH0mYEWP5RLoFQUrqu3/9NGVbLna0EIs0ilpiK+fIR3WCSXAHuVoByz28O
- WvNGGAVcGuRGa9UocKHpOAS6d+lAVYQ8T9IbSFtty9/zYC8fSbTtIEFlNoiEkraZ0Tqx
- 2WgddvVxfsf1NVl+mpw/BBMUOWSMEK6aLD9jgAF75A9AXLRpHd+Qkzki0RKbVrKdubws
- Y0Ig==
-X-Gm-Message-State: AB4q+uFapNX8lHxpxm6rxrZgztXDjhR5p7nZoFNvydQWhQT8uJcKwDIy
- dZT7ZDHMTmz2uu5ZoaSxTrqg7agvctqPT4cDRLzx2dn3ajpfooD+ikIt+vAH8GLmUKEsbJVWwBg
- S/pSS7j49Z/YVRRzScRMPxzvFuQxc/nYQDINijHjkzThLUD2JuRjaaWzn2E2AFT/ngtsFW7YOLz
- VVugsZkQ==
-X-Gm-Gg: AZFdTZexvHFmzz3ZLjKyRAQULHZNomuabzpjXbeyCj2rEMfBDEqIhrz7CSoewH4f2ym
- Jls5EWcaZnTuq5466Pg0Z4R5epjYGUjdyuXEeocuJTtF5NKcl20WYPuATVifaJo6Fo4iX0bR1Dc
- 2c3eL1G0VU/m7QYbJBKjus64YcA+NU6+br8FPDtTg+W5lf8XhrJnxjMEU/EE9uHEVgWSNnZH1kw
- qIqrZvmZcL8ZSDoZuNFNiLDnvPJE0CE3At+iLOQtc9tgExPLhObNQ8DAkrOUKQSW4faipa8qwT3
- seCuAy6c2X7r9qCseVyeFDLb+Q1DH++HQRtTy8toa207refmBVTJu/wc20F8seyJNOI5lpYq56A
- px91awWTs5lCbTTVvb2BbTxdUuZWeAGspMZFbmMOdk16l/J9Uk4LYAR/bYhKBemOMEnws+/pEHY
- 9UsK+8IF3UODScBGen3nM2XQiEv9XwkEHSqphid5lEowI4mCSARnK+dlRUn7PFaUzFTn+dqj6id
- 6VxvajCJlnA0f8yyhh1uWzfQxJ7JPPOE7j1dwNyOAtHWjYHC/jkBOK5cHZnQUgub8e7tztb9jTC
- B/YR6Ir1F9IUIHkRW4GdL3Im+uNAjElWMCSYOlrfbmaJVdBF9l9vRtjt0PIc6JPMYAGv0FFXJf7
- BC43zAL0IEgPx0ztVB/c5i07cMYfP99fAnlPhfcmAkufCEJrX0f5h/XEPCGuFrL2Xx+AHTn28GF
- fPvXhlyoza1ac89EI5KJ8V4qvxanAMnjXM1p7gGw==
-X-Received: by 2002:a05:600c:34c9:b0:4bd:ad09:abff with SMTP id
- 5b1f17b1804b1-4bdb254f237mr1234595e9.19.1797643615183; 
- Fri, 18 Dec 2026 17:26:55 -0800 (PST)
+ bh=V5yNHUd9X7+htjryKCHQTtWJ6CkpM/gxN97qSXmZNrY=;
+ b=J6xo5daIhMZuiaAnGtqhTzZthK6RDGMdql5F/viI6cRW9A2PqOxcpPZbFO7S7abFhe
+ ZGNu+O/P2H2MUSSdlMrt0nkfXScIX3C3GcH5i1Z5JYrEjeLWX8pQw6PTnMSjdVhXUHW5
+ 7j1TUwct+COqyGGXVcHpy8DoVaIxPBHFoHPtgOmpnwGb2ZvAUeEF9swMPuB151+3XDGi
+ 8i5MhYLVOEA3q4oyzaaXVZ40vvQYOrp9bTrjDdjffm+fdooZCeKQTYk/Vb2Ox20ZX1rK
+ 6oEHp8Llj7ya1ttgiZdze3gJlAYxjSKHfQPni6Ci15c+0CH8CDSjOvax/Iq02LzpHBsq
+ kIqg==
+X-Gm-Message-State: AB4q+uFYgQIXSrqCa9Ug8lF17OKBrVjZVkjH+CBLPw9wYvvsV7IK3Y8I
+ cu8cGX0NXus78K87t20oyTwbTbJxCI/e5RDwSrbWmxHl7unkt5Iy/K0rCM2JwXYuUMOT9VwqqTN
+ 0pXT1xGjXcdn8wEc2eOjNt7vqbNaGQtOixt02ZkRnewune0HsfD90nKAderc7zXbTX/jC
+X-Gm-Gg: AZFdTZd3ptO75l1pQd+6IzWNso/KLLrMWbvI5xSoU+JW0fLpMc+BGRcC1R1nOn9EmMx
+ CiisdSoeNj+GGyo2awv/3LcZR9FqEyTQ7b9K6dct1GlkX5lHU6H6tusGCkRy84add6GYbhEDbZJ
+ SM0/TjAXKuJrMTx4D/5vVP678P1knYvJnehETFTnQxpSredOeFZ2x1UWGWO7Lklc0SO/AMJ68Vb
+ IBo3ATBpg5eSd0oBlMrt2teLN2xmqorgC7S0FUakxqmU67qG9gNCly/56+x4BwpZbUaJCoLkfxv
+ RiCV6GdVUEAJSVad4wSxe8xn3M66kyyxAlRUYbTuPbOx6xJIaI/p61/SM7/SONzk5oxAUu6sBMG
+ su6L6+ann/2Lbvf1nIslavp1m5vfC6uagMp0KQBbwIBG5YPJTa1wozX3QbnfDVhdE25qCqWuGLd
+ ybI25gQmKWorgDXXMLoEzmxINBKjnnEiYHh7HSOyJROf5hrHY7vL6ByT5mIeaPfVYNcZ/Na2rR9
+ Vsadb4jxS6QBRmJ2plJycjpjLFX9buR1UqvstAAZS4xBOxarkHDDZfiQPLXGO4lNLooJjg+LLJY
+ SDMZQ8wj8SeInELdjeCsTHhPiS6qzBLe61bglMMOr+vtVUKadTPDbWoE683C0/WRYaJ0bGGxhcH
+ sWkhPJDHbC01yIFGy7Gr+n6Ji4GRdmCFR09VPaZMRshEOIlLMtIl4hByGr1t3dysIZNxJeti/ad
+ bwvBRWn9IY24LeAz4JUpJRWHnEqqk+Sn3+TGgMhA==
+X-Received: by 2002:a05:6000:186b:b0:4aa:8da8:4bbc with SMTP id
+ ffacd0b85a97d-4eee1ccd8d8mr327081f8f.36.1797643620258; 
+ Fri, 18 Dec 2026 17:27:00 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ae2b32sm78609965e9.4.2026.12.18.17.26.54
+ ffacd0b85a97d-4eee238c2f9sm348836f8f.57.2026.12.18.17.26.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 17:26:54 -0800 (PST)
+ Fri, 18 Dec 2026 17:26:59 -0800 (PST)
 X-Google-Original-From: "Hansaem Wi (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sat, 19 Dec 2026 01:26:54 +0000
+Date: Sat, 19 Dec 2026 01:26:59 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: Ief6cb27f745adf127847bc1966732b702ba267e3
-X-Gerrit-Change-Number: 2449
+X-Gerrit-Change-Id: I9a85b3b9f9ec03e5684d02aec634acc13b8ee745
+X-Gerrit-Change-Number: 2450
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2449?usp=email>
-X-Gerrit-Commit: d9eb7165a775aa7ce7eeb8e3ee6e2d229ce82d75
-References: <gerrit.1797643613000.Ief6cb27f745adf127847bc1966732b702ba267e3@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk3NjQzNjEzMDAwLkllZjZjYjI3Zjc0NWFkZjEyNzg0N2JjMTk2NjczMmI3MDJiYTI2N2UzQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <f5a790b7b0fda36bcf0e2f0f46bfcad164c12a56-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2450?usp=email>
+X-Gerrit-Commit: 793d4cf35900f023e6e24facede26bbeff715d8c
+References: <gerrit.1797643618000.I9a85b3b9f9ec03e5684d02aec634acc13b8ee745@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3NjQzNjE4MDAwLkk5YTg1YjNiOWY5ZWMwM2U1Njg0ZDAyYWVjNjM0YWNjMTNiOGVlNzQ1QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <81e275b7ea0ba97dbea58ca9f2ebe82cd8c3bced-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xejDx-000000004Qk-3XI3
-Subject: [Openvpn-devel] [XS] Change in openvpn[master]: env_set: Clear the
- temporary copies of an env value
+X-Headers-End: 1xejE2-000000004Qo-3zBt
+Subject: [Openvpn-devel] [XS] Change in openvpn[master]: manage: Clear
+ management command arguments after use
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +144,7 @@ Reply-To: hansaemw@gmail.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: "Hansaem Wi \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3384703610277372616=="
+Content-Type: multipart/mixed; boundary="===============1667683119417878435=="
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -154,12 +153,12 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3384703610277372616==
+--===============1667683119417878435==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="zvOOZLd/Wpo="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="iiDJZPEKPb4="; charset=UTF-8
 
---zvOOZLd/Wpo=
+--iiDJZPEKPb4=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,109 +171,127 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2449?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2450?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: env_set: Clear the temporary copies of an env value
+Change subject: manage: Clear management command arguments after use
 =2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-env_set: Clear t=
-he temporary copies of an env value
+manage: Clear ma=
+nagement command arguments after use
 
-setenv_str_ex() copies the value with =
-string_mod_const() and builds the
-"name=3Dvalue" string in a local gc arena=
-, then releases both with
-gc_free() without clearing them=2E env_set_add() =
-keeps its own copy, and
-remove_env_item() clears that one when the variable=
- is deleted, but the
-two temporaries stay in freed memory=2E For --auth-use=
-r-pass-verify scripts
-and plugins the value is the client's password, set o=
-nce per
-authentication in verify_user_pass_script() and verify_user_pass_pl=
-ugin()=2E
+GUIs pass the user's password and the=
+ private key passphrase to OpenVPN
+with the "password" management command=
+=2E man_process_command() splits the
+command line with parse_line(), which =
+copies every argument into a gc
+arena, and gc_free() releases those copies =
+without clearing them=2E The
+command line buffer itself is cleared in comma=
+nd_line_next(), as is the
+decoded password-base64 value, but the parsed cop=
+y of the password stays
+in freed memory=2E man_read() also leaves the last =
+bytes it received in a
+256-byte buffer on the stack=2E
 
-Clear both temporaries before gc_free()=2E
+Clear the parsed ar=
+guments before gc_free(), and the receive buffer
+before man_read() returns=
+=2E
 
-Found by scanning fr=
-eed heap blocks for a known password on a server with
---auth-user-pass-veri=
-fy via-env: every client authentication freed two
-blocks from setenv_str_ex=
-() holding the password=2E With this change, none=2E
+Found by scanning freed heap blocks for a known password while a clien=
+t
+got its username and password over the management interface
+(--management=
+-query-passwords): one block freed in man_process_command()
+held the passwo=
+rd=2E With this change, none=2E
 
-Assisted-by: Claude C=
-ode:claude-opus-5-5
-Change-Id: Ief6cb27f745adf127847bc1966732b702ba267e3
-Si=
-gned-off-by: Hansaem Wi <hansaemw@gmail=2Ecom>
+Assisted-by: Claude Code:claude-opus-5-5
+C=
+hange-Id: I9a85b3b9f9ec03e5684d02aec634acc13b8ee745
+Signed-off-by: Hansaem =
+Wi <hansaemw@gmail=2Ecom>
 ---
-M src/openvpn/env_set=2E=
-c
-1 file changed, 5 insertions(+), 0 deletions(-)
+M src/openvpn/manage=2Ec
+1 file changed, 9 in=
+sertions(+), 0 deletions(-)
 
 
 
-  git pull ssh://gerri=
-t=2Eopenvpn=2Enet:29418/openvpn refs/changes/49/2449/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:2941=
+8/openvpn refs/changes/50/2450/1
 
-diff --git a/src/op=
-envpn/env_set=2Ec b/src/openvpn/env_set=2Ec
-index 9494851=2E=2Eed8a22c 1006=
-44
---- a/src/openvpn/env_set=2Ec
-+++ b/src/openvpn/env_set=2Ec
-@@ -375,6 +3=
-75,11 @@
- #if DEBUG_VERBOSE_SETENV
-         msg(M_INFO, "SETENV_ES '%s'", s=
-tr);
- #endif
-+        /* env_set_add() keeps its own copy, which is cleared=
- when the
-+         * variable is deleted=2E The value may be a password, s=
-o clear the
-+         * temporary copies before gc_free() releases them=2E =
-*/
-+        secure_memzero((char *)str, strlen(str));
-+        secure_memze=
-ro((char *)val_tmp, strlen(val_tmp));
+diff --git a/src/openvpn/manage=2Ec b/src=
+/openvpn/manage=2Ec
+index 8c30a13=2E=2E36c2172 100644
+--- a/src/openvpn/man=
+age=2Ec
++++ b/src/openvpn/manage=2Ec
+@@ -2352,6 +2352,13 @@
+         {
+    =
+         man_dispatch_command(man, so, (const char **)parms);
+         }
++
+=
++        /* Commands such as "password" carry secrets; clear the copies
++  =
+       * parse_line() made before gc_free() releases them=2E */
++        fo=
+r (int i =3D 0; i < MAX_PARMS && parms[i]; ++i)
++        {
++            sec=
+ure_memzero(parms[i], strlen(parms[i]));
++        }
      }
-     else
-     {
+ 
+     CLEAR(par=
+ms);
+@@ -2606,6 +2613,8 @@
+             man_reset_client_socket(man, false)=
+;
+         }
+     }
++    /* buf may hold a password command */
++    secure_=
+memzero(buf, sizeof(buf));
+     return len;
+ }
+ 
 
 -- 
-To view,=
- visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2449?usp=3Demail
-To unsub=
-scribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=2E=
-net/settings?usp=3Demail
+To view, visit https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2450?usp=3Demail
+To unsubscribe, or fo=
+r help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?=
+usp=3Demail
 
 Gerrit-MessageType: newchange
-Gerrit-Project: ope=
-nvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Ief6cb27f745adf127847bc1966732=
-b702ba267e3
-Gerrit-Change-Number: 2449
+Gerrit-Project: openvpn
+Gerrit-B=
+ranch: master
+Gerrit-Change-Id: I9a85b3b9f9ec03e5684d02aec634acc13b8ee745
+G=
+errit-Change-Number: 2450
 Gerrit-PatchSet: 1
-Gerrit-Owner: Han=
-saem Wi <hansaemw@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@=
-rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=
-=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Owner: Hansaem Wi <hans=
+aemw@gmail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg=
+>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit=
+-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---zvOOZLd/Wpo=
+--iiDJZPEKPb4=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -283,83 +300,92 @@ rently required from: Arne Schwabe=2E </p>
 <p>Hansaem Wi would like Arne Sc=
 hwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"https://g=
-errit=2Eopenvpn=2Enet/c/openvpn/+/2449?usp=3Demail">View Change</a></p><pre=
+errit=2Eopenvpn=2Enet/c/openvpn/+/2450?usp=3Demail">View Change</a></p><pre=
  class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: p=
-re-wrap;">env_set: Clear the temporary copies of an env value<br><br>setenv=
-_str_ex() copies the value with string_mod_const() and builds the<br>&quot;=
-name=3Dvalue&quot; string in a local gc arena, then releases both with<br>g=
-c_free() without clearing them=2E env_set_add() keeps its own copy, and<br>=
-remove_env_item() clears that one when the variable is deleted, but the<br>=
-two temporaries stay in freed memory=2E For --auth-user-pass-verify scripts=
-<br>and plugins the value is the client&#39;s password, set once per<br>aut=
-hentication in verify_user_pass_script() and verify_user_pass_plugin()=2E<b=
-r><br>Clear both temporaries before gc_free()=2E<br><br>Found by scanning f=
-reed heap blocks for a known password on a server with<br>--auth-user-pass-=
-verify via-env: every client authentication freed two<br>blocks from setenv=
-_str_ex() holding the password=2E With this change, none=2E<br><br>Assisted=
--by: Claude Code:claude-opus-5-5<br>Change-Id: Ief6cb27f745adf127847bc19667=
-32b702ba267e3<br>Signed-off-by: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt;<br>=
----<br>M src/openvpn/env_set=2Ec<br>1 file changed, 5 insertions(+), 0 dele=
-tions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace=
-,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:2=
-9418/openvpn refs/changes/49/2449/1</pre><pre style=3D"font-family: monospa=
-ce,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/env_se=
-t=2Ec b/src/openvpn/env_set=2Ec</span><br><span>index 9494851=2E=2Eed8a22c =
-100644</span><br><span>--- a/src/openvpn/env_set=2Ec</span><br><span>+++ b/=
-src/openvpn/env_set=2Ec</span><br><span>@@ -375,6 +375,11 @@</span><br><spa=
-n> #if DEBUG_VERBOSE_SETENV</span><br><span>         msg(M_INFO, &quot;SETE=
-NV_ES &#39;%s&#39;&quot;, str);</span><br><span> #endif</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+        /* env_set_add() keeps its own =
-copy, which is cleared when the</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+         * variable is deleted=2E The value may be a password, =
-so clear the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
-  * temporary copies before gc_free() releases them=2E */</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+        secure_memzero((char *)str, s=
-trlen(str));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
- secure_memzero((char *)val_tmp, strlen(val_tmp));</span><br><span>     }</=
-span><br><span>     else</span><br><span>     {</span><br></pre><p>To view,=
- visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2449?usp=3Dema=
-il">change 2449</a>=2E To unsubscribe, or for help writing mail filters, vi=
-sit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">setting=
-s</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><d=
-iv itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction=
-"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+=
-/2449?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div>=
+re-wrap;">manage: Clear management command arguments after use<br><br>GUIs =
+pass the user&#39;s password and the private key passphrase to OpenVPN<br>w=
+ith the &quot;password&quot; management command=2E man_process_command() sp=
+lits the<br>command line with parse_line(), which copies every argument int=
+o a gc<br>arena, and gc_free() releases those copies without clearing them=
+=2E The<br>command line buffer itself is cleared in command_line_next(), as=
+ is the<br>decoded password-base64 value, but the parsed copy of the passwo=
+rd stays<br>in freed memory=2E man_read() also leaves the last bytes it rec=
+eived in a<br>256-byte buffer on the stack=2E<br><br>Clear the parsed argum=
+ents before gc_free(), and the receive buffer<br>before man_read() returns=
+=2E<br><br>Found by scanning freed heap blocks for a known password while a=
+ client<br>got its username and password over the management interface<br>(=
+--management-query-passwords): one block freed in man_process_command()<br>=
+held the password=2E With this change, none=2E<br><br>Assisted-by: Claude C=
+ode:claude-opus-5-5<br>Change-Id: I9a85b3b9f9ec03e5684d02aec634acc13b8ee745=
+<br>Signed-off-by: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt;<br>---<br>M src/=
+openvpn/manage=2Ec<br>1 file changed, 9 insertions(+), 0 deletions(-)<br><b=
+r></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; wh=
+ite-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn r=
+efs/changes/50/2450/1</pre><pre style=3D"font-family: monospace,monospace; =
+white-space: pre-wrap;"><span>diff --git a/src/openvpn/manage=2Ec b/src/ope=
+nvpn/manage=2Ec</span><br><span>index 8c30a13=2E=2E36c2172 100644</span><br=
+><span>--- a/src/openvpn/manage=2Ec</span><br><span>+++ b/src/openvpn/manag=
+e=2Ec</span><br><span>@@ -2352,6 +2352,13 @@</span><br><span>         {</sp=
+an><br><span>             man_dispatch_command(man, so, (const char **)parm=
+s);</span><br><span>         }</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+/* Commands such as &quot;password&quot; carry secrets; clear the copies</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+         * parse_line(=
+) made before gc_free() releases them=2E */</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        for (int i =3D 0; i &lt; MAX_PARMS &amp;&am=
+p; parms[i]; ++i)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            =
+secure_memzero(parms[i], strlen(parms[i]));</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        }</span><br><span>     }</span><br><span> <=
+/span><br><span>     CLEAR(parms);</span><br><span>@@ -2606,6 +2613,8 @@</s=
+pan><br><span>             man_reset_client_socket(man, false);</span><br><=
+span>         }</span><br><span>     }</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    /* buf may hold a password command */</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    secure_memzero(buf, sizeof(buf=
+));</span><br><span>     return len;</span><br><span> }</span><br></pre><p>=
+To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2450?u=
+sp=3Demail">change 2450</a>=2E To unsubscribe, or for help writing mail fil=
+ters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail"=
+>settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMes=
+sage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/Vi=
+ewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/o=
+penvpn/+/2450?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"=
+/></div></div>
+
+<div style=3D"display:none"> Gerrit-MessageType: newchange =
 </div>
-
-<div style=3D"display:none"> Gerrit-MessageType: newchange </div>
-<=
-div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div sty=
+le=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:non=
+e"> Gerrit-Change-Id: I9a85b3b9f9ec03e5684d02aec634acc13b8ee745 </div>
+<div=
+ style=3D"display:none"> Gerrit-Change-Number: 2450 </div>
 <div style=3D"di=
-splay:none"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerr=
-it-Change-Id: Ief6cb27f745adf127847bc1966732b702ba267e3 </div>
-<div style=
-=3D"display:none"> Gerrit-Change-Number: 2449 </div>
-<div style=3D"display:=
-none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none"> Gerrit-Owner:=
- Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"=
-> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<=
-div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@list=
-s=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Attent=
-ion: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+splay:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-=
+Owner: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
+<div style=3D"display=
+:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </=
+div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-deve=
+l@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-=
+Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
-</body></html>
---zvOOZLd/Wpo=--
+</body><=
+/html>
+--iiDJZPEKPb4=--
 
 
---===============3384703610277372616==
+--===============1667683119417878435==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============3384703610277372616==
+--===============1667683119417878435==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -370,5 +396,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============3384703610277372616==--
+--===============1667683119417878435==--
 
