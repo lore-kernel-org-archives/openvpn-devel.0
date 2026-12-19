@@ -1,127 +1,140 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4A5606A32D
-	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 03:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCC3606A32D
+	for <openvpn-devel@archiver.kernel.org>; Sat, 19 Dec 2026 06:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ES+j9bCy;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=XHjAoiqu;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=YPj62D1K;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cjrkyPhU
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ZUkW46pP;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Xgz4UJM1;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=QBKGhk7S;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=LCKZ1RY3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:To:Message-ID:Date:From:MIME-Version:Sender:Reply-To:Cc:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=w1FWKgcFVuoPCa3Fw4Icbnllz34ogVLRHuLG4hXwbQs=; b=ES+j9bCyt6A0wamRLZ81OivJfv
-	k40uZTVuSgANG53Hp1O2/EIN5I/uBrjKPa39Kv1Fjh398gpIUd8sB4ez48lTmcXkVuwNHWRtVaji6
-	39oOwc1ZL3eURPUwXzu9GmlvZ0Snv8XZtA12n/8ZlXPBUPJ9kgtHOEuYkN5IKeRm545M=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=gA5e4+rarJZdbMaOe3qUCg69Tmqgs66TyFQDC9Xymy4=; b=ZUkW46pPmcjpqTbxgHT8cC3vQ6
+	ycHckAJ+t+NzMj8y58cJ+8FO2cA9IkvP3PvIw5VM9GisJYm4QMy8fm2xrwpU5lQZq1NMpLt6H/8vR
+	i3daz5dvh8H/2+VRXRsHQMwvNDQUREq/JMG/0REBLk4qhBUVQkKfX9HXX42ew+McAnVU=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xelOg-000000007BE-1bsn;
-	Sat, 19 Dec 2026 03:46:14 +0000
+	id 1xeoLw-000000002s4-0xob;
+	Sat, 19 Dec 2026 06:55:36 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <chenwei791129@gmail.com>) id 1xelOe-000000007B7-2soR
+ (envelope-from <gerrit@openvpn.net>) id 1xeoLu-000000002ry-1WZw
  for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 03:46:12 +0000
+ Sat, 19 Dec 2026 06:55:34 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:To:Subject:Message-ID:Date:From:
- MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
+ Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Oef9WmTk3vqJDt1f7TNCBQ7XG8WUU0B0T5ItbWsRDSs=; b=XHjAoiquFrcxwwaCiiaIp6RTvl
- IcupEX++EwiqgFsWGo0PhPj7g2pODY6k5NXixmeX6sdd5+7thiTLZkI/IJVXh0QDgwS30eNUC7loi
- Qyp6Bf6uTO2sgTnmqBnC3p1TF8aJxLsdEzZwC6rgnRSytILudL6UlrGK0w8Xr21Iwzww=;
+ bh=WteF7L4U384QlJVsmYF4R7TVaH+Ku7pL8V2Mf6i83tQ=; b=Xgz4UJM1qiOehLyp+n6A9dSlAP
+ SC9RHIXkNJe4rAmXGcMJM3iHMJ2MVlR9Y/J8m6hAp60vErIJMEBCP2tJpRKkScf+MMnJkINpwJHPI
+ Ko7sXmD/OTAdhPngBcQil5I8FhFo1p2OBStZLg1lpSPPpAG3DxSjTHccaKoeCv7uf5AA=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:To:Subject:Message-ID:Date:From:MIME-Version:Sender:Reply-To
- :Cc:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
+ Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Oef9WmTk3vqJDt1f7TNCBQ7XG8WUU0B0T5ItbWsRDSs=; b=YPj62D1K1zsxZ4b0uj74sJn6Uc
- tqJF89GXAs4r5V7QCNkTFWsPi7KSyuJEOvz862nUDGJtWndE/DEC0MDuUmTEJZ5Q0R/oXz6YwneYe
- VcFmPXcCnWcPWJn5aaVBPHoblhfIDVSvMteskz3ZfYPXRbfsWvg5D3dpcF8e52SeEtAk=;
-Received: from mail-qk1-f180.google.com ([209.85.222.180])
+ bh=WteF7L4U384QlJVsmYF4R7TVaH+Ku7pL8V2Mf6i83tQ=; b=QBKGhk7SidZaiq95UHIizdbnO6
+ F2xcdpoWVyqh+b5HGGXYRV4liSs7YodR45wQq2gdMpn1XL8DXBsAAWZ/qXxIOgGwMkHzKT6DLmtK5
+ jsW2bGGEwrKUfSXeQ7yJVIxqqxHiFFOwDwRJiXjeDf5ci+jwAiZOpYM4Xk0J08ZVLTt8=;
+Received: from mail-wm1-f50.google.com ([209.85.128.50])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xelOd-000000001Z3-3sd5 for openvpn-devel@lists.sourceforge.net;
- Sat, 19 Dec 2026 03:46:12 +0000
-Received: by mail-qk1-f180.google.com with SMTP id
- af79cd13be357-94958650b09so243032485a.1
+ id 1xeoLt-000000004XS-1B7R for openvpn-devel@lists.sourceforge.net;
+ Sat, 19 Dec 2026 06:55:34 +0000
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4a2000d5fb1so15412705e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 18 Dec 2026 19:46:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797651966; cv=none;
- d=google.com; s=arc-20260327;
- b=On7UsNfe2iXQ60Olc7vP3htb/9yEcmw/nCF0YA2Q9tQZG0DgEJWxisebZ+YkSdEeX8
- pbD8QxNsF3Dd7tXRvPBK5RFFbm+nS+MoAQWrAcZjib6bDX52bHCbZEAneDe9GE6NPZ8i
- qKPt/yZsWoQIzLu1ZfLLlwzRgzP8J03kB0VK4ZLV1XD8FLneLiYNJu9di55w4nca6s26
- zUYQE48NtyZZiEXWe+PaGS7zVCTKrtHuoRWSxvb2kpRB74b+l6hCJOOJ88V5+FVlzQMF
- D7PXVsSeZ+3DGWOiFC74c1rweG4pyQvK8sYow5XMFo32+gmKuCuZsArPwUwyyFlb5S8D
- U3qg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=Oef9WmTk3vqJDt1f7TNCBQ7XG8WUU0B0T5ItbWsRDSs=;
- fh=4NbAC/LsuMLI0S0hprUlLSLCiHwg6SCAifhH718Jh0Q=;
- b=QKOceVs0s5QNXXC3sBWvr4OVtelNzZKEuToNN3aZvPMcbB/jUAyHiVioJxkmHnGxNO
- lVOdCYtI6xAFsHV2svXtvMa92fnwS7nGvTXePxbqUkjMt9WoVP0AcszMyAjxG9xk5MVO
- 61j2V1eeAco2grFHplieTIfjqlPN7/BJTfxmcaaelP2q+gTSVbOmX8Q7Q2jpCXlDmf6V
- JpfAYkeLUBa8i0SgbmWxh+zyh7l/vGfAcCVDdzXmzYh1b3wcPbgljQO6FGGFVMvALI5i
- 2tjCPAFDl7ApzkPOyMH+f4Ys52LKXC0qAteL0XX+MsQThDSr8ylBqCT+DjDih/rBdghl
- R0Uw==; darn=lists.sourceforge.net
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ Fri, 18 Dec 2026 22:55:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797651966; x=1798256766; darn=lists.sourceforge.net;
- h=content-type:to:subject:message-id:date:from:mime-version:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Oef9WmTk3vqJDt1f7TNCBQ7XG8WUU0B0T5ItbWsRDSs=;
- b=cjrkyPhUHh6KMsGgxs3SeYuLBzpHe5K2IzPV1FkJGgK73IkYZ4cOJHAEg9VOEzahjN
- RPdh5ONNfp2jtIRGeOuiv4nhorqmn1+ppWbgVDURqPPN8pFZdKSfWQsh1dpnlsrtao2t
- /wpe8nf2wAul0mRsXyJq7Ycw3Jwguqg2iKTxZa1I1TuaQvXoFEAd8JBp9BaHiclqwQDL
- oWC5P8c+4EPLIKUuYLZ9gdh4atxPr1mrm1kwyuEXfKiwvk0m9Z3xooqr6GFlkD2P6khp
- xKdAAYZP68lsnfPNLBUjEF9j3CwiS0fpDzpSmlytcKANVQSAPQ6LMpYq2emrSnfs2NKs
- yt2g==
+ d=openvpn.net; s=google; t=1797663327; x=1798268127; darn=lists.sourceforge.net;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=WteF7L4U384QlJVsmYF4R7TVaH+Ku7pL8V2Mf6i83tQ=;
+ b=LCKZ1RY3/S8utwk49jOKmD2xMWtPxpRncekNYgiUbogEY6NP3VLrhQMIHnMHpwWx62
+ wOYwvEi9hDA0VxikVHwYmBkF0cB6OveihBxgqHmGCLEU8g84V+VDbqsfrKbMFFJcOxqj
+ Om1rZDgwY8h//UPwmdBedm7+XPL0Cpb6RoeP/B0lnpYyYg+gA1GVr1nI6YvcDf3DCuSx
+ tVBKReLqys4WDtKGiAui1Umoo5SNfU8A4+b6pRPispzGwyyDSjkpP4m0a/fxRwBH0G+9
+ CsVaAoV1+6rDItH0VQ/vrkKezbXFqEW7EBfX/BzbkCS1KgBCXbrBGjFecZRfa1CVtvGf
+ c82g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797651966; x=1798256766;
- h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Oef9WmTk3vqJDt1f7TNCBQ7XG8WUU0B0T5ItbWsRDSs=;
- b=qfVfOEjQOjOR8t45mkVcba2e1Tpsq66pAiKIUP8jZRjD7fzxQh02BZ1bvNv7NoGqrF
- Q5HVAbGPfIITmxDiMu0E90r3G8AuHyn6u0Ust/oQrFJzwnfM1/NbwrnbeffdM/rXj5+G
- okh/+7rdZgskFCmkRM0MHMWtG6JWa+dRjbQNLgQhcAJOhI62NuPK+u9bQSkgMw4kF05m
- RU6iuAY8MDwoYJweQGYE84HqAH22iH047jz00hLvqUPh6real873B9Jv1AC1i8C8FSRy
- RNy5shuZNJAot+948toGYyh/g6C7560enoAaJn6HMlLFjJicBBtCJOlqtfdl1ZTOnYu9
- WJjA==
-X-Gm-Message-State: AB4q+uHkHIOienYCqx5/LRlRPtmf+yPonnVIRUTUZ+syLUOD512ykFha
- Lzq1Kq6YLQUDvilh/yhvogQOPphEitQltAIFSychbS1KcEdOTUrrs9XcDFCirBmRsEmsKQBFJMp
- 1CrWEeM7oWl7tfMqWHUM26agp5jy4QIrF2Lmf
-X-Gm-Gg: AZFdTZei1xsOyDNZckA1i1sYK5vWaFpO6iAKTinAvXBouJj62znMI+Z1UhAdWVe3bG9
- B0AK++GPlEsrPC/KInlOeg707OM2gfWQ65zOqce9JKmehl+pVQZVhVFH+DOy1uGl0PPFZszej1X
- /8darQRgcVgXBbmTSNfOO+IzYnoYgYP8HE0RQV+nlV+KQLbvs9tmICJx5NYxBQxz1TiBmGxAUrw
- jCdfRfeAJcbeZ6UkTsXjrnZ/1Tw2TZ0UYtrqfNuafPEH7UJ4NBX+Hj4K3BTefIfVgcUnWU3uZCP
- +fzIrvAvMcttCNWRuyxROHoiyTUmR986ZexJt0LgQx53Ky4YB757CzxFcYgjbxPT96RzDp373Uq
- ZRDCGO2YH+AXRPtDttion6maC5BX0kUjNNJ9xiWFOTiO1utxGYe26/LN1OaU=
-X-Received: by 2002:a05:620a:408c:b0:94a:9a6f:a9d2 with SMTP id
- af79cd13be357-951dd4bec76mr118098585a.46.1797651965738; Fri, 18 Dec 2026
- 19:46:05 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797663327; x=1798268127;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=WteF7L4U384QlJVsmYF4R7TVaH+Ku7pL8V2Mf6i83tQ=;
+ b=S0FrhfXx4zvbVdOTLHyiiIip7O3DGeYdG6Dy6wcu5tCLJHT0ZSV4cM7bqFX/68Bpxi
+ XXxeqmdJLdr1mybHUCEd1Fo2ucqiI3sgrpx+UF8UV+mOiMvAjvtDzRoCeLP3nX2hvhk/
+ zKMPA9921VVG1i+8V0T2jPndKsj5GAAboSZvY290P/BFL/XTUWngxhoKKyt7recrZHSC
+ nhtGM6MUoqi4D8VqlHSYAxCPM88Rl5031zlfDuG4tBiRXbmumMwzhpYY8PRPhs2rNTWy
+ L0kihKf+SVludRITsSTX9IyMH9igBDPmXluGE/Kv6Do47RjWlr9eAO6Bsl5puBaEXUsf
+ Be8Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFKOfiEoLt4ScSjidw9dg/yn4p+yf56GO3xY/Sadsfe4zmfsv95KX4Vn3GpDmCwMQv/dkvsc+kPei6nV739@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uEVtVBTG3ZGVdL8Voq0/lCZQ7G7ARRxoCLOOxJjMbbhwnez6GzQ
+ 7CrQ8NXvLeH719hnR3aqQiCg0IkxEf31zCnHmBPy2Ve/+9JtaIk41mmfymeLz+EPEMu1XXZIMt/
+ 9DGopZFsqEtx8EIaezbrdfZhRrlZ2WRA16FN8yzOl5PLvGo4ohp9PzqpdL4T+RdinR58vQQYwyc
+ AekqEToA==
+X-Gm-Gg: AZFdTZfE4IIrsuD6BL2MXzXZ3KB3CE6GyFxL5+0Ykj81O0drFb62D6mXOYxtDe85uXg
+ 59CA6abMu7EKrLUaFQZCC6XylrexhcMMr7KSPVDIs9kOcjCB9gXOMAKy/REaN79qc23XXZAqzGu
+ leXiVq4bSCMAtux2C2VrFwRcTOjdjUzraDYKnxK6tdVGajfFrAMs0oYmLiCpNJH2rn/yjUmfNY8
+ O0U6aG5bkg8i1v9MwIvYyOJGVHExtX2wpSbVNJJdEn0B+0RHOphokyT2CR4N2A84UYqh0TZM3IO
+ Aa1brCRJ+j9MWbCxGxTfJUqv9oEuH/0NcXx4sB6G25Cn9beiNS0i3hCrPfZsy6BHRqPN98UAWEG
+ kg4dovefFRcgRfuISVbLht1+VHKp0anN0djL+bsSFPB+hVS7q2wVAkDXxKbn5akv/9bqginq4ko
+ u0ym7DH4biCFUQ7F92XtksLo29Ibj2jJ2sLTJMFv91Qjk9ZsWf5Yr1Hxh5byxUXQ3XQwCRis8Hn
+ 2Wv9n8lTyMRkzZbpioWL9gvk93r6PQAIADOxVXQhWC+6nJnv7PlmaBJhUm+09YuCTDRxG8ZK9VW
+ amcyGgHvJ+xSzqKMm+/gYR6Xsxp42kZIrXmuDiGAAFO2Tv/PDqdC0J0SvjjD2vmiRuDmIzOXROn
+ 3iRA6Jd+bAI1dSYZHZi+sk74fUpR/oWyaOpSumwsGmHwEWh7jmEpHFr4mOoEVdwl5CWEDd3Bkbo
+ jMUFQ9bULQjXDZk/Dt7y0Hdl1lka2jJkmYE4sloQ==
+X-Received: by 2002:a05:600c:524c:b0:4bc:366c:3a34 with SMTP id
+ 5b1f17b1804b1-4bdb289b53bmr7631735e9.14.1797663326143; 
+ Fri, 18 Dec 2026 22:55:26 -0800 (PST)
+Received: from ip-10-18-1-162.eu-central-1.compute.internal
+ (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda46af74bsm69830295e9.2.2026.12.18.22.55.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Dec 2026 22:55:25 -0800 (PST)
+X-Google-Original-From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?=
+ <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
+Date: Sat, 19 Dec 2026 06:55:24 +0000
+To: Hansaem Wi <hansaemw@gmail.com>
+Auto-Submitted: auto-generated
+X-Gerrit-MessageType: comment
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: I69b33fb29ea91fa010430de3ae357608fc780ac1
+X-Gerrit-Change-Number: 2448
+X-Gerrit-Project: openvpn
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2448?usp=email>
+X-Gerrit-Commit: bc4a2af186b41279f04d60b04eed8ccc8626f580
+X-Gerrit-Comment-Date: Sat, 19 Dec 2026 06:55:24 +0000
+In-Reply-To: <gerrit.1797643608000.I69b33fb29ea91fa010430de3ae357608fc780ac1@gerrit.openvpn.net>
+References: <gerrit.1797643608000.I69b33fb29ea91fa010430de3ae357608fc780ac1@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3NjQzNjA4MDAwLkk2OWIzM2ZiMjllYTkxZmEwMTA0MzBkZTNhZTM1NzYwOGZjNzgwYWMxQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <d53232c9b7909f4272d1467177daf773a231058e-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: =?UTF-8?B?5a2r6L6w5aiB?= <chenwei791129@gmail.com>
-Date: Sat, 19 Dec 2026 11:45:54 +0800
-X-Gm-Features: Aa3M54qPHymrKM8WX3PWz11hEraqMZkb3xaMiUTBU25jp7Ih3KX21NHjrQmaZek
-Message-ID: <CAHjAkRQ-fgj0nTzK+87thM_copPFzSqyun6PdTpjvf3SqfV8ZA@mail.gmail.com>
-To: openvpn-devel@lists.sourceforge.net
-X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xelOd-000000001Z3-3sd5
-Subject: [Openvpn-devel] [RFC] Support reporting the hardware MAC address in
- IV_HWADDR on macOS with Private Wi-Fi Address enabled
+User-Agent: Gerrit/3.14.5
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xeoLt-000000004XS-1B7R
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: Read credential,
+ key and config files without stdio buffering
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -131,148 +144,152 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
+From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= via Openvpn-devel
+ <openvpn-devel@lists.sourceforge.net>
+Reply-To: razvanc@mailbox.org, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net, hansaemw@gmail.com
+Cc: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============7922173206841898249=="
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+--===============7922173206841898249==
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+Content-Type: multipart/alternative; boundary="zbtqciF7qqc="; charset=UTF-8
 
-I'd like to propose an enhancement to OpenVPN on macOS and get some
-feedback before preparing a patch.
+--zbtqciF7qqc=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Background
-----------
+Attention is currently required from: Arne Schwabe, Hansaem Wi=2E
 
-I work in corporate IT, and our employees use Tunnelblick as their
-OpenVPN client on macOS.
+R=C4=83z=
+van Cojocaru has posted comments on this change by Hansaem Wi=2E ( https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2448?usp=3Demail )
 
-In our environment, we use IV_HWADDR provided by push-peer-info as
-an additional device identification mechanism alongside our existing
-authentication methods.
+Change subject: Read=
+ credential, key and config files without stdio buffering
+=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-We understand that MAC addresses can be spoofed and do not rely on
-them as the sole means of authentication.
 
-The problem
------------
+Patch Set 1: Code-Review+2
+=
 
-macOS provides a feature called Private Wi-Fi Address, which allows
-devices to use a different MAC address for different Wi-Fi networks
-to reduce tracking across networks.
 
-When this feature is enabled, OpenVPN currently reports the MAC
-address in use by the network interface rather than its hardware MAC
-address in IV_HWADDR.
+-- 
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2448?usp=3D=
+email
+To unsubscribe, or for help writing mail filters, visit https://gerri=
+t=2Eopenvpn=2Enet/settings?usp=3Demail
 
-As a result, we currently have to ask employees to disable Private
-Wi-Fi Address on each Wi-Fi network from which they need to connect
-to our VPN, including public networks such as those at hotels,
-airports, and cafes.
+Gerrit-MessageType: comment
+Gerrit-=
+Project: openvpn
+Gerrit-Branch: master
+Gerrit-Change-Id: I69b33fb29ea91fa01=
+0430de3ae357608fc780ac1
+Gerrit-Change-Number: 2448
+Gerrit-PatchSet: 1
+Gerri=
+t-Owner: Hansaem Wi <hansaemw@gmail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <a=
+rne-openvpn@rfc2549=2Eorg>
+Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@m=
+ailbox=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=
+=2Enet>
+Gerrit-Attention: Hansaem Wi <hansaemw@gmail=2Ecom>
+Gerrit-Attentio=
+n: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Comment-Date: Sat, 19 D=
+ec 2026 06:55:24 +0000
+Gerrit-HasComments: No
+Gerrit-Has-Labels: Yes
 
-Ideally, users should be able to share their hardware MAC address
-with a trusted VPN server without exposing it to the local Wi-Fi
-network.
+--zbtqciF7qqc=
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Proposed solution
------------------
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe, Hansaem Wi=2E </p>
+<p>R=C4=83zvan Cojoc=
+aru has posted comments on this change by Hansaem Wi=2E</p><p>Patch set 1:<=
+span style=3D"border-radius: 3px; display: inline-block; margin: 0 2px; pad=
+ding: 4px;background-color: #d4ffd4;">Code-Review +2</span></p><p><a href=
+=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2448?usp=3Demail">View Chang=
+e</a></p><ul style=3D"list-style: none; padding: 0;"></ul><p>To view, visit=
+ <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2448?usp=3Demail">ch=
+ange 2448</a>=2E To unsubscribe, or for help writing mail filters, visit <a=
+ href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=
+=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div it=
+emscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><li=
+nk itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2448=
+?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div=
+>
 
-I'd like to propose a new, optional client-side option, tentatively
-named:
+<div style=3D"display:none"> Gerrit-MessageType: comment </div>
+<div sty=
+le=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"display:n=
+one"> Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Chan=
+ge-Id: I69b33fb29ea91fa010430de3ae357608fc780ac1 </div>
+<div style=3D"displ=
+ay:none"> Gerrit-Change-Number: 2448 </div>
+<div style=3D"display:none"> Ge=
+rrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-Owner: Hansaem =
+Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-=
+Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;razvanc@mailbo=
+x=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &l=
+t;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:=
+none"> Gerrit-Attention: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
+<di=
+v style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@r=
+fc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Comment-Date: S=
+at, 19 Dec 2026 06:55:24 +0000 </div>
+<div style=3D"display:none"> Gerrit-H=
+asComments: No </div>
+<div style=3D"display:none"> Gerrit-Has-Labels: Yes <=
+/div>
 
-    --use-real-mac-address-as-iv-hwaddr
+</body></html>
+--zbtqciF7qqc=--
 
-When enabled, OpenVPN would use the hardware MAC address of the
-network interface associated with the default route when populating
-IV_HWADDR.
 
-The proposed behavior would be:
+--===============7922173206841898249==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-- Disabled by default, preserving existing behavior.
-- Only effective when push-peer-info is enabled.
-- Does not implicitly enable push-peer-info.
-- Does not modify the MAC address used by the network interface.
-- Does not change the macOS Private Wi-Fi Address setting.
-- Does not affect other peer information fields.
-- Initially implemented for macOS only.
 
-Proof of concept
-----------------
-
-I have developed a working proof of concept using the native macOS
-SystemConfiguration framework, specifically:
-
-    SCNetworkInterfaceCopyAll()
-    SCNetworkInterfaceGetBSDName()
-    SCNetworkInterfaceGetHardwareAddressString()
-
-The implementation uses OpenVPN's existing get_default_gateway()
-function to identify the network interface and then retrieves its
-hardware MAC address using the APIs above.
-
-This approach does not require invoking external commands or
-modifying the system's network settings.
-
-Privacy considerations
-----------------------
-
-Since a hardware MAC address is a persistent device identifier,
-I believe this functionality should be explicitly opt-in.
-
-I'd also like to discuss whether this option should be restricted
-to the command line to prevent third-party configuration files from
-enabling it without the user's explicit knowledge or consent.
-
-Related discussion
-------------------
-
-This feature was originally proposed and discussed in the
-Tunnelblick project:
-
-https://github.com/Tunnelblick/Tunnelblick/issues/967
-
-Based on that discussion, I believe implementing this functionality
-natively in OpenVPN and allowing downstream GUI clients such as
-Tunnelblick to expose it as a user-selectable option would be a
-cleaner and more maintainable approach.
-
-Questions
----------
-
-Before preparing a patch, I'd appreciate feedback on the following:
-
-1. Would the OpenVPN project be open to accepting such a feature?
-
-2. Is there a preferred option name or an alternative design that
-   would better fit OpenVPN?
-
-3. Would introducing a dependency on the native macOS
-   SystemConfiguration framework be acceptable?
-
-4. Should this option be restricted to the command line, or should
-   it also be allowed in configuration files?
-
-5. If the hardware MAC address cannot be retrieved, should OpenVPN
-   fall back to its existing behavior or omit IV_HWADDR entirely?
-
-I'd be happy to prepare a patch against the master branch, including
-documentation and relevant tests, based on your feedback.
-
-This would be my first contribution to OpenVPN, so any guidance
-would be greatly appreciated.
-
-Thanks for your time, and I look forward to your feedback.
-
-Best regards,
-Chen-Wei Sun
-
+--===============7922173206841898249==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
+
+--===============7922173206841898249==--
+
