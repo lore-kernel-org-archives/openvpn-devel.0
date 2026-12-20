@@ -1,137 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A75606A31A
-	for <openvpn-devel@archiver.kernel.org>; Sun, 20 Dec 2026 03:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384B3606A31A
+	for <openvpn-devel@archiver.kernel.org>; Sun, 20 Dec 2026 07:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=K0cfHYOm;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=OdPUXWrB;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BHRcT5Zm;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7BKzs2M
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=GGh7A5Am;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=eqe+cMec;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=ENgAY1nz;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=bTwqnAlM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:Content-Type:To:Message-ID:Date
-	:MIME-Version:References:In-Reply-To:From:Sender:Reply-To:Cc:
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1LSerLydz68vRJE3or1sbaJV7PUkQl2UwR80wUxEqDc=; b=K0cfHYOmSnGOpTGtMFwVRNuIBC
-	+5hEP41Q5WGB5x/LkjLSdYJziH5g7kIoC+EsHQs8bSYMDzhu47yJJv8TIcl6D9unNjU7kUvm4MLoi
-	Zm0bJyaV3X7svAHTLz+rBHBq3TGU5Iki3zzyNMxtby4HK61mKLe08FqNzEWib6Wm76bg=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=ylzaTg9k5g1m9hhkdwz+aZAp+JONLHHwueGe6qKjflg=; b=GGh7A5AmrTxcyvnExCjfT+NpKJ
+	mPB3U1drq91bikmd+8TH7rrMU1K3Mdl/Ep8/gow0GcxfuBraFPDuiB+6wDXYrrk9AbQk6uPmTUYIA
+	hN30eBxGxRWx8ZqEMjvKxmlbcmSt4dBZiInNItHjeIg6zjo9w0bpsxYKGaiqXrWka4gg=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xf84Y-000000004FG-0KN7;
-	Sun, 20 Dec 2026 03:58:58 +0000
+	id 1xfB9o-000000007IZ-2EPS;
+	Sun, 20 Dec 2026 07:16:36 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <robsonapwork@gmail.com>) id 1xf84W-000000004FA-2zfD
+ (envelope-from <gerrit@openvpn.net>) id 1xfB9m-000000007IS-2g5e
  for openvpn-devel@lists.sourceforge.net;
- Sun, 20 Dec 2026 03:58:56 +0000
+ Sun, 20 Dec 2026 07:16:34 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:To:Subject:Message-ID:Date:
- MIME-Version:References:In-Reply-To:From:Sender:Reply-To:Cc:
- Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
- List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
- List-Owner:List-Archive; bh=L2IolDnuoJxocVcpXMGGpmplndD6q5ZzQPnd3Rthj00=; b=O
- dPUXWrBfrXUzmLwZA2GU9o8ei/QzVIjzyk1Fcj9nj5LBkebp0F9EJAYg2DY1Er+n/2kj5MrnYGvJK
- V2ip6TTVVyPtPn+0RetyQxltjLTJqrWoWlV6sr38g/mdILJD3RxQub3ILYVel0Dl2WkwncmM/vQV1
- OnonOS7abGwk4UQI=;
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=hMYQ9VRO+NpmUnb4oC7FxVyPdTUwMTEVrNrtIyVPfoQ=; b=eqe+cMecCPPwTXCqa9l4I97lWG
+ TBTTktQ4f3NyEdBey1yeb7T/CO8sGAFOtmcgwjTwM8ZWNv4xoNaO5oSux5gFV75EeVVmsJfDpU0bO
+ MdtDRmzZiqg3D088cZGU9H9PZaS7MwQDdcIvOYdeofLjJvleFHvVIQkRQOvNEErJW90M=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:To:Subject:Message-ID:Date:MIME-Version:References:
- In-Reply-To:From:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=L2IolDnuoJxocVcpXMGGpmplndD6q5ZzQPnd3Rthj00=; b=BHRcT5Zm8YHwudTiJavx22kHs0
- L5RuDJOQlQ5Tly572HC9bLC6YxVAy+g0bnOmYja786p6DzdJ/cVp9ZIJfdzQmIV3xlPp0Xg0hyROg
- lzLpDFGGEw7ERSfYyUCn+NhcBU/Vqqvu074vDJdeimLYPvlGFQyJtvuGztqSTrM+hJuQ=;
-Received: from mail-ej1-f47.google.com ([209.85.218.47])
+ bh=hMYQ9VRO+NpmUnb4oC7FxVyPdTUwMTEVrNrtIyVPfoQ=; b=ENgAY1nzhurLxJqkbhgk3I3/b6
+ XT2cmY8Ir4JDOJUVDQHL7slOJBClbkDrLOrA2Kwx6svQP2mIrIpF9Xku+TwMu0V37ebI3ksislVHk
+ 1bCiYqKY6tedE/f6eUZkWA/qubHqCNC6u2i3ZtxCB6yyb+8ZvcekQVwOLk24w33B4NZ4=;
+Received: from mail-wm1-f44.google.com ([209.85.128.44])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xf84V-00000000050-43ip for openvpn-devel@lists.sourceforge.net;
- Sun, 20 Dec 2026 03:58:56 +0000
-Received: by mail-ej1-f47.google.com with SMTP id
- a640c23a62f3a-c598e30a5a8so201209066b.2
+ id 1xfB9l-000000002RN-0ncs for openvpn-devel@lists.sourceforge.net;
+ Sun, 20 Dec 2026 07:16:34 +0000
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bdbf2678a0so1025425e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Sat, 19 Dec 2026 19:58:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797739129; cv=none;
- d=google.com; s=arc-20260327;
- b=ib+cyk0Vk2mxpqraH3m0krVLBlyqafXW/odzL1rMoCYk5rTNLYKeVxX19psr+EkSwF
- hUk7xDc0XbKeCgD9UtwUpc610LkmAHCqbBL5fmDhs6s0wAnC3nW4Q7DpS/PWb/1H5IU/
- +ZycbfejaoqW3PTMfTGcrLV30Fuwsd9RMemx/EvkSNIkd1bnztrxV7PatYKF3Eb7p9L2
- qcnH4yVCgwo8Rcx1O2q4m61Xb+9j/CcvscRy+Fq2hDI81vGnfH3Qvdi2aD+XsFlZkrks
- VK3pbIau7f1N8n59OPcPdraLv831ZET/AUtGLKN93ffbnk5F7lCmDZvZ54JtialmUGzz
- TH1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=to:subject:message-id:date:mime-version:references:in-reply-to:from
- :dkim-signature;
- bh=L2IolDnuoJxocVcpXMGGpmplndD6q5ZzQPnd3Rthj00=;
- fh=4NbAC/LsuMLI0S0hprUlLSLCiHwg6SCAifhH718Jh0Q=;
- b=rFBcct6ClnhE23gCz5oq+9w47JoJpo1r/FwC8DdpaDwxAcYuPb8bCsq4RUA6Gzrtbp
- HCj0atTKf5nFKqj5ey0o6aJSAqgIakDV67pB+Ox7qyA8ff1b4xlzcsUUs3zUluGt4DvT
- Zpj+EqKt3RwlNKmBDaS7SxTxdTCHUgvwp0u1DMr+Gh6hMr3+Jd9zUv3nE4AH5GtQguG/
- ORs6dNr5SCOE8iA7NLYaoB1mRMNci56SqY+ExxVcM+WLnuA6agB11ek2opRF8TA7xIH8
- HqztXOlDyWaF279VQi3b17V2ZGR4/O181BMYr+pRcZg7jD6HNWvn/EzF9F9uU9PR2FXZ
- hPiw==; darn=lists.sourceforge.net
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ Sat, 19 Dec 2026 23:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797739129; x=1798343929; darn=lists.sourceforge.net;
- h=content-type:to:subject:message-id:date:mime-version:references
- :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=L2IolDnuoJxocVcpXMGGpmplndD6q5ZzQPnd3Rthj00=;
- b=E7BKzs2MgvbGCG9vu5A+dVlFzYdnR6ZSE/DV7chlx6qHYQdsNoEMcE4tJsSOZ50EK5
- 4tIywOEeXbi9hxGzq0Pna7MCb2+QpI1S2yQLAme/OXdCEr5WYtnIkeKPQcHnsZrB6V6Y
- vrYFH0DVykppXZCjG8ZA4QWGJMJ8gKOdnz3wzktpMYrVx5gEfQBJpWHlTGrp8ZYoPiSl
- J6JA/kVK5InLKHHIHCe5sRh8zw2RTOhfWwTVc/iTdHax3QaXspaBNzgV5EMXikrLs4km
- fi1fO0i3THZdlbRBNzprZfx48Jot9XgQt+RO8ULv5B9lczlQjWfE/YT4LFwR4esRLHni
- zCsw==
+ d=openvpn.net; s=google; t=1797750986; x=1798355786; darn=lists.sourceforge.net;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=hMYQ9VRO+NpmUnb4oC7FxVyPdTUwMTEVrNrtIyVPfoQ=;
+ b=bTwqnAlM/u0ZNJ5iNPlmLHez1ZCgJEraor8dRFfrqt2R4yTFafZZOEr/8eIU0S9WO1
+ ughio48CCeNi4nwbrO5S/DkJC3yC9dRko2YYe6hWAfHEH/gbtAh6nQtHx63SUi8MP0/d
+ +VNjZaq+knxrIxX8GzZmsmsw6XMO516zqV4FglkGR/Hb9jBdwcVLvIPaO/f5LiBlhGOT
+ HCak1Wj/hy46j2DeGOSn2HP54BYwJFUXTfMEqJYeJC13AdcCgK/plVF1VxZMMnq34ho7
+ WCySwaoorYmtsxdHK7n7wjYepGysRjP8bP6GcKoPopCVjbf/WNnFRpAtMzOI0K1uCvvC
+ WO6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797739129; x=1798343929;
- h=content-type:to:subject:message-id:date:mime-version:references
- :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20260707; t=1797750986; x=1798355786;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=L2IolDnuoJxocVcpXMGGpmplndD6q5ZzQPnd3Rthj00=;
- b=EY9lCUrvnIxNYPe8CFR3en4I4mhDYHMyAte1hKw02dKujr78UPXa9FRT0+t2ofZC7n
- kxNkGs4NriOipiHtyjJ5Jq/ekl3rP5d6wAuK31lrWJwWCbti3IcRnN/Exyhbv/MOl330
- e29LPE4qSkpN8qDhA7+mAfGZYsTuUq9aAM1FUCc0NB6D7SE0lN8sbGDAVxYpqbv5+ns8
- DVGcoAKauFuW2gd7iIUXEl2TUuqbvwJjZxvG4xFuFPzWi99POKeZxG7FpBgnc2W74EDr
- ueVSjnlP/pzWr7QMewiiFkpK0iXcUd+cvDrVeBybinuiF5k3Mjnju6WYHenMd2MTRdlB
- py1g==
-X-Gm-Message-State: AB4q+uH5rE1rcB82smrITLTvq8xVugauuz4j2SjMAeMoVUexCoF2Onlp
- oCRmZvHSCaNvqb9lwya+gcm3FfVq8M2ZWHJ1tTUYDIdUqgCa+TCvjdbq/squIh6C9FeXcEn60/G
- Zi+fFzGa1lepi0ZeRfSMG4SazwMff0OEoIQ==
-X-Gm-Gg: AZFdTZfiP1z+HoNA4nIVvDJPJsZWtjmlcVNflWa6PUMv3rRe7/2F4u+wXBalcokwkJz
- u98eDGxDb+ejw7/guFIUQ74zmecatTjyiwK0IF0YQUHoF5E4SVRKSXwXXzQIZ2PLVextJzHbmEI
- /CwTcjNExq4xfkjQAt1uS8oUEpcR3+9h4keKJASdxkbSFWX5XF5MoPAUUWm6Zmf0OydNauTRVQf
- Ri2sO003J1MfdFj+k9ESBirXEh//FNhNi+czho6qrQlNypPu7bJj+pAlmlzGrsqSKAzmDTC0pEn
- CbMr9X2TQSDnfCfvyYH2bQshEutXqZhKQI1Jgkqj41zKH078zPQj+iWa0q512/U+SSJzDf8Q+ld
- fvkmFqPecyYYFhZ/lnlunbBlGl0P7Cjk1rgixKdVffxjWz+xZIEpXr3HROWI=
-X-Received: by 2002:a17:907:c13:b0:c55:8878:c563 with SMTP id
- a640c23a62f3a-c599c719286mr159013566b.45.1797739129173; Sat, 19 Dec 2026
- 19:58:49 -0800 (PST)
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 19 Dec 2026 21:58:48 -0600
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 20 Dec 2026 03:58:47 +0000
-From: Robson Pereira <robsonapwork@gmail.com>
-In-Reply-To: <CAKcchas-5iULqOVx0OUBSnBuU65G_vFV_oj7_DUC+4G15b_hhw@mail.gmail.com>
-References: <CAKcchas-5iULqOVx0OUBSnBuU65G_vFV_oj7_DUC+4G15b_hhw@mail.gmail.com>
+ bh=hMYQ9VRO+NpmUnb4oC7FxVyPdTUwMTEVrNrtIyVPfoQ=;
+ b=bl+lR4E/H1bjIumQ8STCsgjBVbX6kWsMYfMxalhRVTsY5JE4kXv2EUDGdjpzx2z1av
+ D1nDpFC/m7xycztfzlrOx2rqi4RF4TiPcuNyTMSSFKBipSMDaaK4xYGVHhppCHTV7/if
+ L7lanEXxijEvyzd4VSpPyUVM/meRgKiIpwOT4rPwcUqagznFk97JFS04zfepF8slqM1s
+ IsKNq5Q61jI8EUFW9ydsuueXgVwry6kD8dltmbxMZ9Wj97bc/LBsX1oqlCbL2YdXJwtU
+ LuyG2aWF2UPlk8Aa6+dXwJj36F1fyv8E8qvtkED5zOPszDvKoqJyoomsSACgHZkvbrY+
+ qKqg==
+X-Gm-Message-State: AB4q+uG+JYS7LaoBFCtfTwxjUgTpji1vInKwad85JsPiwnRYt2NIsnGG
+ yZVqDfQXzFhtL/jlSqS66v5uqtl4JiVZc3ldmunWaFkhF9i3UfAGGv083G31ROHIUyq0EdzBMrE
+ PHir3KEO300ynFhC/o9RyS90TvcueI5JRV9XU4ovw5c2J3NM8XHufLLrBkGFJhK5q6rRGBqNwtu
+ DYntm1ow==
+X-Gm-Gg: AZFdTZejUyTth6EVvECNPVNGV8oEHgxo/jPEldPYUXIiTzi+snpc6qvTFJhmt81/A9d
+ Pjo6vpu4sABp05cI9o/E1pPUpGTMtOByyZvwl3h3jjnCmTYydpiezzUnWDN6K2Z+2ENu3B0CwSp
+ lbIiFtzV1PqjmV99SW3YVW5pTobcMtfsNLwYjjJ06qEERbTlrPlTh19cet+jMmgVFo7C28RlzKL
+ EondQnO9A1NarAjUyVCCQO2y5lAi2iX+crwNSMQ4K6SqoI/txTRzz+4AVPvgVJ37466EpiGHDuI
+ GV2nG7SyKiD+45fdePtWoXrUIoQds2fh0QD0ONhdbNQPWteDGKP1X/8Qy3EQEyalgjx7I3AoUlN
+ zeKGmbsXrMGjZL8lIhjmfWUyWkjiJdykLE0qdO95C/vP6KDOdKPdln/DgjM7RFiqW8vAi2XNzeN
+ F3eoF2CBL3eZNavV0GOP8maDeHHd4RsfOzMtckde+FVRDfXook/jzjjMf5O8UEksSVWOjoxmK7b
+ rOHkbNbbkHI++niiq+1fnGJCX7UsQ/PO+YTMGkSqKohdewSG5Y+4xB3QXnjfntADw1BMh6ht6fb
+ PRbYegCTfh6NCxVSZnFnd3JcHZQum74all2KbOfkLrcwArkgg5DHQ6ShWs8Zpjdks6yVrdX+3yh
+ XJsdXGvQ4Xmo2p+cYNZQxMX2MeqZWXRLvSEBOaztt6snlwrtU8Wumx8Oavm0nz50hBjsd+ivvfB
+ S4CdN8HH75ggcTibp/RD6xGBofEkzhKXX8zD6PRqBVzJOkeLbV3HkD94oppFQ=
+X-Received: by 2002:a05:600c:3e0f:b0:4bb:7571:5743 with SMTP id
+ 5b1f17b1804b1-4bdb256ee77mr59495015e9.27.1797750986292; 
+ Sat, 19 Dec 2026 23:16:26 -0800 (PST)
+Received: from ip-10-18-1-162.eu-central-1.compute.internal
+ (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb7f9889fsm37186935e9.1.2026.12.19.23.16.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 19 Dec 2026 23:16:26 -0800 (PST)
+X-Google-Original-From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?=
+ <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
+Date: Sun, 20 Dec 2026 07:16:25 +0000
+To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Auto-Submitted: auto-generated
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: Id75e60fd8d6d80df75726a7cd1e419308e6d2664
+X-Gerrit-Change-Number: 2451
+X-Gerrit-Project: openvpn
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2451?usp=email>
+X-Gerrit-Commit: c93384f905748eeef147c8aae003466705d512f4
+References: <gerrit.1797750984000.Id75e60fd8d6d80df75726a7cd1e419308e6d2664@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3NzUwOTg0MDAwLklkNzVlNjBmZDhkNmQ4MGRmNzU3MjZhN2NkMWU0MTkzMDhlNmQyNjY0QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <5454ea2dc23be12b29812e18cc9bc3ceb9b128a5-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 21:58:48 -0600
-X-Gm-Features: Aa3M54rKJIrVpGZSZdhTmU9TPL-gXUnmI5Q6oICx27xP6g5tZYI86vOtpRdnkGA
-Message-ID: <CAKcchat96pEsU022XePumje=nho5RDMPyZAsKTR0LEm0yzuhWQ@mail.gmail.com>
-To: openvpn-devel@lists.sourceforge.net
-Content-Type: multipart/mixed; boundary="00000000000031b612066308c2e5"
+User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xf84V-00000000050-43ip
-Subject: Re: [Openvpn-devel] [PATCH] dco: let --client-nat and --block-ipv6
- disable data channel offload
+X-Headers-End: 1xfB9l-000000002RN-0ncs
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: test_user_pass:
+ Don't rely on symbolization to ignore fatal error leaks
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -141,194 +139,389 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+From: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= via Openvpn-devel
+ <openvpn-devel@lists.sourceforge.net>
+Reply-To: razvanc@mailbox.org, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net
+Cc: =?UTF-8?Q?R=C4=83zvan_Cojocaru_=28Code_Review=29?= <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>
+Content-Type: multipart/mixed; boundary="===============2671377121186735408=="
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000031b612066308c2e5
-Content-Type: multipart/alternative; boundary="00000000000031b610066308c2e3"
+--===============2671377121186735408==
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+Content-Type: multipart/alternative; boundary="6nCsH0aX/T8="; charset=UTF-8
 
---00000000000031b610066308c2e3
-Content-Type: text/plain; charset="UTF-8"
-
-Hi,
-
-A follow-up with a real test, since the first one only faked DCO
-with gdb.
-
-This time it ran in a VM with a 7.0 kernel and the ovpn module,
-with a server and a client in two network namespaces. Without the
-patch both sides use an ovpn device even with the options set, and
-the options do nothing: a ping to a --client-nat address gets no
-reply, and IPv6 still goes through with --block-ipv6 on either the
-client or the server. With the patch, the side that has the option
-gets a tun device, prints the note, and the option works (the NAT'd
-ping is answered, IPv6 gets "Destination unreachable"). With neither
-option both sides stay on DCO. make check passes, and t_net.sh, which
-needs a dummy interface my first box didn't have, passes in the VM.
-
-On pushed options, which I left alone last time: the same test shows
-a DCO client still ignores a pushed client-nat or block-ipv6. The
-attached second patch refuses them in dco_check_pull_options(),
-like a missing peer-id, so the client stops with a message that
-points to --disable-dco. That means a client that connects today
-(with the option silently ignored) would stop connecting, so it's
-your call; the first patch works without it. PUSH_UPDATE can't add
-them later, since DCO clients don't announce push-update support.
-
-Tested on Linux only. The check is in common code, but I haven't
-run it with dco-win or FreeBSD.
-
-Robson
-
-On Sat, Dec 19, 2026 03:12 PM, Robson Pereira <robsonapwork@gmail.com>
-wrote:
-
-> Hi,
->
-> This is for GitHub #1165: --client-nat only works in userspace, so
-> with DCO it silently does nothing. The patch adds it to
-> dco_check_option(), next to --fragment and compression, so OpenVPN
-> falls back to the userspace data path and prints a note saying why.
->
-> I added --block-ipv6 as well, since it is in the same situation (the
-> ICMPv6 answer is built in process_ip_header()), and there it means
-> IPv6 goes into the tunnel even though the config asks to block it.
-> Happy to drop that half if you'd rather keep this to client-nat.
-> (It doesn't touch the server-side direction problem from #1191, which
-> PR #1197 is working on.)
->
-> I don't have a kernel with ovpn here, so I tested with a DCO-enabled
-> build and gdb forcing dco_available() to return true: before the
-> patch OpenVPN kept DCO on with either option, now it turns it off and
-> prints the note. Without the options nothing changes. make check
-> passes, apart from t_net, which needs a dummy interface my test box
-> doesn't have.
->
-> One thing I left alone: a server can also push both options, and a
-> DCO client still ignores them then. Rejecting them in
-> dco_check_pull_options() would stop clients that connect fine today,
-> so that seemed like your call. I can add it if you want.
->
-> Patch attached (git format-patch). Frank, if Gerrit is easier, feel
-> free to push it there like last time. It was written with help from
-> Claude, as the Assisted-by line says.
->
-> Robson
->
-
---00000000000031b610066308c2e3
-Content-Type: text/html; charset="UTF-8"
+--6nCsH0aX/T8=
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<html><body><div dir=3D"auto">Hi,<br><br>A follow-up with a real test, sinc=
-e the first one only faked DCO<br>with gdb.<br><br>This time it ran in a VM=
- with a 7.0 kernel and the ovpn module,<br>with a server and a client in tw=
-o network namespaces. Without the<br>patch both sides use an ovpn device ev=
-en with the options set, and<br>the options do nothing: a ping to a --clien=
-t-nat address gets no<br>reply, and IPv6 still goes through with --block-ip=
-v6 on either the<br>client or the server. With the patch, the side that has=
- the option<br>gets a tun device, prints the note, and the option works (th=
-e NAT&#39;d<br>ping is answered, IPv6 gets &quot;Destination unreachable&qu=
-ot;). With neither<br>option both sides stay on DCO. make check passes, and=
- t_net.sh, which<br>needs a dummy interface my first box didn&#39;t have, p=
-asses in the VM.<br><br>On pushed options, which I left alone last time: th=
-e same test shows<br>a DCO client still ignores a pushed client-nat or bloc=
-k-ipv6. The<br>attached second patch refuses them in dco_check_pull_options=
-(),<br>like a missing peer-id, so the client stops with a message that<br>p=
-oints to --disable-dco. That means a client that connects today<br>(with th=
-e option silently ignored) would stop connecting, so it&#39;s<br>your call;=
- the first patch works without it. PUSH_UPDATE can&#39;t add<br>them later,=
- since DCO clients don&#39;t announce push-update support.<br><br>Tested on=
- Linux only. The check is in common code, but I haven&#39;t<br>run it with =
-dco-win or FreeBSD.<br><br>Robson<br></div></body></html><br><div class=3D"=
-gmail_extra"><div>On Sat, Dec 19, 2026 03:12 PM, Robson Pereira &lt;<a href=
-=3D"mailto:robsonapwork@gmail.com">robsonapwork@gmail.com</a>&gt; wrote:<br=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex"><div><div dir=3D"auto">Hi,<br><br>This is f=
-or GitHub #1165: --client-nat only works in userspace, so<br>with DCO it si=
-lently does nothing. The patch adds it to<br>dco_check_option(), next to --=
-fragment and compression, so OpenVPN<br>falls back to the userspace data pa=
-th and prints a note saying why.<br><br>I added --block-ipv6 as well, since=
- it is in the same situation (the<br>ICMPv6 answer is built in process_ip_h=
-eader()), and there it means<br>IPv6 goes into the tunnel even though the c=
-onfig asks to block it.<br>Happy to drop that half if you&#39;d rather keep=
- this to client-nat.<br>(It doesn&#39;t touch the server-side direction pro=
-blem from #1191, which<br>PR #1197 is working on.)<br><br>I don&#39;t have =
-a kernel with ovpn here, so I tested with a DCO-enabled<br>build and gdb fo=
-rcing dco_available() to return true: before the<br>patch OpenVPN kept DCO =
-on with either option, now it turns it off and<br>prints the note. Without =
-the options nothing changes. make check<br>passes, apart from t_net, which =
-needs a dummy interface my test box<br>doesn&#39;t have.<br><br>One thing I=
- left alone: a server can also push both options, and a<br>DCO client still=
- ignores them then. Rejecting them in<br>dco_check_pull_options() would sto=
-p clients that connect fine today,<br>so that seemed like your call. I can =
-add it if you want.<br><br>Patch attached (git format-patch). Frank, if Ger=
-rit is easier, feel<br>free to push it there like last time. It was written=
- with help from<br>Claude, as the Assisted-by line says.<br><br>Robson<br><=
-/div></div></blockquote></div></div>
+Attention is currently required from: Arne Schwabe=2E
 
---00000000000031b610066308c2e3--
---00000000000031b612066308c2e5
-Content-Type: text/x-patch; charset="UTF-8"; 
-	name="0002-dco-refuse-pushed-client-nat-and-block-ipv6.patch"
-Content-Disposition: attachment; 
-	filename="0002-dco-refuse-pushed-client-nat-and-block-ipv6.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 998e5e618d13c302_0.1
+Hello Arne Schwabe,
+=
 
-RnJvbSA1ZjFiZDA3NjkwMTMwZWU5NjE1Y2JiMmZmZTk3YjRlMDFhZWI5OWFjIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2Jzb24gUGVyZWlyYSA8cm9ic29uYXB3b3JrQGdtYWlsLmNv
-bT4KRGF0ZTogU3VuLCAyMCBEZWMgMjAyNiAwMTo1MzoyMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hd
-IGRjbzogcmVmdXNlIHB1c2hlZCAtLWNsaWVudC1uYXQgYW5kIC0tYmxvY2staXB2NgoKVGhlIHBy
-ZXZpb3VzIHBhdGNoIG1ha2VzIE9wZW5WUE4gZmFsbCBiYWNrIHRvIHRoZSB1c2Vyc3BhY2UgZGF0
-YSBwYXRoCndoZW4gZWl0aGVyIG9wdGlvbiBpcyBpbiB0aGUgbG9jYWwgY29uZmlnLiBBIHNlcnZl
-ciBjYW4gYWxzbyBwdXNoCnRoZW0sIGFuZCB0aGVuIGEgRENPIGNsaWVudCBzdGlsbCBpZ25vcmVz
-IHRoZW06IHB1c2hlZCBjbGllbnQtbmF0CnJ1bGVzIGFyZSBuZXZlciBhcHBsaWVkLCBhbmQgYSBw
-dXNoZWQgYmxvY2staXB2NiBsZXRzIElQdjYgaW50byB0aGUKdHVubmVsLgoKQnkgdGhlIHRpbWUg
-dGhlIHB1c2ggcmVwbHkgYXJyaXZlcyB0aGUgY29ubmVjdGlvbiBpcyBhbHJlYWR5IHNldCB1cApm
-b3Igb2ZmbG9hZCwgc28gdHJlYXQgdGhlbSBsaWtlIGEgbWlzc2luZyBwZWVyLWlkIGluCmRjb19j
-aGVja19wdWxsX29wdGlvbnMoKTogcmVmdXNlIHRoZSBwdXNoIHdpdGggYSBtZXNzYWdlIHRoYXQg
-cG9pbnRzCnRvIC0tZGlzYWJsZS1kY28uCgpUZXN0ZWQgd2l0aCB0aGUgb3ZwbiBtb2R1bGUgb24g
-TGludXggNy4wIChzZXJ2ZXIgYW5kIGNsaWVudCBpbiB0d28KbmV0d29yayBuYW1lc3BhY2VzKTog
-YmVmb3JlLCB0aGUgY2xpZW50IGNvbm5lY3RlZCBhbmQgaWdub3JlZCBib3RoCnB1c2hlZCBvcHRp
-b25zOyBub3cgaXQgbG9ncyAiU2VydmVyIHB1c2hlZCAtLWJsb2NrLWlwdjYsIHdoaWNoIGlzIG5v
-dApzdXBwb3J0ZWQgd2l0aCBkYXRhIGNoYW5uZWwgb2ZmbG9hZCIgKG9yIHRoZSAtLWNsaWVudC1u
-YXQgb25lKSBhbmQKZG9lcyBub3QgY29ubmVjdC4gV2l0aG91dCB0aGUgcHVzaGVkIG9wdGlvbnMg
-bm90aGluZyBjaGFuZ2VzLgpQVVNIX1VQREFURSBjYW4ndCBkZWxpdmVyIHRoZW0gZWl0aGVyLCBz
-aW5jZSBEQ08gY2xpZW50cyBkb24ndAphbm5vdW5jZSBJVl9QUk9UT19QVVNIX1VQREFURS4KCkFz
-c2lzdGVkLWJ5OiBDbGF1ZGUgQ29kZTpjbGF1ZGUtb3B1cy01LTUKU2lnbmVkLW9mZi1ieTogUm9i
-c29uIFBlcmVpcmEgPHJvYnNvbmFwd29ya0BnbWFpbC5jb20+Ci0tLQogc3JjL29wZW52cG4vZGNv
-LmMgfCAxNyArKysrKysrKysrKysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDE3IGluc2VydGlvbnMo
-KykKCmRpZmYgLS1naXQgYS9zcmMvb3BlbnZwbi9kY28uYyBiL3NyYy9vcGVudnBuL2Rjby5jCmlu
-ZGV4IGE1NWYwZDFhLi5lNzlkYzhiZiAxMDA2NDQKLS0tIGEvc3JjL29wZW52cG4vZGNvLmMKKysr
-IGIvc3JjL29wZW52cG4vZGNvLmMKQEAgLTUzNyw2ICs1MzcsMjMgQEAgZGNvX2NoZWNrX3B1bGxf
-b3B0aW9ucyhtc2dsdmxfdCBtc2dsZXZlbCwgY29uc3Qgc3RydWN0IG9wdGlvbnMgKm8pCiAgICAg
-ICAgICAgICAgICAgICAgICAgImZvcm1hdCByZXF1aXJlZCBmb3IgZGF0YSBjaGFubmVsIG9mZmxv
-YWQiKTsKICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgIH0KKworICAgIC8qIHNlZSBkY29fY2hl
-Y2tfb3B0aW9uKCk6IHdoZW4gdGhlc2UgYXJlIHB1c2hlZCwgdGhlIGNvbm5lY3Rpb24gaXMKKyAg
-ICAgKiBhbHJlYWR5IHNldCB1cCBmb3Igb2ZmbG9hZCwgc28gd2UgY2FuIG9ubHkgcmVmdXNlIHRo
-ZW0gKi8KKyAgICBpZiAoby0+Y2xpZW50X25hdCkKKyAgICB7CisgICAgICAgIG1zZyhtc2dsZXZl
-bCwgIk9QVElPTlMgSU1QT1JUOiBTZXJ2ZXIgcHVzaGVkIC0tY2xpZW50LW5hdCwgd2hpY2ggaXMg
-bm90ICIKKyAgICAgICAgICAgICAgICAgICAgICAic3VwcG9ydGVkIHdpdGggZGF0YSBjaGFubmVs
-IG9mZmxvYWQiKTsKKyAgICAgICAgcmV0dXJuIGZhbHNlOworICAgIH0KKworICAgIGlmIChvLT5i
-bG9ja19pcHY2KQorICAgIHsKKyAgICAgICAgbXNnKG1zZ2xldmVsLCAiT1BUSU9OUyBJTVBPUlQ6
-IFNlcnZlciBwdXNoZWQgLS1ibG9jay1pcHY2LCB3aGljaCBpcyBub3QgIgorICAgICAgICAgICAg
-ICAgICAgICAgICJzdXBwb3J0ZWQgd2l0aCBkYXRhIGNoYW5uZWwgb2ZmbG9hZCIpOworICAgICAg
-ICByZXR1cm4gZmFsc2U7CisgICAgfQorCiAgICAgcmV0dXJuIHRydWU7CiB9CiAKLS0gCjIuNDMu
-MAoK
---00000000000031b612066308c2e5
+I'd like you to do a code review=2E
+Please visit
+
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2451?usp=3Demail
+
+to review the following change=2E
+=
+
+
+Change subject: test_user_pass: Don't rely on symbolization to ignore fat=
+al error leaks
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+
+
+test_user_pass: Don't rely on symbolization to ignore fatal error leaks
+
+=
+The gc_arena that get_user_pass_cr() leaks when M_FATAL jumps out of it
+was=
+ suppressed with "leak:_assertions$", which only matches symbolized
+stacks=
+=2E Without llvm-symbolizer LSan reports it, unless a stale pointer
+on the =
+stack happens to keep it reachable=2E
+
+Wrap these calls in __lsan_disable()=
+/__lsan_enable()=2E Keep the
+suppressions file for GCC -fsanitize=3Dleak al=
+one, which defines no macro=2E
+
+Change-Id: Id75e60fd8d6d80df75726a7cd1e4193=
+08e6d2664
+Signed-off-by: Razvan Cojocaru <razvanc@mailbox=2Eorg>
+---
+M test=
+s/unit_tests/openvpn/test_user_pass=2Ec
+1 file changed, 28 insertions(+), 7=
+ deletions(-)
+
+
+
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs=
+/changes/51/2451/1
+
+diff --git a/tests/unit_tests/openvpn/test_user_pass=2E=
+c b/tests/unit_tests/openvpn/test_user_pass=2Ec
+index 54b3617=2E=2E62d03cb =
+100644
+--- a/tests/unit_tests/openvpn/test_user_pass=2Ec
++++ b/tests/unit_t=
+ests/openvpn/test_user_pass=2Ec
+@@ -36,6 +36,30 @@
+ 
+ #include "misc=2Ec"
+ =
+
++#if defined(__SANITIZE_ADDRESS__)
++#define HAVE_LSAN
++#elif defined(__has=
+_feature)
++#if __has_feature(address_sanitizer) || __has_feature(leak_sanit=
+izer)
++#define HAVE_LSAN
++#endif
++#endif
++
++/* M_FATAL jumps out of get_use=
+r_pass_cr() before it frees its gc_arena,
++ * so ignore what it allocates=
+=2E GCC defines no macro for -fsanitize=3Dleak
++ * alone: input/leak_suppr=
+=2Etxt covers that=2E */
++#ifdef HAVE_LSAN
++#include <sanitizer/lsan_interf=
+ace=2Eh>
++#define expect_fatal(call)           \
++    do                   =
+            \
++    {                                \
++        __lsan_disab=
+le();            \
++        expect_assert_failure(call); \
++        __lsan_=
+enable();             \
++    } while (0)
++#else
++#define expect_fatal(call)=
+ expect_assert_failure(call)
++#endif
++
+ struct management *management; /* g=
+lobal */
+ 
+ /* mocking */
+@@ -228,7 +252,6 @@
+ 
+ /* NOTE: expect_assert_fai=
+lure does not seem to work with MSVC */
+ #ifndef _MSC_VER
+-/* NOTE: leaks g=
+c memory */
+ static void
+ test_get_user_pass_inline_creds_assertions(void *=
+*state)
+ {
+@@ -241,7 +264,7 @@
+     /*FIXME: query_user_exec() called even =
+though nothing queued */
+     /*FIXME? username error thrown very late in s=
+tdin handling */
+     will_return(query_user_exec_builtin, true);
+-    expe=
+ct_assert_failure(get_user_pass_cr(&up, "\nipassword\n", "UT", flags, NULL)=
+);
++    expect_fatal(get_user_pass_cr(&up, "\nipassword\n", "UT", flags, NU=
+LL));
+ }
+ #endif
+ 
+@@ -299,7 +322,6 @@
+ 
+ /* NOTE: expect_assert_failure do=
+es not seem to work with MSVC */
+ #ifndef _MSC_VER
+-/* NOTE: leaks gc memor=
+y */
+ static void
+ test_get_user_pass_authfile_stdin_assertions(void **stat=
+e)
+ {
+@@ -312,7 +334,7 @@
+     will_return(query_user_exec_builtin, "");
+  =
+   will_return(query_user_exec_builtin, "cpassword");
+     will_return(quer=
+y_user_exec_builtin, true);
+-    expect_assert_failure(get_user_pass_cr(&up=
+, "stdin", "UT", flags, NULL));
++    expect_fatal(get_user_pass_cr(&up, "st=
+din", "UT", flags, NULL));
+ }
+ #endif
+ 
+@@ -501,7 +523,6 @@
+ 
+ /* NOTE: exp=
+ect_assert_failure does not seem to work with MSVC */
+ #ifndef _MSC_VER
+-/*=
+ NOTE: leaks gc memory */
+ static void
+ test_get_user_pass_authfile_file_as=
+sertions(void **state)
+ {
+@@ -512,13 +533,13 @@
+     char authfile[PATH_MAX=
+] =3D { 0 };
+ 
+     openvpn_test_get_srcdir_dir(authfile, PATH_MAX, "input/=
+empty=2Etxt");
+-    expect_assert_failure(get_user_pass_cr(&up, authfile, "=
+UT", flags, NULL));
++    expect_fatal(get_user_pass_cr(&up, authfile, "UT",=
+ flags, NULL));
+ 
+     reset_user_pass(&up);
+ 
+     flags |=3D GET_USER_PAS=
+S_PASSWORD_ONLY;
+     openvpn_test_get_srcdir_dir(authfile, PATH_MAX, "inpu=
+t/empty=2Etxt");
+-    expect_assert_failure(get_user_pass_cr(&up, authfile,=
+ "UT", flags, NULL));
++    expect_fatal(get_user_pass_cr(&up, authfile, "UT=
+", flags, NULL));
+ }
+ #endif /* ifndef _MSC_VER */
+ 
+
+-- 
+To view, visit ht=
+tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2451?usp=3Demail
+To unsubscribe, o=
+r for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/setti=
+ngs?usp=3Demail
+
+Gerrit-MessageType: newchange
+Gerrit-Project: openvpn
+Gerr=
+it-Branch: master
+Gerrit-Change-Id: Id75e60fd8d6d80df75726a7cd1e419308e6d26=
+64
+Gerrit-Change-Number: 2451
+Gerrit-PatchSet: 1
+Gerrit-Owner: R=C4=83zvan =
+Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-Reviewer: Arne Schwabe <arne-openvp=
+n@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforg=
+e=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+
+--6nCsH0aX/T8=
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe=2E </p>
+<p>R=C4=83zvan Cojocaru would li=
+ke Arne Schwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D=
+"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2451?usp=3Demail">View Change</=
+a></p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; whit=
+e-space: pre-wrap;">test_user_pass: Don&#39;t rely on symbolization to igno=
+re fatal error leaks<br><br>The gc_arena that get_user_pass_cr() leaks when=
+ M_FATAL jumps out of it<br>was suppressed with &quot;leak:_assertions$&quo=
+t;, which only matches symbolized<br>stacks=2E Without llvm-symbolizer LSan=
+ reports it, unless a stale pointer<br>on the stack happens to keep it reac=
+hable=2E<br><br>Wrap these calls in __lsan_disable()/__lsan_enable()=2E Kee=
+p the<br>suppressions file for GCC -fsanitize=3Dleak alone, which defines n=
+o macro=2E<br><br>Change-Id: Id75e60fd8d6d80df75726a7cd1e419308e6d2664<br>S=
+igned-off-by: Razvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt;<br>---<br>M tes=
+ts/unit_tests/openvpn/test_user_pass=2Ec<br>1 file changed, 28 insertions(+=
+), 7 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: =
+monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvp=
+n=2Enet:29418/openvpn refs/changes/51/2451/1</pre><pre style=3D"font-family=
+: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/tests/uni=
+t_tests/openvpn/test_user_pass=2Ec b/tests/unit_tests/openvpn/test_user_pas=
+s=2Ec</span><br><span>index 54b3617=2E=2E62d03cb 100644</span><br><span>---=
+ a/tests/unit_tests/openvpn/test_user_pass=2Ec</span><br><span>+++ b/tests/=
+unit_tests/openvpn/test_user_pass=2Ec</span><br><span>@@ -36,6 +36,30 @@</s=
+pan><br><span> </span><br><span> #include &quot;misc=2Ec&quot;</span><br><s=
+pan> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if defined(__=
+SANITIZE_ADDRESS__)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+#define HAVE_LSAN</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#e=
+lif defined(__has_feature)</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+#if __has_feature(address_sanitizer) || __has_feature(leak_sanitizer=
+)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#define HAVE_LSAN<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+/* M_FATAL jumps out of get_user_pass_cr() before it frees its gc=
+_arena,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * so ignore=
+ what it allocates=2E GCC defines no macro for -fsanitize=3Dleak</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+ * alone: input/leak_suppr=2Et=
+xt covers that=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++#ifdef HAVE_LSAN</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#i=
+nclude &lt;sanitizer/lsan_interface=2Eh&gt;</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+#define expect_fatal(call)           \</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    do                          =
+     \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {        =
+                        \</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        __lsan_disable();            \</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        expect_assert_failure(call); \</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        __lsan_enable();       =
+      \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    } while =
+(0)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#else</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+#define expect_fatal(call) exp=
+ect_assert_failure(call)</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
+br><span> struct management *management; /* global */</span><br><span> </sp=
+an><br><span> /* mocking */</span><br><span>@@ -228,7 +252,6 @@</span><br><=
+span> </span><br><span> /* NOTE: expect_assert_failure does not seem to wor=
+k with MSVC */</span><br><span> #ifndef _MSC_VER</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-/* NOTE: leaks gc memory */</span><br><span> sta=
+tic void</span><br><span> test_get_user_pass_inline_creds_assertions(void *=
+*state)</span><br><span> {</span><br><span>@@ -241,7 +264,7 @@</span><br><s=
+pan>     /*FIXME: query_user_exec() called even though nothing queued */</s=
+pan><br><span>     /*FIXME? username error thrown very late in stdin handli=
+ng */</span><br><span>     will_return(query_user_exec_builtin, true);</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-    expect_assert_failure(=
+get_user_pass_cr(&amp;up, &quot;\nipassword\n&quot;, &quot;UT&quot;, flags,=
+ NULL));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    expect_=
+fatal(get_user_pass_cr(&amp;up, &quot;\nipassword\n&quot;, &quot;UT&quot;, =
+flags, NULL));</span><br><span> }</span><br><span> #endif</span><br><span> =
+</span><br><span>@@ -299,7 +322,6 @@</span><br><span> </span><br><span> /* =
+NOTE: expect_assert_failure does not seem to work with MSVC */</span><br><s=
+pan> #ifndef _MSC_VER</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+/* NOTE: leaks gc memory */</span><br><span> static void</span><br><span> t=
+est_get_user_pass_authfile_stdin_assertions(void **state)</span><br><span> =
+{</span><br><span>@@ -312,7 +334,7 @@</span><br><span>     will_return(quer=
+y_user_exec_builtin, &quot;&quot;);</span><br><span>     will_return(query_=
+user_exec_builtin, &quot;cpassword&quot;);</span><br><span>     will_return=
+(query_user_exec_builtin, true);</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-    expect_assert_failure(get_user_pass_cr(&amp;up, &quot;stdin&=
+quot;, &quot;UT&quot;, flags, NULL));</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    expect_fatal(get_user_pass_cr(&amp;up, &quot;stdin&qu=
+ot;, &quot;UT&quot;, flags, NULL));</span><br><span> }</span><br><span> #en=
+dif</span><br><span> </span><br><span>@@ -501,7 +523,6 @@</span><br><span> =
+</span><br><span> /* NOTE: expect_assert_failure does not seem to work with=
+ MSVC */</span><br><span> #ifndef _MSC_VER</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-/* NOTE: leaks gc memory */</span><br><span> static vo=
+id</span><br><span> test_get_user_pass_authfile_file_assertions(void **stat=
+e)</span><br><span> {</span><br><span>@@ -512,13 +533,13 @@</span><br><span=
+>     char authfile[PATH_MAX] =3D { 0 };</span><br><span> </span><br><span>=
+     openvpn_test_get_srcdir_dir(authfile, PATH_MAX, &quot;input/empty=2Etx=
+t&quot;);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    expect_a=
+ssert_failure(get_user_pass_cr(&amp;up, authfile, &quot;UT&quot;, flags, NU=
+LL));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    expect_fat=
+al(get_user_pass_cr(&amp;up, authfile, &quot;UT&quot;, flags, NULL));</span=
+><br><span> </span><br><span>     reset_user_pass(&amp;up);</span><br><span=
+> </span><br><span>     flags |=3D GET_USER_PASS_PASSWORD_ONLY;</span><br><=
+span>     openvpn_test_get_srcdir_dir(authfile, PATH_MAX, &quot;input/empty=
+=2Etxt&quot;);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    exp=
+ect_assert_failure(get_user_pass_cr(&amp;up, authfile, &quot;UT&quot;, flag=
+s, NULL));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    expec=
+t_fatal(get_user_pass_cr(&amp;up, authfile, &quot;UT&quot;, flags, NULL));<=
+/span><br><span> }</span><br><span> #endif /* ifndef _MSC_VER */</span><br>=
+</pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn=
+/+/2451?usp=3Demail">change 2451</a>=2E To unsubscribe, or for help writing=
+ mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=
+=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg=
+/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=
+=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2451?usp=3Demail"/><meta itemprop=3D"name" content=3D"Vi=
+ew Change"/></div></div>
+
+<div style=3D"display:none"> Gerrit-MessageType: =
+newchange </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div=
+>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Change-Id: Id75e60fd8d6d80df75726a7cd1e419308e6d2664 <=
+/div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2451 </div>
+<div s=
+tyle=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none=
+"> Gerrit-Owner: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
+=
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn=
+@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-d=
+evel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg=
+&gt; </div>
+
+</body></html>
+--6nCsH0aX/T8=--
+
+
+--===============2671377121186735408==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---00000000000031b612066308c2e5
+--===============2671377121186735408==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -339,5 +532,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---00000000000031b612066308c2e5--
+--===============2671377121186735408==--
 
