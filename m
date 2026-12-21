@@ -1,136 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7186071061
-	for <openvpn-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5796071076
+	for <openvpn-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=BtvaxrbE;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=UoEPqS18;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=C+mLaGK1;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=C86j3aNU
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=TlxvrRHN;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=dGOWKCPI;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=BmsYC4gA;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Di0d1yC/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I+NrQMVjifIy7mCFRh7ENrvKux5lc+zDrQO+TFvPu8Y=; b=BtvaxrbEiBuPPJJX++au5v9nnx
-	SsN/Yuml+vqGcOiqXgvKZR1DgJDU/110g7IjtmnJ4Fq7OaqsyTJjhVAUgzmowhkZwm9aAihJXG3tB
-	9qmMUU1wQjRt+f2q2l32wcDTKORhCyiYYlJ1Q944Iz94R4ugZ8xHv9erU7OGRBnE1mho=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=vaDgYp9O4ks3vl0LeSM46uI/Z79NkYauNf0PpD6mgdc=; b=TlxvrRHNmyI5Ke04/uD1ctKW0f
+	9ri8HRxsYVjNpMYczWeJVka7rjn9HV4u9Us8fqqD/qO8cEYqFz+blCKDvyQ7ClSOk6SNxIvvtIRcK
+	M2E9x4veOOilLnC/37oBARV7RcwBJkcX9HkvBFdnxl3NoZJ2Pow6xtdjlghjzyRbbTEU=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xfhJg-000000002H0-1PGJ;
-	Mon, 21 Dec 2026 17:36:56 +0000
+	id 1xfhJk-000000007k9-0Zim;
+	Mon, 21 Dec 2026 17:37:00 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xfhJf-000000002Gs-0PWe
+ (envelope-from <gerrit@openvpn.net>) id 1xfhJi-000000007k1-0ClB
  for openvpn-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:36:55 +0000
+ Mon, 21 Dec 2026 17:36:58 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=H8DIufCChJq3aCuhylBdnusa3mmvwMMeHYAAbVdpBqQ=; b=UoEPqS18Qi43v8Q0KQeN6ZB0uT
- 0B9jfqjIgrVDs0VMRQEi3Jntkgj7Wj6aOocynh7fPHluIDOwseeqwdu9nCZ7qjkElD0n9+aiRwRz/
- myMI+Exgq6Pu1ToI2XBfRaHw9gQULyu/+3AD81N+ETCSxkwTSn3snjIBUlGs3H3o+Wz4=;
+ bh=st9cGq9E07oxHLgVdmNP1WK1e8bprlA9AGnhEPZ7O+8=; b=dGOWKCPISOMN7vCDX6bbpBM2MB
+ F9G0klifzFRmGshQhdrhVw2HX4ovV2jVqB4PrhSyKCtHuKVXMUYhq3PPSTgsAEvJ4BmntgnoZkHJU
+ 3IPcmnmCtG9WtFnIGfX3sR+15W5KoG2vVGp9nE5hVKgdlLXibCB9+hFGzzd58vMAo9iA=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=H8DIufCChJq3aCuhylBdnusa3mmvwMMeHYAAbVdpBqQ=; b=C+mLaGK1MKij436Z9VvlGxPAoA
- Xo54vxL2UHUQTx6u7JF0RxM9IWhyV8iIuW0I33lx+ROLuyu0BaTvei3rR7kWOY+HaKQC+rzLEW5sj
- H276Zzqelv7okVrgY5jcx2o8or+1L4WiXMaEQKGgSBxVm4duQbf8eE39Sruo5ix7OqjU=;
-Received: from mail-wr1-f54.google.com ([209.85.221.54])
+ bh=st9cGq9E07oxHLgVdmNP1WK1e8bprlA9AGnhEPZ7O+8=; b=BmsYC4gAL8X13jmPXMcyRmVbou
+ uS/ATETY1xVNGP7tvxtinwiE69qNpdmEATIBpbDN4Z/w587kb9QdRb0KyuzR0gl8/7mAASWHMRIlg
+ bQ/ySxVo5F/lKt7qibvU/K9LJ+8lYriWmb0cLsjiA8O0q3gLczITwcGDX3zqJuuB4b00=;
+Received: from mail-wr1-f50.google.com ([209.85.221.50])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xfhJb-000000000aA-3Acs for openvpn-devel@lists.sourceforge.net;
- Mon, 21 Dec 2026 17:36:55 +0000
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4ee39ea767aso2272868f8f.1
+ id 1xfhJg-000000000aI-1zX7 for openvpn-devel@lists.sourceforge.net;
+ Mon, 21 Dec 2026 17:36:57 +0000
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4efdb556955so607676f8f.3
  for <openvpn-devel@lists.sourceforge.net>;
- Mon, 21 Dec 2026 09:36:51 -0800 (PST)
+ Mon, 21 Dec 2026 09:36:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797874605; x=1798479405; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1797874610; x=1798479410; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=H8DIufCChJq3aCuhylBdnusa3mmvwMMeHYAAbVdpBqQ=;
- b=C86j3aNUMY0NlXIz77Bivg/rbJHdMNgtS7rxBhlD0c4RgtEnF8Ws8AlWn3vUXawVk8
- yuBTHLxbfVGbVcuQKWyvE715aZ/ByBnok8NvbTbEoMFxTtj/GqwMmp4mJkXU9hZjxggb
- ThqCHJNJLV1CG80AJOel8FFrLt5G1aBDgJgP+8gqZEkH7QfrLb1OcWxk213LlSF+cVzI
- xnNiFQW4sWLr5BqrMjovT56K2hZzQc0johtE8/Dc0GQHZa6fSAzW27cwgUu7kuuP7RwK
- R3DZfg60pGVO3p4FfErMhmZgUpcYfWpkpV2Dgtp6fMNaXsIoaVzkh5VKMptohPBhNsPH
- l8xg==
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=st9cGq9E07oxHLgVdmNP1WK1e8bprlA9AGnhEPZ7O+8=;
+ b=Di0d1yC/FhQcFFg78cVWW7HNxd+hw7ZScSLf5AgfxRitqdd/IECWW7O7o3wlxkwbUO
+ DnE1PWmzvrKT1kPoNexLZFxpBj7wSVjcdQcJegfjDXzcZjih5Out7R79Mcx2hC3eFHCD
+ c3GxaIHu/TN/lEIdILQEb/0V+IhZaINITSn6mK/VVoceyKaSK+8zmItuOu0rJ6jTJ/9E
+ gJPlX37levhYHQjxOx/c8dYUPeLzWW8qyPzybf2eH6Vv7HIUFO9pCbO1evyYPdGEqwQv
+ kCk1QfE2nqcZdg+gVaE0mLAA2p6bJ7OdAeq44zbgNeOxlNit+MjA7Q/aQiRlJLjqvv/4
+ 6dhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797874605; x=1798479405;
+ d=1e100.net; s=20260707; t=1797874610; x=1798479410;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=H8DIufCChJq3aCuhylBdnusa3mmvwMMeHYAAbVdpBqQ=;
- b=JxWBmv8Z+h/InkjVaXPMB58vDXPMo8VV5iZ8Y511qfZOzvfHuGN435Kksx55aumX1x
- vY9xNtpQmoffRpLyzrNuswtlwnDB4NLXrfi7h3BFhH2yuTi23XElVNa4b5+ZHG50d3B9
- d6o7hx+07v7VjyT0qvl4Eml7gw4XmkxArwHJ/OQEVBm0ONUkzA9w+oXIYmhPNZjMqNRn
- xSGCLlkeBOimDxv/ZgHr7jwx7p4PLVXWBnwG6zdXwfj5NVHlmxCtkA/Ol16nL+zbmirM
- r1DzywQG4kDF/ZUnQFPI18N9cEeJybZs0hLwTBYi2SUQUi56f0aP34Pwc/0+tKMVmE7l
- Uf4Q==
-X-Gm-Message-State: AB4q+uEnLxh93ST8PsgiWoD2l2e6adEF5d32l1RmlUBxsHdOlL4E6S0I
- NY8rTi1CaJJszhbeAybv2lTmyGMvL6P1yHRURbKwOdvYSWVHDiMDm5TxTbJarvV+VoQKvqQy5CL
- 8LhljiX3pQGRFLXiz91W90D6rbAElBT9YGomw9sph9vubpB1hmCUJFE/VHO2C2enZpGKU
-X-Gm-Gg: AZFdTZcZw/Oh6s9WkCOdtGgNiOoXv0TbL1+DHtSwN0fPJ4esSwJHrwcSTnPTkM9egeX
- caTGGR3MkJZ+bnz6CMbhJrPLjGjl5VgYXufss49HGJvwFpSINreeD52gK4tsn00ooiYX8RHRm2m
- ziT+7V5W0KX6aTR7ZYkGR+KpAr9EFBmxtDdOB3suxAeScgtZLYUQ+sm4A8NN7X0gwuFTFegeL1O
- EnU+nKlCLc7PYEsApPvdNipnAMYRiAvszhpXH8z3otleLtKbsU52DWrV+/9jL4r34ZJ4VV3P7o3
- 45mAa3wTzCmMSHat8CZIGERrdfaMiwGo1FdowypBsEswbrTZJ26+iglEZuYRLTLox84177eU+zv
- AvjGkeJIomMNx3VAWAh0/fzy5KLD5p7GVkziRJcF5w33O0QT07lmbF8S7yL8/TQ6Hg2q3symDyU
- CBY+mfmd5MfDm14EPHR/L1Fe525i1jQDXJI/hxTF7Bb/rydjVcjrdTfRRD4MsTLv7IEiiERp7Xn
- vqzkVKgs25xsjPoZgNj1nGn0tY/FEaZpSg5jKelFhl3SLG742dctXmk2NsP2/sUS8rS+80Sw3tK
- QFtgWrIAQGw9/HcDitfUewraM6Hzm3CQqFGwsCNzd9eCmH92xeE/UTazy4/IYVtQk3ndT+OYgMi
- Wpa7NuOIPN1MFx8uADfv8ZaKROfYE/HhllDsrAnJwb+hfN8hfvUjHe9KccY7BtTs8wW1mmVz9iB
- xdyWZSn5IhbteFmesUpQ1wqV3yLSal0Cga92syIQ==
-X-Received: by 2002:a05:6000:1861:b0:4ef:a931:2d12 with SMTP id
- ffacd0b85a97d-4efa931309fmr7703895f8f.47.1797874604905; 
- Mon, 21 Dec 2026 09:36:44 -0800 (PST)
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=st9cGq9E07oxHLgVdmNP1WK1e8bprlA9AGnhEPZ7O+8=;
+ b=qwiHarrpiQW2Z48cOtEP6O6iZ43LLeZDeqiZP/Q3TkLOoNjVFXTd7hoKEU0ibJ57go
+ CN+H5xepupVGOkngFh0iDrkkGbdcBVbxxb5F9wmSr7vA3154ZRz/WDnOVQgK+M5abJVn
+ /9Xs6vUUvwBBnSvNK1yzsDgyhM252/0KncwPJrDmJ6wyeWCXWj9DZpoTV6xgEWXGs4R0
+ LTX5TJZB4YS6CrJyB/LvJu7irfYsLxwG11Te8KzYjqIJdJ9WowpL0nAIgpw4GDqPolDk
+ G4NrBEfy2Z0sAYYHGDjwY10bUkjdFYpBghVmbIMOg+gnW1u1VRMY9vcec7Sfrd13DLT1
+ F0Tg==
+X-Gm-Message-State: AB4q+uEXmTaWPZg9JWdGT3ABpd0qwXeLgD7xqiWslMTzYyZ5K6+VElt1
+ tzJVSBZw4urYIgXlZKpHu3VfwpWw0XOT0QwOh99kQiqAuniCskby0iKgHFx0Qr0aGufSlMnxwmz
+ /Ou0a9yGsa0Hpxc7Zz918GcJPqDUYbjilDT123RBDstVJoW4jj5JZbIfqbXzeOraSclKHjZZlNl
+ ypV2NY+A==
+X-Gm-Gg: AZFdTZfH+Pmok6hwrDXHWfc52/3+o1D6/nQHDcEYAl85B1uCVkenwtkoNSQYfdBDK6O
+ xvHIaj4dtn1262LsCqkZ0Ov1otYdhAcH/20zh2O3Ei7gKMe/MGEWpBKbyy2666W9axb9JrfLSM1
+ MadDxKbB+6zz064y8T3c9EWcO8HJBpqL6i/KTTkaf3oJHgLP0rb3i4A8Bppg3UyDTOJymkGt91p
+ RG9phzE0tHx46IdcOEc6eTRWLhAUFo2XrGW4vk+fcChS8tJJT2k450H2VfR/1iZM4ghGA9f/x/O
+ UrN7+OD+57HPFSqBEdjGDpFokOAG4P+OALO7oRHEUGmGpJwekQVzS1AJnW0vTgtXU/KJ1YheAJ3
+ DVTpVNHsdC7puJhz96TJ9N12AWxIV3kP55VI8s1bTJyjKgrmg8NDhJcgftouKf/viK2+vni+eYo
+ 816LM4VNOwl9jRWTyvs2gtyOXgbab1B8xnjexOcb98RRPcUIzJ5i56OdrrbuIBAE/lDBvNA11b7
+ f1I3JP7dnLmAwMiV57GVcv+CEbuBRHm6/4mV2C8VaWX/Fi3y5VBpJ/+cMu15rFzOy64cbm+2jGc
+ vykskG63EdbF612Up487cCcjciQ0YFOUrtRtbiHcBS65+TzsNhCQb8HrAEb/w2EkVmu2Ss+7vim
+ 7AE/IzWsE699LrVAvkKkucSxFsCK/bn2TVYyjGlK/V6cLv6YnDhY9qPXvvBYRm2jgADkY4UQiid
+ 5DVLJcTOsC/YNDLtl/MNd2oq7DYvjBB8gyQWDR+A==
+X-Received: by 2002:a05:6000:268a:b0:4ef:dba9:fb4b with SMTP id
+ ffacd0b85a97d-4efdba9fbd4mr5125325f8f.43.1797874609728; 
+ Mon, 21 Dec 2026 09:36:49 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff4c22bf5sm2493499f8f.54.2026.12.21.09.36.44
+ ffacd0b85a97d-4efef94c775sm5585034f8f.31.2026.12.21.09.36.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 09:36:44 -0800 (PST)
+ Mon, 21 Dec 2026 09:36:49 -0800 (PST)
 X-Google-Original-From: "Frank Lichtenheld (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 21 Dec 2026 17:36:41 +0000
+Date: Mon, 21 Dec 2026 17:36:49 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 2
-X-Gerrit-Change-Id: I7bae49d155e53f3233d6d380e1463961b2f75b4b
-X-Gerrit-Change-Number: 2454
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: I9fd98200430d5f3ab006a51d38704a4191983d87
+X-Gerrit-Change-Number: 2457
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2454?usp=email>
-X-Gerrit-Commit: 2273dd5631e1d6111db57574942dc9aacae06a6c
-In-Reply-To: <gerrit.1797861053000.I7bae49d155e53f3233d6d380e1463961b2f75b4b@gerrit.openvpn.net>
-References: <gerrit.1797861053000.I7bae49d155e53f3233d6d380e1463961b2f75b4b@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk3ODYxMDUzMDAwLkk3YmFlNDlkMTU1ZTUzZjMyMzNkNmQzODBlMTQ2Mzk2MWIyZjc1YjRiQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <1428151991808eb131c8731f633d95ce5c5f17a7-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2457?usp=email>
+X-Gerrit-Commit: 75b439aa1d8391e767c705a1f915220fc79523c3
+References: <gerrit.1797874601000.I9fd98200430d5f3ab006a51d38704a4191983d87@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3ODc0NjAxMDAwLkk5ZmQ5ODIwMDQzMGQ1ZjNhYjAwNmE1MWQzODcwNGE0MTkxOTgzZDg3QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <a03b945d48aa3e05e553cb54a49c7613385f96fe-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xfhJb-000000000aA-3Acs
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: Windows: Make sure
- interface indices have type NET_IFINDEX
+X-Headers-End: 1xfhJg-000000000aI-1zX7
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: pool: Fix sign
+ conversion warnings
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -146,7 +145,7 @@ Reply-To: frank@lichtenheld.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: "Frank Lichtenheld \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============7520823372003545254=="
+Content-Type: multipart/mixed; boundary="===============0023104559460068396=="
 X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -155,397 +154,538 @@ X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7520823372003545254==
+--===============0023104559460068396==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="HkWBHB5kHlU="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="RRVFlVoB2jY="; charset=UTF-8
 
---HkWBHB5kHlU=
+--RRVFlVoB2jY=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 Attention is currently required from: Arne Schwabe=2E
 
-Hello Arne Schwabe, =
+Hello Arne Schwabe,
+=
+
+I'd like you to do a code review=2E
+Please visit
+
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2457?usp=3Demail
+
+to review the following change=2E
+=
 
 
-I'd like you to reexamine a change=2E Please visit
-
-    https://gerrit=2E=
-openvpn=2Enet/c/openvpn/+/2454?usp=3Demail
-
-to look at the new patch set (#=
-2)=2E
-
-
-Change subject: Windows: Make sure interface indices have type NET_=
-IFINDEX
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: pool: Fix sign conversion warnings
+=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-Wind=
-ows: Make sure interface indices have type NET_IFINDEX
+pool: Fix sign conversion warnings=
 
-Fixes some sign con=
-version warnings=2E
 
-Change-Id: I7bae49d155e53f3233d6d380e1463961b2f75b4b
-S=
-igned-off-by: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Mostly requires casting, but try to simplify the
+code as well=2E
+
+Also re=
+solves some cppcheck shiftTooManyBitsSigned
+warnings=2E
+
+Change-Id: I9fd982=
+00430d5f3ab006a51d38704a4191983d87
+Signed-off-by: Frank Lichtenheld <frank@=
+lichtenheld=2Ecom>
 ---
-M =2Eclang-fo=
-rmat
-M include/openvpn-msg=2Eh
-M src/openvpn/tun=2Ec
-M src/openvpn/wfp_bloc=
-k=2Ec
-M src/openvpn/wfp_block=2Eh
-M src/openvpn/win32=2Ec
-6 files changed, =
-11 insertions(+), 10 deletions(-)
+M src/openvpn/pool=2Ec
+1 file changed, 29 insertions=
+(+), 40 deletions(-)
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet=
-:29418/openvpn refs/changes/54/2454/2
 
-diff --git a/=2Eclang-format b/=2Ecl=
-ang-format
-index 23d224b=2E=2E11a496b 100644
---- a/=2Eclang-format
-+++ b/=
-=2Eclang-format
-@@ -49,6 +49,7 @@
- TabWidth: '4'
- TypeNames:
-   - 'DWORD'
-+=
-  - 'NET_IFINDEX'
-   - 'STACK_OF'
- TypenameMacros: ['STACK_OF']
- UseTab: Ne=
-ver
-diff --git a/include/openvpn-msg=2Eh b/include/openvpn-msg=2Eh
-index 9f=
-0c9ce=2E=2Ece094cf 100644
---- a/include/openvpn-msg=2Eh
-+++ b/include/openv=
-pn-msg=2Eh
-@@ -66,8 +66,8 @@
- 
- typedef struct
- {
--#define TUN_ADAPTER_INDE=
-X_INVALID ((DWORD)-1)
--    DWORD index;
-+#define TUN_ADAPTER_INDEX_INVALID =
-((NET_IFINDEX)-1)
-+    NET_IFINDEX index;
-     char name[256];
- } interface=
-_t;
- 
-diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec
-index 904f3b5=
-=2E=2Ecfe3e84 100644
---- a/src/openvpn/tun=2Ec
-+++ b/src/openvpn/tun=2Ec
-@@=
- -101,7 +101,7 @@
- static void netsh_ifconfig(const struct tuntap_options *=
-to, DWORD adapter_index, const in_addr_t ip,
-                            co=
-nst in_addr_t netmask, const unsigned int flags);
- 
--static void windows_se=
-t_mtu(const int iface_index, const ADDRESS_FAMILY family, const int mtu);
-+=
-static void windows_set_mtu(const NET_IFINDEX iface_index, const ADDRESS_FA=
-MILY family, const int mtu);
- 
- static void netsh_set_dns6_servers(const st=
-ruct in6_addr *addr_list, const unsigned int addr_len,
-                    =
-                DWORD adapter_index);
-@@ -5323,7 +5323,7 @@
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openv=
+pn refs/changes/57/2457/1
+
+diff --git a/src/openvpn/pool=2Ec b/src/openvpn/=
+pool=2Ec
+index 9ee7601=2E=2Ef2a1502 100644
+--- a/src/openvpn/pool=2Ec
++++ b=
+/src/openvpn/pool=2Ec
+@@ -151,11 +151,6 @@
+     return ret;
  }
  
- static vo=
-id
--windows_set_mtu(const int iface_index, const ADDRESS_FAMILY family, con=
-st int mtu)
-+windows_set_mtu(const NET_IFINDEX iface_index, const ADDRESS_F=
-AMILY family, const int mtu)
+-#if defin=
+ed(__GNUC__) || defined(__clang__)
+-#pragma GCC diagnostic push
+-#pragma GC=
+C diagnostic ignored "-Wsign-conversion"
+-#endif
+-
+ struct ifconfig_pool *
+=
+ ifconfig_pool_init(const bool ipv4_pool, enum pool_type type, in_addr_t st=
+art, in_addr_t end,
+                    const bool duplicate_cn, const bool=
+ ipv6_pool, const struct in6_addr ipv6_base,
+@@ -179,12 +174,12 @@
+        =
  {
-     DWORD err =3D 0;
-     MIB_IPINTERFACE_=
-ROW ipiface;
-@@ -5344,20 +5344,20 @@
-         {
-             ipiface=2ESite=
-PrefixLength =3D 0;
-         }
--        ipiface=2ENlMtu =3D mtu;
-+        i=
-piface=2ENlMtu =3D (ULONG)mtu;
-         err =3D SetIpInterfaceEntry(&ipifac=
-e);
-     }
+             case IFCONFIG_POOL_30NET:
+                 pool->ipv4=2Ebas=
+e =3D start & ~3u;
+-                pool_ipv4_size =3D (((end | 3) + 1) - p=
+ool->ipv4=2Ebase) >> 2;
++                pool_ipv4_size =3D (int)((((end | =
+3) + 1) - pool->ipv4=2Ebase) >> 2);
+                 break;
  
-     if (err !=3D NO_ERROR)
-     {
-         struct gc_arena gc=
- =3D gc_new();
--        msg(M_WARN, "TUN: Setting %s mtu failed: %s [status=
-=3D%lu if_index=3D%d]", family_name,
-+        msg(M_WARN, "TUN: Setting %s =
-mtu failed: %s [status=3D%lu if_index=3D%lu]", family_name,
-             st=
-rerror_win32(err, &gc), err, iface_index);
-         gc_free(&gc);
-     }
-  =
-   else
-     {
--        msg(M_INFO, "%s MTU set to %d on interface %d using=
- SetIpInterfaceEntry()", family_name,
-+        msg(M_INFO, "%s MTU set to %=
-d on interface %lu using SetIpInterfaceEntry()", family_name,
              =
-mtu, iface_index);
+case IFCONFIG_POOL_INDIV:
+                 pool->ipv4=2Ebase =3D start;
+-  =
+              pool_ipv4_size =3D end - start + 1;
++                pool_ipv=
+4_size =3D (int)(end - start + 1);
+                 break;
+ 
+             d=
+efault:
+@@ -212,10 +207,11 @@
+          * integer form
+          */
+       =
+  uint32_t base =3D in6_addr_low32(&ipv6_base);
++        int used_bits =3D =
+128 - ipv6_netbits;
+         /* some bits of the last 4 bytes may still be =
+part of the network
+          * portion of the address, therefore we need t=
+o set them to 0
+          */
+-        if ((128 - ipv6_netbits) < 32)
++     =
+   if (used_bits < 32)
+         {
+             /* extract only the bits tha=
+t are really part of the host portion of
+              * the address=2E
+@@ =
+-224,7 +220,7 @@
+              * the following operation first computes mas=
+k=3D0x3fffff and then
+              * uses mask to extract the wanted bits =
+from base
+              */
+-            uint32_t mask =3D (1 << (128 - ipv6=
+_netbits)) - 1;
++            uint32_t mask =3D (1u << used_bits) - 1;
+     =
+        base &=3D mask;
+         }
+ 
+@@ -248,7 +244,7 @@
+         }
+ 
+     =
+    pool_ipv6_size =3D
+-            ipv6_netbits >=3D 112 ? (1 << (128 - ip=
+v6_netbits)) - base : IFCONFIG_POOL_MAX;
++            used_bits < 16 ? (int=
+)((1u << used_bits) - base) : IFCONFIG_POOL_MAX;
+ 
+         if (pool_ipv6_s=
+ize < 2)
+         {
+@@ -289,8 +285,7 @@
+     }
+ 
+     ASSERT(pool->size > 0=
+);
+-
+-    ALLOC_ARRAY_CLEAR(pool->list, struct ifconfig_pool_entry, pool->s=
+ize);
++    ALLOC_ARRAY_CLEAR(pool->list, struct ifconfig_pool_entry, (size_=
+t)pool->size);
+ 
+     gc_free(&gc);
+     return pool;
+@@ -374,38 +369,32 @@=
+
+ static ifconfig_pool_handle
+ ifconfig_pool_ip_base_to_handle(const struct=
+ ifconfig_pool *pool, const in_addr_t addr)
+ {
+-    ifconfig_pool_handle re=
+t =3D -1;
++    if (addr < pool->ipv4=2Ebase)
++    {
++        return -1;
++  =
+  }
++    ifconfig_pool_handle diff =3D (ifconfig_pool_handle)(addr - pool->=
+ipv4=2Ebase);
++    if (diff >=3D pool->size)
++    {
++        return -1;
++  =
+  }
+ 
+     switch (pool->ipv4=2Etype)
+     {
+         case IFCONFIG_POOL_30=
+NET:
+-        {
+-            ret =3D (addr - pool->ipv4=2Ebase) >> 2;
+-    =
+        break;
+-        }
++            return diff >> 2;
+ 
+         case IF=
+CONFIG_POOL_INDIV:
+-        {
+-            ret =3D (addr - pool->ipv4=2Ebas=
+e);
+-            break;
+-        }
++            return diff;
+ 
+         def=
+ault:
+             ASSERT(0);
+     }
+-
+-    if (ret < 0 || ret >=3D pool->s=
+ize)
+-    {
+-        ret =3D -1;
+-    }
+-
+-    return ret;
+ }
+ 
+ static ifc=
+onfig_pool_handle
+ ifconfig_pool_ipv6_base_to_handle(const struct ifconfig_=
+pool *pool, const struct in6_addr *in_addr)
+ {
+-    ifconfig_pool_handle re=
+t;
+     uint32_t base, addr;
+ 
+     /* IPv6 pool is always IFCONFIG_POOL_IN=
+DIV=2E
+@@ -425,13 +414,17 @@
+     base =3D in6_addr_low32(&pool->ipv6=2Ebas=
+e);
+     addr =3D in6_addr_low32(in_addr);
+ 
+-    ret =3D addr - base;
+-   =
+ if (ret < 0 || ret >=3D pool->size)
++    if (addr < base)
+     {
+-        =
+ret =3D -1;
++        return -1;
++    }
++    ifconfig_pool_handle diff =3D (=
+ifconfig_pool_handle)(addr - base);
++    if (diff >=3D pool->size)
++    {
++=
+        return -1;
+     }
+ 
+-    return ret;
++    return diff;
+ }
+ 
+ static=
+ in_addr_t
+@@ -445,13 +438,13 @@
+         {
+             case IFCONFIG_POOL=
+_30NET:
+             {
+-                ret =3D pool->ipv4=2Ebase + (hand <=
+< 2);
++                ret =3D pool->ipv4=2Ebase + ((in_addr_t)hand << 2);
+=
+                 break;
+             }
+ 
+             case IFCONFIG_POOL_IN=
+DIV:
+             {
+-                ret =3D pool->ipv4=2Ebase + hand;
++   =
+             ret =3D pool->ipv4=2Ebase + (in_addr_t)hand;
+                 =
+break;
+             }
+ 
+@@ -471,7 +464,7 @@
+     /* IPv6 pools are always I=
+NDIV (--linear) */
+     if (pool->ipv6=2Eenabled && hand >=3D 0 && hand < p=
+ool->size)
+     {
+-        ret =3D add_in6_addr(pool->ipv6=2Ebase, hand);
++=
+        ret =3D add_in6_addr(pool->ipv6=2Ebase, (uint32_t)hand);
+     }
+   =
+  return ret;
+ }
+@@ -712,10 +705,6 @@
      }
  }
-diff --git a/src/openvpn/wfp_block=2Ec b/src/o=
-penvpn/wfp_block=2Ec
-index b576899=2E=2E0933ef7 100644
---- a/src/openvpn/wf=
-p_block=2Ec
-+++ b/src/openvpn/wfp_block=2Ec
-@@ -155,7 +155,7 @@
-  */
  
- DWO=
-RD
--add_wfp_block_filters(HANDLE *engine_handle, int index, const WCHAR *ex=
-e_path,
-+add_wfp_block_filters(HANDLE *engine_handle, NET_IFINDEX index, co=
-nst WCHAR *exe_path,
-                       wfp_block_msg_handler_t msg_han=
-dler, BOOL dns_only)
+-#if defined(__GNUC__) ||=
+ defined(__clang__)
+-#pragma GCC diagnostic pop
+-#endif
+-
+ void
+ ifconfig_p=
+ool_write(struct ifconfig_pool_persist *persist, const struct ifconfig_pool=
+ *pool)
  {
-     FWPM_SESSION0 session =3D { 0 };
-diff --git a/=
-src/openvpn/wfp_block=2Eh b/src/openvpn/wfp_block=2Eh
-index 8bc093a=2E=2Ea3=
-28c58 100644
---- a/src/openvpn/wfp_block=2Eh
-+++ b/src/openvpn/wfp_block=2E=
-h
-@@ -38,7 +38,7 @@
- delete_wfp_block_filters(HANDLE engine);
- 
- DWORD
--add=
-_wfp_block_filters(HANDLE *engine, int iface_index, const WCHAR *exe_path,
-=
-+add_wfp_block_filters(HANDLE *engine, NET_IFINDEX iface_index, const WCHAR=
- *exe_path,
-                       wfp_block_msg_handler_t msg_handler_call=
-back, BOOL dns_only);
- 
- /**
-diff --git a/src/openvpn/win32=2Ec b/src/openv=
-pn/win32=2Ec
-index a4ed152=2E=2Ec461162 100644
---- a/src/openvpn/win32=2Ec
-=
-+++ b/src/openvpn/win32=2Ec
-@@ -1220,7 +1220,7 @@
- }
- 
- static bool
--win_wf=
-p_block_service(bool add, bool dns_only, int index, const HANDLE pipe)
-+win=
-_wfp_block_service(bool add, bool dns_only, NET_IFINDEX index, const HANDLE=
- pipe)
- {
-     bool ret =3D false;
-     ack_message_t ack;
 
 -- 
-To view, vi=
-sit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2454?usp=3Demail
-To unsubscr=
-ibe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet=
-/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2=
+457?usp=3Demail
+To unsubscribe, or for help writing mail filters, visit htt=
+ps://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newpatchset
-Gerrit-Project: open=
-vpn
+Gerrit-MessageType: newch=
+ange
+Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I7bae49d155e53f3233d6d380e14639=
-61b2f75b4b
-Gerrit-Change-Number: 2454
-Gerrit-PatchSet: 2
-Gerrit-Owner: Fran=
-k Lichtenheld <frank@lichtenheld=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne=
--openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esou=
-rceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
+Gerrit-Change-Id: I9fd98=
+200430d5f3ab006a51d38704a4191983d87
+Gerrit-Change-Number: 2457
+Gerrit-Patch=
+Set: 1
+Gerrit-Owner: Frank Lichtenheld <frank@lichtenheld=2Ecom>
+Gerrit-Rev=
+iewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <=
+openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <ar=
+ne-openvpn@rfc2549=2Eorg>
 
-
---HkWBHB5kHlU=
+--RRVFlVoB2jY=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
 rently required from: Arne Schwabe=2E </p>
-<p>Frank Lichtenheld <strong>upl=
-oaded patch set #2</strong> to this change=2E</p><p><a href=3D"https://gerr=
-it=2Eopenvpn=2Enet/c/openvpn/+/2454?usp=3Demail">View Change</a></p><pre cl=
-ass=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-=
-wrap;">Windows: Make sure interface indices have type NET_IFINDEX<br><br>Fi=
-xes some sign conversion warnings=2E<br><br>Change-Id: I7bae49d155e53f3233d=
-6d380e1463961b2f75b4b<br>Signed-off-by: Frank Lichtenheld &lt;frank@lichten=
-held=2Ecom&gt;<br>---<br>M =2Eclang-format<br>M include/openvpn-msg=2Eh<br>=
-M src/openvpn/tun=2Ec<br>M src/openvpn/wfp_block=2Ec<br>M src/openvpn/wfp_b=
-lock=2Eh<br>M src/openvpn/win32=2Ec<br>6 files changed, 11 insertions(+), 1=
-0 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: mon=
-ospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=
-=2Enet:29418/openvpn refs/changes/54/2454/2</pre><pre style=3D"font-family:=
- monospace,monospace; white-space: pre-wrap;"><span>diff --git a/=2Eclang-f=
-ormat b/=2Eclang-format</span><br><span>index 23d224b=2E=2E11a496b 100644</=
-span><br><span>--- a/=2Eclang-format</span><br><span>+++ b/=2Eclang-format<=
-/span><br><span>@@ -49,6 +49,7 @@</span><br><span> TabWidth: &#39;4&#39;</s=
-pan><br><span> TypeNames:</span><br><span>   - &#39;DWORD&#39;</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+  - &#39;NET_IFINDEX&#39;</span>=
-<br><span>   - &#39;STACK_OF&#39;</span><br><span> TypenameMacros: [&#39;ST=
-ACK_OF&#39;]</span><br><span> UseTab: Never</span><br><span>diff --git a/in=
-clude/openvpn-msg=2Eh b/include/openvpn-msg=2Eh</span><br><span>index 9f0c9=
-ce=2E=2Ece094cf 100644</span><br><span>--- a/include/openvpn-msg=2Eh</span>=
-<br><span>+++ b/include/openvpn-msg=2Eh</span><br><span>@@ -66,8 +66,8 @@</=
-span><br><span> </span><br><span> typedef struct</span><br><span> {</span><=
-br><span style=3D"color: hsl(0, 100%, 40%);">-#define TUN_ADAPTER_INDEX_INV=
-ALID ((DWORD)-1)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    D=
-WORD index;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#define =
-TUN_ADAPTER_INDEX_INVALID ((NET_IFINDEX)-1)</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    NET_IFINDEX index;</span><br><span>     char na=
-me[256];</span><br><span> } interface_t;</span><br><span> </span><br><span>=
-diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec</span><br><span>inde=
-x 904f3b5=2E=2Ecfe3e84 100644</span><br><span>--- a/src/openvpn/tun=2Ec</sp=
-an><br><span>+++ b/src/openvpn/tun=2Ec</span><br><span>@@ -101,7 +101,7 @@<=
-/span><br><span> static void netsh_ifconfig(const struct tuntap_options *to=
-, DWORD adapter_index, const in_addr_t ip,</span><br><span>                =
-            const in_addr_t netmask, const unsigned int flags);</span><br><=
-span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-static void win=
-dows_set_mtu(const int iface_index, const ADDRESS_FAMILY family, const int =
-mtu);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void wi=
-ndows_set_mtu(const NET_IFINDEX iface_index, const ADDRESS_FAMILY family, c=
-onst int mtu);</span><br><span> </span><br><span> static void netsh_set_dns=
-6_servers(const struct in6_addr *addr_list, const unsigned int addr_len,</s=
-pan><br><span>                                    DWORD adapter_index);</sp=
-an><br><span>@@ -5323,7 +5323,7 @@</span><br><span> }</span><br><span> </sp=
-an><br><span> static void</span><br><span style=3D"color: hsl(0, 100%, 40%)=
-;">-windows_set_mtu(const int iface_index, const ADDRESS_FAMILY family, con=
-st int mtu)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+windows_=
-set_mtu(const NET_IFINDEX iface_index, const ADDRESS_FAMILY family, const i=
-nt mtu)</span><br><span> {</span><br><span>     DWORD err =3D 0;</span><br>=
-<span>     MIB_IPINTERFACE_ROW ipiface;</span><br><span>@@ -5344,20 +5344,2=
-0 @@</span><br><span>         {</span><br><span>             ipiface=2ESite=
-PrefixLength =3D 0;</span><br><span>         }</span><br><span style=3D"col=
-or: hsl(0, 100%, 40%);">-        ipiface=2ENlMtu =3D mtu;</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+        ipiface=2ENlMtu =3D (ULONG)mt=
-u;</span><br><span>         err =3D SetIpInterfaceEntry(&amp;ipiface);</spa=
-n><br><span>     }</span><br><span> </span><br><span>     if (err !=3D NO_E=
-RROR)</span><br><span>     {</span><br><span>         struct gc_arena gc =
-=3D gc_new();</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        =
-msg(M_WARN, &quot;TUN: Setting %s mtu failed: %s [status=3D%lu if_index=3D%=
-d]&quot;, family_name,</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+        msg(M_WARN, &quot;TUN: Setting %s mtu failed: %s [status=3D%lu i=
-f_index=3D%lu]&quot;, family_name,</span><br><span>             strerror_wi=
-n32(err, &amp;gc), err, iface_index);</span><br><span>         gc_free(&amp=
-;gc);</span><br><span>     }</span><br><span>     else</span><br><span>    =
- {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        msg(M_INFO,=
- &quot;%s MTU set to %d on interface %d using SetIpInterfaceEntry()&quot;, =
-family_name,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
- msg(M_INFO, &quot;%s MTU set to %d on interface %lu using SetIpInterfaceEn=
-try()&quot;, family_name,</span><br><span>             mtu, iface_index);</=
-span><br><span>     }</span><br><span> }</span><br><span>diff --git a/src/o=
-penvpn/wfp_block=2Ec b/src/openvpn/wfp_block=2Ec</span><br><span>index b576=
-899=2E=2E0933ef7 100644</span><br><span>--- a/src/openvpn/wfp_block=2Ec</sp=
-an><br><span>+++ b/src/openvpn/wfp_block=2Ec</span><br><span>@@ -155,7 +155=
-,7 @@</span><br><span>  */</span><br><span> </span><br><span> DWORD</span><=
-br><span style=3D"color: hsl(0, 100%, 40%);">-add_wfp_block_filters(HANDLE =
-*engine_handle, int index, const WCHAR *exe_path,</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+add_wfp_block_filters(HANDLE *engine_handle, =
-NET_IFINDEX index, const WCHAR *exe_path,</span><br><span>                 =
-      wfp_block_msg_handler_t msg_handler, BOOL dns_only)</span><br><span> =
-{</span><br><span>     FWPM_SESSION0 session =3D { 0 };</span><br><span>dif=
-f --git a/src/openvpn/wfp_block=2Eh b/src/openvpn/wfp_block=2Eh</span><br><=
-span>index 8bc093a=2E=2Ea328c58 100644</span><br><span>--- a/src/openvpn/wf=
-p_block=2Eh</span><br><span>+++ b/src/openvpn/wfp_block=2Eh</span><br><span=
->@@ -38,7 +38,7 @@</span><br><span> delete_wfp_block_filters(HANDLE engine)=
-;</span><br><span> </span><br><span> DWORD</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-add_wfp_block_filters(HANDLE *engine, int iface_index,=
- const WCHAR *exe_path,</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+add_wfp_block_filters(HANDLE *engine, NET_IFINDEX iface_index, const WC=
-HAR *exe_path,</span><br><span>                       wfp_block_msg_handler=
-_t msg_handler_callback, BOOL dns_only);</span><br><span> </span><br><span>=
- /**</span><br><span>diff --git a/src/openvpn/win32=2Ec b/src/openvpn/win32=
-=2Ec</span><br><span>index a4ed152=2E=2Ec461162 100644</span><br><span>--- =
-a/src/openvpn/win32=2Ec</span><br><span>+++ b/src/openvpn/win32=2Ec</span><=
-br><span>@@ -1220,7 +1220,7 @@</span><br><span> }</span><br><span> </span><=
-br><span> static bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
-win_wfp_block_service(bool add, bool dns_only, int index, const HANDLE pipe=
-)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+win_wfp_block_serv=
-ice(bool add, bool dns_only, NET_IFINDEX index, const HANDLE pipe)</span><b=
-r><span> {</span><br><span>     bool ret =3D false;</span><br><span>     ac=
-k_message_t ack;</span><br></pre><p>To view, visit <a href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/2454?usp=3Demail">change 2454</a>=2E To unsub=
-scribe, or for help writing mail filters, visit <a href=3D"https://gerrit=
-=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope it=
-emtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"acti=
-on" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=
-=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2454?usp=3Demail"/><meta ite=
-mprop=3D"name" content=3D"View Change"/></div></div>
+<p>Frank Lichtenheld would like =
+Arne Schwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D"ht=
+tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2457?usp=3Demail">View Change</a><=
+/p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-s=
+pace: pre-wrap;">pool: Fix sign conversion warnings<br><br>Mostly requires =
+casting, but try to simplify the<br>code as well=2E<br><br>Also resolves so=
+me cppcheck shiftTooManyBitsSigned<br>warnings=2E<br><br>Change-Id: I9fd982=
+00430d5f3ab006a51d38704a4191983d87<br>Signed-off-by: Frank Lichtenheld &lt;=
+frank@lichtenheld=2Ecom&gt;<br>---<br>M src/openvpn/pool=2Ec<br>1 file chan=
+ged, 29 insertions(+), 40 deletions(-)<br><br></pre><pre class=3D"blocks" s=
+tyle=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pull =
+ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/57/2457/1</pre><pre=
+ style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>d=
+iff --git a/src/openvpn/pool=2Ec b/src/openvpn/pool=2Ec</span><br><span>ind=
+ex 9ee7601=2E=2Ef2a1502 100644</span><br><span>--- a/src/openvpn/pool=2Ec</=
+span><br><span>+++ b/src/openvpn/pool=2Ec</span><br><span>@@ -151,11 +151,6=
+ @@</span><br><span>     return ret;</span><br><span> }</span><br><span> </=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-#if defined(__GNUC__) |=
+| defined(__clang__)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#=
+pragma GCC diagnostic push</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-#pragma GCC diagnostic ignored &quot;-Wsign-conversion&quot;</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-</span><br><span> struct ifconfig_pool *</span=
+><br><span> ifconfig_pool_init(const bool ipv4_pool, enum pool_type type, i=
+n_addr_t start, in_addr_t end,</span><br><span>                    const bo=
+ol duplicate_cn, const bool ipv6_pool, const struct in6_addr ipv6_base,</sp=
+an><br><span>@@ -179,12 +174,12 @@</span><br><span>         {</span><br><sp=
+an>             case IFCONFIG_POOL_30NET:</span><br><span>                 =
+pool-&gt;ipv4=2Ebase =3D start &amp; ~3u;</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-                pool_ipv4_size =3D (((end | 3) + 1) - p=
+ool-&gt;ipv4=2Ebase) &gt;&gt; 2;</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+                pool_ipv4_size =3D (int)((((end | 3) + 1) - po=
+ol-&gt;ipv4=2Ebase) &gt;&gt; 2);</span><br><span>                 break;</s=
+pan><br><span> </span><br><span>             case IFCONFIG_POOL_INDIV:</spa=
+n><br><span>                 pool-&gt;ipv4=2Ebase =3D start;</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-                pool_ipv4_size =3D e=
+nd - start + 1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+            pool_ipv4_size =3D (int)(end - start + 1);</span><br><span>    =
+             break;</span><br><span> </span><br><span>             default:=
+</span><br><span>@@ -212,10 +207,11 @@</span><br><span>          * integer =
+form</span><br><span>          */</span><br><span>         uint32_t base =
+=3D in6_addr_low32(&amp;ipv6_base);</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+        int used_bits =3D 128 - ipv6_netbits;</span><br><sp=
+an>         /* some bits of the last 4 bytes may still be part of the netwo=
+rk</span><br><span>          * portion of the address, therefore we need to=
+ set them to 0</span><br><span>          */</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-        if ((128 - ipv6_netbits) &lt; 32)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        if (used_bits &lt; 32)<=
+/span><br><span>         {</span><br><span>             /* extract only the=
+ bits that are really part of the host portion of</span><br><span>         =
+     * the address=2E</span><br><span>@@ -224,7 +220,7 @@</span><br><span> =
+             * the following operation first computes mask=3D0x3fffff and t=
+hen</span><br><span>              * uses mask to extract the wanted bits fr=
+om base</span><br><span>              */</span><br><span style=3D"color: hs=
+l(0, 100%, 40%);">-            uint32_t mask =3D (1 &lt;&lt; (128 - ipv6_ne=
+tbits)) - 1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+     uint32_t mask =3D (1u &lt;&lt; used_bits) - 1;</span><br><span>       =
+      base &amp;=3D mask;</span><br><span>         }</span><br><span> </spa=
+n><br><span>@@ -248,7 +244,7 @@</span><br><span>         }</span><br><span>=
+ </span><br><span>         pool_ipv6_size =3D</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-            ipv6_netbits &gt;=3D 112 ? (1 &lt;&lt; =
+(128 - ipv6_netbits)) - base : IFCONFIG_POOL_MAX;</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+            used_bits &lt; 16 ? (int)((1u &lt=
+;&lt; used_bits) - base) : IFCONFIG_POOL_MAX;</span><br><span> </span><br><=
+span>         if (pool_ipv6_size &lt; 2)</span><br><span>         {</span><=
+br><span>@@ -289,8 +285,7 @@</span><br><span>     }</span><br><span> </span=
+><br><span>     ASSERT(pool-&gt;size &gt; 0);</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    ALLOC_ARRAY_CLEAR(pool-&gt;list, struct ifconfig_pool_entry, pool-&g=
+t;size);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ALLOC_A=
+RRAY_CLEAR(pool-&gt;list, struct ifconfig_pool_entry, (size_t)pool-&gt;size=
+);</span><br><span> </span><br><span>     gc_free(&amp;gc);</span><br><span=
+>     return pool;</span><br><span>@@ -374,38 +369,32 @@</span><br><span> s=
+tatic ifconfig_pool_handle</span><br><span> ifconfig_pool_ip_base_to_handle=
+(const struct ifconfig_pool *pool, const in_addr_t addr)</span><br><span> {=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ifconfig_pool_han=
+dle ret =3D -1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+if (addr &lt; pool-&gt;ipv4=2Ebase)</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+        return -1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ifconfig_=
+pool_handle diff =3D (ifconfig_pool_handle)(addr - pool-&gt;ipv4=2Ebase);</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (diff &gt;=3D =
+pool-&gt;size)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return -1;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><spa=
+n> </span><br><span>     switch (pool-&gt;ipv4=2Etype)</span><br><span>    =
+ {</span><br><span>         case IFCONFIG_POOL_30NET:</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-            ret =3D (addr - pool-&gt;ipv4=2Ebase) &gt;&=
+gt; 2;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            bre=
+ak;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        }</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+            return diff &gt;=
+&gt; 2;</span><br><span> </span><br><span>         case IFCONFIG_POOL_INDIV=
+:</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        {</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-            ret =3D (addr - pool=
+-&gt;ipv4=2Ebase);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+         break;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+  }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            retu=
+rn diff;</span><br><span> </span><br><span>         default:</span><br><spa=
+n>             ASSERT(0);</span><br><span>     }</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-    if (ret &lt; 0 || ret &gt;=3D pool-&gt;size)</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        ret =3D -1;</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span>=
+<br><span> }</span><br><span> </span><br><span> static ifconfig_pool_handle=
+</span><br><span> ifconfig_pool_ipv6_base_to_handle(const struct ifconfig_p=
+ool *pool, const struct in6_addr *in_addr)</span><br><span> {</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-    ifconfig_pool_handle ret;</span=
+><br><span>     uint32_t base, addr;</span><br><span> </span><br><span>    =
+ /* IPv6 pool is always IFCONFIG_POOL_INDIV=2E</span><br><span>@@ -425,13 +=
+414,17 @@</span><br><span>     base =3D in6_addr_low32(&amp;pool-&gt;ipv6=
+=2Ebase);</span><br><span>     addr =3D in6_addr_low32(in_addr);</span><br>=
+<span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ret =3D ad=
+dr - base;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (ret=
+ &lt; 0 || ret &gt;=3D pool-&gt;size)</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    if (addr &lt; base)</span><br><span>     {</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-        ret =3D -1;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+        return -1;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    ifconfig_pool_handle diff =3D (ifconfig_poo=
+l_handle)(addr - base);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+    if (diff &gt;=3D pool-&gt;size)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        return -1;</span><br><span>     }</span><br><span> </span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    return diff;</span><br><span> }=
+</span><br><span> </span><br><span> static in_addr_t</span><br><span>@@ -44=
+5,13 +438,13 @@</span><br><span>         {</span><br><span>             cas=
+e IFCONFIG_POOL_30NET:</span><br><span>             {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-                ret =3D pool-&gt;ipv4=2Ebas=
+e + (hand &lt;&lt; 2);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+                ret =3D pool-&gt;ipv4=2Ebase + ((in_addr_t)hand &lt;&lt;=
+ 2);</span><br><span>                 break;</span><br><span>             }=
+</span><br><span> </span><br><span>             case IFCONFIG_POOL_INDIV:</=
+span><br><span>             {</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-                ret =3D pool-&gt;ipv4=2Ebase + hand;</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+                ret =3D pool-&gt;i=
+pv4=2Ebase + (in_addr_t)hand;</span><br><span>                 break;</span=
+><br><span>             }</span><br><span> </span><br><span>@@ -471,7 +464,=
+7 @@</span><br><span>     /* IPv6 pools are always INDIV (--linear) */</spa=
+n><br><span>     if (pool-&gt;ipv6=2Eenabled &amp;&amp; hand &gt;=3D 0 &amp=
+;&amp; hand &lt; pool-&gt;size)</span><br><span>     {</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-        ret =3D add_in6_addr(pool-&gt;ipv6=
+=2Ebase, hand);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    ret =3D add_in6_addr(pool-&gt;ipv6=2Ebase, (uint32_t)hand);</span><br><=
+span>     }</span><br><span>     return ret;</span><br><span> }</span><br><=
+span>@@ -712,10 +705,6 @@</span><br><span>     }</span><br><span> }</span><=
+br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-#if defined=
+(__GNUC__) || defined(__clang__)</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-#pragma GCC diagnostic pop</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-</span><br><span> void</span><br><span> ifconfig_pool_write(struct ifconfi=
+g_pool_persist *persist, const struct ifconfig_pool *pool)</span><br><span>=
+ {</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
+net/c/openvpn/+/2457?usp=3Demail">change 2457</a>=2E To unsubscribe, or for=
+ help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet=
+/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http:/=
+/schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"=
+http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerr=
+it=2Eopenvpn=2Enet/c/openvpn/+/2457?usp=3Demail"/><meta itemprop=3D"name" c=
+ontent=3D"View Change"/></div></div>
 
-<div style=3D"display=
-:none"> Gerrit-MessageType: newpatchset </div>
-<div style=3D"display:none">=
- Gerrit-Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch:=
- master </div>
-<div style=3D"display:none"> Gerrit-Change-Id: I7bae49d155e5=
-3f3233d6d380e1463961b2f75b4b </div>
-<div style=3D"display:none"> Gerrit-Cha=
-nge-Number: 2454 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 2 </d=
-iv>
-<div style=3D"display:none"> Gerrit-Owner: Frank Lichtenheld &lt;frank@=
-lichtenheld=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: =
-Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"displa=
-y:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2En=
-et&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &=
-lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-M=
+essageType: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: o=
+penvpn </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<di=
+v style=3D"display:none"> Gerrit-Change-Id: I9fd98200430d5f3ab006a51d38704a=
+4191983d87 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2457 <=
+/div>
+<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"=
+display:none"> Gerrit-Owner: Frank Lichtenheld &lt;frank@lichtenheld=2Ecom&=
+gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;a=
+rne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC=
+: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div=
+ style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rf=
+c2549=2Eorg&gt; </div>
 
 </body></html>
---HkWBHB5kHlU=--
+--RRVFlVoB2jY=--
 
 
---===============7520823372003545254==
+--===============0023104559460068396==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============7520823372003545254==
+--===============0023104559460068396==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -556,5 +696,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============7520823372003545254==--
+--===============0023104559460068396==--
 
