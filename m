@@ -1,76 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1907F606A31A
-	for <openvpn-devel@archiver.kernel.org>; Tue, 22 Dec 2026 10:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4552606A31A
+	for <openvpn-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=nJsveD3M;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TT6EOBQm;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Bj+elNVU
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=aheu8k5+;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QK0OxU33;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=PxH2Xogp;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=gidDW2uV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=27uDCiKzK/w7yB8YF8wYmJlPf7l4rwFmJUuIBEk2SPo=; b=nJsveD3M6FAM2m
-	WvHLbiM0vRKmAD9KpIVNld8tPjEnjG2WvaEbpL3galGL9JSUun3iLLeoq0TnYCNFeucz16/1Cb0Mb
-	mKRJwyZeWo0EyfFYiOamGozgjadn/vty9AbDwj5+KypsUNzFD8CFkyHa1zVTfO1Lj1jDWXXdscVEu
-	sxU=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Mm8Mac6XMEOVVJ1DuBTqRTnTFSFQMg/fm5oqZEGvM88=; b=aheu8k5+JCiOKwroKEYhtVx7ov
+	XCN+VZb3x5bZa388F0nRSQTCJqkIq+qPjuQGcomkdrahftxvKevSkzfUJV4TUseVN1WybvLIBlNgr
+	zwPWZEtXeJ/9603zLP9cxIzzXZZxx82aMXQpVfqC66EpW6lXaoygD1LC3eIqY/uYF6XY=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xfwu5-000000008Jd-1J5i;
-	Tue, 22 Dec 2026 10:15:33 +0000
+	id 1xfxcw-000000006PY-2NPx;
+	Tue, 22 Dec 2026 11:01:54 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xfwu3-000000008JS-1myx for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 10:15:31 +0000
+ (envelope-from <gerrit@openvpn.net>) id 1xfxcv-000000006PN-2oXS
+ for openvpn-devel@lists.sourceforge.net;
+ Tue, 22 Dec 2026 11:01:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=lCBo3HT9s/+0NoZiasxG+VXku4gV9NCQs7NrJOy2M8U=; b=TT6EOBQm4RK285kf3B9O/1xX2U
- 2WH7Q7Ks3YX5+lHOwitYi+dSybroGVTqP4y7L41uIcHjywDxyEb3YB+Q2AVbnySqYX5WBEiMH+yH1
- RnftzTYJWc5tYWGBO6Spgk5lXpXO7mD9wWnJvzB47cU7TqawdTv7j2jYsZVPNWQNbcZE=;
+ bh=4eH/2bMSzymn2+s155O5opOwRuqKQ3Km/Ubckt27lmo=; b=QK0OxU33tlyNdX0RQWYiAfcyG9
+ LUfHLS5ATDe/qdo0Ccwkp5mO7IRpbsyyVETdpZFRNr1TBUFg+9xBt/MyKTVlQHcBK9griXz0fmY7k
+ QYfTzjjapIAw8xLxwHRicv6JoQRfdG01JtKRWIdk2jFzuKvh9GEYhHND0Ruij0m2zqY4=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=lCBo3HT9s/+0NoZiasxG+VXku4gV9NCQs7NrJOy2M8U=; b=Bj+elNVUF4lp2fqjSssDjAXnAk
- Rc97237cFtpFoFrZodcGkFzCaz9gtILjuB25qGaVwltrycSYf8CH1RqNRUy9LZfu4PUsEooFm01Am
- m1Xs8zimqc8RdDfGAmqurimENNGpHua4FN6qvhFgLVgDvlgw6ysriO6y483ULy3cXAn4=;
-Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ bh=4eH/2bMSzymn2+s155O5opOwRuqKQ3Km/Ubckt27lmo=; b=PxH2XogpP+T9/weycjEvleECp2
+ GIdcPOV7DR36BKURSgi1kI82ljUALx8okubBOgRPPj8wBdn4E2FXN2Es3VJ/ruJwj7ESCpI9vI26C
+ BLaVQSpC9DY1NBfn/tw/WxzMA9C0FtbHvyU7Np7Ok21xwB3BDpF0rMLqLXZgJmfjrFyI=;
+Received: from mail-wm1-f53.google.com ([209.85.128.53])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
- (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xfwu0-000000006X4-0Gvi for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 10:15:31 +0000
-Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BMAFLi3015549
- for <openvpn-devel@lists.sourceforge.net>; Tue, 22 Dec 2026 11:15:21 +0100
-Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BMAFLi5015548
- for openvpn-devel@lists.sourceforge.net; Tue, 22 Dec 2026 11:15:21 +0100
-From: Gert Doering <gert@greenie.muc.de>
-To: openvpn-devel@lists.sourceforge.net
-Date: Tue, 22 Dec 2026 11:15:15 +0100
-Message-ID: <20261222101520.15536-1-gert@greenie.muc.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1782719911000.I5a7e9e13b9f9548b7ff717daae2b4a9cde3c06f2@gerrit.openvpn.net>
-References: <gerrit.1782719911000.I5a7e9e13b9f9548b7ff717daae2b4a9cde3c06f2@gerrit.openvpn.net>
+ (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
+ id 1xfxcu-000000007iG-06Yo for openvpn-devel@lists.sourceforge.net;
+ Tue, 22 Dec 2026 11:01:53 +0000
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4a1fbd52ab6so5293665e9.0
+ for <openvpn-devel@lists.sourceforge.net>;
+ Tue, 22 Dec 2026 03:01:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=openvpn.net; s=google; t=1797937305; x=1798542105; darn=lists.sourceforge.net;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=4eH/2bMSzymn2+s155O5opOwRuqKQ3Km/Ubckt27lmo=;
+ b=gidDW2uVtSMUMfhh8w25PdwkSIyWAf2euMYdBCPmOc71m4Sejf/9nw4igNlxk9WTAE
+ eJnPCZ3k62VzL3oCjqLavg+mjATgOidEG4/ZQ2jxNBAgjcQHcpDCSSnD5hLi3B2muoTB
+ ewvMs70DMzC31i0IA2g7CGzByllrNPz3orBYT1qOWItx6Upm13cIXfh3Es6bRGWTf9Va
+ fSIuX1Ka/6cmLo2iU6YJTzJYXLtXkdKmxlm/g7SbFfyLfx29FEov7VrPWyYzucXesY+0
+ dEyrLnWjDIYvlx5xNSAd6l2JTH9Zg1L2VCpiOJIZxr2+DIi3n2cZbxmwVJh27IxTKj7b
+ 7pVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797937305; x=1798542105;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=4eH/2bMSzymn2+s155O5opOwRuqKQ3Km/Ubckt27lmo=;
+ b=FB88Z8aLwMl5YP8f6UPOW/gixZlSRrQiRycmSdCQKEHXaXMRdyMyQ2g7nXmtYYraEI
+ zwz+UlNg4K5WsRbGiINE57HjWpXOixjHbOtCwVneTwXe5CGFiHO4CPsE07ErPpXLjua+
+ iKW1rSMAkDy7EkUj+G9q/xBI95m+dLu4zLky/mrQluJk4C/uNPnPOAfKblbhGk7jUGon
+ vhGUStzc09rIBtc6/kQgoksEvkCblKbUDfyO/TvCuA/IHizv4ty780utvMqhbtyH2mCB
+ ieDK9dRE/VT0LaXjlwunGTaoLDnAv0pDxxPb5AUhsK6njQngGFcxo2FuSOXFRCKjGRvb
+ cl+w==
+X-Gm-Message-State: AB4q+uEImcF+vKlB+8MVEl1kBrvkpdoW1PCijw+FQ1LzD0EM9z/6MPKJ
+ 2B6d3VwKtqVbEVs6Elkf2NBY1wtBs6hXKymru4tqB8FcdTG1xtoFDbSJ2a2J6cwPWZEFccCJZMm
+ O28/6SVBTz1WipfXW44ksGyWyT1mqTig8PV1yCvaRUhh/AAU+9ihc7Y5Fns7W2ePwvUjqDMrEyX
+ Yztxyn+w==
+X-Gm-Gg: AZFdTZcGByl0taf4pJxSGySjIE2hzNw7980g0wdAN0Hqg4SzdH/x5i2eQxpH5c1rXes
+ ybJUtJjV4g28B/+Jbgx56hP41fWKbVdNUkv6n7oVw3u522Y+1fGDhfr8y04UZkMd1e2hO5RYeWF
+ 9XitPeVCAJNQCZQlD4Us5hcRAFP+5LVC3fDFD85QR84w4aizKJchII4BMaFDWXZzw6r7hHx/iPB
+ opYF5R4PjW7LAUilzBM1AbnsfdLQR8pP1Mk5QSdTykRXBSLg4+FJZKHO5kUIQVyQ5fcaJy+CjAS
+ Rymh7ZDYiApXu7u5pQepj/SeVOHCzcyC2ohA/XxqrIjINb/hwsuo8fT+F7iCiO0A6rDyqPzvlRx
+ ceMEME7ojZ1JuW/0mZM5h1pA2SoYltz+aZX0/niucErC2qFF6x1G+2XbhCSeLEE2zjtzPM/HYBh
+ /q/ILAbdwk+Xe7pZzZRRJfi0dfuXa38yoIRCDt+JdAJqmxIGUSOHA2TowFz1hVq1hFrWzP8MPVS
+ /to7smcnyu8Hk9dHKjl1HIvJ6lAylM3aB4sU2TW4HTMn7OpLQFJADudyWiWVWE4ff54h54wIJOQ
+ k95AqFAdecNddkinog0Rh7EOtnxkRe/nLUNO7UFCwgNXU1g3ucWJj14rD5Mrdzi3Oq5pvTBnlBs
+ ZLz/jr/+VXUyxUegclIN3E5jP4TNYq+wLIflQ7C5smNU2m3B1F6V58PAnCHupduj22EO/qz/BZD
+ xi8PYbLaAWFvuqwpVa6NPwtH9w6s0Oox3tgYOVwQ==
+X-Received: by 2002:a05:600c:8b74:b0:4bc:2d6b:66d2 with SMTP id
+ 5b1f17b1804b1-4bdcf8914demr28191795e9.11.1797937305192; 
+ Tue, 22 Dec 2026 03:01:45 -0800 (PST)
+Received: from ip-10-18-1-162.eu-central-1.compute.internal
+ (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eee19de514sm22692544f8f.35.2026.12.22.03.01.44
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 03:01:44 -0800 (PST)
+X-Google-Original-From: "Steffan Karger (Code Review)"
+ <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
+Date: Tue, 22 Dec 2026 11:01:44 +0000
+To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Auto-Submitted: auto-generated
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: If5df0ec9c96b2ce55e04e3bb4c799d48e983f534
+X-Gerrit-Change-Number: 2464
+X-Gerrit-Project: openvpn
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2464?usp=email>
+X-Gerrit-Commit: 477812ac952ac2c4331fd0eb3771d22f2ee90c9c
+References: <gerrit.1797937301000.If5df0ec9c96b2ce55e04e3bb4c799d48e983f534@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3OTM3MzAxMDAwLklmNWRmMGVjOWM5NmIyY2U1NWUwNGUzYmI0Yzc5OWQ0OGU5ODNmNTM0QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <98f88fe8395b59056aacfd2cb1f08c7233c8c144-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xfwu0-000000006X4-0Gvi
-Subject: [Openvpn-devel] [PATCH v41] probe: Add --server-probe to order
- client remotes by probe
+User-Agent: Gerrit/3.14.5
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xfxcu-000000007iG-06Yo
+Subject: [Openvpn-devel] [XS] Change in openvpn[master]: socket: fix use
+ after free with --socks-proxy over UDP and --preresolve
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,1246 +139,231 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+From: "Steffan Karger \(Code Review\) via Openvpn-devel"
+ <openvpn-devel@lists.sourceforge.net>
+Reply-To: steffan@karger.me, arne-openvpn@rfc2549.org,
+ openvpn-devel@lists.sourceforge.net
+Cc: "Steffan Karger \(Code Review\)" <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>
+Content-Type: multipart/mixed; boundary="===============8430549055254136479=="
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lev Stipakov <lev@openvpn.net>
+--===============8430549055254136479==
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+Content-Type: multipart/alternative; boundary="rR7tlZtAPi8="; charset=UTF-8
 
-With --server-probe, a client sends a probe request to its UDP remotes
-before the first connection and reorders the connection list by the
-replies, so the best server is tried first. Off by default.
+--rR7tlZtAPi8=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The probe phase lives in probe_client.c behind one call from init.c.
-Each remote is probed at its first resolved address, from one UDP socket
-per address family with the connection socket's options (--bind-dev,
---mark, socket flags, buffer sizes). Entries that resolve to the same
-address and port share one probe and its reply.
+Attention is currently required from: Arne Schwabe=2E
 
-A reply is accepted only from the probed address and port, and only if
-it echoes that probe's request_id, which is random per probe. The probes
-set probe_only, as the client never continues a handshake from a reply.
+Hello Arne Schwabe,
+=
 
-probe_reply_from_packet() goes into ssl_pkt.c with the other packet
-framing, and the reply checks into probe_reply_answers() in probe.c, so
-both can be unit tested.
+I'd like you to do a code review=2E
+Please visit
 
---server-probe is rejected with --tls-server. Probing is skipped while
-any UDP remote uses --tls-auth, --tls-crypt or --tls-crypt-v2, until the
-probes are wrapped, and with --ip-remote-hint or --remote-random-hostname.
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2464?usp=3Demail
 
-One wave carries at most 32 probes, 5 ms apart. We wait for the first
-reply, then listen until 50 ms after it, or after the last probe if that
-was sent later. The whole run never takes more than half a second. On
-Windows the run asks for a 1 ms timer resolution, as the default ~15.6 ms
-tick is coarser than both intervals; CMake now links winmm for that, as
-autotools already did.
+to review the following change=2E
+=
 
-A connection list is probed once, also when no server answered:
-reconnects and SIGUSR1 keep the probed order, a SIGHUP probes the
-reloaded list again.
 
-Small helpers: openvpn_fd_isset() in fdmisc.h, the counterpart of
-openvpn_fd_set() without a sign conversion, and protect_fd_nonlocal() is
-exported so the probe sockets on Android stay out of the tunnel.
+Change subject: socket: fix use after free with --socks-proxy over UDP an=
+d --preresolve
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 
-Left for follow-ups: binding the probe sockets like a locally bound
-connection socket (until then probing is skipped if any remote binds),
-round-trip time and the latency margin, control-channel wrapping, a
-second wave for remotes beyond the first, and continuing the handshake
-from the CONTROL_V2 replies without HARD_RESETs.
 
-Change-Id: I5a7e9e13b9f9548b7ff717daae2b4a9cde3c06f2
-Signed-off-by: Lev Stipakov <lev@openvpn.net>
-Acked-by: Steffan Karger <steffan@karger.me>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1747
+socket: fix use after free with --socks-proxy over UDP and --preresolve
+
+=
+Once the UDP association with a socks proxy is set up, we drop the
+proxy's =
+address list to resolve the OpenVPN server instead=2E We freed
+that list un=
+conditionally, but with --preresolve it belongs to the DNS
+cache, so the ne=
+xt connection attempt got the freed list from the cache
+again=2E Usually th=
+at ends in an ASSERT in set_actual_address(), and the
+client exits on its f=
+irst reconnect=2E
+
+Only free the list if it did not come from the DNS cache=
+, like we do
+when closing the link socket=2E
+
+Change-Id: If5df0ec9c96b2ce55=
+e04e3bb4c799d48e983f534
+Signed-off-by: Steffan Karger <steffan@karger=2Eme>=
+
 ---
+M src/openvpn/socket=2Ec
+1 file changed, 5 insertions(+), 1 deletion(-=
+)
 
-This change was reviewed on Gerrit and approved by at least one
-developer. I request to merge it to master.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/1747
-This mail reflects revision 41 of this Change.
 
-Acked-by according to Gerrit (reflected above):
-Steffan Karger <steffan@karger.me>
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/64/=
+2464/1
 
-        
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index d9a0369..c72ac6c 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -350,7 +350,8 @@
-         if (WIN32)
-             target_link_libraries(${target} PUBLIC
-                 ws2_32.lib crypt32.lib fwpuclnt.lib iphlpapi.lib
--                wininet.lib setupapi.lib rpcrt4.lib wtsapi32.lib ncrypt.lib bcrypt.lib)
-+                wininet.lib setupapi.lib rpcrt4.lib wtsapi32.lib ncrypt.lib bcrypt.lib
-+                winmm.lib)
-         endif ()
- 
-     endif ()
-@@ -573,6 +574,8 @@
-     src/openvpn/pool.h
-     src/openvpn/probe.c
-     src/openvpn/probe.h
-+    src/openvpn/probe_client.c
-+    src/openvpn/probe_client.h
-     src/openvpn/proto.c
-     src/openvpn/proto.h
-     src/openvpn/proxy.c
-diff --git a/doc/man-sections/client-options.rst b/doc/man-sections/client-options.rst
-index 16309f9..4960308 100644
---- a/doc/man-sections/client-options.rst
-+++ b/doc/man-sections/client-options.rst
-@@ -601,6 +601,37 @@
-   seconds for a response before trying the next server. The default value
-   is :code:`120`. This timeout includes proxy and TCP connect timeouts.
- 
-+--server-probe
-+  Before the first connection attempt, probe the configured UDP remotes
-+  out-of-band and reorder the connection list based on the replies.
-+
-+  A small probe message is sent to the first resolved address of each UDP
-+  remote, and each answering server replies with its advertised priority
-+  and weight. Servers that answered are tried before those that did not,
-+  grouped by priority (lowest first); within a priority group, servers are
-+  picked by weighted-random selection, as in DNS SRV records. All other
-+  remotes, including TCP ones and those behind a SOCKS proxy, follow in
-+  their configured order. A reply counts only if it comes from the address
-+  and port the probe went to.
-+
-+  No remote is probed if any UDP remote uses control-channel wrapping
-+  (``--tls-auth``, ``--tls-crypt`` or ``--tls-crypt-v2``), which the probe
-+  does not support yet, or binds a local address (``--local``,
-+  ``--lport``, ``--bind``, or by default without ``--client``, ``--pull``
-+  or ``--nobind``), nor with ``--ip-remote-hint`` or
-+  ``--remote-random-hostname``.
-+
-+  At most 32 addresses are probed; further remotes are not. The probes go
-+  out 5 ms apart. Replies are collected until 50 ms after the first reply,
-+  or after the final probe if that was sent later, so probing usually
-+  delays the first connection attempt by the time needed to resolve each
-+  remote plus a few tens of milliseconds. Without any reply, it waits half
-+  a second; the probing itself never takes longer. Probing runs once per
-+  configuration, before its first connection: reconnects and SIGUSR1
-+  restarts keep the probed order, also when nothing could be probed or no
-+  server answered, and a SIGHUP probes again. Ordering by probe replaces
-+  any order that ``--remote-random`` produced.
-+
- --static-challenge args
-   Enable static challenge/response protocol
- 
-diff --git a/src/openvpn/Makefile.am b/src/openvpn/Makefile.am
-index 4c8edea..1477e11 100644
---- a/src/openvpn/Makefile.am
-+++ b/src/openvpn/Makefile.am
-@@ -122,6 +122,7 @@
- 	plugin.c plugin.h \
- 	pool.c pool.h \
- 	probe.c probe.h \
-+	probe_client.c probe_client.h \
- 	proto.c proto.h \
- 	proxy.c proxy.h \
- 	ps.c ps.h \
-diff --git a/src/openvpn/fdmisc.h b/src/openvpn/fdmisc.h
-index 732427b..b5079bc 100644
---- a/src/openvpn/fdmisc.h
-+++ b/src/openvpn/fdmisc.h
-@@ -48,6 +48,18 @@
-     FD_SET(fd, setp);
- #endif
- }
-+
-+/* FD_ISSET() for an fd that was added with openvpn_fd_set() */
-+static inline bool
-+openvpn_fd_isset(socket_descriptor_t fd, const fd_set *setp)
-+{
-+#ifndef _WIN32
-+    return FD_ISSET((unsigned int)fd, setp); /* see openvpn_fd_set() */
-+#else
-+    return FD_ISSET(fd, setp);
-+#endif
-+}
-+
- #undef FD_SET /* prevent direct use of FD_SET() */
- 
- #endif        /* FD_MISC_H */
-diff --git a/src/openvpn/init.c b/src/openvpn/init.c
-index 49fcaf6..18ca9a4 100644
---- a/src/openvpn/init.c
-+++ b/src/openvpn/init.c
-@@ -47,6 +47,7 @@
- #include "ssl_ncp.h"
- #include "tls_crypt.h"
- #include "forward.h"
-+#include "probe_client.h"
- #include "auth_token.h"
- #include "mss.h"
- #include "mudp.h"
-@@ -4392,6 +4393,14 @@
-         }
-     }
- 
-+    /* Probe configured remotes and reorder them best-first (--server-probe);
-+     * no-op otherwise. Must run before next_connection_entry() picks a remote. */
-+    client_probe_and_order_remotes(c);
-+    if (IS_SIG(c))
-+    {
-+        goto sig;
-+    }
-+
-     /* Resets all values to the initial values from the config where needed */
-     pre_connect_restore(&c->options, &c->c2.gc);
- 
-diff --git a/src/openvpn/options.c b/src/openvpn/options.c
-index 48e8333..926c168 100644
---- a/src/openvpn/options.c
-+++ b/src/openvpn/options.c
-@@ -159,6 +159,8 @@
-     "                      udp6, tcp6-server, tcp6-client\n"
-     "--proto-force p : only consider protocol p in list of connection profiles.\n"
-     "                  p = udp or tcp\n"
-+    "--server-probe  : For client, probe the UDP remotes before connecting and\n"
-+    "                  try them best-first.\n"
-     "--connect-retry n [m] : For client, number of seconds to wait between\n"
-     "                  connection retries (default=%d). On repeated retries\n"
-     "                  the wait time is exponentially increased to a maximum of m\n"
-@@ -1994,6 +1996,11 @@
-         msg(M_USAGE, "OpenVPN configuration must use either --tls-server or --tls-client");
-     }
- 
-+    if (options->tls_server && options->server_probe)
-+    {
-+        msg(M_USAGE, "--server-probe can only be used with --tls-client or --client");
-+    }
-+
-     if (options->ssl_flags & (SSLF_CLIENT_CERT_NOT_REQUIRED | SSLF_CLIENT_CERT_OPTIONAL))
+diff --git a/src/openvpn/socket=2Ec b/src/openvpn/socket=2Ec
+index =
+867ded3=2E=2Edfdbd61 100644
+--- a/src/openvpn/socket=2Ec
++++ b/src/openvpn/=
+socket=2Ec
+@@ -1314,9 +1314,13 @@
+     addr_zero_host(&sock->info=2Elsa->ac=
+tual=2Edest);
+     if (sock->info=2Elsa->remote_list)
      {
-         msg(M_WARN, "WARNING: POTENTIALLY DANGEROUS OPTION "
-@@ -4936,6 +4943,11 @@
-         VERIFY_PERMISSION(OPT_P_GENERAL);
-         options->mtu_test = true;
+-        freea=
+ddrinfo(sock->info=2Elsa->remote_list);
++        if (!sock->info=2Elsa->rem=
+ote_list_cached)
++        {
++            freeaddrinfo(sock->info=2Elsa->rem=
+ote_list);
++        }
+         sock->info=2Elsa->current_remote =3D NULL;
+ =
+        sock->info=2Elsa->remote_list =3D NULL;
++        sock->info=2Elsa->=
+remote_list_cached =3D false;
      }
-+    else if (streq(p[0], "server-probe") && !p[1])
-+    {
-+        VERIFY_PERMISSION(OPT_P_GENERAL);
-+        options->server_probe = true;
-+    }
-     else if (streq(p[0], "nice") && p[1] && !p[2])
-     {
-         VERIFY_PERMISSION(OPT_P_NICE);
-diff --git a/src/openvpn/options.h b/src/openvpn/options.h
-index 0112c5f..466b79b 100644
---- a/src/openvpn/options.h
-+++ b/src/openvpn/options.h
-@@ -204,6 +204,7 @@
-     int len;
-     int current;
-     struct connection_entry **array;
-+    bool probed; /* --server-probe has seen this list */
- };
  
- struct remote_list
-@@ -341,6 +342,8 @@
- 
-     bool mtu_test;
- 
-+    bool server_probe; /* client: probe remotes (--server-probe) and connect best-first */
-+
-     bool mlock;
- 
-     int keepalive_ping; /* a proxy for ping/ping-restart */
-diff --git a/src/openvpn/probe.c b/src/openvpn/probe.c
-index 138853d..10d5f5b 100644
---- a/src/openvpn/probe.c
-+++ b/src/openvpn/probe.c
-@@ -29,6 +29,7 @@
- #include "probe.h"
- #include "control_msg.h"
- #include "integer.h"
-+#include "socket_util.h"
- 
- bool
- probe_request_write(struct buffer *buf, const struct probe_request *r)
-@@ -163,6 +164,13 @@
-     return diff <= window_secs;
- }
- 
-+bool
-+probe_reply_answers(const struct probe_reply *reply, const struct openvpn_sockaddr *from,
-+                    uint64_t request_id, const struct openvpn_sockaddr *dest)
-+{
-+    return reply->request_id == request_id && addr_port_match(from, dest);
-+}
-+
- enum probe_verdict
- probe_request_check(struct buffer *payload, uint64_t now, uint64_t window_secs,
-                     struct probe_request *req)
-diff --git a/src/openvpn/probe.h b/src/openvpn/probe.h
-index aa3f434..ccfebea 100644
---- a/src/openvpn/probe.h
-+++ b/src/openvpn/probe.h
-@@ -188,6 +188,21 @@
-  * budget the server keeps for stale requests. */
- #define PROBE_TIMESTAMP_WINDOW 60
- 
-+struct openvpn_sockaddr;
-+
-+/**
-+ * Does a reply answer a probe? It must echo the probe's request_id and come
-+ * from the address and port the probe went to.
-+ *
-+ * @param reply       the received probe reply
-+ * @param from        where the reply came from
-+ * @param request_id  the probe's request_id
-+ * @param dest        where the probe went
-+ * @return true if the reply answers that probe
-+ */
-+bool probe_reply_answers(const struct probe_reply *reply, const struct openvpn_sockaddr *from,
-+                         uint64_t request_id, const struct openvpn_sockaddr *dest);
-+
- /** what probe_request_check() made of a received message */
- enum probe_verdict
- {
-diff --git a/src/openvpn/probe_client.c b/src/openvpn/probe_client.c
-new file mode 100644
-index 0000000..f65a9f7
---- /dev/null
-+++ b/src/openvpn/probe_client.c
-@@ -0,0 +1,625 @@
-+/*
-+ *  OpenVPN -- An application to securely tunnel IP networks
-+ *             over a single TCP/UDP port, with support for SSL/TLS-based
-+ *             session authentication and key exchange,
-+ *             packet encryption, packet authentication, and
-+ *             packet compression.
-+ *
-+ *  Copyright (C) 2002-2026 OpenVPN Inc <sales@openvpn.net>
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License version 2
-+ *  as published by the Free Software Foundation.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License along
-+ *  with this program; if not, see <https://www.gnu.org/licenses/>.
-+ */
-+
-+#ifdef HAVE_CONFIG_H
-+#include "config.h"
-+#endif
-+
-+#include "syshead.h"
-+
-+#ifdef _WIN32
-+#include <timeapi.h> /* timeBeginPeriod() */
-+#endif
-+
-+#include "probe_client.h"
-+#include "openvpn.h"
-+#include "probe.h"
-+#include "ssl_pkt.h"
-+#include "session_id.h"
-+#include "socket.h"
-+#include "socket_util.h"
-+#include "resolve.h"
-+#include "otime.h"
-+#include "fdmisc.h"
-+#include "crypto.h"
-+#include "error.h"
-+
-+#include "memdbg.h"
-+
-+/* Ceiling on the whole probe phase, however the cut-off below falls. It is
-+ * also how long we wait when no remote answers. */
-+#define PROBE_WINDOW_MS 500
-+
-+/* Gap between two consecutive probe transmissions. Probes go out spread rather
-+ * than back to back, so a long remote list does not arrive at the first hop as
-+ * one burst. The gap is not idle: replies are collected during it. */
-+#define PROBE_SPACING_MS 5
-+
-+/* How long we keep listening after the first reply, or after the final probe
-+ * sent if that came later. Until the first reply we wait for one, up to the
-+ * window; after it the other remotes get this long to be comparable. */
-+#define PROBE_CUTOFF_MS 50
-+
-+/* Most probes sent in one wave. Remotes beyond it are not probed and keep
-+ * their configured order behind the ones that answered. */
-+#define PROBE_WAVE_MAX 32
-+
-+/* One probe socket per address family in use. */
-+#define PROBE_AF_V4    0
-+#define PROBE_AF_V6    1
-+#define PROBE_AF_COUNT 2
-+
-+/* [opcode | key_id] [client session id] [probe request TLV] */
-+#define PROBE_PACKET_LEN (1 + SID_SIZE + CTRL_MSG_TLV_HEADER_LEN + PROBE_REQUEST_LEN)
-+
-+/* One probe, to an address and port. Connection entries that resolve to the
-+ * same address and port share it. */
-+struct probe
-+{
-+    struct openvpn_sockaddr dest;
-+    socklen_t destlen;
-+    bool sent;
-+    bool answered;
-+    uint64_t request_id; /* random, so a reply cannot be forged without having
-+                          * seen the probe */
-+    struct probe_reply reply;
-+};
-+
-+struct probe_run
-+{
-+    socket_descriptor_t sd[PROBE_AF_COUNT]; /* SOCKET_UNDEFINED if that AF is unavailable */
-+    struct probe *probes;
-+    int n_probes;
-+    int pending; /* probes sent and not answered yet */
-+    struct session_id client_sid;
-+    struct probe_request req;
-+    uint8_t packet[PROBE_PACKET_LEN];
-+    struct timeval last_send;   /* when the most recent probe went out */
-+    struct timeval first_reply; /* arrival of the first reply */
-+    bool got_reply;             /* first_reply is set */
-+    struct timeval window_end;  /* ceiling for the whole run */
-+};
-+
-+/* Windows waits in ~15.6 ms ticks by default, coarser than the 5 ms spacing
-+ * and the 50 ms cut-off (32 gaps would take the whole window), so ask for 1 ms
-+ * during the run. Returns whether it was raised, for
-+ * probe_timer_resolution_end(). */
-+static bool
-+probe_timer_resolution_begin(void)
-+{
-+#ifdef _WIN32
-+    return timeBeginPeriod(1) == TIMERR_NOERROR;
-+#else
-+    return false;
-+#endif
-+}
-+
-+static void
-+probe_timer_resolution_end(bool raised)
-+{
-+#ifdef _WIN32
-+    if (raised)
-+    {
-+        timeEndPeriod(1);
-+    }
-+#else
-+    (void)raised;
-+#endif
-+}
-+
-+/* dest = base + ms */
-+static void
-+probe_tv_add_ms(struct timeval *dest, const struct timeval *base, long ms)
-+{
-+    dest->tv_sec = base->tv_sec + ms / 1000;
-+    dest->tv_usec = base->tv_usec + (ms % 1000) * 1000;
-+    if (dest->tv_usec >= 1000000)
-+    {
-+        dest->tv_sec += 1;
-+        dest->tv_usec -= 1000000;
-+    }
-+}
-+
-+/* Is a strictly before b? */
-+static bool
-+probe_tv_before(const struct timeval *a, const struct timeval *b)
-+{
-+    return (a->tv_sec != b->tv_sec) ? (a->tv_sec < b->tv_sec) : (a->tv_usec < b->tv_usec);
-+}
-+
-+/* af is an int so callers can pass addrinfo::ai_family without a narrowing
-+ * conversion. */
-+static int
-+probe_af_index(int af)
-+{
-+    return (af == AF_INET6) ? PROBE_AF_V6 : PROBE_AF_V4;
-+}
-+
-+/* Can this entry be probed? Only a direct UDP remote can answer. CE_DISABLED
-+ * entries are skipped by next_connection_entry(), so probing them would rank a
-+ * remote we are never going to use. */
-+static bool
-+probe_eligible(const struct connection_entry *ce)
-+{
-+    return ce->remote && proto_is_udp(ce->proto) && !ce->socks_proxy_server
-+           && !(ce->flags & CE_DISABLED);
-+}
-+
-+/* Send probe p, under a fresh random request_id. The packet is the
-+ * plaintext
-+ *   [opcode | key_id=0] [client session id] [probe request TLV]
-+ * that tls_wrap_control_v2_standalone() builds on the server, minus the
-+ * control-channel wrapping, which is a follow-up. */
-+static bool
-+probe_send(struct probe_run *run, struct probe *p)
-+{
-+    const socket_descriptor_t sd = run->sd[probe_af_index(p->dest.addr.sa.sa_family)];
-+    if (sd == SOCKET_UNDEFINED)
-+    {
-+        return false; /* family not probed, see probe_sockets_open() */
-+    }
-+
-+    struct buffer probe;
-+    buf_set_write(&probe, run->packet, sizeof(run->packet));
-+    if (!rand_bytes((uint8_t *)&p->request_id, sizeof(p->request_id)))
-+    {
-+        msg(D_LOW, "server-probe: no randomness available for a probe");
-+        return false;
-+    }
-+    run->req.request_id = p->request_id;
-+    if (!buf_write_u8(&probe, (uint8_t)(P_CONTROL_V2 << P_OPCODE_SHIFT))
-+        || !session_id_write(&run->client_sid, &probe) || !probe_request_write(&probe, &run->req))
-+    {
-+        msg(D_LOW, "server-probe: could not build a probe");
-+        return false;
-+    }
-+    ASSERT(BLEN(&probe) == (int)PROBE_PACKET_LEN);
-+
-+    if (sendto(sd, (const char *)BPTR(&probe), PROBE_PACKET_LEN, 0,
-+               (const struct sockaddr *)&p->dest, p->destlen)
-+        < 0)
-+    {
-+        msg(D_LOW | M_ERRNO, "server-probe: probe send failed");
-+        return false;
-+    }
-+    openvpn_gettimeofday(&run->last_send, NULL);
-+    p->sent = true;
-+    run->pending++;
-+    return true;
-+}
-+
-+/* Return the probe to addr, adding one if there is none yet, or NULL if the
-+ * wave is full. */
-+static struct probe *
-+probe_add(struct probe_run *run, const struct sockaddr *addr, socklen_t addrlen)
-+{
-+    struct openvpn_sockaddr dest;
-+    CLEAR(dest);
-+    memcpy(&dest, addr, (size_t)addrlen);
-+    for (int k = 0; k < run->n_probes; k++)
-+    {
-+        if (addr_port_match(&run->probes[k].dest, &dest))
-+        {
-+            return &run->probes[k];
-+        }
-+    }
-+    if (run->n_probes == PROBE_WAVE_MAX)
-+    {
-+        return NULL;
-+    }
-+    struct probe *p = &run->probes[run->n_probes++];
-+    *p = (struct probe){ .dest = dest, .destlen = addrlen };
-+    return p;
-+}
-+
-+/* Open a probe socket for each address family in use, with the socket options
-+ * of the connection socket. Returns the number of sockets opened. */
-+static int
-+probe_sockets_open(struct probe_run *run, const bool need[PROBE_AF_COUNT], const struct options *o)
-+{
-+    static const int families[PROBE_AF_COUNT] = { AF_INET, AF_INET6 };
-+    const struct socket_buffer_size sbs = { .rcvbuf = o->rcvbuf, .sndbuf = o->sndbuf };
-+    int opened = 0;
-+
-+    for (int i = 0; i < PROBE_AF_COUNT; i++)
-+    {
-+        if (!need[i])
-+        {
-+            continue;
-+        }
-+        run->sd[i] = create_socket_udp_configured((sa_family_t)families[i], o->sockflags, &sbs,
-+                                                  o->mark, o->bind_dev, NULL, false, true);
-+        if (run->sd[i] == SOCKET_UNDEFINED)
-+        {
-+            msg(D_LOW, "server-probe: no usable %s socket, not probing %s remotes",
-+                addr_family_name(families[i]), addr_family_name(families[i]));
-+            continue;
-+        }
-+        /* select() can report a datagram that is then dropped, e.g. for a bad
-+         * checksum, so a blocking recvfrom() could wait past the deadline. */
-+        set_nonblock(run->sd[i]);
-+#ifdef TARGET_ANDROID
-+        /* Keep the probes out of the tunnel. Done before the wave is timed,
-+         * as the call waits for the GUI. A local peer is not protected, so
-+         * pass a non-local one. */
-+        for (int k = 0; k < run->n_probes; k++)
-+        {
-+            const struct sockaddr *sa = &run->probes[k].dest.addr.sa;
-+            if (probe_af_index(sa->sa_family) == i && !addr_local(sa))
-+            {
-+                protect_fd_nonlocal(run->sd[i], sa);
-+                break;
-+            }
-+        }
-+#endif
-+        opened++;
-+    }
-+    return opened;
-+}
-+
-+static void
-+probe_sockets_close(struct probe_run *run)
-+{
-+    for (int i = 0; i < PROBE_AF_COUNT; i++)
-+    {
-+        if (run->sd[i] != SOCKET_UNDEFINED)
-+        {
-+            openvpn_close_socket(run->sd[i]);
-+            run->sd[i] = SOCKET_UNDEFINED;
-+        }
-+    }
-+}
-+
-+/* Record a received datagram if it answers one of our probes, from the address
-+ * and port that probe went to. */
-+static void
-+probe_handle_reply(struct probe_run *run, const uint8_t *data, int len,
-+                   const struct openvpn_sockaddr *from)
-+{
-+    struct buffer buf;
-+    buf_set_read(&buf, data, (size_t)len);
-+    struct probe_reply reply;
-+    if (!probe_reply_from_packet(&buf, &reply))
-+    {
-+        return;
-+    }
-+
-+    for (int k = 0; k < run->n_probes; k++)
-+    {
-+        struct probe *p = &run->probes[k];
-+        if (p->sent && !p->answered && probe_reply_answers(&reply, from, p->request_id, &p->dest))
-+        {
-+            p->answered = true;
-+            p->reply = reply;
-+            run->pending--;
-+            if (!run->got_reply)
-+            {
-+                openvpn_gettimeofday(&run->first_reply, NULL);
-+                run->got_reply = true;
-+            }
-+            return;
-+        }
-+    }
-+}
-+
-+/* Receive replies until deadline. With final, also return once no probe is
-+ * pending, or once the first reply arrives, as it moves the cut-off. */
-+static void
-+probe_receive_until(struct probe_run *run, const struct timeval *deadline, bool final)
-+{
-+    const bool had_reply = run->got_reply;
-+    while (!final || (run->pending > 0 && run->got_reply == had_reply))
-+    {
-+        struct timeval tnow, timeout;
-+        openvpn_gettimeofday(&tnow, NULL);
-+        if (!probe_tv_before(&tnow, deadline))
-+        {
-+            return;
-+        }
-+        tv_delta(&timeout, &tnow, deadline);
-+
-+        fd_set readfds;
-+        FD_ZERO(&readfds);
-+        socket_descriptor_t maxsd = 0;
-+        for (int i = 0; i < PROBE_AF_COUNT; i++)
-+        {
-+            if (run->sd[i] != SOCKET_UNDEFINED)
-+            {
-+                openvpn_fd_set(run->sd[i], &readfds);
-+                if (run->sd[i] > maxsd)
-+                {
-+                    maxsd = run->sd[i];
-+                }
-+            }
-+        }
-+        const int ready = openvpn_select(maxsd + 1, &readfds, NULL, NULL, &timeout);
-+        if (ready < 0 && openvpn_errno() == EINTR)
-+        {
-+            continue; /* a signal we do not act on, e.g. SIGUSR2 */
-+        }
-+        if (ready <= 0)
-+        {
-+            return; /* deadline reached, or error */
-+        }
-+
-+        for (int i = 0; i < PROBE_AF_COUNT; i++)
-+        {
-+            if (run->sd[i] == SOCKET_UNDEFINED || !openvpn_fd_isset(run->sd[i], &readfds))
-+            {
-+                continue;
-+            }
-+            /* A reply may carry TLVs we do not know yet and must skip, so take
-+             * up to a control channel packet. One byte more tells a longer,
-+             * truncated datagram apart, which we cannot read and drop. */
-+            uint8_t data[TLS_CHANNEL_BUF_SIZE + 1];
-+            struct openvpn_sockaddr from;
-+            CLEAR(from);
-+            socklen_t fromlen = sizeof(from);
-+            int len = (int)recvfrom(run->sd[i], (char *)data, (int)sizeof(data), 0,
-+                                    (struct sockaddr *)&from, &fromlen);
-+            if (len > 0 && len <= TLS_CHANNEL_BUF_SIZE)
-+            {
-+                probe_handle_reply(run, data, len, &from);
-+            }
-+        }
-+    }
-+}
-+
-+/* Send one wave of probes PROBE_SPACING_MS apart, collecting replies in the
-+ * gaps. Then wait for the first reply, up to the window, and listen on until
-+ * PROBE_CUTOFF_MS after it, or after the final probe if that came later. */
-+static void
-+probe_wave(struct probe_run *run, const struct signal_info *sig)
-+{
-+    for (int k = 0; k < run->n_probes && !sig->signal_received; k++)
-+    {
-+        if (!probe_send(run, &run->probes[k]))
-+        {
-+            continue;
-+        }
-+
-+        struct timeval gap_end;
-+        probe_tv_add_ms(&gap_end, &run->last_send, PROBE_SPACING_MS);
-+        if (probe_tv_before(&run->window_end, &gap_end))
-+        {
-+            gap_end = run->window_end;
-+        }
-+        probe_receive_until(run, &gap_end, false);
-+    }
-+
-+    /* Before a reply the deadline is the window's end; the first reply
-+     * shortens it, so compute it again then. */
-+    while (run->pending > 0 && !sig->signal_received)
-+    {
-+        struct timeval deadline = run->window_end;
-+        if (run->got_reply)
-+        {
-+            const struct timeval *anchor = &run->last_send;
-+            if (probe_tv_before(anchor, &run->first_reply))
-+            {
-+                anchor = &run->first_reply;
-+            }
-+            probe_tv_add_ms(&deadline, anchor, PROBE_CUTOFF_MS);
-+            if (probe_tv_before(&run->window_end, &deadline))
-+            {
-+                deadline = run->window_end;
-+            }
-+        }
-+        const bool had_reply = run->got_reply;
-+        probe_receive_until(run, &deadline, true);
-+        if (run->got_reply == had_reply)
-+        {
-+            break;
-+        }
-+    }
-+}
-+
-+/* Permute the connection list so entries appear in ranked order. */
-+static void
-+probe_apply_order(struct connection_list *l, const struct probe_result *ranked,
-+                  struct gc_arena *gc)
-+{
-+    struct connection_entry **reordered = gc_malloc(sizeof(*reordered) * (size_t)l->len, false, gc);
-+    for (int i = 0; i < l->len; i++)
-+    {
-+        reordered[i] = l->array[ranked[i].index];
-+    }
-+    memcpy(l->array, reordered, sizeof(*l->array) * (size_t)l->len);
-+}
-+
-+void
-+client_probe_and_order_remotes(struct context *c)
-+{
-+    /* Probe once per connection list, before its first connection attempt:
-+     * reconnects keep the probed order, a reloaded config is probed again.
-+     * With --ip-remote-hint every entry connects to the same address, and with
-+     * --remote-random-hostname not to the one we would resolve. */
-+    struct connection_list *l = c->options.connection_list;
-+    if (!c->options.server_probe || !l || l->probed || l->len <= 1 || c->options.ip_remote_hint
-+        || (c->options.sockflags & SF_HOST_RANDOMIZE))
-+    {
-+        return;
-+    }
-+
-+    /* The probe sockets are not bound to a local address yet, so a remote whose
-+     * connection socket is would be probed from a different source. The probes
-+     * are not wrapped yet either, and must not go out in plaintext where the
-+     * connection is wrapped. */
-+    for (int i = 0; i < l->len; i++)
-+    {
-+        const struct connection_entry *ce = l->array[i];
-+        if (!probe_eligible(ce))
-+        {
-+            continue;
-+        }
-+        if (ce->bind_local)
-+        {
-+            l->probed = true;
-+            msg(M_INFO, "server-probe: %s:%s binds a local address (--local, --lport, --bind,"
-+                        " or no --client/--pull/--nobind); not probing, using configured order",
-+                ce->remote, ce->remote_port);
-+            return;
-+        }
-+        if (ce->tls_auth_file || ce->tls_crypt_file || ce->tls_crypt_v2_file)
-+        {
-+            l->probed = true;
-+            msg(M_INFO, "server-probe: %s:%s uses --tls-auth, --tls-crypt or --tls-crypt-v2;"
-+                        " not probing, using configured order",
-+                ce->remote, ce->remote_port);
-+            return;
-+        }
-+    }
-+
-+    struct gc_arena gc = gc_new();
-+    struct probe_run run = { .sd = { SOCKET_UNDEFINED, SOCKET_UNDEFINED } };
-+    run.probes = gc_malloc(sizeof(*run.probes) * (size_t)l->len, true, &gc);
-+    struct probe **probe_of = gc_malloc(sizeof(*probe_of) * (size_t)l->len, true, &gc);
-+    struct probe_result *results = gc_malloc(sizeof(*results) * (size_t)l->len, true, &gc);
-+
-+    /* Resolve every remote first, so only the address families in use get a
-+     * probe socket. ce->af honours a udp4/udp6 remote, as the connection does. */
-+    bool need_af[PROBE_AF_COUNT] = { false, false };
-+    int beyond = 0; /* entries not probed, as the wave is full */
-+    for (int i = 0; i < l->len; i++)
-+    {
-+        results[i].index = i;
-+
-+        const struct connection_entry *ce = l->array[i];
-+        if (!probe_eligible(ce) || c->sig->signal_received)
-+        {
-+            continue;
-+        }
-+        /* with --preresolve the address is already in the cache */
-+        const unsigned int flags = GETADDR_RESOLVE | GETADDR_TRY_ONCE | GETADDR_DATAGRAM;
-+        struct addrinfo *ai = NULL;
-+        const bool cached = get_cached_dns_entry(c->c1.dns_cache, ce->remote, ce->remote_port,
-+                                                 ce->af, flags, &ai)
-+                            == 0;
-+        if (!cached
-+            && (openvpn_getaddrinfo(flags, ce->remote, ce->remote_port, 0, c->sig, ce->af, &ai) != 0
-+                || !ai))
-+        {
-+            msg(D_LOW, "server-probe: %s:%s: could not resolve", ce->remote, ce->remote_port);
-+            continue;
-+        }
-+        /* the first address, as getaddrinfo() ordered them */
-+        if (ai->ai_family == AF_INET || ai->ai_family == AF_INET6)
-+        {
-+            probe_of[i] = probe_add(&run, ai->ai_addr, (socklen_t)ai->ai_addrlen);
-+            need_af[probe_af_index(ai->ai_family)] |= probe_of[i] != NULL;
-+            beyond += probe_of[i] == NULL;
-+        }
-+        if (!cached)
-+        {
-+            freeaddrinfo(ai);
-+        }
-+    }
-+
-+    /* All probes carry the same session id and timestamp, taken after
-+     * resolution so a slow resolver cannot make it stale; only the request_id
-+     * differs. We never continue a handshake from a reply, so ask for a probe
-+     * only: the server then answers connect_lifetime 0, and it does not mean
-+     * the connection is refused. */
-+    update_time();
-+    session_id_random(&run.client_sid);
-+    run.req = (struct probe_request){ .timestamp = (uint64_t)now,
-+                                      .flags = PROBE_REQUEST_FLAG_PROBE_ONLY };
-+
-+    if (c->sig->signal_received)
-+    {
-+        gc_free(&gc);
-+        return; /* probe again after the restart */
-+    }
-+    if (probe_sockets_open(&run, need_af, &c->options) == 0)
-+    {
-+        l->probed = true;
-+        msg(M_INFO, "server-probe: nothing to probe; using configured order");
-+        gc_free(&gc);
-+        return;
-+    }
-+
-+    struct timeval start;
-+    openvpn_gettimeofday(&start, NULL);
-+    probe_tv_add_ms(&run.window_end, &start, PROBE_WINDOW_MS);
-+
-+    const bool timer_raised = probe_timer_resolution_begin();
-+    probe_wave(&run, c->sig);
-+    probe_timer_resolution_end(timer_raised);
-+    probe_sockets_close(&run);
-+    if (c->sig->signal_received)
-+    {
-+        gc_free(&gc);
-+        return; /* probe again after the restart */
-+    }
-+    l->probed = true;
-+
-+    /* Credit each entry with its probe's outcome and log it, while results[i]
-+     * still maps to array[i]. */
-+    int probed = 0, responded = 0, unprobed = 0;
-+    for (int i = 0; i < l->len; i++)
-+    {
-+        const struct connection_entry *ce = l->array[i];
-+        const struct probe *p = probe_of[i];
-+        if (!p)
-+        {
-+            continue;
-+        }
-+        if (!p->sent)
-+        {
-+            unprobed++;
-+            continue;
-+        }
-+        probed++;
-+        if (p->answered)
-+        {
-+            results[i].responded = true;
-+            results[i].reply = p->reply;
-+            responded++;
-+            msg(D_LOW, "server-probe: %s:%s answered (priority %d, weight %d)", ce->remote,
-+                ce->remote_port, p->reply.priority, p->reply.weight);
-+        }
-+        else
-+        {
-+            msg(D_LOW, "server-probe: %s:%s did not answer", ce->remote, ce->remote_port);
-+        }
-+    }
-+    if (unprobed || beyond)
-+    {
-+        msg(D_LOW, "server-probe: %d remote(s) not probed (no usable socket, or beyond %d probes)",
-+            unprobed + beyond, PROBE_WAVE_MAX);
-+    }
-+
-+    /* Rank best-first and reorder the connection list accordingly. Without a
-+     * round-trip time every responder is a candidate, so the margin is moot. */
-+    probe_rank_results(results, l->len, -1, get_random);
-+    probe_apply_order(l, results, &gc);
-+
-+    msg(M_INFO, "server-probe: %d of %d probed remote(s) answered; %s", responded, probed,
-+        responded ? "connecting best-first" : "keeping the configured order");
-+    for (int i = 0; i < l->len; i++)
-+    {
-+        msg(D_LOW, "server-probe:   %d. %s:%s", i + 1, l->array[i]->remote,
-+            l->array[i]->remote_port);
-+    }
-+
-+    gc_free(&gc);
-+}
-diff --git a/src/openvpn/probe_client.h b/src/openvpn/probe_client.h
-new file mode 100644
-index 0000000..c2c40f6
---- /dev/null
-+++ b/src/openvpn/probe_client.h
-@@ -0,0 +1,44 @@
-+/*
-+ *  OpenVPN -- An application to securely tunnel IP networks
-+ *             over a single TCP/UDP port, with support for SSL/TLS-based
-+ *             session authentication and key exchange,
-+ *             packet encryption, packet authentication, and
-+ *             packet compression.
-+ *
-+ *  Copyright (C) 2002-2026 OpenVPN Inc <sales@openvpn.net>
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License version 2
-+ *  as published by the Free Software Foundation.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License along
-+ *  with this program; if not, see <https://www.gnu.org/licenses/>.
-+ */
-+
-+/**
-+ * @file
-+ * Client-side server-probe phase: before connecting, optionally probe the
-+ * configured UDP remotes with a P_CONTROL_V2 probe request and order them
-+ * best-first, so the connection loop tries the most suitable server first.
-+ */
-+
-+#ifndef PROBE_CLIENT_H
-+#define PROBE_CLIENT_H
-+
-+struct context;
-+
-+/**
-+ * Probe the configured UDP remotes and reorder the connection list best-first.
-+ *
-+ * Does nothing unless --server-probe is enabled. On any failure (or if no
-+ * server answers), the configured remote order is left unchanged and the
-+ * normal connection sequence proceeds.
-+ */
-+void client_probe_and_order_remotes(struct context *c);
-+
-+#endif /* PROBE_CLIENT_H */
-diff --git a/src/openvpn/socket.c b/src/openvpn/socket.c
-index 27b4236..e9f129f 100644
---- a/src/openvpn/socket.c
-+++ b/src/openvpn/socket.c
-@@ -374,7 +374,7 @@
- }
- 
- #ifdef TARGET_ANDROID
--static void
-+void
- protect_fd_nonlocal(int fd, const struct sockaddr *addr)
- {
-     if (!management)
-diff --git a/src/openvpn/socket.h b/src/openvpn/socket.h
-index cc9519b..75f8191 100644
---- a/src/openvpn/socket.h
-+++ b/src/openvpn/socket.h
-@@ -373,6 +373,12 @@
- void sd_close(socket_descriptor_t *sd);
- #endif
- 
-+#ifdef TARGET_ANDROID
-+/* Hand fd to the VPNService API to keep it out of the tunnel; a no-op for a
-+ * local addr. */
-+void protect_fd_nonlocal(int fd, const struct sockaddr *addr);
-+#endif
-+
- void bad_address_length(int actual, int expected);
- 
- /* IPV4_INVALID_ADDR: returned by link_socket_current_remote()
-diff --git a/src/openvpn/ssl_pkt.c b/src/openvpn/ssl_pkt.c
-index 80e365e..1c29849 100644
---- a/src/openvpn/ssl_pkt.c
-+++ b/src/openvpn/ssl_pkt.c
-@@ -34,6 +34,7 @@
- #include "siphash.h"
- #include "tls_crypt.h"
- #include "control_msg.h"
-+#include "probe.h"
- 
- /*
-  * Dependent on hmac size, opcode size, and session_id size.
-@@ -478,6 +479,14 @@
-     return buf;
- }
- 
-+bool
-+probe_reply_from_packet(struct buffer *packet, struct probe_reply *reply)
-+{
-+    /* [opcode | key_id] [server session id] [TLVs] */
-+    return BLEN(packet) >= 1 + (int)SID_SIZE && (*BPTR(packet) >> P_OPCODE_SHIFT) == P_CONTROL_V2
-+           && buf_advance(packet, 1 + SID_SIZE) && probe_reply_find(packet, reply);
-+}
-+
- struct session_id
- calculate_session_id_hmac(struct session_id client_sid, const struct openvpn_sockaddr *from,
-                           const uint8_t *key, int handwindow, int offset)
-diff --git a/src/openvpn/ssl_pkt.h b/src/openvpn/ssl_pkt.h
-index d5973691..6965def 100644
---- a/src/openvpn/ssl_pkt.h
-+++ b/src/openvpn/ssl_pkt.h
-@@ -277,6 +277,19 @@
-                                              const struct session_id *own_sid,
-                                              const struct buffer *payload);
- 
-+struct probe_reply;
-+
-+/**
-+ * Read the probe reply from a received datagram: a P_CONTROL_V2 packet holding
-+ * one. Which probe it answers, by request_id and source address and port, is
-+ * for the caller to check.
-+ *
-+ * @param packet   the datagram; consumed as it is read
-+ * @param reply    filled with the probe reply on success
-+ * @return true if the datagram is a well-formed probe reply
-+ */
-+bool probe_reply_from_packet(struct buffer *packet, struct probe_reply *reply);
-+
- 
- /**
-  * Extracts a control channel message from buf and adjusts the size of
-diff --git a/tests/unit_tests/openvpn/test_pkt.c b/tests/unit_tests/openvpn/test_pkt.c
-index 2d95065..bda992a 100644
---- a/tests/unit_tests/openvpn/test_pkt.c
-+++ b/tests/unit_tests/openvpn/test_pkt.c
-@@ -898,6 +898,51 @@
-     free_tas(&tas_server);
- }
- 
-+/* A reply packet as a server sends it: [opcode | key_id] [session id] [reply TLV]. */
-+static struct buffer
-+reply_packet(uint8_t opcode, uint64_t request_id, struct gc_arena *gc)
-+{
-+    struct buffer buf = alloc_buf_gc(128, gc);
-+    const struct session_id sid = { { 1, 2, 3, 4, 5, 6, 7, 8 } };
-+    const struct probe_reply reply = { .request_id = request_id, .priority = 3 };
-+    assert_true(buf_write_u8(&buf, (uint8_t)(opcode << P_OPCODE_SHIFT)));
-+    assert_true(session_id_write(&sid, &buf));
-+    assert_true(probe_reply_write(&buf, &reply));
-+    return buf;
-+}
-+
-+/* A reply packet is read with its request_id and values. */
-+static void
-+test_probe_reply_from_packet(void **ut_state)
-+{
-+    struct gc_arena gc = gc_new();
-+    struct probe_reply out = { 0 };
-+
-+    struct buffer buf = reply_packet(P_CONTROL_V2, 1003, &gc);
-+    assert_true(probe_reply_from_packet(&buf, &out));
-+    assert_true(out.request_id == 1003);
-+    assert_int_equal(out.priority, 3);
-+
-+    gc_free(&gc);
-+}
-+
-+/* Another opcode, or a packet too short for a session id, is no probe reply. */
-+static void
-+test_probe_reply_from_packet_rejects(void **ut_state)
-+{
-+    struct gc_arena gc = gc_new();
-+    struct probe_reply out = { 0 };
-+
-+    struct buffer buf = reply_packet(P_CONTROL_V1, 1000, &gc);
-+    assert_false(probe_reply_from_packet(&buf, &out));
-+
-+    buf = reply_packet(P_CONTROL_V2, 1000, &gc);
-+    buf.len = (int)SID_SIZE; /* opcode and all but one session id byte */
-+    assert_false(probe_reply_from_packet(&buf, &out));
-+
-+    gc_free(&gc);
-+}
-+
- static void
- test_extract_control_message(void **ut_state)
- {
-@@ -953,6 +998,8 @@
-         cmocka_unit_test(test_control_v2_standalone_plain),
-         cmocka_unit_test(test_control_v2_standalone_tls_auth),
-         cmocka_unit_test(test_control_v2_standalone_tls_crypt),
-+        cmocka_unit_test(test_probe_reply_from_packet),
-+        cmocka_unit_test(test_probe_reply_from_packet_rejects),
-         cmocka_unit_test(test_extract_control_message),
-         cmocka_unit_test(test_tlv_write_u16_wire_format),
-         cmocka_unit_test(test_tlv_header_roundtrip),
-@@ -987,6 +1034,8 @@
-         cmocka_unit_test(test_probe_reply_find_rejects_unknown_mandatory),
-         cmocka_unit_test(test_probe_reply_find_missing),
-         cmocka_unit_test(test_probe_reply_find_request_tlv),
-+        cmocka_unit_test(test_probe_reply_answers),
-+        cmocka_unit_test(test_probe_reply_answers_v6),
-         cmocka_unit_test(test_rank_responder_before_nonresponder),
-         cmocka_unit_test(test_rank_by_priority),
-         cmocka_unit_test(test_rank_candidate_band),
-diff --git a/tests/unit_tests/openvpn/test_probe.c b/tests/unit_tests/openvpn/test_probe.c
-index 594132a..e0429f4 100644
---- a/tests/unit_tests/openvpn/test_probe.c
-+++ b/tests/unit_tests/openvpn/test_probe.c
-@@ -32,6 +32,7 @@
- #include <cmocka.h>
- 
- #include "control_msg.h"
-+#include "socket_util.h"
- #include "probe.h"
- #include "test_common.h"
- #include "test_probe.h"
-@@ -719,6 +720,66 @@
-     assert_int_equal(r[2].index, 1);
- }
- 
-+static struct openvpn_sockaddr
-+sockaddr_v4(const char *ip, uint16_t port)
-+{
-+    struct openvpn_sockaddr a;
-+    CLEAR(a);
-+    a.addr.in4.sin_family = AF_INET;
-+    a.addr.in4.sin_port = htons(port);
-+    assert_int_equal(inet_pton(AF_INET, ip, &a.addr.in4.sin_addr), 1);
-+    return a;
-+}
-+
-+static struct openvpn_sockaddr
-+sockaddr_v6(const char *ip, uint16_t port)
-+{
-+    struct openvpn_sockaddr a;
-+    CLEAR(a);
-+    a.addr.in6.sin6_family = AF_INET6;
-+    a.addr.in6.sin6_port = htons(port);
-+    assert_int_equal(inet_pton(AF_INET6, ip, &a.addr.in6.sin6_addr), 1);
-+    return a;
-+}
-+
-+/* A reply counts only with the probe's request_id, from the address and port
-+ * the probe went to. */
-+void
-+test_probe_reply_answers(void **state)
-+{
-+    const struct probe_reply reply = { .request_id = 0x1122334455667788 };
-+    const struct openvpn_sockaddr dest = sockaddr_v4("192.0.2.1", 1194);
-+
-+    struct openvpn_sockaddr from = dest;
-+    assert_true(probe_reply_answers(&reply, &from, 0x1122334455667788, &dest));
-+    assert_false(probe_reply_answers(&reply, &from, 0x1122334455667789, &dest));
-+
-+    from = sockaddr_v4("192.0.2.1", 1195);
-+    assert_false(probe_reply_answers(&reply, &from, 0x1122334455667788, &dest));
-+
-+    from = sockaddr_v4("192.0.2.2", 1194);
-+    assert_false(probe_reply_answers(&reply, &from, 0x1122334455667788, &dest));
-+
-+    from = sockaddr_v6("::ffff:192.0.2.1", 1194);
-+    assert_false(probe_reply_answers(&reply, &from, 0x1122334455667788, &dest));
-+}
-+
-+void
-+test_probe_reply_answers_v6(void **state)
-+{
-+    const struct probe_reply reply = { .request_id = 42 };
-+    const struct openvpn_sockaddr dest = sockaddr_v6("2001:db8::1", 1194);
-+
-+    struct openvpn_sockaddr from = sockaddr_v6("2001:db8::1", 1194);
-+    assert_true(probe_reply_answers(&reply, &from, 42, &dest));
-+
-+    from = sockaddr_v6("2001:db8::2", 1194);
-+    assert_false(probe_reply_answers(&reply, &from, 42, &dest));
-+
-+    from = sockaddr_v6("2001:db8::1", 1195);
-+    assert_false(probe_reply_answers(&reply, &from, 42, &dest));
-+}
-+
- /* Responders rank ahead of non-responders regardless of index order. */
- void
- test_rank_responder_before_nonresponder(void **state)
-diff --git a/tests/unit_tests/openvpn/test_probe.h b/tests/unit_tests/openvpn/test_probe.h
-index 8859ede..8558dc6 100644
---- a/tests/unit_tests/openvpn/test_probe.h
-+++ b/tests/unit_tests/openvpn/test_probe.h
-@@ -78,6 +78,10 @@
- 
- void test_probe_reply_find_request_tlv(void **state);
- 
-+void test_probe_reply_answers(void **state);
-+
-+void test_probe_reply_answers_v6(void **state);
-+
- void test_rank_responder_before_nonresponder(void **state);
- 
- void test_rank_by_priority(void **state);
+     resolve_remote(sock, 1, sig_inf=
+o);
 
+-- 
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2464?usp=
+=3Demail
+To unsubscribe, or for help writing mail filters, visit https://ge=
+rrit=2Eopenvpn=2Enet/settings?usp=3Demail
+
+Gerrit-MessageType: newchange
+Ge=
+rrit-Project: openvpn
+Gerrit-Branch: master
+Gerrit-Change-Id: If5df0ec9c96b=
+2ce55e04e3bb4c799d48e983f534
+Gerrit-Change-Number: 2464
+Gerrit-PatchSet: 1
+=
+Gerrit-Owner: Steffan Karger <steffan@karger=2Eme>
+Gerrit-Reviewer: Arne Sc=
+hwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@=
+lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc=
+2549=2Eorg>
+
+--rR7tlZtAPi8=
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe=2E </p>
+<p>Steffan Karger would like Arn=
+e Schwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D"https=
+://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2464?usp=3Demail">View Change</a></p>=
+<pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
+e: pre-wrap;">socket: fix use after free with --socks-proxy over UDP and --=
+preresolve<br><br>Once the UDP association with a socks proxy is set up, we=
+ drop the<br>proxy&#39;s address list to resolve the OpenVPN server instead=
+=2E We freed<br>that list unconditionally, but with --preresolve it belongs=
+ to the DNS<br>cache, so the next connection attempt got the freed list fro=
+m the cache<br>again=2E Usually that ends in an ASSERT in set_actual_addres=
+s(), and the<br>client exits on its first reconnect=2E<br><br>Only free the=
+ list if it did not come from the DNS cache, like we do<br>when closing the=
+ link socket=2E<br><br>Change-Id: If5df0ec9c96b2ce55e04e3bb4c799d48e983f534=
+<br>Signed-off-by: Steffan Karger &lt;steffan@karger=2Eme&gt;<br>---<br>M s=
+rc/openvpn/socket=2Ec<br>1 file changed, 5 insertions(+), 1 deletion(-)<br>=
+<br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; =
+white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn=
+ refs/changes/64/2464/1</pre><pre style=3D"font-family: monospace,monospace=
+; white-space: pre-wrap;"><span>diff --git a/src/openvpn/socket=2Ec b/src/o=
+penvpn/socket=2Ec</span><br><span>index 867ded3=2E=2Edfdbd61 100644</span><=
+br><span>--- a/src/openvpn/socket=2Ec</span><br><span>+++ b/src/openvpn/soc=
+ket=2Ec</span><br><span>@@ -1314,9 +1314,13 @@</span><br><span>     addr_ze=
+ro_host(&amp;sock-&gt;info=2Elsa-&gt;actual=2Edest);</span><br><span>     i=
+f (sock-&gt;info=2Elsa-&gt;remote_list)</span><br><span>     {</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-        freeaddrinfo(sock-&gt;info=
+=2Elsa-&gt;remote_list);</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+        if (!sock-&gt;info=2Elsa-&gt;remote_list_cached)</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            freeaddrinfo(sock-&gt;info=2E=
+lsa-&gt;remote_list);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+        }</span><br><span>         sock-&gt;info=2Elsa-&gt;current_remote=
+ =3D NULL;</span><br><span>         sock-&gt;info=2Elsa-&gt;remote_list =3D=
+ NULL;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        sock-=
+&gt;info=2Elsa-&gt;remote_list_cached =3D false;</span><br><span>     }</sp=
+an><br><span> </span><br><span>     resolve_remote(sock, 1, sig_info);</spa=
+n><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/o=
+penvpn/+/2464?usp=3Demail">change 2464</a>=2E To unsubscribe, or for help w=
+riting mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settin=
+gs?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=
+=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://=
+schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eop=
+envpn=2Enet/c/openvpn/+/2464?usp=3Demail"/><meta itemprop=3D"name" content=
+=3D"View Change"/></div></div>
+
+<div style=3D"display:none"> Gerrit-Message=
+Type: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn=
+ </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div styl=
+e=3D"display:none"> Gerrit-Change-Id: If5df0ec9c96b2ce55e04e3bb4c799d48e983=
+f534 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2464 </div>
+=
+<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"displa=
+y:none"> Gerrit-Owner: Steffan Karger &lt;steffan@karger=2Eme&gt; </div>
+<d=
+iv style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@r=
+fc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-dev=
+el &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"dis=
+play:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&g=
+t; </div>
+
+</body></html>
+--rR7tlZtAPi8=--
+
+
+--===============8430549055254136479==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+
+--===============8430549055254136479==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
+
+--===============8430549055254136479==--
+
