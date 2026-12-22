@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27B606A31A
-	for <openvpn-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58829606A31A
+	for <openvpn-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=fvtJjTO4;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QXy4xiLW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=bL/qn5ho
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=eVF8t64P;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=dMXnZ9Du;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=iolSyZq+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4zbB0+zjeb8gH/zmcqniL7C+++rrvNu3LmN4kZIC77A=; b=fvtJjTO44QvZhg
-	aGmWt31vGC+ZKBlixVB0QAnUcHN9hS1+1BI1qNLta4OH9wVVqgErotPvdBqqxioWYkUcduJ1VbaK3
-	MwJEo1Dh/CwOcdx3obJTMvrk2TPTF0LDnn6Qob+x3wPyDK9EurR2odIiYxns56LPAl5jW4VxWwLUv
-	D6U=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=p//MqWdbG84m+JXMvojGajjElvTjNWLAe5gXPIrLXsU=; b=eVF8t64PvqiReb
+	iFQwKERCN7+0gVJjy24mxPDO+SudJuBgLELycdyiDwheYSXWp0vNKubwmXr24MKk8NzjlADVLOlPB
+	y+jZVO+uhU1hI9F+G4SVxyM4tVWBliK86EH9scRj/1zCfLKeXAe6Aem4fPB/XjUQyb1mJna5CV2mw
+	EBs=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xg7zk-000000006VH-40xD;
-	Tue, 22 Dec 2026 22:06:08 +0000
+	id 1xg7zv-000000007Bi-0ACo;
+	Tue, 22 Dec 2026 22:06:19 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
  (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xg7zj-000000006Ux-2GcA for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 22:06:07 +0000
+ id 1xg7zt-000000007BZ-3yJE for openvpn-devel@lists.sourceforge.net;
+ Tue, 22 Dec 2026 22:06:17 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=JTtM0SmaoXDPuHsdURFT355Pnfqp/GT0ba3uLEW/JzA=; b=QXy4xiLWMqS/lgJbTZfWsAev3B
- y0WqFlGkmIL/vkyAqDx2XkZZaBg9+xC+qry0bx+ZeTh/BN4dX+sjIGCZpUndyAZnmdy6L+CG3IhBX
- sXqxpg5KTqdQCRal4x6h+sBak3bTC+4X8ndeNA6t5Bw37Kdo9PmHR2GBKD8qADrT9QQ0=;
+ bh=lcT8JBc9IuEhBVP/9J6WPHWbTakhH8fGnTXKpXAr1TI=; b=dMXnZ9Dudhfe5Wanuz2sl7h09P
+ zWPnI7D2Ta4UukZaNP5uVB94GpduU3gRbBQjaQRDXUbXDw2H2Ys2k/D/z5CBOH42tLxpdKHxo+2Gm
+ dVDJdKw7dKhrcXnlIYfjAmm9xDi9xHuZR/Dc//430KGxLjBk1BYrop5Zfwe43Xr18AJY=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -44,33 +44,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=JTtM0SmaoXDPuHsdURFT355Pnfqp/GT0ba3uLEW/JzA=; b=bL/qn5hoHqh6md8mD2ESNWL8mC
- soELXupR5ZfxXUWH5CtDQxTpzuQQyZ6LymqRqkgh44A/QTf0OeTS6h7un6smoz92gsxI8QBeFhnxO
- g6UJMlN+sixxf1ONvbpDwtBK3lQNhWTp8V9ET52L/xVTR4Q/iRehPAJXZ3n5mE4xSQdY=;
+ bh=lcT8JBc9IuEhBVP/9J6WPHWbTakhH8fGnTXKpXAr1TI=; b=iolSyZq+DHwnbSyaSqb+8deuon
+ yByWychJNhbROSAF6rV6+/wG+lBPmc4ovTbmS8D8DEpRUYh6ENfn1H5xJ5wDfpitx7vvxdWUZVKJC
+ gyTIP1dNf0A40XiNKfRIalVOLm/Z/idIesApCGZDc8tvImOcqmjoXwt96WXD0RxribTw=;
 Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xg7zb-0000000080U-2CVR for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 22:06:01 +0000
+ id 1xg7zt-000000001Bb-0Ixa for openvpn-devel@lists.sourceforge.net;
+ Tue, 22 Dec 2026 22:06:17 +0000
 Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BMM5qJ6026162
- for <openvpn-devel@lists.sourceforge.net>; Tue, 22 Dec 2026 23:05:52 +0100
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BMM6Aa5026207
+ for <openvpn-devel@lists.sourceforge.net>; Tue, 22 Dec 2026 23:06:10 +0100
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BMM5qao026161
- for openvpn-devel@lists.sourceforge.net; Tue, 22 Dec 2026 23:05:52 +0100
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BMM6Aim026206
+ for openvpn-devel@lists.sourceforge.net; Tue, 22 Dec 2026 23:06:10 +0100
 From: Gert Doering <gert@greenie.muc.de>
 To: openvpn-devel@lists.sourceforge.net
-Date: Tue, 22 Dec 2026 23:05:47 +0100
-Message-ID: <20261222220552.26146-1-gert@greenie.muc.de>
+Date: Tue, 22 Dec 2026 23:06:04 +0100
+Message-ID: <20261222220610.26181-1-gert@greenie.muc.de>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1797861053000.Ia5c656b8a7dd103252474061be0244483fad8e93@gerrit.openvpn.net>
-References: <gerrit.1797861053000.Ia5c656b8a7dd103252474061be0244483fad8e93@gerrit.openvpn.net>
+In-Reply-To: <gerrit.1797874601000.I305e09ceb8fe4727638b39e20cc738aa23f2f43c@gerrit.openvpn.net>
+References: <gerrit.1797874601000.I305e09ceb8fe4727638b39e20cc738aa23f2f43c@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xg7zb-0000000080U-2CVR
-Subject: [Openvpn-devel] [PATCH v3] socks: Fix sign-conversion warning in
- recv_socks_reply
+X-Headers-End: 1xg7zt-000000001Bb-0Ixa
+Subject: [Openvpn-devel] [PATCH v2] socket: Do not pretend getpeername
+ returns a socket
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -91,61 +91,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Frank Lichtenheld <frank@lichtenheld.com>
 
-Make the buffer the same type as the content we
-put in.
+getpeername only returns a success indicator.
+This still seems to work by accident, but is
+definitely wrong. Found due to the sign-conversion
+warning this causes on Windows.
 
-Change-Id: Ia5c656b8a7dd103252474061be0244483fad8e93
+Change-Id: I305e09ceb8fe4727638b39e20cc738aa23f2f43c
 Signed-off-by: Frank Lichtenheld <frank@lichtenheld.com>
 Acked-by: Razvan Cojocaru <razvanc@mailbox.org>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2456
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2458
 ---
 
 This change was reviewed on Gerrit and approved by at least one
 developer. I request to merge it to master.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2456
-This mail reflects revision 3 of this Change.
+Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2458
+This mail reflects revision 2 of this Change.
 
 Acked-by according to Gerrit (reflected above):
 Razvan Cojocaru <razvanc@mailbox.org>
 
         
-diff --git a/src/openvpn/socks.c b/src/openvpn/socks.c
-index 51e3a1e..36d397c 100644
---- a/src/openvpn/socks.c
-+++ b/src/openvpn/socks.c
-@@ -226,11 +226,6 @@
-     return true;
- }
+diff --git a/src/openvpn/socket.c b/src/openvpn/socket.c
+index 27b4236..c579788 100644
+--- a/src/openvpn/socket.c
++++ b/src/openvpn/socket.c
+@@ -471,15 +471,13 @@
+      */
+     socklen_t remote_len_af = af_addr_size(act->dest.addr.sa.sa_family);
+     socklen_t remote_len = sizeof(act->dest.addr);
+-    socket_descriptor_t new_sd;
++    socket_descriptor_t new_sd = SOCKET_UNDEFINED;
  
--#if defined(__GNUC__) || defined(__clang__)
--#pragma GCC diagnostic push
--#pragma GCC diagnostic ignored "-Wsign-conversion"
--#endif
--
- static bool
- recv_socks_reply(socket_descriptor_t sd, struct openvpn_sockaddr *addr,
-                  const struct event_timeout *server_poll_timeout, volatile int *signal_received)
-@@ -238,7 +233,7 @@
-     uint8_t atyp = 0;
-     int alen = 0;
-     int len = 0;
--    char buf[270]; /* 4 + alen(max 256) + 2 */
-+    uint8_t buf[270]; /* 4 + alen(max 256) + 2 */
+     CLEAR(*act);
  
-     if (addr != NULL)
+     if (nowait)
      {
-@@ -315,10 +310,6 @@
-     return true;
- }
- 
--#if defined(__GNUC__) || defined(__clang__)
--#pragma GCC diagnostic pop
--#endif
+-        new_sd = getpeername(sd, &act->dest.addr.sa, &remote_len);
 -
- static int
- port_from_servname(const char *servname)
- {
+-        if (!socket_defined(new_sd))
++        if (getpeername(sd, &act->dest.addr.sa, &remote_len) != 0)
+         {
+             msg(D_LINK_ERRORS | M_ERRNO, "TCP: getpeername() failed");
+         }
+@@ -503,14 +501,14 @@
+         ++foo;
+         if (foo & 1)
+         {
+-            new_sd = -1;
++            new_sd = SOCKET_UNDEFINED;
+         }
+     }
+ #endif
+ 
+     if (!socket_defined(new_sd))
+     {
+-        msg(D_LINK_ERRORS | M_ERRNO, "TCP: accept(%d) failed", (int)sd);
++        msg(D_LINK_ERRORS | M_ERRNO, "TCP: accept(" SOCKET_PRINTF ") failed", sd);
+     }
+     /* only valid if we have remote_len_af!=0 */
+     else if (remote_len_af && remote_len != remote_len_af)
 
 
 _______________________________________________
