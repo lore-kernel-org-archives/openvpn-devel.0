@@ -1,42 +1,42 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CA5606A31A
-	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980DF606A31A
+	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 12:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=W5K+nXeF;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=L/EA3JPU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=XZhA+NLv
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=GNBD7UZS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=WEA8cUUn;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=GoNpZrYZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
 	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
 	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BSX5JdwtxKN3e9rjepy49EFecuiC6F3j0RsWNzc9WxU=; b=W5K+nXeF1cT0IG
-	D+COtn54RGS1O66IEeCeByw5x4z2OrGBEHioWbHVjlI0IkDnZkHaHRjkumjEYOWHaxsdkcInGj6OK
-	T8DuGXCpWVdTHTwpthKvjnsvyQbVv9DQFAjZojos6Ijz6qVC8DVE6Ds7zejHnRwWV/oU4MWMbg85X
-	nN0=;
+	List-Owner; bh=BSX5JdwtxKN3e9rjepy49EFecuiC6F3j0RsWNzc9WxU=; b=GNBD7UZSW78nyN
+	wvVxtfhkAViJ+/F6fySmr0rdYyCe6PLb+UVAa5totmPLzk79e6DBVfpjLuVh7RSGuVg71nLJivoJm
+	vwqtx8dytp4ZThc8E/Bbd7iFn1Vk3rSV6FKCZbEjpPcYvjzzakhYrhq4MrFuXb19JtwWMhOGDw9Rj
+	nFw=;
 Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
 	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgLTe-000000006PZ-2ysI;
-	Wed, 23 Dec 2026 12:29:54 +0000
+	id 1xgLVF-000000006Yq-03p3;
+	Wed, 23 Dec 2026 12:31:33 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
  (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xgLTd-000000006PL-1mCC for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 12:29:53 +0000
+ id 1xgLVE-000000006Yg-29MQ for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 12:31:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
  In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
  Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=6hJLD0jKCa5/SyXVhRTwFgXlmq8GgK2/mIXdAlYnMfY=; b=L/EA3JPUMxki98S9INEZgRgbwH
- B8zXl3owc8cMU4Fof2ceJDaVaT1RzC4SQJ5AIT4lhk3CpGSOk6t/GyA210zujGjy49Byj2VsLd/TR
- jxMOTxV1lsygGCU/ERl5k48AtC805hthuKtxCfIb3Zd5CXgrwZsSeYzsUYMySnQLxZjQ=;
+ bh=6hJLD0jKCa5/SyXVhRTwFgXlmq8GgK2/mIXdAlYnMfY=; b=WEA8cUUngIugmFq/6B7pLk4lqL
+ usaXzdIU/dq9PZdLBkg8MEv7ZNWrrUmfN26JD6UBrKz+F5u+sNMgmyv6yJ+HD9tCsViZ/IOwV/NUn
+ aIjsAiKbKpNzFEMQBWcdA2hCrS9gbyIEO8LPdg55P4nD+L7y37gGS+8addtBRmBnI5Do=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
@@ -44,31 +44,31 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=6hJLD0jKCa5/SyXVhRTwFgXlmq8GgK2/mIXdAlYnMfY=; b=XZhA+NLvA1DnAQIR7IHt6EQgct
- WZeMVQG3BjbkJvm/R1UPgESMJSGJanmx6CS/PE0qq3pLZ+NwFVXpr7/eVG2u/ag87TZjFnLtff8IL
- OEYhbYkzGxwwyC2eUMgNU8tQGS35lbECji5xTcCirwd+IDGfbBjKMDEqT52pX1dkl/PQ=;
+ bh=6hJLD0jKCa5/SyXVhRTwFgXlmq8GgK2/mIXdAlYnMfY=; b=GoNpZrYZzBLOLFIp7VpEw/Wol+
+ RrtoNBuSLenpa2sr3iXiVem+LMgf4wpbHk4cT2rLhnAAXWg5pQ2uJMb0klTvWsn58xjaaKX54azhQ
+ GP6FB+EyacqULkRe0F0071GE+cdRkabKwZoxtH8M2XI70weFJaPY/edK6CkLgEUiPc1k=;
 Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgLTa-000000003Lc-1cGI for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 12:29:53 +0000
+ id 1xgLVB-000000003OC-1BJi for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 12:31:32 +0000
 Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BNCThQ1006336
- for <openvpn-devel@lists.sourceforge.net>; Wed, 23 Dec 2026 13:29:43 +0100
+ by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BNCFWQL004932
+ for <openvpn-devel@lists.sourceforge.net>; Wed, 23 Dec 2026 13:15:32 +0100
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BNCTh3U006335
- for openvpn-devel@lists.sourceforge.net; Wed, 23 Dec 2026 13:29:43 +0100
+ by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BNCFWe1004931
+ for openvpn-devel@lists.sourceforge.net; Wed, 23 Dec 2026 13:15:32 +0100
 From: Gert Doering <gert@greenie.muc.de>
 To: openvpn-devel@lists.sourceforge.net
-Date: Wed, 23 Dec 2026 13:29:35 +0100
-Message-ID: <20261223122941.6316-1-gert@greenie.muc.de>
+Date: Wed, 23 Dec 2026 13:15:15 +0100
+Message-ID: <20261223121532.4915-1-gert@greenie.muc.de>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <gerrit.1782719911000.I5a7e9e13b9f9548b7ff717daae2b4a9cde3c06f2@gerrit.openvpn.net>
 References: <gerrit.1782719911000.I5a7e9e13b9f9548b7ff717daae2b4a9cde3c06f2@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xgLTa-000000003Lc-1cGI
+X-Headers-End: 1xgLVB-000000003OC-1BJi
 Subject: [Openvpn-devel] [PATCH v44] probe: Add --server-probe to order
  client remotes by probe
 X-BeenThere: openvpn-devel@lists.sourceforge.net
