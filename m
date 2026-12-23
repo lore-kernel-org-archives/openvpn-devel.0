@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630F4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625A2606A31A
 	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jc6Ue/dj;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=gYIaGf1N;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=PJoNAt5Q;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=AHh83T8U
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dZoAbtZe;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=O991Tjb0;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=GkhY5zQN;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Mc9Q6XK3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=reu1h0uKjN4Tf7V5Ibkc/8GyFwULBrloCrYJtObDetE=; b=jc6Ue/djuT/xiXbjFumLtIaa0z
-	M39wZYbC1MCyLwA92Y6Hv9uMBL2qzgHqBQkmWAg1HzeJg8IU7bF+5xgNkwHygCuL8D2nQSuEUML/1
-	nm/4VTumYTeNDjChT8xi+DM5M+QUMBbiTW6DXe+7ywKeOF5bqzaN98H4A6t/HR/t42yM=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=Umc2K22KXzLKvqxiQx9pSshNfH/CJNOjDcoWNzhsEwo=; b=dZoAbtZeUa3cwModITEQXx56G+
+	Xe2u/WvXJgTUHkiPsg9wSGWDF7Kl1zHnDKDlZtsOlAm+Fkwe1OlgDh/RQ7WQ+o+ofsm6DPQ3KZGN4
+	AD6Wi8wrR8Mm83M0zkdm/iC1XcaGN9nIJsEG4loDBdEfulfi1/rREM0sjKDxPmKpNBAw=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgIYY-000000004NT-2DuZ;
-	Wed, 23 Dec 2026 09:22:46 +0000
+	id 1xgIYW-000000003mY-1TpE;
+	Wed, 23 Dec 2026 09:22:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xgIYU-000000004NK-0sJP
+ (envelope-from <gerrit@openvpn.net>) id 1xgIYS-000000003lk-0f7v
  for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 09:22:42 +0000
+ Wed, 23 Dec 2026 09:22:40 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8PB1v7dlZjNor/LrlCjk/RGynBQRfyAmmvQLQs3AkxA=; b=gYIaGf1Nn5JdJ89sPWDi5l8+H3
- VtpqdwPz2z8wFN5hCXCz+ytvfoEzEhvv+FN9Jq4yadovGnjE+qGA3Y0s2oFElqBtavPYRBMq/nq2u
- hmPVFBEqqNaCDhlkTHR4KFtEzkcOm1oHasVIYrKK3klZeYCbDuG4jyOp4I3TvmKLJ4oU=;
+ bh=MclEixm5zpjdaS8dP3YGIN0VpL9D340/vbvaJboJ+1s=; b=O991Tjb00ZLnWcXEe5E4JN+ZhM
+ asAC0D+xTowq8ipsCFkdvIAymq+9tU2ohn1r50h7GvOZjuwcPwMV+Z3HhqoG5oo2fC/BHrcNrbq9+
+ ZiTZgLf2w1Rishu8hXSf++5u203ZSU0nGZmzM+aLW0hoBYqVkZvUbLhRdq/4vpmvgJEs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,94 +45,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=8PB1v7dlZjNor/LrlCjk/RGynBQRfyAmmvQLQs3AkxA=; b=PJoNAt5Q5NhKzBGz/VVKQDZ9sI
- NN9vbiZNYv5Wqu5r1S8rdjZOlV0swY5bsbw3N2xHlLdcprceLZwg9XD3RnhTEF9IX8U/xLV+a8+km
- FCYwmwi4lEvK3qmtcQDvqbpjanslBNZ1KweI5xdc68gF9uMqTsqOVMhgio34vq2hXmLA=;
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=MclEixm5zpjdaS8dP3YGIN0VpL9D340/vbvaJboJ+1s=; b=GkhY5zQN+5CPEc9pCqd8+Z0v+Y
+ BuPEK7+Sb3FJi/i5gGmmBrCkZKkBW6L8g/Q9GwpZTZVZ29v8YHCiJ+/qoIMMDWfDkmUSL3qE1fbSZ
+ DmfokHzOThagBNS9R0sOrhlFON9KrLT9l6SS6dsP+h608lcl8zIchUOg9odIGhv7iD4o=;
+Received: from mail-wm1-f44.google.com ([209.85.128.44])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xgIYQ-000000007rS-2pdl for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 09:22:42 +0000
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bdb10988eeso13497805e9.1
+ id 1xgIYO-000000005YZ-48mu for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 09:22:40 +0000
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bd97590eb2so13221805e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 23 Dec 2026 01:22:38 -0800 (PST)
+ Wed, 23 Dec 2026 01:22:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798017752; x=1798622552; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798017750; x=1798622550; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=8PB1v7dlZjNor/LrlCjk/RGynBQRfyAmmvQLQs3AkxA=;
- b=AHh83T8UkmhDkKiwdoDhYJsW8WV2eZTY1mP3WYWX65NUydVAXHDfKAqygyVgOuKNEU
- CSY/oqq0CkKKL8mPSQYMkfbKQ/J6T4FBNgmH2R4S2djES92/vBsROieHjyJM9zdaYSAI
- Ryr3To7r+ftr8xLBAsUkzAyyZLiPuAYLIhlux6QXbBZuMQyo2UREjM2bsvrtgNHnyZ2k
- Jwo/L/g0jLOa0mQa1vceplpS9TfPEuz5Qrg0kxxHZkUN2nbHEESY/0GriYugYBvnjvkK
- Wh9a4mi9k+HrBe+dq41tXSvpTa8qLlI0Z8xKt2WYir0NifJiUbA9Zpk9TYr1qPbQiXIJ
- UgrA==
+ bh=MclEixm5zpjdaS8dP3YGIN0VpL9D340/vbvaJboJ+1s=;
+ b=Mc9Q6XK3laEkz2Z6i4qusHUc2kyTl+gSX+FwJRZwwhkPXnqzYklUCVzwhyDHyRIM7Z
+ 8EAFVfM0S3XKoJE1Z8OL5EXP/SdaArMPmCVSeVC0IXdYYVNacej4NlTILBLW7puHUJt4
+ 5xT/mZEX+7L/H/Kr6s2gNeJRLsvgEiva9JMd+nHslNi8ENqILtiCEcRLXRPO0P2jk/Cg
+ BImtUv27SytgXn8k5Qaf/+7DJH1LBAX1bycXo1Sllvow+a/nQwejw6EL1DwPAyX+EsSo
+ TW4uFwBUaX3P+vZc6x3jmR86Vo2PBb8NjViPelYVaBsxB4e4x5acrTG0ghNk3hN6CWWW
+ U5sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798017752; x=1798622552;
+ d=1e100.net; s=20260707; t=1798017750; x=1798622550;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=8PB1v7dlZjNor/LrlCjk/RGynBQRfyAmmvQLQs3AkxA=;
- b=iCT8tOUkEx9gY/RaEViOAJ5q1w6bPRYib9YSsW7IUVpvwropBsay5zBPYJRTRX1EV6
- vnXlGjyB9j/CCacbg0mNdcpyL+ZVYUmwFyAiNToH2/ovex/IvMX8p1r97p/vCKso9yWU
- QaiJKfLsAplFG1r0e2jrQ+PcQEaagACQ4/++9+G+ahej4BrbRqATKjq6LJo99qoixPhd
- H5XFbhxh0/AGMQdiSxmAidbcETo7btI8rvXigg/AuHutxM2pei0lJVhc3tGBneo4uBK7
- 8dPs3IOSKKW8f/lMpdhww8tnUbpAsHUe1KGxZtdatALtOU/EsTTaOXSQR/dn+ks3Nebw
- cP+A==
-X-Gm-Message-State: AB4q+uGVly57sQW6owzc+kPpw4IJx3B//JwyXIqLtTZxyfQTVTrd6F74
- /jDV3yhu2G/jEZ1sow+/uLlcuvGeX4R/uVEzuKLEGL9ufHcFzLZHojTXfO8VzgOgnN2rijy1ozc
- FXdm4LDUcrqG5RQYht5B4XXl+wQQTnsBcO4TNoHLakWB129hQch6A1Or2OQYJGRLZo2rWQ2SMLw
- Gff/f7vQ==
-X-Gm-Gg: AZFdTZdMgcurWle53deg8y5UwpFfpYpbbJSvI2nv8eGFJoRqkJrP2jUBeUh0+sn2MaV
- 74lD0QL9x2cyT4e6zBXLA+DkFOBu+WnEz8v0PiYp/JXTIErspO09ehRZTa0pPub07IpVstVzT9t
- Fae6lzxwXEOJ2S+5OdPYlrbj26rx2GZLw2CyGI+Iebuxc7g4RrH1O6Bi6yoqeS9co79tNsKBGG/
- Am+SbH6J0j2LKRXYT0cPuKOwfM09JvE6BGGV8ajuwDcxapUG3JJscoUyTLLP3wkDkl1dVdxqYTt
- yx4RO7f8qHBdUIv052SrBCwoy9JdsvrsVePEeduGR7qCnZjRbsiyRYq0MMY42MdP1wW+ngtmLzi
- 92066UWSqVgaVsT1Ech2uk+0Kaj8FN4nWpJNNQj2UoBTSvYwDfRuh8kaW84iathmT68Gs6tlCvd
- fPT0uV+DIbZYR5q15Z8nyCXm3YdHgKw/2bVmGOPtP63Qh4qheH8JQryWMfYZU7OW0xby1hIueTA
- gilF8cIQnyNmbFEzN3g7DD1o9tqvPceMqSSTdzlDW77qnfwVwWgZO5vFOzGDRm+10g0wKRRys/f
- 8rqJrk3KK0TsADVWdjUseBdh67tUiLTqu/M9yZo6aOuQpI9K4+ASt9zlOz2MN2XFSPh7MTlEPZN
- az3ZnMZVH2JFp13Md4THW5cPD5tcKsQDNa1lU3IPKX4y80GgQu1zQL2j0K0sIobS5Upk3P9iyfU
- SsqucBFt6SgGVHad4gA9iwzKxLeVqMjX+IH6vPyZY=
-X-Received: by 2002:a05:600c:3150:b0:4bd:93dc:56cd with SMTP id
- 5b1f17b1804b1-4bdcf8cb7demr93778005e9.13.1798017751836; 
- Wed, 23 Dec 2026 01:22:31 -0800 (PST)
+ bh=MclEixm5zpjdaS8dP3YGIN0VpL9D340/vbvaJboJ+1s=;
+ b=I5dhZJl8t4vbc2dKphECwgxImu4DqZZQZZLeJ5ltb9+Ks7iCnOdDthgIZFbJEvwe94
+ tP+BlpgU4kKAhuLOWRp8ooPrueHvaydtn5jE7yf/J4YyDRPQ8HtJvYjCYSGxP2Xe8Mpi
+ 8nkKUnZQYpySnnPEoDq1PEotPH7iEX+JOGZZvuWcyo4oyFwaUZXHl6AbeKpY6LczsCRH
+ j9MwYoW7PEzNaxslacqYaIajnu/7jaShNRxgTEfnqZqweNhwZNfbAFa0XlO2Ykp57iWI
+ v7ORxs2WVK6BbBh8lyMbfDAazXpWasHYYHe/LdX0hEMCtQRDPt8YkAwZ5avoxotwnra6
+ 34Kg==
+X-Gm-Message-State: AB4q+uEdDk+FDrVr444lNFuCwH6qmQmRqPFzFhCnTNlN4Rx3H94GhSX3
+ JznAZOMLlKLGQkV7u08ale5b9vM0c+yk2LTlc9bYH/5wi9UP3qwzFFzi7+Uz6fu9TxoHyWvKg2Z
+ +hoIuHqcT5wruPWBkRoKvoReZc1yfKq5IMchg60IDQWzaZ3SliIgyhAHioyCpoMOt9QDM
+X-Gm-Gg: AZFdTZcCxjc9nQi4vzLk8fLhBwi0N8PGHGlU94vLiZfaYSWDSAhgCpeJvNKEiZQeKjY
+ bqY3IQz5qK0z9DiPileDWgfBMCQ8e5puByLzFZJrtwn0F0l8FIJkhlTULPnGZvIyWxfjvnKF9x7
+ ewbJk5pXiP9VZGpoqGL0d3ZfeZBmdRFIXPO3IWKU5thg4EvRQc/X1aA8ljUjFAi2U4ZU8beotNz
+ 2u7zY0XIrX+Sr21M3ilQrmLHHBxDZIx9xnbgG9xy6Y7/wMCYAM5VnExS6L3LeVYZ0OJ2auYx/DU
+ ayrCD/VxFAXhOXBtUjMTaRl+xyD5G28H8b6bfsqJzDtRH0NmE7A5X4Ml+pkO9M4WxlaNeFnJbtX
+ xK62c66Xiux068osJ5PAY/mfRo/ikeDY6/CmaqbSctlj1ex5+xQ+sccILHbMF5q+zial45VixUR
+ qRZVyhFfSmRcSM7eFvg5ayqlQeZBMad7/rpPpqu3PI+IjiHfwluF1SvxDYZ4e5M7/S8S7k8Pw4D
+ GBxkMQlFJjaNDnZCtHWwa2txgMkz1xYxZuKm35FQL+2pHtzj/VEmqSiNDZzAEVDYtETsP3OwlgR
+ 955JZrUPH5jKkqZAjg4cVO2duKZ3N4miuTnDx27S6bwBvHmd667EDaIr3H2iyqH/ztgyAPrldwu
+ VDvx9kGisZzdwV/YAGpw8pkbbT1FT2TulyOMoa6apQr2t3pdHhHWCb5+WYas0HrEG4RTqWGwZ4e
+ vFJ0uJcQOs8agE0ljluM2aUa1UWf1/jmgV2kqN5CY=
+X-Received: by 2002:a05:600c:4049:b0:4bd:d10f:ff0b with SMTP id
+ 5b1f17b1804b1-4bdd1100130mr57636915e9.32.1798017750010; 
+ Wed, 23 Dec 2026 01:22:30 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5f32ab1sm364832535e9.3.2026.12.23.01.22.31
+ ffacd0b85a97d-4efe6eb15bbsm19582223f8f.42.2026.12.23.01.22.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 01:22:31 -0800 (PST)
+ Wed, 23 Dec 2026 01:22:29 -0800 (PST)
 X-Google-Original-From: "Lev Stipakov (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
 Date: Wed, 23 Dec 2026 09:22:26 +0000
-To: Ralf Lici <ralf@mandelbit.com>,
-	Arne Schwabe <arne-openvpn@rfc2549.org>
+To: Ralf Lici <ralf@mandelbit.com>, Steffan Karger <steffan@karger.me>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 35
-X-Gerrit-Change-Id: Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8
-X-Gerrit-Change-Number: 1752
+X-Gerrit-PatchSet: 37
+X-Gerrit-Change-Id: I375a41749060b7d006647bc27002c55436c8a8bb
+X-Gerrit-Change-Number: 1748
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1752?usp=email>
-X-Gerrit-Commit: 7e8f0d75963e5a5c24cea7de070834d97094da16
-In-Reply-To: <gerrit.1782719911000.Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8@gerrit.openvpn.net>
-References: <gerrit.1782719911000.Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLklkNzRjZmFlN2U5ZDY5MDI5ZDJkZGJmNjM1ZWU4NWEyYTZjZWRjM2Q4QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <4b65b0b109c9244b8f28fb378256b1ca4934780c-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/1748?usp=email>
+X-Gerrit-Commit: 8e3ec8529de897c34e53cbda81b40242c47cf8ec
+In-Reply-To: <gerrit.1782719911000.I375a41749060b7d006647bc27002c55436c8a8bb@gerrit.openvpn.net>
+References: <gerrit.1782719911000.I375a41749060b7d006647bc27002c55436c8a8bb@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzgyNzE5OTExMDAwLkkzNzVhNDE3NDkwNjBiN2QwMDY2NDdiYzI3MDAyYzU1NDM2YzhhOGJiQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <ce516fc6ac21bf74faa2fc1df27b81d06a801973-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xgIYQ-000000007rS-2pdl
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: probe: Add
- --server-probe-reply and advertise a connect_lifetime
+X-Headers-End: 1xgIYO-000000005YZ-48mu
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: probe: Measure probe
+ RTT and add max-latency-diff to --server-probe
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,10 +144,10 @@ List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>,
 From: "Lev Stipakov \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
 Reply-To: lstipakov@gmail.com, arne-openvpn@rfc2549.org,
- openvpn-devel@lists.sourceforge.net, ralf@mandelbit.com
+ openvpn-devel@lists.sourceforge.net, ralf@mandelbit.com, steffan@karger.me
 Cc: "Lev Stipakov \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============5689223001406764390=="
+Content-Type: multipart/mixed; boundary="===============3908482483265008197=="
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -157,865 +156,971 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5689223001406764390==
+--===============3908482483265008197==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="eDyUlM4+uuY="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="bMooRpGTHXE="; charset=UTF-8
 
---eDyUlM4+uuY=
+--bMooRpGTHXE=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Ralf Lici=2E
+Attention is currently required from: Arne Schwabe, Lev Stipakov, Ralf Lici=
+, Steffan Karger=2E
 
-Hello Arn=
-e Schwabe, Ralf Lici, 
+Hello Arne Schwabe, Ralf Lici, Steffan Karger, 
 
-I'd like you to reexamine a change=2E Please visit
+I'd l=
+ike you to reexamine a change=2E Please visit
+
+    https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/1748?usp=3Demail
+
+to look at the new patch set (#37)=2E
 =
 
-    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1752?usp=3Demail
+The following approvals got outdated and were removed:
+Code-Review-1 by St=
+effan Karger
 
-to look a=
-t the new patch set (#35)=2E
 
-
-Change subject: probe: Add --server-probe-re=
-ply and advertise a connect_lifetime
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: probe: Measure probe RTT and add max-latency=
+-diff to --server-probe
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E
 
-probe: Add --server-probe-reply and advertise a c=
-onnect_lifetime
+probe: Measure probe RTT and add max-latency-diff to --server-pr=
+obe
 
-A server answered every probe with zeroes, so clients coul=
-d only tell
-servers apart by round-trip time=2E
+Measure each reply's round-trip time from its probe's send and pass it=
 
---server-probe-reply max-l=
-atency-diff [weight] [priority] sets what the
-server advertises=2E The defa=
-ults are 10 ms, weight 50 and priority 100=2E A
-UDP server answers probes w=
-ith or without the option=2E
+to the ranking: within a priority group, servers within the latency
+margin=
+ of the fastest compete on weight, slower ones follow by RTT=2E
 
-The reply now also carries a connect_lifetime=
-: for how many seconds the
-client may continue the handshake from it=2E It =
-is not configurable but
-follows from --hand-window, which is how long the s=
-ession id of the reply
-is good for as the handshake cookie=2E A client that=
- only probes gets 0, as
-the protocol requires=2E The reply to a P_CONTROL_W=
-KC_V2 probe also asks
-for the WKc to be sent again, since the server does n=
-ot keep it=2E
+The margin=
+ is the new optional --server-probe argument (0 to 65535 ms),
+else the one =
+advertised by the fastest server of the group=2E RTT and the
+advertised mar=
+gin are logged at verb 4=2E
 
-Our client only probes so far, so it does not use the connec=
-t_lifetime
-yet=2E
+All probe timing uses a monotonic clock now: t=
+he wall clock may jump, and
+gettimeofday() in MSVC builds advances in steps=
+ of 10 to 16 ms=2E
 
-Change-Id: Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8
-Sig=
-ned-off-by: Lev Stipakov <lev@openvpn=2Enet>
+Change-Id: I375a41749060b7d006647bc27002c55436c8a8bb
+Si=
+gned-off-by: Lev Stipakov <lev@openvpn=2Enet>
 ---
-M Changes=2Emd
-M doc/man-s=
-ections/server-options=2Erst
-M src/openvpn/mudp=2Ec
-M src/openvpn/options=
-=2Ec
+M doc/man-sections/client=
+-options=2Erst
+M src/openvpn/options=2Ec
 M src/openvpn/options=2Eh
-M src/openvpn/options_show=2Ec
-M src/openvpn=
-/probe=2Ec
-M src/openvpn/probe=2Eh
-M tests/unit_tests/openvpn/test_pkt=2Ec
-=
-M tests/unit_tests/openvpn/test_probe=2Ec
-M tests/unit_tests/openvpn/test_p=
-robe=2Eh
-11 files changed, 116 insertions(+), 1 deletion(-)
+M src/op=
+envpn/probe_client=2Ec
+4 files changed, 78 insertions(+), 66 deletions(-)
 
+=
 
-  git pull ss=
-h://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/52/1752/35
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/48/1748=
+/37
 
-diff --gi=
-t a/Changes=2Emd b/Changes=2Emd
-index a2f2a69=2E=2E24fa38a 100644
---- a/Cha=
-nges=2Emd
-+++ b/Changes=2Emd
-@@ -1,5 +1,14 @@
- # Overview of changes in 2=
-=2E8
+diff --git a/doc/man-sections/client-options=2Erst b/doc/man-sections/=
+client-options=2Erst
+index dd4b283=2E=2E44fbb07 100644
+--- a/doc/man-sectio=
+ns/client-options=2Erst
++++ b/doc/man-sections/client-options=2Erst
+@@ -601=
+,15 +601,19 @@
+   seconds for a response before trying the next server=2E T=
+he default value
+   is :code:`120`=2E This timeout includes proxy and TCP c=
+onnect timeouts=2E
  
-+## New features
-+
-+* **Server probing**
-+
-+  With `--server-probe`,=
- a client probes all its UDP remotes before connecting
-+  and tries them be=
-st-first, by the priority and weight the servers advertise
-+  and by round-=
-trip time=2E A server sets what it advertises with
-+  `--server-probe-reply=
-`=2E
-+
- ## User-visible Changes
- 
- * **Parsing Distinguished Names in certi=
-ficates**
-diff --git a/doc/man-sections/server-options=2Erst b/doc/man-sect=
-ions/server-options=2Erst
-index 5c1b129=2E=2E9f11787f 100644
---- a/doc/man-=
-sections/server-options=2Erst
-+++ b/doc/man-sections/server-options=2Erst
-@=
-@ -669,6 +669,27 @@
-   Pushing of the ``--tun-ipv6`` directive is done for =
-older clients which
-   require an explicit ``--tun-ipv6`` in their configur=
-ation=2E
- 
-+--server-probe-reply args
-+  Set what this server advertises to=
- clients that probe it with
-+  ``--server-probe``=2E
-+
-+  Valid syntax:
-+  =
-::
-+
-+     server-probe-reply max-latency-diff [weight] [priority]
-+
-+  All=
- values are in the range 0 to 65535=2E
-+
-+  Clients try servers with a lowe=
-r ``priority`` (default :code:`100`) first=2E
-+  Among servers of the same =
-priority, those whose round-trip time is within
-+  ``max-latency-diff`` mil=
-liseconds (default :code:`10`) of the fastest one
-+  count as equally good,=
- and clients spread over them in proportion to their
-+  ``weight`` (default=
- :code:`50`)=2E The ``max-latency-diff`` of the fastest
-+  server applies, =
-unless the client sets its own with ``--server-probe``=2E
-+
-+  A UDP server=
- always answers probes, also without this option=2E The replies
-+  count to=
-wards ``--connect-freq-initial``=2E
-+
- --stale-routes-check args
-   Remove =
-routes which haven't had activity for ``n`` seconds (i=2Ee=2E the ageing
-  =
- time)=2E  This check is run every ``t`` seconds (i=2Ee=2E check interval)=
-=2E
-diff --git a/src/openvpn/mudp=2Ec b/src/openvpn/mudp=2Ec
-index 3f268ab=
-=2E=2Eaea84d2 100644
---- a/src/openvpn/mudp=2Ec
-+++ b/src/openvpn/mudp=2Ec
-=
-@@ -284,7 +284,19 @@
-             return PRE_DECRYPT_NO_ACTION;
-         }
-=
- 
--        struct probe_reply reply =3D { =2Erequest_id =3D req=2Erequest_i=
-d };
-+        const struct options *o =3D &m->top=2Eoptions;
-+        struc=
-t probe_reply reply =3D {
-+            =2Erequest_id =3D req=2Erequest_id,
-=
-+            =2Epriority =3D o->server_probe_reply_priority,
-+            =
-=2Eweight =3D o->server_probe_reply_weight,
-+            =2Emax_latency_dif=
-f =3D o->server_probe_reply_max_latency_diff,
-+            =2Econnect_lifet=
-ime =3D probe_connect_lifetime(&req, handwindow),
-+        };
-+        if (=
-(*BPTR(&m->top=2Ec2=2Ebuf) >> P_OPCODE_SHIFT) =3D=3D P_CONTROL_WKC_V2)
-+   =
-     {
-+            /* we do not keep the client key, so the handshake has =
-to bring it */
-+            reply=2Eflags |=3D PROBE_REPLY_FLAG_RESEND_WKC;=
-
-+        }
- 
-         /* We answer with the handshake's own stateless cook=
-ie, so we keep
-          * nothing per probe and the reply can later stand =
-in for our reset=2E */
-diff --git a/src/openvpn/options=2Ec b/src/openvpn/o=
-ptions=2Ec
-index 1615595=2E=2E2fa2328 100644
---- a/src/openvpn/options=2Ec
-=
-+++ b/src/openvpn/options=2Ec
-@@ -505,6 +505,8 @@
-     "--learn-address cmd=
- : Run command cmd to validate client virtual addresses=2E\n"
-     "--conne=
-ct-freq n s : Allow a maximum of n new connections per s seconds=2E\n"
-    =
- "--connect-freq-initial n s : Allow a maximum of n replies for initial con=
-nections attempts per s seconds=2E\n"
-+    "--server-probe-reply d [w] [p] =
-: Advertise max-latency-diff d (ms), weight w and\n"
-+    "                =
-  priority p to clients using --server-probe=2E\n"
-     "--max-clients n : =
-Allow a maximum of n simultaneously connected clients=2E\n"
-     "--max-rou=
-tes-per-client n : Allow a maximum of n internal routes per client=2E\n"
-  =
-   "--stale-routes-check n [t] : Remove routes with a last activity timesta=
-mp\n"
-@@ -838,6 +840,9 @@
-     o->route_delay_window =3D 30;
-     o->resolv=
-e_retry_seconds =3D RESOLV_RETRY_INFINITE;
-     o->server_probe_max_latency=
-_diff =3D -1;
-+    o->server_probe_reply_max_latency_diff =3D 10;
-+    o->s=
-erver_probe_reply_weight =3D 50;
-+    o->server_probe_reply_priority =3D 10=
-0;
-     o->resolve_in_advance =3D false;
-     o->proto_force =3D -1;
-     o=
-->occ =3D true;
-@@ -1958,6 +1963,9 @@
-         MUST_BE_UNDEF(duplicate_cn, =
-"duplicate-cn");
-         MUST_BE_UNDEF(cf_max, "connect-freq");
-         M=
-UST_BE_UNDEF(cf_per, "connect-freq");
-+        MUST_BE_UNDEF(server_probe_r=
-eply_max_latency_diff, "server-probe-reply");
-+        MUST_BE_UNDEF(server=
-_probe_reply_weight, "server-probe-reply");
-+        MUST_BE_UNDEF(server_p=
-robe_reply_priority, "server-probe-reply");
-         MUST_BE_FALSE(options-=
->ssl_flags
-                           & (SSLF_CLIENT_CERT_NOT_REQUIRED | SS=
-LF_CLIENT_CERT_OPTIONAL),
-                       "verify-client-cert");
-@@ =
--4968,6 +4976,27 @@
-         }
-         options->server_probe =3D true;
+---server-probe
++--server-probe [max-latency-diff]
    =
-  }
-+    else if (streq(p[0], "server-probe-reply") && p[1] && !p[4])
-+    =
-{
-+        VERIFY_PERMISSION(OPT_P_GENERAL);
-+        int diff;
-+        in=
-t weight =3D options->server_probe_reply_weight;
-+        int priority =3D =
-options->server_probe_reply_priority;
-+        if (!atoi_constrained(p[1], =
-&diff, "server-probe-reply max-latency-diff", 0, UINT16_MAX,
-+             =
-                 msglevel)
-+            || (p[2]
-+                && !atoi_=
-constrained(p[2], &weight, "server-probe-reply weight", 0, UINT16_MAX,
-+   =
-                                  msglevel))
-+            || (p[3]
-+       =
-         && !atoi_constrained(p[3], &priority, "server-probe-reply priority=
-", 0, UINT16_MAX,
-+                                     msglevel)))
-+      =
-  {
-+            goto err;
-+        }
-+        options->server_probe_reply_=
-max_latency_diff =3D (uint16_t)diff;
-+        options->server_probe_reply_w=
-eight =3D (uint16_t)weight;
-+        options->server_probe_reply_priority =
-=3D (uint16_t)priority;
-+    }
-     else if (streq(p[0], "nice") && p[1] &&=
- !p[2])
-     {
-         VERIFY_PERMISSION(OPT_P_NICE);
-diff --git a/src/ope=
-nvpn/options=2Eh b/src/openvpn/options=2Eh
-index 65a02ff=2E=2E08b5b10 10064=
-4
---- a/src/openvpn/options=2Eh
-+++ b/src/openvpn/options=2Eh
-@@ -345,6 +34=
-5,11 @@
-     bool server_probe;                 /* client: probe remotes (-=
--server-probe) and connect best-first */
-     int server_probe_max_latency_=
-diff; /* --server-probe max-latency-diff in ms, or -1 */
+Before the first connection attempt, probe the configured UDP remotes
+   ou=
+t-of-band and reorder the connection list based on the replies=2E
  
-+    /* server: =
-what we advertise in probe replies (--server-probe-reply) */
-+    uint16_t =
-server_probe_reply_max_latency_diff;
-+    uint16_t server_probe_reply_weigh=
-t;
-+    uint16_t server_probe_reply_priority;
-+
+   A sm=
+all probe message is sent to the first resolved address of each UDP
+-  remo=
+te, and each answering server replies with its advertised priority
+-  and w=
+eight=2E Servers that answered are tried before those that did not,
+-  grou=
+ped by priority (lowest first); within a priority group, servers are
+-  pic=
+ked by weighted-random selection, as in DNS SRV records=2E All other
++  rem=
+ote, and each answering server replies with its advertised priority,
++  wei=
+ght and latency margin=2E Servers that answered are tried before those
++  t=
+hat did not, grouped by priority (lowest first)=2E Within a priority
++  gro=
+up, the servers whose round-trip time is within ``max-latency-diff``
++  mil=
+liseconds (0 to 65535) of the fastest one are picked by weighted-random
++  =
+selection, as in DNS SRV records, and the slower ones follow in
++  round-tr=
+ip-time order=2E Without the argument, the value advertised by the
++  faste=
+st server of a group applies to that group=2E All other
+   remotes, includi=
+ng TCP ones and those behind a SOCKS proxy, follow in
+   their configured o=
+rder=2E A reply counts only if it comes from the address
+   and port the pr=
+obe went to=2E
+diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=
+=2Ec
+index 060288e=2E=2E1615595 100644
+--- a/src/openvpn/options=2Ec
++++ b/=
+src/openvpn/options=2Ec
+@@ -159,8 +159,9 @@
+     "                      udp=
+6, tcp6-server, tcp6-client\n"
+     "--proto-force p : only consider protoc=
+ol p in list of connection profiles=2E\n"
+     "                  p =3D udp=
+ or tcp\n"
+-    "--server-probe  : For client, probe the UDP remotes before=
+ connecting and\n"
+-    "                  try them best-first=2E\n"
++    "=
+--server-probe [n] : For client, probe the UDP remotes before connecting an=
+d\n"
++    "                  try them best-first=2E Servers at most n ms sl=
+ower than the\n"
++    "                  fastest one count as equally good=
+=2E\n"
+     "--connect-retry n [m] : For client, number of seconds to wait =
+between\n"
+     "                  connection retries (default=3D%d)=2E On =
+repeated retries\n"
+     "                  the wait time is exponentially =
+increased to a maximum of m\n"
+@@ -836,6 +837,7 @@
+     o->route_default_ta=
+ble_id =3D NET_ROUTE_TABLE_DEFAULT;
+     o->route_delay_window =3D 30;
+    =
+ o->resolve_retry_seconds =3D RESOLV_RETRY_INFINITE;
++    o->server_probe_m=
+ax_latency_diff =3D -1;
+     o->resolve_in_advance =3D false;
+     o->proto=
+_force =3D -1;
+     o->occ =3D true;
+@@ -4951,9 +4953,19 @@
+         VERIFY=
+_PERMISSION(OPT_P_GENERAL);
+         options->mtu_test =3D true;
+     }
+-  =
+  else if (streq(p[0], "server-probe") && !p[1])
++    else if (streq(p[0], =
+"server-probe") && !p[2])
+     {
+         VERIFY_PERMISSION(OPT_P_GENERAL);=
+
++        if (p[1])
++        {
++            int diff;
++            if (!ato=
+i_constrained(p[1], &diff, "server-probe max-latency-diff", 0, UINT16_MAX,
+=
++                                  msglevel))
++            {
++             =
+   goto err;
++            }
++            options->server_probe_max_latency_=
+diff =3D diff;
++        }
+         options->server_probe =3D true;
+     }
+ =
+    else if (streq(p[0], "nice") && p[1] && !p[2])
+diff --git a/src/openvpn=
+/options=2Eh b/src/openvpn/options=2Eh
+index 466b79b=2E=2E65a02ff 100644
+--=
+- a/src/openvpn/options=2Eh
++++ b/src/openvpn/options=2Eh
+@@ -342,7 +342,8 =
+@@
+ 
+     bool mtu_test;
+ 
+-    bool server_probe; /* client: probe remotes=
+ (--server-probe) and connect best-first */
++    bool server_probe;        =
+         /* client: probe remotes (--server-probe) and connect best-first *=
+/
++    int server_probe_max_latency_diff; /* --server-probe max-latency-dif=
+f in ms, or -1 */
+ 
      bool mlock;
  
-     int=
- keepalive_ping; /* a proxy for ping/ping-restart */
-diff --git a/src/openv=
-pn/options_show=2Ec b/src/openvpn/options_show=2Ec
-index 0296fc7=2E=2E4bd7a=
-34 100644
---- a/src/openvpn/options_show=2Ec
-+++ b/src/openvpn/options_show=
-=2Ec
-@@ -195,6 +195,9 @@
-     SHOW_INT(cf_per);
-     SHOW_INT(cf_initial_ma=
-x);
-     SHOW_INT(cf_initial_per);
-+    SHOW_INT(server_probe_reply_max_lat=
-ency_diff);
-+    SHOW_INT(server_probe_reply_weight);
-+    SHOW_INT(server_=
-probe_reply_priority);
-     SHOW_UINT(max_clients);
-     SHOW_INT(max_route=
-s_per_client);
-     SHOW_STR(auth_user_pass_verify_script);
-diff --git a/sr=
-c/openvpn/probe=2Ec b/src/openvpn/probe=2Ec
-index d4b3002=2E=2E2460b6b 1006=
-44
---- a/src/openvpn/probe=2Ec
-+++ b/src/openvpn/probe=2Ec
-@@ -164,6 +164,1=
-6 @@
-     return diff <=3D window_secs;
- }
- 
-+uint16_t
-+probe_connect_lifet=
-ime(const struct probe_request *req, int handwindow)
-+{
-+    if (req->flags=
- & PROBE_REQUEST_FLAG_PROBE_ONLY)
-+    {
-+        return 0;
-+    }
-+    ret=
-urn (uint16_t)min_int(handwindow, UINT16_MAX);
-+}
-+
- bool
- probe_reply_answ=
-ers(const struct probe_reply *reply, const struct openvpn_sockaddr *from,
+diff --git a/src/openvpn/probe_clien=
+t=2Ec b/src/openvpn/probe_client=2Ec
+index c5c9ce7=2E=2Eaee2eab 100644
+--- =
+a/src/openvpn/probe_client=2Ec
++++ b/src/openvpn/probe_client=2Ec
+@@ -87,8 =
++87,10 @@
+     struct openvpn_sockaddr dest;
+     socklen_t destlen;
+     s=
+truct probe_socket *sock; /* the socket it leaves from */
++    int64_t sent=
+_at;           /* when it went out, see probe_now_us() */
+     bool sent;
  =
-                    uint64_t request_id, const struct openvpn_sockaddr *des=
-t)
-diff --git a/src/openvpn/probe=2Eh b/src/openvpn/probe=2Eh
-index 8c065f1=
-9=2E=2Ebbde142 100644
---- a/src/openvpn/probe=2Eh
-+++ b/src/openvpn/probe=
-=2Eh
-@@ -188,6 +188,17 @@
-  * budget the server keeps for stale requests=2E=
- */
- #define PROBE_TIMESTAMP_WINDOW 60
+    bool answered;
++    unsigned int rtt_ms; /* once answered */
+     uint6=
+4_t request_id; /* random, so a reply cannot be forged without having
+     =
+                      * seen the probe */
+     struct probe_reply reply;
+@@=
+ -105,10 +107,10 @@
+     struct session_id client_sid;
+     struct probe_re=
+quest req;
+     uint8_t packet[PROBE_PACKET_LEN];
+-    struct timeval last_=
+send;   /* when the most recent probe went out */
+-    struct timeval first=
+_reply; /* arrival of the first reply */
+-    bool got_reply;             /=
+* first_reply is set */
+-    struct timeval window_end;  /* ceiling for the=
+ whole run */
++    int64_t last_send;   /* when the most recent probe went =
+out */
++    int64_t first_reply; /* arrival of the first reply */
++    bool=
+ got_reply;      /* first_reply is set */
++    int64_t window_end;  /* ceil=
+ing for the whole run */
+ };
  
-+/**
-+ * The connect_lifetime to a=
-nswer a probe request with: how long the session id
-+ * of the reply is goo=
-d for as the cookie of the three-way handshake, which is
-+ * at least the -=
--hand-window (see check_session_hmac_and_pkt_id())=2E
-+ *
-+ * @param req   =
-      the probe request
-+ * @param handwindow  our --hand-window, in second=
-s
-+ * @return the lifetime in seconds, 0 if the client only probes
-+ */
-+ui=
-nt16_t probe_connect_lifetime(const struct probe_request *req, int handwind=
-ow);
-+
- struct openvpn_sockaddr;
- 
- /**
-diff --git a/tests/unit_tests/openv=
-pn/test_pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec
-index fd9a791=2E=2E=
-ebfb4f99 100644
---- a/tests/unit_tests/openvpn/test_pkt=2Ec
-+++ b/tests/uni=
-t_tests/openvpn/test_pkt=2Ec
-@@ -1263,6 +1263,7 @@
-         cmocka_unit_tes=
-t(test_probe_request_find_missing),
-         cmocka_unit_test(test_probe_re=
-quest_find_reply_tlv),
-         cmocka_unit_test(test_probe_timestamp_in_wi=
-ndow),
-+        cmocka_unit_test(test_probe_connect_lifetime),
-         cmo=
-cka_unit_test(test_probe_request_check_valid),
-         cmocka_unit_test(te=
-st_probe_request_check_stale),
-         cmocka_unit_test(test_probe_request=
-_check_no_request),
-diff --git a/tests/unit_tests/openvpn/test_probe=2Ec b/=
-tests/unit_tests/openvpn/test_probe=2Ec
-index adc4cb5=2E=2E5eac37b 100644
--=
--- a/tests/unit_tests/openvpn/test_probe=2Ec
-+++ b/tests/unit_tests/openvpn=
-/test_probe=2Ec
-@@ -521,6 +521,19 @@
-     assert_false(probe_timestamp_in_w=
-indow(UINT64_MAX, now_secs, window));
+ /* Windows waits in ~15=2E6 ms ticks by def=
+ault, coarser than the 5 ms spacing
+@@ -138,24 +140,22 @@
+ #endif
  }
  
-+/* The reply is good for the --=
-hand-window, as far as the field goes, but a
-+ * client that only probes ge=
-ts 0=2E */
-+void
-+test_probe_connect_lifetime(void **state)
-+{
-+    struct =
-probe_request req =3D { 0 };
-+    assert_int_equal(probe_connect_lifetime(&=
-req, 60), 60);
-+    assert_int_equal(probe_connect_lifetime(&req, 100000), =
-UINT16_MAX);
-+
-+    req=2Eflags =3D PROBE_REQUEST_FLAG_PROBE_ONLY;
-+    ass=
-ert_int_equal(probe_connect_lifetime(&req, 60), 0);
-+}
-+
- /* A well-formed =
-request with a timestamp inside the window=2E */
- void
- test_probe_request_=
-check_valid(void **state)
-diff --git a/tests/unit_tests/openvpn/test_probe=
-=2Eh b/tests/unit_tests/openvpn/test_probe=2Eh
-index 8558dc6=2E=2Ecadb5e2 1=
-00644
---- a/tests/unit_tests/openvpn/test_probe=2Eh
-+++ b/tests/unit_tests/=
-openvpn/test_probe=2Eh
-@@ -61,6 +61,7 @@
- void test_probe_request_find_repl=
-y_tlv(void **state);
+-/* =
+dest =3D base + ms */
+-static void
+-probe_tv_add_ms(struct timeval *dest, c=
+onst struct timeval *base, long ms)
++/* Monotonic time in microseconds=2E T=
+he wall clock may jump, and gettimeofday()
++ * in MSVC builds advances in s=
+teps of 10 to 16 ms=2E */
++static int64_t
++probe_now_us(void)
+ {
+-    dest-=
+>tv_sec =3D base->tv_sec + ms / 1000;
+-    dest->tv_usec =3D base->tv_usec =
++ (ms % 1000) * 1000;
+-    if (dest->tv_usec >=3D 1000000)
+-    {
+-        =
+dest->tv_sec +=3D 1;
+-        dest->tv_usec -=3D 1000000;
+-    }
+-}
+-
+-/* I=
+s a strictly before b? */
+-static bool
+-probe_tv_before(const struct timeva=
+l *a, const struct timeval *b)
+-{
+-    return (a->tv_sec !=3D b->tv_sec) ? =
+(a->tv_sec < b->tv_sec) : (a->tv_usec < b->tv_usec);
++#ifdef _WIN32
++    LA=
+RGE_INTEGER freq, count;
++    QueryPerformanceFrequency(&freq);
++    QueryP=
+erformanceCounter(&count);
++    return count=2EQuadPart / freq=2EQuadPart *=
+ 1000000
++           + count=2EQuadPart % freq=2EQuadPart * 1000000 / freq=
+=2EQuadPart;
++#else
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOT=
+ONIC, &ts);
++    return (int64_t)ts=2Etv_sec * 1000000 + ts=2Etv_nsec / 100=
+0;
++#endif
+ }
  
- void test_probe_timestamp_in_window(void **state);
+ /* Can this entry be probed? Only a direct UDP remote can =
+answer=2E CE_DISABLED
+@@ -205,7 +205,8 @@
+         msg(D_LOW | M_ERRNO, "se=
+rver-probe: probe send failed");
+         return false;
+     }
+-    openvpn=
+_gettimeofday(&run->last_send, NULL);
++    run->last_send =3D probe_now_us(=
+);
++    p->sent_at =3D run->last_send;
+     p->sent =3D true;
+     run->pen=
+ding++;
+     return true;
+@@ -362,12 +363,14 @@
+         if (p->sent && !p-=
+>answered && p->sock =3D=3D ps
+             && probe_reply_answers(&reply, =
+from, p->request_id, &p->dest))
+         {
++            const int64_t arriv=
+al =3D probe_now_us();
+             p->answered =3D true;
++            p->r=
+tt_ms =3D (unsigned int)((arrival - p->sent_at) / 1000);
+             p->re=
+ply =3D reply;
+             run->pending--;
+             if (!run->got_repl=
+y)
+             {
+-                openvpn_gettimeofday(&run->first_reply, =
+NULL);
++                run->first_reply =3D arrival;
+                 run-=
+>got_reply =3D true;
+             }
+             return;
+@@ -375,21 +378,26=
+ @@
+     }
+ }
+ 
+-/* Receive replies until deadline=2E With final, also retu=
+rn once no probe is
+- * pending, or once the first reply arrives, as it mov=
+es the cut-off=2E */
++/* Receive replies until deadline, or the window's en=
+d if that is earlier=2E With
++ * final, also return once no probe is pendin=
+g, or once the first reply arrives,
++ * as it moves the cut-off=2E */
+ stat=
+ic void
+-probe_receive_until(struct probe_run *run, const struct timeval *d=
+eadline, bool final)
++probe_receive_until(struct probe_run *run, int64_t de=
+adline, bool final)
+ {
++    if (deadline > run->window_end)
++    {
++       =
+ deadline =3D run->window_end;
++    }
+     const bool had_reply =3D run->go=
+t_reply;
+     while (!final || (run->pending > 0 && run->got_reply =3D=3D h=
+ad_reply))
+     {
+-        struct timeval tnow, timeout;
+-        openvpn_g=
+ettimeofday(&tnow, NULL);
+-        if (!probe_tv_before(&tnow, deadline))
++=
+        const int64_t left =3D deadline - probe_now_us();
++        if (left=
+ <=3D 0)
+         {
+             return;
+         }
+-        tv_delta(&time=
+out, &tnow, deadline);
++        struct timeval timeout =3D { =2Etv_sec =3D =
+(tv_sec_t)(left / 1000000),
++                                   =2Etv_usec =
+=3D (tv_usec_t)(left % 1000000) };
+ 
+         fd_set readfds;
+         FD_Z=
+ERO(&readfds);
+@@ -453,35 +461,21 @@
+             continue;
+         }
+ 
+- =
+       struct timeval gap_end;
+-        probe_tv_add_ms(&gap_end, &run->las=
+t_send, PROBE_SPACING_MS);
+-        if (probe_tv_before(&run->window_end, &=
+gap_end))
+-        {
+-            gap_end =3D run->window_end;
+-        }
+-=
+        probe_receive_until(run, &gap_end, false);
++        probe_receive_u=
+ntil(run, run->last_send + PROBE_SPACING_MS * 1000, false);
+     }
+ 
+     /=
+* Before a reply the deadline is the window's end; the first reply
+      * =
+shortens it, so compute it again then=2E */
+     while (run->pending > 0 &&=
+ !sig->signal_received)
+     {
+-        struct timeval deadline =3D run->wi=
+ndow_end;
++        int64_t deadline =3D run->window_end;
+         if (run->=
+got_reply)
+         {
+-            const struct timeval *anchor =3D &run->l=
+ast_send;
+-            if (probe_tv_before(anchor, &run->first_reply))
+-   =
+         {
+-                anchor =3D &run->first_reply;
+-            }
+- =
+           probe_tv_add_ms(&deadline, anchor, PROBE_CUTOFF_MS);
+-          =
+  if (probe_tv_before(&run->window_end, &deadline))
+-            {
+-       =
+         deadline =3D run->window_end;
+-            }
++            deadline=
+ =3D (run->first_reply > run->last_send ? run->first_reply : run->last_send=
+)
++                       + PROBE_CUTOFF_MS * 1000;
+         }
+         con=
+st bool had_reply =3D run->got_reply;
+-        probe_receive_until(run, &de=
+adline, true);
++        probe_receive_until(run, deadline, true);
+         =
+if (run->got_reply =3D=3D had_reply)
+         {
+             break;
+@@ -614=
+,10 +608,14 @@
+         if (p->answered)
+         {
+             results[i]=
+=2Eresponded =3D true;
++            results[i]=2Ertt_ms =3D p->rtt_ms;
+    =
+         results[i]=2Ereply =3D p->reply;
+             responded++;
+-      =
+      msg(D_LOW, "server-probe: %s:%s answered (priority %d, weight %d)", c=
+e->remote,
+-                ce->remote_port, p->reply=2Epriority, p->reply=
+=2Eweight);
++            msg(D_LOW,
++                "server-probe: %s:%s a=
+nswered (priority %d, weight %d, max-latency-diff %d ms,"
++                =
+" rtt %u ms)",
++                ce->remote, ce->remote_port, p->reply=2Epri=
+ority, p->reply=2Eweight,
++                p->reply=2Emax_latency_diff, p->=
+rtt_ms);
+         }
+         else
+         {
+@@ -692,9 +690,7 @@
+         r=
+eturn;
+     }
+ 
+-    struct timeval start;
+-    openvpn_gettimeofday(&start=
+, NULL);
+-    probe_tv_add_ms(&run=2Ewindow_end, &start, PROBE_WINDOW_MS);
 =
-+void test_probe_connect_lifetime(void **state);
++    run=2Ewindow_end =3D probe_now_us() + PROBE_WINDOW_MS * 1000;
  
- void test_probe_request=
-_check_valid(void **state);
+     c=
+onst bool timer_raised =3D probe_timer_resolution_begin();
+     probe_wave(=
+&run, c->sig);
+@@ -707,11 +703,10 @@
+     }
+     l->probed =3D true;
  
+-   =
+ /* Rank best-first and reorder the connection list accordingly=2E Without =
+a
+-     * round-trip time every responder is a candidate, so the margin is =
+moot=2E */
++    /* Rank best-first and reorder the connection list accordin=
+gly=2E */
+     int probed;
+     const int responded =3D probe_collect_resul=
+ts(l, &run, probe_of, results, &probed);
+-    probe_rank_results(results, l=
+->len, -1, get_random);
++    probe_rank_results(results, l->len, c->options=
+=2Eserver_probe_max_latency_diff, get_random);
+     probe_apply_order(l, re=
+sults, &gc);
+ 
+     msg(M_INFO, "server-probe: %d of %d probed remote(s) an=
+swered; %s", responded, probed,
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/1752?usp=3Demail
-To unsubscribe, or for help writing mai=
-l filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvp=
+n=2Enet/c/openvpn/+/1748?usp=3Demail
+To unsubscribe, or for help writing ma=
+il filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerri=
-t-MessageType: newpatchset
+Gerr=
+it-MessageType: newpatchset
 Gerrit-Project: openvpn
 Gerrit-Branch: master
-Ge=
-rrit-Change-Id: Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8
-Gerrit-Change-Num=
-ber: 1752
-Gerrit-PatchSet: 35
+G=
+errit-Change-Id: I375a41749060b7d006647bc27002c55436c8a8bb
+Gerrit-Change-Nu=
+mber: 1748
+Gerrit-PatchSet: 37
 Gerrit-Owner: Lev Stipakov <lstipakov@gmail=
 =2Ecom>
 Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 Gerrit-R=
 eviewer: Ralf Lici <ralf@mandelbit=2Ecom>
-Gerrit-CC: openvpn-devel <openvpn=
--devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Ralf Lici <ralf@mandelb=
-it=2Ecom>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Reviewer: Steffan Karger <=
+steffan@karger=2Eme>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esource=
+forge=2Enet>
+Gerrit-Attention: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-Atte=
+ntion: Lev Stipakov <lstipakov@gmail=2Ecom>
+Gerrit-Attention: Steffan Karge=
+r <steffan@karger=2Eme>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc254=
+9=2Eorg>
 
---eDyUlM4+uuY=
+--bMooRpGTHXE=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Ralf Lici=2E </p>
-<p>Lev Stipakov <stro=
-ng>uploaded patch set #35</strong> to this change=2E</p><p><a href=3D"https=
-://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1752?usp=3Demail">View Change</a></p>=
-<pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
-e: pre-wrap;">probe: Add --server-probe-reply and advertise a connect_lifet=
-ime<br><br>A server answered every probe with zeroes, so clients could only=
- tell<br>servers apart by round-trip time=2E<br><br>--server-probe-reply ma=
-x-latency-diff [weight] [priority] sets what the<br>server advertises=2E Th=
-e defaults are 10 ms, weight 50 and priority 100=2E A<br>UDP server answers=
- probes with or without the option=2E<br><br>The reply now also carries a c=
-onnect_lifetime: for how many seconds the<br>client may continue the handsh=
-ake from it=2E It is not configurable but<br>follows from --hand-window, wh=
-ich is how long the session id of the reply<br>is good for as the handshake=
- cookie=2E A client that only probes gets 0, as<br>the protocol requires=2E=
- The reply to a P_CONTROL_WKC_V2 probe also asks<br>for the WKc to be sent =
-again, since the server does not keep it=2E<br><br>Our client only probes s=
-o far, so it does not use the connect_lifetime<br>yet=2E<br><br>Change-Id: =
-Id74cfae7e9d69029d2ddbf635ee85a2a6cedc3d8<br>Signed-off-by: Lev Stipakov &l=
-t;lev@openvpn=2Enet&gt;<br>---<br>M Changes=2Emd<br>M doc/man-sections/serv=
-er-options=2Erst<br>M src/openvpn/mudp=2Ec<br>M src/openvpn/options=2Ec<br>=
-M src/openvpn/options=2Eh<br>M src/openvpn/options_show=2Ec<br>M src/openvp=
-n/probe=2Ec<br>M src/openvpn/probe=2Eh<br>M tests/unit_tests/openvpn/test_p=
-kt=2Ec<br>M tests/unit_tests/openvpn/test_probe=2Ec<br>M tests/unit_tests/o=
-penvpn/test_probe=2Eh<br>11 files changed, 116 insertions(+), 1 deletion(-)=
-<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospa=
-ce; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
-nvpn refs/changes/52/1752/35</pre><pre style=3D"font-family: monospace,mono=
-space; white-space: pre-wrap;"><span>diff --git a/Changes=2Emd b/Changes=2E=
-md</span><br><span>index a2f2a69=2E=2E24fa38a 100644</span><br><span>--- a/=
-Changes=2Emd</span><br><span>+++ b/Changes=2Emd</span><br><span>@@ -1,5 +1,=
-14 @@</span><br><span> # Overview of changes in 2=2E8</span><br><span> </sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+## New features</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+* **Server probing**</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+  With `--server-probe`, a client probes all its UDP remotes bef=
-ore connecting</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  and=
- tries them best-first, by the priority and weight the servers advertise</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+  and by round-trip ti=
-me=2E A server sets what it advertises with</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+  `--server-probe-reply`=2E</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span> ## User-visible Changes=
-</span><br><span> </span><br><span> * **Parsing Distinguished Names in cert=
-ificates**</span><br><span>diff --git a/doc/man-sections/server-options=2Er=
-st b/doc/man-sections/server-options=2Erst</span><br><span>index 5c1b129=2E=
-=2E9f11787f 100644</span><br><span>--- a/doc/man-sections/server-options=2E=
-rst</span><br><span>+++ b/doc/man-sections/server-options=2Erst</span><br><=
-span>@@ -669,6 +669,27 @@</span><br><span>   Pushing of the ``--tun-ipv6`` =
-directive is done for older clients which</span><br><span>   require an exp=
-licit ``--tun-ipv6`` in their configuration=2E</span><br><span> </span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+--server-probe-reply args</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+  Set what this server a=
-dvertises to clients that probe it with</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+  ``--server-probe``=2E</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+  Valid syntax:</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+  ::</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+     server-probe-reply max-laten=
-cy-diff [weight] [priority]</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  All value=
-s are in the range 0 to 65535=2E</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  Clie=
-nts try servers with a lower ``priority`` (default :code:`100`) first=2E</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+  Among servers of the=
- same priority, those whose round-trip time is within</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+  ``max-latency-diff`` milliseconds (defa=
-ult :code:`10`) of the fastest one</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+  count as equally good, and clients spread over them in pro=
-portion to their</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  `=
-`weight`` (default :code:`50`)=2E The ``max-latency-diff`` of the fastest</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+  server applies, unl=
-ess the client sets its own with ``--server-probe``=2E</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+  A UDP server always answers probes, also without this opt=
-ion=2E The replies</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
- count towards ``--connect-freq-initial``=2E</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span> --stale-routes-check args</span>=
-<br><span>   Remove routes which haven&#39;t had activity for ``n`` seconds=
- (i=2Ee=2E the ageing</span><br><span>   time)=2E  This check is run every =
-``t`` seconds (i=2Ee=2E check interval)=2E</span><br><span>diff --git a/src=
-/openvpn/mudp=2Ec b/src/openvpn/mudp=2Ec</span><br><span>index 3f268ab=2E=
-=2Eaea84d2 100644</span><br><span>--- a/src/openvpn/mudp=2Ec</span><br><spa=
-n>+++ b/src/openvpn/mudp=2Ec</span><br><span>@@ -284,7 +284,19 @@</span><br=
-><span>             return PRE_DECRYPT_NO_ACTION;</span><br><span>         =
-}</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
-      struct probe_reply reply =3D { =2Erequest_id =3D req=2Erequest_id };<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        const struct=
- options *o =3D &amp;m-&gt;top=2Eoptions;</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        struct probe_reply reply =3D {</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+            =2Erequest_id =3D req=
-=2Erequest_id,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-       =2Epriority =3D o-&gt;server_probe_reply_priority,</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+            =2Eweight =3D o-&gt;serve=
-r_probe_reply_weight,</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+            =2Emax_latency_diff =3D o-&gt;server_probe_reply_max_latency_=
-diff,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            =
-=2Econnect_lifetime =3D probe_connect_lifetime(&amp;req, handwindow),</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+        };</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+        if ((*BPTR(&amp;m-&gt;top=
-=2Ec2=2Ebuf) &gt;&gt; P_OPCODE_SHIFT) =3D=3D P_CONTROL_WKC_V2)</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+            /* we do not keep the client =
-key, so the handshake has to bring it */</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+            reply=2Eflags |=3D PROBE_REPLY_FLAG_RESEND=
-_WKC;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</spa=
-n><br><span> </span><br><span>         /* We answer with the handshake&#39;=
-s own stateless cookie, so we keep</span><br><span>          * nothing per =
-probe and the reply can later stand in for our reset=2E */</span><br><span>=
-diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec</span><br><s=
-pan>index 1615595=2E=2E2fa2328 100644</span><br><span>--- a/src/openvpn/opt=
-ions=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</span><br><span>@@ -=
-505,6 +505,8 @@</span><br><span>     &quot;--learn-address cmd : Run comman=
-d cmd to validate client virtual addresses=2E\n&quot;</span><br><span>     =
-&quot;--connect-freq n s : Allow a maximum of n new connections per s secon=
-ds=2E\n&quot;</span><br><span>     &quot;--connect-freq-initial n s : Allow=
- a maximum of n replies for initial connections attempts per s seconds=2E\n=
-&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    &quot;--s=
-erver-probe-reply d [w] [p] : Advertise max-latency-diff d (ms), weight w a=
-nd\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    &quot=
-;                  priority p to clients using --server-probe=2E\n&quot;</s=
-pan><br><span>     &quot;--max-clients n : Allow a maximum of n simultaneou=
-sly connected clients=2E\n&quot;</span><br><span>     &quot;--max-routes-pe=
-r-client n : Allow a maximum of n internal routes per client=2E\n&quot;</sp=
-an><br><span>     &quot;--stale-routes-check n [t] : Remove routes with a l=
-ast activity timestamp\n&quot;</span><br><span>@@ -838,6 +840,9 @@</span><b=
-r><span>     o-&gt;route_delay_window =3D 30;</span><br><span>     o-&gt;re=
-solve_retry_seconds =3D RESOLV_RETRY_INFINITE;</span><br><span>     o-&gt;s=
-erver_probe_max_latency_diff =3D -1;</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    o-&gt;server_probe_reply_max_latency_diff =3D 10;</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    o-&gt;server_probe_r=
-eply_weight =3D 50;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-    o-&gt;server_probe_reply_priority =3D 100;</span><br><span>     o-&gt;r=
-esolve_in_advance =3D false;</span><br><span>     o-&gt;proto_force =3D -1;=
-</span><br><span>     o-&gt;occ =3D true;</span><br><span>@@ -1958,6 +1963,=
-9 @@</span><br><span>         MUST_BE_UNDEF(duplicate_cn, &quot;duplicate-c=
-n&quot;);</span><br><span>         MUST_BE_UNDEF(cf_max, &quot;connect-freq=
-&quot;);</span><br><span>         MUST_BE_UNDEF(cf_per, &quot;connect-freq&=
-quot;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        MUST=
-_BE_UNDEF(server_probe_reply_max_latency_diff, &quot;server-probe-reply&quo=
-t;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        MUST_BE=
-_UNDEF(server_probe_reply_weight, &quot;server-probe-reply&quot;);</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+        MUST_BE_UNDEF(server=
-_probe_reply_priority, &quot;server-probe-reply&quot;);</span><br><span>   =
-      MUST_BE_FALSE(options-&gt;ssl_flags</span><br><span>                 =
-          &amp; (SSLF_CLIENT_CERT_NOT_REQUIRED | SSLF_CLIENT_CERT_OPTIONAL)=
-,</span><br><span>                       &quot;verify-client-cert&quot;);</=
-span><br><span>@@ -4968,6 +4976,27 @@</span><br><span>         }</span><br>=
-<span>         options-&gt;server_probe =3D true;</span><br><span>     }</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    else if (streq(p[0=
-], &quot;server-probe-reply&quot;) &amp;&amp; p[1] &amp;&amp; !p[4])</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+        VERIFY_PERMISSION(OPT_P_GENERAL)=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        int diff;<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        int weight =
-=3D options-&gt;server_probe_reply_weight;</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+        int priority =3D options-&gt;server_probe_re=
-ply_priority;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
-  if (!atoi_constrained(p[1], &amp;diff, &quot;server-probe-reply max-laten=
-cy-diff&quot;, 0, UINT16_MAX,</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+                              msglevel)</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+            || (p[2]</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+                &amp;&amp; !atoi_constrained=
-(p[2], &amp;weight, &quot;server-probe-reply weight&quot;, 0, UINT16_MAX,</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+                     =
-                msglevel))</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+            || (p[3]</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+                &amp;&amp; !atoi_constrained(p[3], &amp;priority, &=
-quot;server-probe-reply priority&quot;, 0, UINT16_MAX,</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+                                     msg=
-level)))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+            goto err;=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+        options-&gt;server_pr=
-obe_reply_max_latency_diff =3D (uint16_t)diff;</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        options-&gt;server_probe_reply_weight =
-=3D (uint16_t)weight;</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+        options-&gt;server_probe_reply_priority =3D (uint16_t)priority;</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span=
->     else if (streq(p[0], &quot;nice&quot;) &amp;&amp; p[1] &amp;&amp; !p[=
-2])</span><br><span>     {</span><br><span>         VERIFY_PERMISSION(OPT_P=
-_NICE);</span><br><span>diff --git a/src/openvpn/options=2Eh b/src/openvpn/=
-options=2Eh</span><br><span>index 65a02ff=2E=2E08b5b10 100644</span><br><sp=
-an>--- a/src/openvpn/options=2Eh</span><br><span>+++ b/src/openvpn/options=
-=2Eh</span><br><span>@@ -345,6 +345,11 @@</span><br><span>     bool server_=
-probe;                 /* client: probe remotes (--server-probe) and connec=
-t best-first */</span><br><span>     int server_probe_max_latency_diff; /* =
---server-probe max-latency-diff in ms, or -1 */</span><br><span> </span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    /* server: what we advert=
-ise in probe replies (--server-probe-reply) */</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    uint16_t server_probe_reply_max_latency_diff=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint16_t serve=
-r_probe_reply_weight;</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    uint16_t server_probe_reply_priority;</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+</span><br><span>     bool mlock;</span><br><span> =
-</span><br><span>     int keepalive_ping; /* a proxy for ping/ping-restart =
-*/</span><br><span>diff --git a/src/openvpn/options_show=2Ec b/src/openvpn/=
-options_show=2Ec</span><br><span>index 0296fc7=2E=2E4bd7a34 100644</span><b=
-r><span>--- a/src/openvpn/options_show=2Ec</span><br><span>+++ b/src/openvp=
-n/options_show=2Ec</span><br><span>@@ -195,6 +195,9 @@</span><br><span>    =
- SHOW_INT(cf_per);</span><br><span>     SHOW_INT(cf_initial_max);</span><br=
-><span>     SHOW_INT(cf_initial_per);</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    SHOW_INT(server_probe_reply_max_latency_diff);</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    SHOW_INT(server_probe_=
-reply_weight);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    S=
-HOW_INT(server_probe_reply_priority);</span><br><span>     SHOW_UINT(max_cl=
-ients);</span><br><span>     SHOW_INT(max_routes_per_client);</span><br><sp=
-an>     SHOW_STR(auth_user_pass_verify_script);</span><br><span>diff --git =
-a/src/openvpn/probe=2Ec b/src/openvpn/probe=2Ec</span><br><span>index d4b30=
-02=2E=2E2460b6b 100644</span><br><span>--- a/src/openvpn/probe=2Ec</span><b=
-r><span>+++ b/src/openvpn/probe=2Ec</span><br><span>@@ -164,6 +164,16 @@</s=
-pan><br><span>     return diff &lt;=3D window_secs;</span><br><span> }</spa=
-n><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+uint16=
-_t</span><br><span style=3D"color: hsl(120, 100%, 40%);">+probe_connect_lif=
-etime(const struct probe_request *req, int handwindow)</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    if (req-&gt;flags &amp; PROBE_REQUEST_FLAG_PROBE_ONLY)=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+        return 0;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    return (uint16_t)min_int(handwindow, UINT16_M=
-AX);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> bool</span><br>=
-<span> probe_reply_answers(const struct probe_reply *reply, const struct op=
-envpn_sockaddr *from,</span><br><span>                     uint64_t request=
-_id, const struct openvpn_sockaddr *dest)</span><br><span>diff --git a/src/=
-openvpn/probe=2Eh b/src/openvpn/probe=2Eh</span><br><span>index 8c065f19=2E=
-=2Ebbde142 100644</span><br><span>--- a/src/openvpn/probe=2Eh</span><br><sp=
-an>+++ b/src/openvpn/probe=2Eh</span><br><span>@@ -188,6 +188,17 @@</span><=
-br><span>  * budget the server keeps for stale requests=2E */</span><br><sp=
-an> #define PROBE_TIMESTAMP_WINDOW 60</span><br><span> </span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+ * The connect_lifetime to answer a probe request with:=
- how long the session id</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+ * of the reply is good for as the cookie of the three-way handshake, =
-which is</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * at least=
- the --hand-window (see check_session_hmac_and_pkt_id())=2E</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+ * @param req         the probe request</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+ * @param handwindow  our --hand=
--window, in seconds</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
- * @return the lifetime in seconds, 0 if the client only probes</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+ */</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+uint16_t probe_connect_lifetime(const struct pr=
-obe_request *req, int handwindow);</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+</span><br><span> struct openvpn_sockaddr;</span><br><span> =
-</span><br><span> /**</span><br><span>diff --git a/tests/unit_tests/openvpn=
-/test_pkt=2Ec b/tests/unit_tests/openvpn/test_pkt=2Ec</span><br><span>index=
- fd9a791=2E=2Eebfb4f99 100644</span><br><span>--- a/tests/unit_tests/openvp=
-n/test_pkt=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_pkt=2Ec<=
-/span><br><span>@@ -1263,6 +1263,7 @@</span><br><span>         cmocka_unit_=
-test(test_probe_request_find_missing),</span><br><span>         cmocka_unit=
-_test(test_probe_request_find_reply_tlv),</span><br><span>         cmocka_u=
-nit_test(test_probe_timestamp_in_window),</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        cmocka_unit_test(test_probe_connect_lifetime)=
-,</span><br><span>         cmocka_unit_test(test_probe_request_check_valid)=
-,</span><br><span>         cmocka_unit_test(test_probe_request_check_stale)=
-,</span><br><span>         cmocka_unit_test(test_probe_request_check_no_req=
-uest),</span><br><span>diff --git a/tests/unit_tests/openvpn/test_probe=2Ec=
- b/tests/unit_tests/openvpn/test_probe=2Ec</span><br><span>index adc4cb5=2E=
-=2E5eac37b 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_probe=
-=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_probe=2Ec</span><b=
-r><span>@@ -521,6 +521,19 @@</span><br><span>     assert_false(probe_timest=
-amp_in_window(UINT64_MAX, now_secs, window));</span><br><span> }</span><br>=
-<span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* The reply=
- is good for the --hand-window, as far as the field goes, but a</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+ * client that only probes gets=
- 0=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+test_probe_connect_lifetim=
-e(void **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct probe_reque=
-st req =3D { 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  assert_int_equal(probe_connect_lifetime(&amp;req, 60), 60);</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(probe_connec=
-t_lifetime(&amp;req, 100000), UINT16_MAX);</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    req=2Eflags =3D PROBE_REQUEST_FLAG_PROBE_ONLY;</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(probe_connect_lifet=
-ime(&amp;req, 60), 0);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><spa=
-n> /* A well-formed request with a timestamp inside the window=2E */</span>=
-<br><span> void</span><br><span> test_probe_request_check_valid(void **stat=
-e)</span><br><span>diff --git a/tests/unit_tests/openvpn/test_probe=2Eh b/t=
-ests/unit_tests/openvpn/test_probe=2Eh</span><br><span>index 8558dc6=2E=2Ec=
-adb5e2 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_probe=2Eh=
-</span><br><span>+++ b/tests/unit_tests/openvpn/test_probe=2Eh</span><br><s=
-pan>@@ -61,6 +61,7 @@</span><br><span> void test_probe_request_find_reply_t=
-lv(void **state);</span><br><span> </span><br><span> void test_probe_timest=
-amp_in_window(void **state);</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+void test_probe_connect_lifetime(void **state);</span><br><span> <=
-/span><br><span> void test_probe_request_check_valid(void **state);</span><=
-br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/open=
-vpn/+/1752?usp=3Demail">change 1752</a>=2E To unsubscribe, or for help writ=
-ing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?=
-usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2E=
-org/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://sch=
-ema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenv=
-pn=2Enet/c/openvpn/+/1752?usp=3Demail"/><meta itemprop=3D"name" content=3D"=
-View Change"/></div></div>
+rently required from: Arne Schwabe, Lev Stipakov, Ralf Lici, Steffan Karger=
+=2E </p>
+<p>Lev Stipakov <strong>uploaded patch set #37</strong> to this ch=
+ange=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1748?us=
+p=3Demail">View Change</a></p><p>The following approvals got outdated and w=
+ere removed:
+Code-Review-1 by Steffan Karger</p><pre class=3D"blocks" style=
+=3D"font-family: monospace,monospace; white-space: pre-wrap;">probe: Measur=
+e probe RTT and add max-latency-diff to --server-probe<br><br>Measure each =
+reply&#39;s round-trip time from its probe&#39;s send and pass it<br>to the=
+ ranking: within a priority group, servers within the latency<br>margin of =
+the fastest compete on weight, slower ones follow by RTT=2E<br><br>The marg=
+in is the new optional --server-probe argument (0 to 65535 ms),<br>else the=
+ one advertised by the fastest server of the group=2E RTT and the<br>advert=
+ised margin are logged at verb 4=2E<br><br>All probe timing uses a monotoni=
+c clock now: the wall clock may jump, and<br>gettimeofday() in MSVC builds =
+advances in steps of 10 to 16 ms=2E<br><br>Change-Id: I375a41749060b7d00664=
+7bc27002c55436c8a8bb<br>Signed-off-by: Lev Stipakov &lt;lev@openvpn=2Enet&g=
+t;<br>---<br>M doc/man-sections/client-options=2Erst<br>M src/openvpn/optio=
+ns=2Ec<br>M src/openvpn/options=2Eh<br>M src/openvpn/probe_client=2Ec<br>4 =
+files changed, 78 insertions(+), 66 deletions(-)<br><br></pre><pre class=3D=
+"blocks" style=3D"font-family: monospace,monospace; white-space: pre-wrap;"=
+>git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/48/1748/3=
+7</pre><pre style=3D"font-family: monospace,monospace; white-space: pre-wra=
+p;"><span>diff --git a/doc/man-sections/client-options=2Erst b/doc/man-sect=
+ions/client-options=2Erst</span><br><span>index dd4b283=2E=2E44fbb07 100644=
+</span><br><span>--- a/doc/man-sections/client-options=2Erst</span><br><spa=
+n>+++ b/doc/man-sections/client-options=2Erst</span><br><span>@@ -601,15 +6=
+01,19 @@</span><br><span>   seconds for a response before trying the next s=
+erver=2E The default value</span><br><span>   is :code:`120`=2E This timeou=
+t includes proxy and TCP connect timeouts=2E</span><br><span> </span><br><s=
+pan>---server-probe</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+--server-probe [max-latency-diff]</span><br><span>   Before the first conne=
+ction attempt, probe the configured UDP remotes</span><br><span>   out-of-b=
+and and reorder the connection list based on the replies=2E</span><br><span=
+> </span><br><span>   A small probe message is sent to the first resolved a=
+ddress of each UDP</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  r=
+emote, and each answering server replies with its advertised priority</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-  and weight=2E Servers tha=
+t answered are tried before those that did not,</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-  grouped by priority (lowest first); within a pr=
+iority group, servers are</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-  picked by weighted-random selection, as in DNS SRV records=2E All oth=
+er</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  remote, and eac=
+h answering server replies with its advertised priority,</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+  weight and latency margin=2E Servers=
+ that answered are tried before those</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+  that did not, grouped by priority (lowest first)=2E Wit=
+hin a priority</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  gro=
+up, the servers whose round-trip time is within ``max-latency-diff``</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+  milliseconds (0 to 65535=
+) of the fastest one are picked by weighted-random</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+  selection, as in DNS SRV records, and the =
+slower ones follow in</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+  round-trip-time order=2E Without the argument, the value advertised by =
+the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  fastest server=
+ of a group applies to that group=2E All other</span><br><span>   remotes, =
+including TCP ones and those behind a SOCKS proxy, follow in</span><br><spa=
+n>   their configured order=2E A reply counts only if it comes from the add=
+ress</span><br><span>   and port the probe went to=2E</span><br><span>diff =
+--git a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec</span><br><span>i=
+ndex 060288e=2E=2E1615595 100644</span><br><span>--- a/src/openvpn/options=
+=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</span><br><span>@@ -159,=
+8 +159,9 @@</span><br><span>     &quot;                      udp6, tcp6-ser=
+ver, tcp6-client\n&quot;</span><br><span>     &quot;--proto-force p : only =
+consider protocol p in list of connection profiles=2E\n&quot;</span><br><sp=
+an>     &quot;                  p =3D udp or tcp\n&quot;</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-    &quot;--server-probe  : For client, =
+probe the UDP remotes before connecting and\n&quot;</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    &quot;                  try them best-f=
+irst=2E\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+&quot;--server-probe [n] : For client, probe the UDP remotes before connect=
+ing and\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+&quot;                  try them best-first=2E Servers at most n ms slower =
+than the\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ &quot;                  fastest one count as equally good=2E\n&quot;</span=
+><br><span>     &quot;--connect-retry n [m] : For client, number of seconds=
+ to wait between\n&quot;</span><br><span>     &quot;                  conne=
+ction retries (default=3D%d)=2E On repeated retries\n&quot;</span><br><span=
+>     &quot;                  the wait time is exponentially increased to a=
+ maximum of m\n&quot;</span><br><span>@@ -836,6 +837,7 @@</span><br><span> =
+    o-&gt;route_default_table_id =3D NET_ROUTE_TABLE_DEFAULT;</span><br><sp=
+an>     o-&gt;route_delay_window =3D 30;</span><br><span>     o-&gt;resolve=
+_retry_seconds =3D RESOLV_RETRY_INFINITE;</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    o-&gt;server_probe_max_latency_diff =3D -1;</span=
+><br><span>     o-&gt;resolve_in_advance =3D false;</span><br><span>     o-=
+&gt;proto_force =3D -1;</span><br><span>     o-&gt;occ =3D true;</span><br>=
+<span>@@ -4951,9 +4953,19 @@</span><br><span>         VERIFY_PERMISSION(OPT=
+_P_GENERAL);</span><br><span>         options-&gt;mtu_test =3D true;</span>=
+<br><span>     }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    e=
+lse if (streq(p[0], &quot;server-probe&quot;) &amp;&amp; !p[1])</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    else if (streq(p[0], &quot;=
+server-probe&quot;) &amp;&amp; !p[2])</span><br><span>     {</span><br><spa=
+n>         VERIFY_PERMISSION(OPT_P_GENERAL);</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        if (p[1])</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+            int diff;</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+            if (!atoi_constrained(p[1], &amp;diff, &quot;ser=
+ver-probe max-latency-diff&quot;, 0, UINT16_MAX,</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+                                  msglevel))</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+                goto err;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+            options-&gt;ser=
+ver_probe_max_latency_diff =3D diff;</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+        }</span><br><span>         options-&gt;server_prob=
+e =3D true;</span><br><span>     }</span><br><span>     else if (streq(p[0]=
+, &quot;nice&quot;) &amp;&amp; p[1] &amp;&amp; !p[2])</span><br><span>diff =
+--git a/src/openvpn/options=2Eh b/src/openvpn/options=2Eh</span><br><span>i=
+ndex 466b79b=2E=2E65a02ff 100644</span><br><span>--- a/src/openvpn/options=
+=2Eh</span><br><span>+++ b/src/openvpn/options=2Eh</span><br><span>@@ -342,=
+7 +342,8 @@</span><br><span> </span><br><span>     bool mtu_test;</span><br=
+><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    bool serv=
+er_probe; /* client: probe remotes (--server-probe) and connect best-first =
+*/</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    bool server_p=
+robe;                 /* client: probe remotes (--server-probe) and connect=
+ best-first */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    i=
+nt server_probe_max_latency_diff; /* --server-probe max-latency-diff in ms,=
+ or -1 */</span><br><span> </span><br><span>     bool mlock;</span><br><spa=
+n> </span><br><span>diff --git a/src/openvpn/probe_client=2Ec b/src/openvpn=
+/probe_client=2Ec</span><br><span>index c5c9ce7=2E=2Eaee2eab 100644</span><=
+br><span>--- a/src/openvpn/probe_client=2Ec</span><br><span>+++ b/src/openv=
+pn/probe_client=2Ec</span><br><span>@@ -87,8 +87,10 @@</span><br><span>    =
+ struct openvpn_sockaddr dest;</span><br><span>     socklen_t destlen;</spa=
+n><br><span>     struct probe_socket *sock; /* the socket it leaves from */=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    int64_t sent_at=
+;           /* when it went out, see probe_now_us() */</span><br><span>    =
+ bool sent;</span><br><span>     bool answered;</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    unsigned int rtt_ms; /* once answered */</s=
+pan><br><span>     uint64_t request_id; /* random, so a reply cannot be for=
+ged without having</span><br><span>                           * seen the pr=
+obe */</span><br><span>     struct probe_reply reply;</span><br><span>@@ -1=
+05,10 +107,10 @@</span><br><span>     struct session_id client_sid;</span><=
+br><span>     struct probe_request req;</span><br><span>     uint8_t packet=
+[PROBE_PACKET_LEN];</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+  struct timeval last_send;   /* when the most recent probe went out */</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-    struct timeval first_=
+reply; /* arrival of the first reply */</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    bool got_reply;             /* first_reply is set */<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    struct timeval win=
+dow_end;  /* ceiling for the whole run */</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    int64_t last_send;   /* when the most recent prob=
+e went out */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    in=
+t64_t first_reply; /* arrival of the first reply */</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    bool got_reply;      /* first_reply i=
+s set */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    int64_t=
+ window_end;  /* ceiling for the whole run */</span><br><span> };</span><br=
+><span> </span><br><span> /* Windows waits in ~15=2E6 ms ticks by default, =
+coarser than the 5 ms spacing</span><br><span>@@ -138,24 +140,22 @@</span><=
+br><span> #endif</span><br><span> }</span><br><span> </span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-/* dest =3D base + ms */</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-static void</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-probe_tv_add_ms(struct timeval *dest, const struct=
+ timeval *base, long ms)</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+/* Monotonic time in microseconds=2E The wall clock may jump, and gett=
+imeofday()</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * in MSV=
+C builds advances in steps of 10 to 16 ms=2E */</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+static int64_t</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+probe_now_us(void)</span><br><span> {</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-    dest-&gt;tv_sec =3D base-&gt;tv_=
+sec + ms / 1000;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    d=
+est-&gt;tv_usec =3D base-&gt;tv_usec + (ms % 1000) * 1000;</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-    if (dest-&gt;tv_usec &gt;=3D 10000=
+00)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-        dest-&gt;tv_sec +=3D 1;</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-        dest-&gt;tv_usec=
+ -=3D 1000000;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-/* Is a strictly before b? */</span><br><span style=3D"color: hs=
+l(0, 100%, 40%);">-static bool</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-probe_tv_before(const struct timeval *a, const struct timeval *b)<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    return (a-&gt;tv_sec !=3D b-&gt;tv_sec=
+) ? (a-&gt;tv_sec &lt; b-&gt;tv_sec) : (a-&gt;tv_usec &lt; b-&gt;tv_usec);<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifdef _WIN32</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+    LARGE_INTEGER freq, co=
+unt;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    QueryPerfor=
+manceFrequency(&amp;freq);</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    QueryPerformanceCounter(&amp;count);</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    return count=2EQuadPart / freq=2EQuadPart *=
+ 1000000</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           =
++ count=2EQuadPart % freq=2EQuadPart * 1000000 / freq=2EQuadPart;</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+#else</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    struct timespec ts;</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+    clock_gettime(CLOCK_MONOTONIC, &a=
+mp;ts);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    return (=
+int64_t)ts=2Etv_sec * 1000000 + ts=2Etv_nsec / 1000;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><span> }</span><br><span=
+> </span><br><span> /* Can this entry be probed? Only a direct UDP remote c=
+an answer=2E CE_DISABLED</span><br><span>@@ -205,7 +205,8 @@</span><br><spa=
+n>         msg(D_LOW | M_ERRNO, &quot;server-probe: probe send failed&quot;=
+);</span><br><span>         return false;</span><br><span>     }</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-    openvpn_gettimeofday(&amp;ru=
+n-&gt;last_send, NULL);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+    run-&gt;last_send =3D probe_now_us();</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    p-&gt;sent_at =3D run-&gt;last_send;</span><b=
+r><span>     p-&gt;sent =3D true;</span><br><span>     run-&gt;pending++;</=
+span><br><span>     return true;</span><br><span>@@ -362,12 +363,14 @@</spa=
+n><br><span>         if (p-&gt;sent &amp;&amp; !p-&gt;answered &amp;&amp; p=
+-&gt;sock =3D=3D ps</span><br><span>             &amp;&amp; probe_reply_ans=
+wers(&amp;reply, from, p-&gt;request_id, &amp;p-&gt;dest))</span><br><span>=
+         {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+         =
+   const int64_t arrival =3D probe_now_us();</span><br><span>             p=
+-&gt;answered =3D true;</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+            p-&gt;rtt_ms =3D (unsigned int)((arrival - p-&gt;sent_at) /=
+ 1000);</span><br><span>             p-&gt;reply =3D reply;</span><br><span=
+>             run-&gt;pending--;</span><br><span>             if (!run-&gt;=
+got_reply)</span><br><span>             {</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-                openvpn_gettimeofday(&amp;run-&gt;first=
+_reply, NULL);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+           run-&gt;first_reply =3D arrival;</span><br><span>               =
+  run-&gt;got_reply =3D true;</span><br><span>             }</span><br><spa=
+n>             return;</span><br><span>@@ -375,21 +378,26 @@</span><br><spa=
+n>     }</span><br><span> }</span><br><span> </span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-/* Receive replies until deadline=2E With final, al=
+so return once no probe is</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">- * pending, or once the first reply arrives, as it moves the cut-off=
+=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+/* Receive re=
+plies until deadline, or the window&#39;s end if that is earlier=2E With</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+ * final, also return =
+once no probe is pending, or once the first reply arrives,</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+ * as it moves the cut-off=2E */</sp=
+an><br><span> static void</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-probe_receive_until(struct probe_run *run, const struct timeval *deadli=
+ne, bool final)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+prob=
+e_receive_until(struct probe_run *run, int64_t deadline, bool final)</span>=
+<br><span> {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if =
+(deadline &gt; run-&gt;window_end)</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        deadline =3D run-&gt;window_end;</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    }</span><br><span>     const bool had_reply =3D r=
+un-&gt;got_reply;</span><br><span>     while (!final || (run-&gt;pending &g=
+t; 0 &amp;&amp; run-&gt;got_reply =3D=3D had_reply))</span><br><span>     {=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        struct timeva=
+l tnow, timeout;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
+   openvpn_gettimeofday(&amp;tnow, NULL);</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-        if (!probe_tv_before(&amp;tnow, deadline))</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        const int64_t le=
+ft =3D deadline - probe_now_us();</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+        if (left &lt;=3D 0)</span><br><span>         {</span>=
+<br><span>             return;</span><br><span>         }</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-        tv_delta(&amp;timeout, &amp;tno=
+w, deadline);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  struct timeval timeout =3D { =2Etv_sec =3D (tv_sec_t)(left / 1000000),</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+                      =
+             =2Etv_usec =3D (tv_usec_t)(left % 1000000) };</span><br><span>=
+ </span><br><span>         fd_set readfds;</span><br><span>         FD_ZERO=
+(&amp;readfds);</span><br><span>@@ -453,35 +461,21 @@</span><br><span>     =
+        continue;</span><br><span>         }</span><br><span> </span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-        struct timeval gap_end;</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-        probe_tv_add_ms(=
+&amp;gap_end, &amp;run-&gt;last_send, PROBE_SPACING_MS);</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-        if (probe_tv_before(&amp;run-&gt=
+;window_end, &amp;gap_end))</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-      =
+      gap_end =3D run-&gt;window_end;</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-        probe_receive_until(run, &amp;gap_end, false);</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        probe_receive_until(run, run=
+-&gt;last_send + PROBE_SPACING_MS * 1000, false);</span><br><span>     }</s=
+pan><br><span> </span><br><span>     /* Before a reply the deadline is the =
+window&#39;s end; the first reply</span><br><span>      * shortens it, so c=
+ompute it again then=2E */</span><br><span>     while (run-&gt;pending &gt;=
+ 0 &amp;&amp; !sig-&gt;signal_received)</span><br><span>     {</span><br><s=
+pan style=3D"color: hsl(0, 100%, 40%);">-        struct timeval deadline =
+=3D run-&gt;window_end;</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        int64_t deadline =3D run-&gt;window_end;</span><br><span>      =
+   if (run-&gt;got_reply)</span><br><span>         {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-            const struct timeval *anchor =
+=3D &amp;run-&gt;last_send;</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-            if (probe_tv_before(anchor, &amp;run-&gt;first_reply))</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-            {</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-                anchor =3D &amp;=
+run-&gt;first_reply;</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+           }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-         =
+   probe_tv_add_ms(&amp;deadline, anchor, PROBE_CUTOFF_MS);</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-            if (probe_tv_before(&amp;=
+run-&gt;window_end, &amp;deadline))</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-            {</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-                deadline =3D run-&gt;window_end;</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-            }</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+            deadline =3D (run-&gt;first_reply &g=
+t; run-&gt;last_send ? run-&gt;first_reply : run-&gt;last_send)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+                       + PROBE_=
+CUTOFF_MS * 1000;</span><br><span>         }</span><br><span>         const=
+ bool had_reply =3D run-&gt;got_reply;</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        probe_receive_until(run, &amp;deadline, true);</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        probe_receive_u=
+ntil(run, deadline, true);</span><br><span>         if (run-&gt;got_reply =
+=3D=3D had_reply)</span><br><span>         {</span><br><span>             b=
+reak;</span><br><span>@@ -614,10 +608,14 @@</span><br><span>         if (p-=
+&gt;answered)</span><br><span>         {</span><br><span>             resul=
+ts[i]=2Eresponded =3D true;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+            results[i]=2Ertt_ms =3D p-&gt;rtt_ms;</span><br><span> =
+            results[i]=2Ereply =3D p-&gt;reply;</span><br><span>           =
+  responded++;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-       =
+     msg(D_LOW, &quot;server-probe: %s:%s answered (priority %d, weight %d)=
+&quot;, ce-&gt;remote,</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-                ce-&gt;remote_port, p-&gt;reply=2Epriority, p-&gt;reply=2E=
+weight);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           =
+ msg(D_LOW,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+        &quot;server-probe: %s:%s answered (priority %d, weight %d, max-lat=
+ency-diff %d ms,&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+                &quot; rtt %u ms)&quot;,</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+                ce-&gt;remote, ce-&gt;remote_port, =
+p-&gt;reply=2Epriority, p-&gt;reply=2Eweight,</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+                p-&gt;reply=2Emax_latency_diff, p=
+-&gt;rtt_ms);</span><br><span>         }</span><br><span>         else</spa=
+n><br><span>         {</span><br><span>@@ -692,9 +690,7 @@</span><br><span>=
+         return;</span><br><span>     }</span><br><span> </span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-    struct timeval start;</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-    openvpn_gettimeofday(&amp;start=
+, NULL);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    probe_tv_=
+add_ms(&amp;run=2Ewindow_end, &amp;start, PROBE_WINDOW_MS);</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    run=2Ewindow_end =3D probe_now_=
+us() + PROBE_WINDOW_MS * 1000;</span><br><span> </span><br><span>     const=
+ bool timer_raised =3D probe_timer_resolution_begin();</span><br><span>    =
+ probe_wave(&amp;run, c-&gt;sig);</span><br><span>@@ -707,11 +703,10 @@</sp=
+an><br><span>     }</span><br><span>     l-&gt;probed =3D true;</span><br><=
+span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    /* Rank bes=
+t-first and reorder the connection list accordingly=2E Without a</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-     * round-trip time every res=
+ponder is a candidate, so the margin is moot=2E */</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    /* Rank best-first and reorder the conne=
+ction list accordingly=2E */</span><br><span>     int probed;</span><br><sp=
+an>     const int responded =3D probe_collect_results(l, &amp;run, probe_of=
+, results, &amp;probed);</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    probe_rank_results(results, l-&gt;len, -1, get_random);</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    probe_rank_results(results, =
+l-&gt;len, c-&gt;options=2Eserver_probe_max_latency_diff, get_random);</spa=
+n><br><span>     probe_apply_order(l, results, &amp;gc);</span><br><span> <=
+/span><br><span>     msg(M_INFO, &quot;server-probe: %d of %d probed remote=
+(s) answered; %s&quot;, responded, probed,</span><br></pre><p>To view, visi=
+t <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1748?usp=3Demail">c=
+hange 1748</a>=2E To unsubscribe, or for help writing mail filters, visit <=
+a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=
+=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div it=
+emscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><li=
+nk itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/1748=
+?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></div=
+>
 
-<div style=3D"display:none"> Gerrit-MessageType=
-: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn <=
-/div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=
-=3D"display:none"> Gerrit-Change-Id: Id74cfae7e9d69029d2ddbf635ee85a2a6cedc=
-3d8 </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 1752 </div>
-<=
-div style=3D"display:none"> Gerrit-PatchSet: 35 </div>
-<div style=3D"displa=
-y:none"> Gerrit-Owner: Lev Stipakov &lt;lstipakov@gmail=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
+<div=
+ style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div style=3D"displ=
+ay:none"> Gerrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-=
+Change-Id: I375a41749060b7d006647bc27002c55436c8a8bb </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Change-Number: 1748 </div>
+<div style=3D"display:none"=
+> Gerrit-PatchSet: 37 </div>
+<div style=3D"display:none"> Gerrit-Owner: Lev=
+ Stipakov &lt;lstipakov@gmail=2Ecom&gt; </div>
+<div style=3D"display:none">=
+ Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 <d=
-iv style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@r=
-fc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Ralf =
-Lici &lt;ralf@mandelbit=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerri=
-t-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-=
-<div style=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=
-=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwa=
-be &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+iv style=3D"display:none"> Gerrit-Reviewer: Ralf Lici &lt;ralf@mandelbit=2E=
+com&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Steffan Karger=
+ &lt;steffan@karger=2Eme&gt; </div>
+<div style=3D"display:none"> Gerrit-CC:=
+ openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div =
+style=3D"display:none"> Gerrit-Attention: Ralf Lici &lt;ralf@mandelbit=2Eco=
+m&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Lev Stipakov &l=
+t;lstipakov@gmail=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Atte=
+ntion: Steffan Karger &lt;steffan@karger=2Eme&gt; </div>
+<div style=3D"disp=
+lay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt=
+; </div>
 
 </body></html>
---eDyUlM4+uuY=--
+--bMooRpGTHXE=--
 
 
---===============5689223001406764390==
+--===============3908482483265008197==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============5689223001406764390==
+--===============3908482483265008197==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1026,5 +1131,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============5689223001406764390==--
+--===============3908482483265008197==--
 
