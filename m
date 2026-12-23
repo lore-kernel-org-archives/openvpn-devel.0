@@ -1,135 +1,137 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519D5606A31A
-	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 15:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D719A606A31A
+	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 15:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=VfU7EV2Y;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TKGkc6Kj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=IUjBYSze;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=SZXTIUNb
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=JZyHabK0;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=l4FNP6tg;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=GHELpSo/;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=WxRzGZr4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QOo0Vp9cUpTNcy6sdyK/8FtcJQBAULq+c++6m3I2jVE=; b=VfU7EV2Y1nmEwfP0gQhbGyym/7
-	xwfnkmdGkIEMfbOEOJNk+u71AspvoaIK49UddTHttfhhC+VmtR0hC1nbUxp0V/ffyYn2ZqwGXAcC7
-	YA6FCV8nOyh3gfb/3PJ7dg19dNjXU7rCQNd6MRRZA4OoiqHs/vAUsHvHoauCZ+ekCRbQ=;
+	bh=R5/4qPrTaWypCPk9G0B3PKM6cLTPa3YLR/GXt6S6Pf0=; b=JZyHabK0iTilqMf5tTGQuBbFzg
+	DIzds9eopXXRNabxvQZgzn17pRSXloFWb6UqYIgQhnug06Bz8qXlAiVBKNZGxSOWbOKr8ACjeuZgM
+	1+ZHHXT5SXL7nGuk9u7uxTLEDe4MBrpwvh2Dm0OAB2+cjueGVagGJ6QKDzQ8nJg6kCCo=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgOVx-000000004SF-15rc;
-	Wed, 23 Dec 2026 15:44:29 +0000
+	id 1xgOWC-000000004Tk-1etM;
+	Wed, 23 Dec 2026 15:44:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xgOVv-000000004S7-498g
+ (envelope-from <gerrit@openvpn.net>) id 1xgOWA-000000004TT-1Mip
  for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 15:44:28 +0000
+ Wed, 23 Dec 2026 15:44:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=g3ULSvM7Z2a0Mr3eHqVjy7PKn7zAeyPn62QnpTei4Ac=; b=TKGkc6Kj53cvCtM13MhkwS+oax
- Ziu6bCjRBUbnm8gpfZ9xzJ5BjtDdxBKBZd1+nf+9mIYPB9SUEiC2YSPjSX/rTQmyywkFRk4CeRPDk
- kjhgWlj1sNegQzDiTNNMoMPT9Qy9c23F7Y2iB9bNRBSP6uxKcotMhGGVhghfwqfUKEkE=;
+ bh=dRcqwa54l7uXCaJtasgJ/gofGyqQozO4aJ70ZLRsUKw=; b=l4FNP6tgUrjMrJmsprt2vaTObf
+ pbYMGeqfCd9OOh9tYKRBNk8LOV7o9KheL56ICZzn69PH4XEOvsgAHaTw2szkl0ODYCu2IQFAgxBUo
+ JyeQ1WwkASe6ERT7cNy3vNAnLlDoZWnWRXrDX7GzG/JLnXIjDzuw2k5ugpwLtmrC2FvY=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:Date:From:Sender:
+ To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=g3ULSvM7Z2a0Mr3eHqVjy7PKn7zAeyPn62QnpTei4Ac=; b=IUjBYSzeFouFBET86g0hUi1iLZ
- CGQP8ch37A4KIjpOzJthu9wGTtmtbuYp7Kc6vgrlB0/6VK0UklgNMpFxKNh3E2YpJEU0VNk23dL9n
- hlOfTdK7zhujvekdo0P7d2csrTWYpq1+JVZFFR4Wg51EWLjejl2ROY3Mgh0ulhUg76sY=;
-Received: from mail-wm1-f41.google.com ([209.85.128.41])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=dRcqwa54l7uXCaJtasgJ/gofGyqQozO4aJ70ZLRsUKw=; b=GHELpSo/vE9lXJBYSMIZV3wTjC
+ cUhS6FJobqvre7QXIG32O564JNDQSZ2+2GDRfI8apo6QxdgYKNvxs1boBIVbmrGbrJOzZ9RBRblKP
+ Fim3MUWHAV6rcguKaC7vXvd2MvTLY7kcpLOPdEFuqM8xp7UIzNhtIJhIgA3mDJ25nWAo=;
+Received: from mail-wr1-f42.google.com ([209.85.221.42])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xgOVu-000000002ms-3xrt for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 15:44:27 +0000
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bce42696e3so18660025e9.0
+ id 1xgOW8-00000000089-2yEP for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 15:44:42 +0000
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4f14c448f17so176900f8f.1
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 23 Dec 2026 07:44:26 -0800 (PST)
+ Wed, 23 Dec 2026 07:44:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798040660; x=1798645460; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798040674; x=1798645474; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=g3ULSvM7Z2a0Mr3eHqVjy7PKn7zAeyPn62QnpTei4Ac=;
- b=SZXTIUNbmH9IEzpEwvMvWoPwHtB473fMctys0aJ7hQy6G3S4n41HEgCb3XGcBM8pah
- hJtCSV8iBdqGSb9G8uOQ2q/4WwHrOcAzPD2EchC8DD429Jw2cY9NgmYfbcAnOF6o/1fH
- O1N1P6ITllNXYTRmF3Pd8qNmYWq7QRsvD208A3pAy+UYC0xOR+sTGMbO4eKK199lO9Rc
- bffD4SQO+Zbwj3lBCLcuZAB/44xMLGTPfEh48cmpyd5pqo4JxrAHLjtr2gtwcArM5waq
- IeER2JKaJM4FUZcPO/toTj6+B+c60qhwoM3HLlM/mB6c/m8c84Dpx4v6Y8h2AlQN14cg
- kXnw==
+ bh=dRcqwa54l7uXCaJtasgJ/gofGyqQozO4aJ70ZLRsUKw=;
+ b=WxRzGZr4SNEFk4ORStHQBbbtlLMiewOZKwcKqGfPemzgL3Aqie4Ft0XISiL3WnJwfB
+ 1Xgm7M4Z4LhYWhiBJBojOt0i7yf3TynZKCmNZ/jseV7uifiGNhYfKYvwCu0HUR4yw2Cn
+ 9/4WFejRIWrw8a+WM5tqqBmX1wn1ODEAuGII8WNspUuuOqzgN7F/WZzxmrap9Rxp3E9z
+ J+UfGdEXVuCuIur12Tncz2eD30O4fELkzFSs4JIS2gaL2MtdJTsnjDXeNCTvSPISI2xl
+ roKu92eBqTQ0sFMpUsAqJfbv3mIdltXdMTns0dScOrWrb9COUzcvkZwgJ8iguYA8hwat
+ xEHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798040660; x=1798645460;
+ d=1e100.net; s=20260707; t=1798040674; x=1798645474;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=g3ULSvM7Z2a0Mr3eHqVjy7PKn7zAeyPn62QnpTei4Ac=;
- b=sMmzbRQPIr9gNRFtbKDaza4MrBnGHPaDtmyf3HDo2L/PGP1NaKAr24XwcPCX+sPs8N
- coed8hm1yUAY16Dlw3efmOX68HP+LfQCKHHs9q8FFPow8t8IxaspWzpP/dGuzBJRIwxd
- lvzg7DuGV3PsoRpMfIZsN93cfK8aQSidxjVM9B5B2p5Hr553IOdRELACba8K1ySjERlg
- pjj1xuVBS8T7XdoqBSdj8qW1IbrTe3V5WwjDy6Y3o+sd38lAfwdUU5t9BJ1V0kpugtlt
- cA8nOeIJzuzIs31GR42PeBhC1h/4uJHpSpaCJxkeIjLN7egTE/EDN+24+/RsbXI4/64i
- DsWQ==
-X-Gm-Message-State: AB4q+uFx5FzgPYvLorHcfOt52naH5qnBF4NuxFIw1l2cZx3wY/gflXRH
- 5iqImabwycrH77/3DSk/ph7Ki9pRrky9cgvPYke/R1hxOvp5Eca71GrtVfy0xHP4wUeQcfFbJ4y
- XpUvLRnst8To429p0uFPsmsYq5MDYjHdK0+r5zozr1dxxsSq65IVCCdy3PgcdDFkXv5pehBzitQ
- seL4/TkA==
-X-Gm-Gg: AZFdTZchMajQyBVqfidX3iOL3b2UFHloHeFPVd+hheKB4CSgjUazW0zRewEr8p7KuGU
- VHD4V/CYDNGUhZXHSpoj8gh4pzIgYZfOGpu9Ljd7HQkVeQBOnUCYVSYyNSiQHhzi5lsUQOWP/ve
- bUApHXGfnVHQZE9Amin7yf6gXn+O8uPQ/4wt15jHAvComXhxU/dAosQ4QhIJYH5o5ICsKJZ8Akf
- slrsN57LRHJddzRAr+elewhzVGB0KyJ+l3tfJqP61OzVL4vGXJ73POnBtCRrQ6roiF56aj7iMX6
- 8isyO/026ZiBGczj05d9iBoyAcZbeqkTbhd+9PtsFQk4VRwsJqNMg2/68E4zzrGoat4xXVP4Fzd
- kYK6XM6JBadE/PiVVRXJ4qM3jjeEuuBzBQk2hQryJSUe9y9T0PMwhaEtTxIsX2VV/jvKwE/oJyd
- GNKniDl1OBh25JTNxdAAgTFLXeV/qy2eyHcD1nE6/ytT9xD3w2Yq0Bb9TSj0soE7pgqQ3ayTaZA
- Kkci3fiAbzjUwqX2ggNx0HtX4ZHlk4ntTK9IlFgNQMFW8Yg78fCYW2ripLJy7vTY4NzLeO23Y7L
- qdGTCM8L13QuRsF2HrnUPigSkiF3zryWDTIHmMNxgmlLM3lQvDY7j7i8K7BvEbdNeNE/wJz2eky
- zdlmSoAUORytfybYBDqu7ZPi0LXKwuX2GcHZEXvAaEHJrSzSoRJmIc0biDmgxC1MMAUcizkJL+0
- 3aIbNcHLb9ft8iozD3wK8I+WEGQO9BpBZZAHuA2x4QaE35lW6zpydwPuKCv1/6
-X-Received: by 2002:a05:600c:4f4e:b0:4bd:c1f8:d00 with SMTP id
- 5b1f17b1804b1-4bdcf8bcae4mr109222545e9.26.1798040660189; 
- Wed, 23 Dec 2026 07:44:20 -0800 (PST)
+ :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=dRcqwa54l7uXCaJtasgJ/gofGyqQozO4aJ70ZLRsUKw=;
+ b=0E1GTj3NKilei3RnKcCVo3YdMZaNhHHkJuj8exOt3ZSa72epSCtp0YMa+WKtbibju/
+ i1M09eJGVoEvJvcp8T4CuHqbpCgoroUK5/t9p2bX+YY14QY98EcUkfOQjlmRPKnZ+Uem
+ oe9U8w9WKq1KxtzxMnnEMNNKyq2IGnQDZRR5HKXcQyhgGsEKn7usMl5xTnipWTyw2aKb
+ 54huKRSCqAsHXRdwFnMme18FQPKrrxbixQVJOIVKBrsjivEHw1xmnzkWMoWABIjK43Mb
+ z+32AcFfEBv8aPQ3B6V9s9iLr+rFfvsFptJo8w5gVX1nmvzMxNNLaIGIuXsRkdiFYgkd
+ Roxw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFtNxb97P0YUICYI2Rx3Ehla+/XGpz6g29ltE49UYAE0zkmr8jmpWVnDjcqWVxuBHP5IIlsERKHpCkJ1Wy1@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uFU/7Xib828liGKoYzc9vyoj8X1GMU6co6I2mKlIOMaEfzIXzRn
+ EGK/s/QnnJgvd8f5o06bQHEIIIlIv3Qc9waT24r4o+nW/gPB0ZYLVRVqqmSSr0a2rcKtTC6ELA4
+ hAtJBlcOYmKVKzBS4Pw5YLebX30VePWD0AW97ZRC2ftdK/aYiJiD/mM7IaRFFdkgETjSJH6/qgv
+ rtyn2EMQ==
+X-Gm-Gg: AZFdTZcEZqFCpk9bQWCIEq+kq76kZZM0SCPNwMsfp9BnwR8aimgdlnHfBw93bXTu4+Z
+ PcsnMGdsBqxIVO3/r6VWnyrqCW32Qx12aq4y+Rv07RehHbB6yaKyW2WbREKM+cyRbPDY2xP5xaR
+ D5pRAiKy/a18dUInVM0NODeroEewCYz3CbS24kT/WcGl4ConcasXXsU1+DFvvYDtCJgTOa8AcGM
+ hSsWPcp/hvyK4TLxPUf9g2ynlQbHIdXTCrBSfm54mJhnPqHn1prIhfowBxHAzDc8fZunBNJ8acC
+ icQfxPgR9c7W8NqZGZQRrcOU8+TqgIb6eT8RYSzFkr4jpoy37zjzxk38krJO7TMffQuDs/rs2kb
+ sdAW5ZnBp+hEnbgxxTizb+ioreNwBdlyzkLO3GerqtzrzO31gjlkx0vJWdnTOSTTPACHHxZjqYh
+ vuDTQD7CBKm9c/40nq4ZQxRQdzwDv8Mn+j4JN3lb9ZXqgKz/1lFfm2ylJao+DRqV7OgSM9SeksF
+ XdLWw6MdFW6i9iv12C5KdhWDuMcqLNtxRyzKZiGluerAiO6t9cqpxNrYxA7UUAvK0Lnzz1Ofr6E
+ vbell8JoHWilGJnPvIegJ9KlDgQHOh3vjP+e076gM7UXNCt4KsFJCBg/5zJcpvwpnjTqADfz3kj
+ WHNuDFOToSgmRFy1traxfJ/CkTaRCJCb+gQxMEUJlFbocnmOwC5RT7oP4n+nZ/TtqKEmO+T3LjA
+ fe5A8EMGSTtbffPwGFJw1T1Pbi8yRQWen+b0+H97A=
+X-Received: by 2002:a5d:5f46:0:b0:4ef:fa1b:df1c with SMTP id
+ ffacd0b85a97d-4effe8b9780mr11839063f8f.5.1798040673899; 
+ Wed, 23 Dec 2026 07:44:33 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2e934bsm369790155e9.3.2026.12.23.07.44.19
+ ffacd0b85a97d-4efe6eb15bbsm21784551f8f.42.2026.12.23.07.44.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 07:44:19 -0800 (PST)
+ Wed, 23 Dec 2026 07:44:33 -0800 (PST)
 X-Google-Original-From: "Arne Schwabe (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 23 Dec 2026 15:44:19 +0000
-To: =?UTF-8?Q?R=C4=83zvan_Cojocaru?= <razvanc@mailbox.org>
+Date: Wed, 23 Dec 2026 15:44:32 +0000
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
+X-Gerrit-MessageType: comment
 X-Gerrit-PatchSet: 4
 X-Gerrit-Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4
 X-Gerrit-Change-Number: 2472
 X-Gerrit-Project: openvpn
 X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2472?usp=email>
 X-Gerrit-Commit: 6786b2dd759ca5ff073ba8d2c277df30f32df9bc
+X-Gerrit-Comment-Date: Wed, 23 Dec 2026 15:44:32 +0000
 In-Reply-To: <gerrit.1798034210000.I3d668246c908d3fac645da3ba3a69d5c612a1ea4@gerrit.openvpn.net>
 References: <gerrit.1798034210000.I3d668246c908d3fac645da3ba3a69d5c612a1ea4@gerrit.openvpn.net>
 Thread-Index: PGdlcnJpdC4xNzk4MDM0MjEwMDAwLkkzZDY2ODI0NmM5MDhkM2ZhYzY0NWRhM2JhM2E2OWQ1YzYxMmExZWE0QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <49f031da7f4ad9eb32d2931caa3186436499a04c-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+Message-ID: <8f1ff7c9aad3771be6529aafb5febdbc54e8deba-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xgOVu-000000002ms-3xrt
+X-Spam-Score: 1.0 (+)
+X-Headers-End: 1xgOW8-00000000089-2yEP
 Subject: [Openvpn-devel] [S] Change in openvpn[master]: Fix argv_printf
  parameters to correctly use unsigned for netbits
 X-BeenThere: openvpn-devel@lists.sourceforge.net
@@ -147,424 +149,183 @@ Reply-To: arne-openvpn@rfc2549.org, razvanc@mailbox.org,
  openvpn-devel@lists.sourceforge.net, gert@greenie.muc.de
 Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1719531443568216278=="
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============6547543897702015766=="
+X-Spam-Status: No, score=-3.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham
+	MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1719531443568216278==
+--===============6547543897702015766==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="0zVG0R6/e4g="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="1mmfrE4Cc2o="; charset=UTF-8
 
---0zVG0R6/e4g=
+--1mmfrE4Cc2o=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Gert Doering, R=C4=83zv=
-an Cojocaru=2E
-
-Hello Gert Doering, R=C4=83zvan Cojocaru, 
-
-I'd like you to=
- reexamine a change=2E Please visit
-
-    https://gerrit=2Eopenvpn=2Enet/c/o=
-penvpn/+/2472?usp=3Demail
-
-to look at the new patch set (#4)=2E
+Attention is currently required from: Gert Doering, R=C4=83zvan Cojocaru=2E=
 
 
-Change su=
-bject: Fix argv_printf parameters to correctly use unsigned for netbits
-=2E=
+Arne Schwabe has posted comments on this change by Arne Schwabe=2E ( http=
+s://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=3Demail )
+
+Change subject: =
+Fix argv_printf parameters to correctly use unsigned for netbits
+=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
-
-Fix argv_printf =
-parameters to correctly use unsigned for netbits
-
-The new cppcheck correctl=
-y triggers warnings on these parameters for
-using %d instead of %u for unsi=
-gned parameters=2E
-
-Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4
-Si=
-gned-off-by: Arne Schwabe <arne@rfc2549=2Eorg>
----
-M src/openvpn/route=2Ec
-=
-1 file changed, 12 insertions(+), 12 deletions(-)
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
 
-  git pull ssh://gerrit=
-=2Eopenvpn=2Enet:29418/openvpn refs/changes/72/2472/4
+Patch Set 4:
 
-diff --git a/src/ope=
-nvpn/route=2Ec b/src/openvpn/route=2Ec
-index 9836141=2E=2Ef77d55a 100644
---=
-- a/src/openvpn/route=2Ec
-+++ b/src/openvpn/route=2Ec
-@@ -1856,7 +1856,7 @@=
+(2 comm=
+ents)
 
-      * use the GW addresses - it seems to still work for fe80:: addresses=
-,
-      * however this is done internally=2E  NUD maybe?)
-      */
--    arg=
-v_printf(&argv, "%s add -inet6 %s/%d %s", ROUTE_PATH, network, r6->netbits,=
- gateway);
-+    argv_printf(&argv, "%s add -inet6 %s/%u %s", ROUTE_PATH, ne=
-twork, r6->netbits, gateway);
- 
-     /* on tun (not tap), not "elsewhere"? =
--> metric 0 */
-     if (tt->type =3D=3D DEV_TYPE_TUN && !r6->iface)
-@@ -186=
-8,7 +1868,7 @@
- 
- #elif defined(TARGET_DARWIN)
- 
--    argv_printf(&argv, "%=
-s add -inet6 %s -prefixlen %d", ROUTE_PATH, network, r6->netbits);
-+    arg=
-v_printf(&argv, "%s add -inet6 %s -prefixlen %u", ROUTE_PATH, network, r6->=
-netbits);
- 
-     if (gateway_needed)
-     {
-@@ -1883,26 +1883,26 @@
- 
- #eli=
-f defined(TARGET_OPENBSD)
- 
--    argv_printf(&argv, "%s add -inet6 %s -pref=
-ixlen %d %s", ROUTE_PATH, network, r6->netbits,
-+    argv_printf(&argv, "%s=
- add -inet6 %s -prefixlen %u %s", ROUTE_PATH, network, r6->netbits,
-       =
-          gateway);
- 
-     status =3D route_exec(&argv, es, "ERROR: OpenBSD=
- route add -inet6 command failed");
- 
- #elif defined(TARGET_NETBSD)
- 
--    =
-argv_printf(&argv, "%s add -inet6 %s/%d %s", ROUTE_PATH, network, r6->netbi=
-ts, gateway);
-+    argv_printf(&argv, "%s add -inet6 %s/%u %s", ROUTE_PATH,=
- network, r6->netbits, gateway);
- 
-     status =3D route_exec(&argv, es, "E=
-RROR: NetBSD route add -inet6 command failed");
- 
- #elif defined(TARGET_AIX=
-)
- 
--    argv_printf(&argv, "%s add -inet6 %s/%d %s", ROUTE_PATH, network, =
-r6->netbits, gateway);
-+    argv_printf(&argv, "%s add -inet6 %s/%u %s", RO=
-UTE_PATH, network, r6->netbits, gateway);
-     status =3D route_exec(&argv,=
- es, "ERROR: AIX route add command failed");
- 
- #elif defined(TARGET_HAIKU)=
+Commit Message:
 
- 
-     /* ex: route add /dev/net/ipro1000/0 inet6 :: gw beef::cafe prefixl=
-en 64 */
--    argv_printf(&argv, "%s add %s inet6 %s gw %s prefixlen %d", R=
-OUTE_PATH, r6->iface, network,
-+    argv_printf(&argv, "%s add %s inet6 %s =
-gw %s prefixlen %u", ROUTE_PATH, r6->iface, network,
-                 gatew=
-ay, r6->netbits);
-     status =3D route_exec(&argv, es, "ERROR: Haiku inet6=
- route add command failed");
- 
-@@ -2163,13 +2163,13 @@
- 
-     /* example: r=
-oute delete -inet6 2001:db8::/32 somegateway */
- 
--    argv_printf(&argv, "=
-%s delete -inet6 %s/%d %s", ROUTE_PATH, network, r6->netbits, gateway);
-+  =
-  argv_printf(&argv, "%s delete -inet6 %s/%u %s", ROUTE_PATH, network, r6->=
-netbits, gateway);
- 
-     route_exec(&argv, es, "ERROR: Solaris route delet=
-e -inet6 command failed");
- 
- #elif defined(TARGET_DARWIN)
- 
--    argv_prin=
-tf(&argv, "%s delete -inet6 %s -prefixlen %d", ROUTE_PATH, network, r6->net=
-bits);
-+    argv_printf(&argv, "%s delete -inet6 %s -prefixlen %u", ROUTE_P=
-ATH, network, r6->netbits);
- 
-     if (gateway_needed)
-     {
-@@ -2184,20 +=
-2184,20 @@
- 
- #elif defined(TARGET_OPENBSD)
- 
--    argv_printf(&argv, "%s d=
-elete -inet6 %s -prefixlen %d %s", ROUTE_PATH, network, r6->netbits,
-+    a=
-rgv_printf(&argv, "%s delete -inet6 %s -prefixlen %u %s", ROUTE_PATH, netwo=
-rk, r6->netbits,
-                 gateway);
- 
-     route_exec(&argv, es, "E=
-RROR: OpenBSD route delete -inet6 command failed");
- 
- #elif defined(TARGET=
-_NETBSD)
- 
--    argv_printf(&argv, "%s delete -inet6 %s/%d %s", ROUTE_PATH,=
- network, r6->netbits, gateway);
-+    argv_printf(&argv, "%s delete -inet6 =
-%s/%u %s", ROUTE_PATH, network, r6->netbits, gateway);
- 
-     route_exec(&a=
-rgv, es, "ERROR: NetBSD route delete -inet6 command failed");
- 
- #elif defi=
-ned(TARGET_AIX)
- 
--    argv_printf(&argv, "%s delete -inet6 %s/%d %s", ROUT=
-E_PATH, network, r6->netbits, gateway);
-+    argv_printf(&argv, "%s delete =
--inet6 %s/%u %s", ROUTE_PATH, network, r6->netbits, gateway);
-     route_ex=
-ec(&argv, es, "ERROR: AIX route delete command failed");
- 
- #elif defined(T=
-ARGET_ANDROID)
-@@ -2210,7 +2210,7 @@
- #elif defined(TARGET_HAIKU)
- 
-     /*=
- ex: route delete /dev/net/ipro1000/0 inet6 :: gw beef::cafe prefixlen 64 *=
-/
--    argv_printf(&argv, "%s delete %s inet6 %s gw %s prefixlen %d", ROUTE=
-_PATH, r6->iface, network,
-+    argv_printf(&argv, "%s delete %s inet6 %s g=
-w %s prefixlen %u", ROUTE_PATH, r6->iface, network,
-                 gatewa=
-y, r6->netbits);
-     route_exec(&argv, es, "ERROR: Haiku inet6 route delet=
-e command failed");
- 
+https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472/com=
+ment/ec1eb487_8bcd5796?usp=3Demail :
+PS2, Line 10: using %d instead %u for =
+unsigned parameters=2E
+> Typo remains: "instead %u" -> "instead of %u"=2E
+D=
+one
+
+
+File src/openvpn/route=2Ec:
+
+https://gerrit=2Eopenvpn=2Enet/c/openvpn=
+/+/2472/comment/15b13f17_e832f076?usp=3Demail :
+PS2, Line 1906:            =
+     gateway, r6->netbits);
+> This also needs changing "%d" to "%u"=2E It's=
+ the only remaining place I can see=2E
+Done
+
+
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/=
-openvpn/+/2472?usp=3Demail
-To unsubscribe, or for help writing mail filters=
-, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://g=
+errit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=3Demail
+To unsubscribe, or for h=
+elp writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=
+=3Demail
 
-Gerrit-Message=
-Type: newpatchset
+Gerrit-MessageType: comment
 Gerrit-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Chan=
-ge-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4
-Gerrit-Change-Number: 2472=
-
+Gerrit-Branch=
+: master
+Gerrit-Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4
+Gerrit=
+-Change-Number: 2472
 Gerrit-PatchSet: 4
-Gerrit-Owner: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
-
-Gerrit-Reviewer: Gert Doering <gert@greenie=2Emuc=2Ede>
-Gerrit-Reviewer: R=
+Gerrit-Owner: Arne Schwabe <arne-op=
+envpn@rfc2549=2Eorg>
+Gerrit-Reviewer: Gert Doering <gert@greenie=2Emuc=2Ede=
+>
+Gerrit-Reviewer: R=C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
+Gerrit-CC: =
+openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: R=
 =C4=83zvan Cojocaru <razvanc@mailbox=2Eorg>
-Gerrit-CC: openvpn-devel <openv=
-pn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: R=C4=83zvan Cojocaru =
-<razvanc@mailbox=2Eorg>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc254=
-9=2Eorg>
-Gerrit-Attention: Gert Doering <gert@greenie=2Emuc=2Ede>
+Gerrit-Attention: Gert Doering =
+<gert@greenie=2Emuc=2Ede>
+Gerrit-Comment-Date: Wed, 23 Dec 2026 15:44:32 +0=
+000
+Gerrit-HasComments: Yes
+Gerrit-Has-Labels: No
+Comment-In-Reply-To: R=C4=
+=83zvan Cojocaru <razvanc@mailbox=2Eorg>
 
---0zVG0R6/e4g=
+--1mmfrE4Cc2o=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Gert Doering, R=C4=83zvan Cojocaru=2E <=
-/p>
-<p>Arne Schwabe <strong>uploaded patch set #4</strong> to this change=
-=2E</p><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=3D=
-email">View Change</a></p><pre class=3D"blocks" style=3D"font-family: monos=
-pace,monospace; white-space: pre-wrap;">Fix argv_printf parameters to corre=
-ctly use unsigned for netbits<br><br>The new cppcheck correctly triggers wa=
-rnings on these parameters for<br>using %d instead of %u for unsigned param=
-eters=2E<br><br>Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4<br>Sig=
-ned-off-by: Arne Schwabe &lt;arne@rfc2549=2Eorg&gt;<br>---<br>M src/openvpn=
-/route=2Ec<br>1 file changed, 12 insertions(+), 12 deletions(-)<br><br></pr=
-e><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-sp=
-ace: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/ch=
-anges/72/2472/4</pre><pre style=3D"font-family: monospace,monospace; white-=
-space: pre-wrap;"><span>diff --git a/src/openvpn/route=2Ec b/src/openvpn/ro=
-ute=2Ec</span><br><span>index 9836141=2E=2Ef77d55a 100644</span><br><span>-=
--- a/src/openvpn/route=2Ec</span><br><span>+++ b/src/openvpn/route=2Ec</spa=
-n><br><span>@@ -1856,7 +1856,7 @@</span><br><span>      * use the GW addres=
-ses - it seems to still work for fe80:: addresses,</span><br><span>      * =
-however this is done internally=2E  NUD maybe?)</span><br><span>      */</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-    argv_printf(&amp;arg=
-v, &quot;%s add -inet6 %s/%d %s&quot;, ROUTE_PATH, network, r6-&gt;netbits,=
- gateway);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    argv_=
-printf(&amp;argv, &quot;%s add -inet6 %s/%u %s&quot;, ROUTE_PATH, network, =
-r6-&gt;netbits, gateway);</span><br><span> </span><br><span>     /* on tun =
-(not tap), not &quot;elsewhere&quot;? -&gt; metric 0 */</span><br><span>   =
-  if (tt-&gt;type =3D=3D DEV_TYPE_TUN &amp;&amp; !r6-&gt;iface)</span><br><=
-span>@@ -1868,7 +1868,7 @@</span><br><span> </span><br><span> #elif defined=
-(TARGET_DARWIN)</span><br><span> </span><br><span style=3D"color: hsl(0, 10=
-0%, 40%);">-    argv_printf(&amp;argv, &quot;%s add -inet6 %s -prefixlen %d=
-&quot;, ROUTE_PATH, network, r6-&gt;netbits);</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s add -inet6 %s=
- -prefixlen %u&quot;, ROUTE_PATH, network, r6-&gt;netbits);</span><br><span=
-> </span><br><span>     if (gateway_needed)</span><br><span>     {</span><b=
-r><span>@@ -1883,26 +1883,26 @@</span><br><span> </span><br><span> #elif de=
-fined(TARGET_OPENBSD)</span><br><span> </span><br><span style=3D"color: hsl=
-(0, 100%, 40%);">-    argv_printf(&amp;argv, &quot;%s add -inet6 %s -prefix=
-len %d %s&quot;, ROUTE_PATH, network, r6-&gt;netbits,</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s add -=
-inet6 %s -prefixlen %u %s&quot;, ROUTE_PATH, network, r6-&gt;netbits,</span=
-><br><span>                 gateway);</span><br><span> </span><br><span>   =
-  status =3D route_exec(&amp;argv, es, &quot;ERROR: OpenBSD route add -inet=
-6 command failed&quot;);</span><br><span> </span><br><span> #elif defined(T=
-ARGET_NETBSD)</span><br><span> </span><br><span style=3D"color: hsl(0, 100%=
-, 40%);">-    argv_printf(&amp;argv, &quot;%s add -inet6 %s/%d %s&quot;, RO=
-UTE_PATH, network, r6-&gt;netbits, gateway);</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s add -inet6 %s/=
-%u %s&quot;, ROUTE_PATH, network, r6-&gt;netbits, gateway);</span><br><span=
-> </span><br><span>     status =3D route_exec(&amp;argv, es, &quot;ERROR: N=
-etBSD route add -inet6 command failed&quot;);</span><br><span> </span><br><=
-span> #elif defined(TARGET_AIX)</span><br><span> </span><br><span style=3D"=
-color: hsl(0, 100%, 40%);">-    argv_printf(&amp;argv, &quot;%s add -inet6 =
-%s/%d %s&quot;, ROUTE_PATH, network, r6-&gt;netbits, gateway);</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot=
-;%s add -inet6 %s/%u %s&quot;, ROUTE_PATH, network, r6-&gt;netbits, gateway=
-);</span><br><span>     status =3D route_exec(&amp;argv, es, &quot;ERROR: A=
-IX route add command failed&quot;);</span><br><span> </span><br><span> #eli=
-f defined(TARGET_HAIKU)</span><br><span> </span><br><span>     /* ex: route=
- add /dev/net/ipro1000/0 inet6 :: gw beef::cafe prefixlen 64 */</span><br><=
-span style=3D"color: hsl(0, 100%, 40%);">-    argv_printf(&amp;argv, &quot;=
-%s add %s inet6 %s gw %s prefixlen %d&quot;, ROUTE_PATH, r6-&gt;iface, netw=
-ork,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    argv_printf=
-(&amp;argv, &quot;%s add %s inet6 %s gw %s prefixlen %u&quot;, ROUTE_PATH, =
-r6-&gt;iface, network,</span><br><span>                 gateway, r6-&gt;net=
-bits);</span><br><span>     status =3D route_exec(&amp;argv, es, &quot;ERRO=
-R: Haiku inet6 route add command failed&quot;);</span><br><span> </span><br=
-><span>@@ -2163,13 +2163,13 @@</span><br><span> </span><br><span>     /* ex=
-ample: route delete -inet6 2001:db8::/32 somegateway */</span><br><span> </=
-span><br><span style=3D"color: hsl(0, 100%, 40%);">-    argv_printf(&amp;ar=
-gv, &quot;%s delete -inet6 %s/%d %s&quot;, ROUTE_PATH, network, r6-&gt;netb=
-its, gateway);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    a=
-rgv_printf(&amp;argv, &quot;%s delete -inet6 %s/%u %s&quot;, ROUTE_PATH, ne=
-twork, r6-&gt;netbits, gateway);</span><br><span> </span><br><span>     rou=
-te_exec(&amp;argv, es, &quot;ERROR: Solaris route delete -inet6 command fai=
-led&quot;);</span><br><span> </span><br><span> #elif defined(TARGET_DARWIN)=
-</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
- argv_printf(&amp;argv, &quot;%s delete -inet6 %s -prefixlen %d&quot;, ROUT=
-E_PATH, network, r6-&gt;netbits);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+    argv_printf(&amp;argv, &quot;%s delete -inet6 %s -prefixl=
-en %u&quot;, ROUTE_PATH, network, r6-&gt;netbits);</span><br><span> </span>=
-<br><span>     if (gateway_needed)</span><br><span>     {</span><br><span>@=
-@ -2184,20 +2184,20 @@</span><br><span> </span><br><span> #elif defined(TAR=
-GET_OPENBSD)</span><br><span> </span><br><span style=3D"color: hsl(0, 100%,=
- 40%);">-    argv_printf(&amp;argv, &quot;%s delete -inet6 %s -prefixlen %d=
- %s&quot;, ROUTE_PATH, network, r6-&gt;netbits,</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s delete -ine=
-t6 %s -prefixlen %u %s&quot;, ROUTE_PATH, network, r6-&gt;netbits,</span><b=
-r><span>                 gateway);</span><br><span> </span><br><span>     r=
-oute_exec(&amp;argv, es, &quot;ERROR: OpenBSD route delete -inet6 command f=
-ailed&quot;);</span><br><span> </span><br><span> #elif defined(TARGET_NETBS=
-D)</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
-   argv_printf(&amp;argv, &quot;%s delete -inet6 %s/%d %s&quot;, ROUTE_PATH=
-, network, r6-&gt;netbits, gateway);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s delete -inet6 %s/%u %s=
-&quot;, ROUTE_PATH, network, r6-&gt;netbits, gateway);</span><br><span> </s=
-pan><br><span>     route_exec(&amp;argv, es, &quot;ERROR: NetBSD route dele=
-te -inet6 command failed&quot;);</span><br><span> </span><br><span> #elif d=
-efined(TARGET_AIX)</span><br><span> </span><br><span style=3D"color: hsl(0,=
- 100%, 40%);">-    argv_printf(&amp;argv, &quot;%s delete -inet6 %s/%d %s&q=
-uot;, ROUTE_PATH, network, r6-&gt;netbits, gateway);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    argv_printf(&amp;argv, &quot;%s delet=
-e -inet6 %s/%u %s&quot;, ROUTE_PATH, network, r6-&gt;netbits, gateway);</sp=
-an><br><span>     route_exec(&amp;argv, es, &quot;ERROR: AIX route delete c=
-ommand failed&quot;);</span><br><span> </span><br><span> #elif defined(TARG=
-ET_ANDROID)</span><br><span>@@ -2210,7 +2210,7 @@</span><br><span> #elif de=
-fined(TARGET_HAIKU)</span><br><span> </span><br><span>     /* ex: route del=
-ete /dev/net/ipro1000/0 inet6 :: gw beef::cafe prefixlen 64 */</span><br><s=
-pan style=3D"color: hsl(0, 100%, 40%);">-    argv_printf(&amp;argv, &quot;%=
-s delete %s inet6 %s gw %s prefixlen %d&quot;, ROUTE_PATH, r6-&gt;iface, ne=
-twork,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    argv_prin=
-tf(&amp;argv, &quot;%s delete %s inet6 %s gw %s prefixlen %u&quot;, ROUTE_P=
-ATH, r6-&gt;iface, network,</span><br><span>                 gateway, r6-&g=
-t;netbits);</span><br><span>     route_exec(&amp;argv, es, &quot;ERROR: Hai=
-ku inet6 route delete command failed&quot;);</span><br></pre><p>To view, vi=
-sit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=3Demail"=
->change 2472</a>=2E To unsubscribe, or for help writing mail filters, visit=
- <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</=
-a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div =
-itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><=
-link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/24=
-72?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></d=
-iv>
+rently required from: Gert Doering, R=C4=83zvan Cojocaru=2E </p>
+<p>Arne Sc=
+hwabe has posted comments on this change by Arne Schwabe=2E</p><p><a href=
+=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=3Demail">View Chang=
+e</a></p><p>2 comments:</p><ul style=3D"list-style: none; padding: 0;"><li =
+style=3D"margin: 0; padding: 0;"><p>Commit Message:</p><ul style=3D"list-st=
+yle: none; padding: 0;"><li style=3D"margin: 0; padding: 0 0 0 16px;"><p st=
+yle=3D"margin-bottom: 4px;"><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/ope=
+nvpn/+/2472/comment/ec1eb487_8bcd5796?usp=3Demail">Patch Set #2, Line 10:</=
+a> <code style=3D"font-family:monospace,monospace">using %d instead %u for =
+unsigned parameters=2E</code></p><p><blockquote style=3D"border-left: 1px s=
+olid #aaa; margin: 10px 0; padding: 0 10px;">Typo remains: &quot;instead %u=
+&quot; -&gt; &quot;instead of %u&quot;=2E</blockquote></p><p class=3D"block=
+s" style=3D"white-space: pre-wrap; word-wrap: break-word;">Done</p></li></u=
+l></li><li style=3D"margin: 0; padding: 0;"><p>File src/openvpn/route=2Ec:<=
+/p><ul style=3D"list-style: none; padding: 0;"><li style=3D"margin: 0; padd=
+ing: 0 0 0 16px;"><p style=3D"margin-bottom: 4px;"><a href=3D"https://gerri=
+t=2Eopenvpn=2Enet/c/openvpn/+/2472/comment/15b13f17_e832f076?usp=3Demail">P=
+atch Set #2, Line 1906:</a> <code style=3D"font-family:monospace,monospace"=
+>                gateway, r6-&gt;netbits);</code></p><p><blockquote style=
+=3D"border-left: 1px solid #aaa; margin: 10px 0; padding: 0 10px;">This als=
+o needs changing &quot;%d&quot; to &quot;%u&quot;=2E It&#39;s the only rema=
+ining place I can see=2E</blockquote></p><p class=3D"blocks" style=3D"white=
+-space: pre-wrap; word-wrap: break-word;">Done</p></li></ul></li></ul><p>To=
+ view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2472?usp=
+=3Demail">change 2472</a>=2E To unsubscribe, or for help writing mail filte=
+rs, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">s=
+ettings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessa=
+ge"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/View=
+Action"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/ope=
+nvpn/+/2472?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/>=
+</div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newpatchset </div>
-<d=
-iv style=3D"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"dis=
-play:none"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerri=
-t-Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4 </div>
-<div style=3D=
-"display:none"> Gerrit-Change-Number: 2472 </div>
-<div style=3D"display:non=
-e"> Gerrit-PatchSet: 4 </div>
-<div style=3D"display:none"> Gerrit-Owner: Ar=
-ne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:=
-none"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>=
-
-<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru &lt;raz=
-vanc@mailbox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openv=
-pn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: comment </di=
+v>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
 <div style=
-=3D"display:none"> Gerrit-Attention: R=C4=83zvan Cojocaru &lt;razvanc@mailb=
-ox=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne Sch=
-wabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none">=
- Gerrit-Attention: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:none"=
+> Gerrit-Change-Id: I3d668246c908d3fac645da3ba3a69d5c612a1ea4 </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Change-Number: 2472 </div>
+<div style=3D"disp=
+lay:none"> Gerrit-PatchSet: 4 </div>
+<div style=3D"display:none"> Gerrit-Ow=
+ner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt;=
+ </div>
+<div style=3D"display:none"> Gerrit-Reviewer: R=C4=83zvan Cojocaru =
+&lt;razvanc@mailbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC=
+: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div=
+ style=3D"display:none"> Gerrit-Attention: R=C4=83zvan Cojocaru &lt;razvanc=
+@mailbox=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Ge=
+rt Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+<div style=3D"display:non=
+e"> Gerrit-Comment-Date: Wed, 23 Dec 2026 15:44:32 +0000 </div>
+<div style=
+=3D"display:none"> Gerrit-HasComments: Yes </div>
+<div style=3D"display:non=
+e"> Gerrit-Has-Labels: No </div>
+<div style=3D"display:none"> Comment-In-Re=
+ply-To: R=C4=83zvan Cojocaru &lt;razvanc@mailbox=2Eorg&gt; </div>
 
-</b=
-ody></html>
---0zVG0R6/e4g=--
+</body><=
+/html>
+--1mmfrE4Cc2o=--
 
 
---===============1719531443568216278==
+--===============6547543897702015766==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1719531443568216278==
+--===============6547543897702015766==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -575,5 +336,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1719531443568216278==--
+--===============6547543897702015766==--
 
