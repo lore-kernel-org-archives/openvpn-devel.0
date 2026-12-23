@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83244606A33D
-	for <openvpn-devel@archiver.kernel.org>; Tue, 22 Dec 2026 23:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EBC606A334
+	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 00:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=jfs82rTA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QqC5KMTR;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=eTwpbD53;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Lunn+ZzE
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=VQ7RmzN3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=SzSn35jA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=MHWYLe6j;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=U9M2L3KC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YM9j38KLKOab/P20ETwB3SG1cVT+CnRRa7MZE4jP2dQ=; b=jfs82rTA34lwkpHUWTtcblAV4Q
-	0txuK5no7kBIICPki7IpVLAoN5RCwFHseGgjJswG5mhdsYyrtsO6BcRj0gozw4McdC0AgLYfdXJoa
-	yAE9mNZWJgck6M+5BKxW5uD6kj1ZFJqYIw8TZJ3eoDmJxh8zEcNqUmwUdMcczg6SVxMc=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=Aib69MHiBJ9eJqXJAgZfopvTxh0Uin4EeB7NkRQrxUY=; b=VQ7RmzN3ndgpy9jN+o/IwEkz4w
+	KRM0G6A1kPS1Ksn4PCtKJANvfiiH1UPxRmxVWVXuqRmRrYxWOmTo2Wv33hsxWDS1+cjJtMePHQeTT
+	MeDi00hr98f5/1ZkwWeA7uPSsreZEt3+F43JlV5jIHBf/ZeBB1a+v4jH2ROXSCFZHiak=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xg8vf-0000000007D-21XL;
-	Tue, 22 Dec 2026 23:05:59 +0000
+	id 1xg9mG-000000001IG-3Nj9;
+	Wed, 23 Dec 2026 00:00:20 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xg8vb-00000000071-0MOM
+ (envelope-from <gerrit@openvpn.net>) id 1xg9mF-000000001I9-0V10
  for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 23:05:55 +0000
+ Wed, 23 Dec 2026 00:00:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5rLz7xLNmgHL2itd0v7dv9tukTvwAPUX7NlZ91iLwVM=; b=QqC5KMTRZey8vtEC1k7xSjJyVj
- TtTOWw3WhyqCDDQKDaThdO+BSCFzD754YMyamW75bq/8Mjm/wZiDVK+hxeioveyKzpAgLT8gDeBjI
- RsEpX2WyKDrlKyl5oFds7BCR4Mf0iaH2SwNbmNmoFZMuqNmW4lfa8QN5PD0mh+ohlyLc=;
+ bh=/rRtNCVXFlNC2tyKTj/MzsfFg8SNDcRjaRZgr6kQ9dk=; b=SzSn35jAcZ9VtgwplRKEXaU/xy
+ kbaqjWaTupWGz4yAEUrN161+Ddzqh2Ti40y8M6wrq52E0BluC6U+npX0BchzuWWg/y0NZX1xJwpo4
+ k3z2Ju/Bhn+LFTHVP1XwTHzZyYitxW/y/Gp4e4BsHq5BgC2+7BfBtpZJO9vZtFawJPxI=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=5rLz7xLNmgHL2itd0v7dv9tukTvwAPUX7NlZ91iLwVM=; b=eTwpbD53yLTsZwc+ASq0YZC9XJ
- f6ZeJ5GA1CVmbgh/Rx12NNTvji72vcCoowjzEITOUYmgyqTxVqUn/Oxmft4tZ1eXfD9ehwd62drmm
- 9DY/mf4msRF3pJMO6rtS1dyzt87g7qidbo61Adk18Hao4uif+UHgsic8vXxiR5hnrtA4=;
-Received: from mail-wr1-f50.google.com ([209.85.221.50])
+ bh=/rRtNCVXFlNC2tyKTj/MzsfFg8SNDcRjaRZgr6kQ9dk=; b=MHWYLe6jRW99Yt73oBVt1+ubkn
+ HF98QkhflrFT5oz0RQKqGww42cjQraQU6y8nSwPkoIDQvg/RUis9Fon4OLOjj6LqQAchECzES/PTg
+ IaBnrXY7D0tp+R/egRI80e9AmcZvFGGlDO5Fc7n/9hC6r50bg6aWtv+r6UmUqXj6FN0E=;
+Received: from mail-wm1-f44.google.com ([209.85.128.44])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xg8vZ-000000002uh-1oPH for openvpn-devel@lists.sourceforge.net;
- Tue, 22 Dec 2026 23:05:55 +0000
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4ee39ea767aso1033472f8f.1
+ id 1xg9mB-000000004Cy-0tcY for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 00:00:19 +0000
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bdb779be7fso10125165e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 22 Dec 2026 15:05:53 -0800 (PST)
+ Tue, 22 Dec 2026 16:00:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797980747; x=1798585547; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1797984009; x=1798588809; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=5rLz7xLNmgHL2itd0v7dv9tukTvwAPUX7NlZ91iLwVM=;
- b=Lunn+ZzEYepVD8luU7Pv2YYqCMEF/w14RGeCzR20CW2Acu86JdDajn5inAvh9pVwf7
- M8ODtXVev4Wp48OOyycCOGtT14VJ3xNPZUrkWsYynPTt3efZlVz7v46ughrmW+V0oXRM
- yKutqO8a4meFhTaGK3h5YT4KfFT0lfQ/aA6QhPPMkWdYPoFk+dS8HoGdPXOQjfQSQVlv
- hWDiMVqws5eFQLAKcEgzm9ge0nAg3wxoKDY+oo0DbWWfGCVeT6y/vLyRwbddU8HJ9Qpq
- JvkIzpBJ37slwF3XqLE2JUWYuQrMyfOhPOar8rhil9PiNmpu86d/CRXthiU9zRO1Zhxx
- vSQg==
+ :content-type; bh=/rRtNCVXFlNC2tyKTj/MzsfFg8SNDcRjaRZgr6kQ9dk=;
+ b=U9M2L3KCScFa+PwkVV5FgcHFftlHNjZFfiirA8NkKf2zMjOv+dlKi0i+HAgDpIsxIX
+ CD92FuUGISEQKOuFXAZZfbmHwQV4mSiJ2KZJogDvgikAkuy9zqpUVi7VwFTDwxAGE5i5
+ xuWwryJmCeBC/pUkxjR/GeML5VJ8AYc+faGelixsTNvIuPiudJY7IBV0IE255ve0JQ6O
+ BQpxrc7KIP56oVL1sCUT6UwzWTYsyRY2Yco7xoyV/MWNF+xNWq2w6h6XvPEm+oZFRIKH
+ dVSuec52zn3HhSTg1MnpkGrMeIobZgdxUnO4VasevRyisHoc37OO0Jj+uzTOw9TTlP9T
+ y8BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797980747; x=1798585547;
+ d=1e100.net; s=20260707; t=1797984009; x=1798588809;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5rLz7xLNmgHL2itd0v7dv9tukTvwAPUX7NlZ91iLwVM=;
- b=lXUkD6FG5bgQJ6E8d1Cx3840O1kK+cGr2wUTiWzJSG0KpJA8xumVHQMhfpCdIzOYXO
- IKT+K7nNLQGdHJgKNdhtC83rIDkD3DkwuepIIyRL0yFJYFOTmGNTZGtEcetgkZfaF9ZK
- m+lENgtUFy8N6/9IpC4VhB91Y0ebVjroBaWXdGmhhjByeQfrTdZ9YnOSzKB6YoFAsKrH
- 4Ck22KZN5jp9mWxDTDSZx7tOJjQ9MctZUq90neTbLHFumMb8t4V2jFpJt/UloIAmB6v4
- J0BJFw7RmQYNdby4J8ZL0T8f2+qlrEw7fP9AgrHivm2EQxFH4GztMACybK9Pw59h23Vy
- qWLQ==
-X-Gm-Message-State: AB4q+uFAp55IYzL9cDbmN5yDbtTfo6p7YnjdM3aW+M1CRwWw5IThfqAQ
- GBUZ70r68DAPV8B+IIJRKWE8x52BXG0mK4INgriSXzFOBHKyiFUoR7kaoaNJzA3DHCqAkLbuJqE
- 97Eku8SjJyULZTsiU3I+dnuHmEwskdJFlQGwHFNl1Rs7BYWdEs8JbM8gKWiHxhorqiRHV75T3Ft
- 9MUxq6TA==
-X-Gm-Gg: AZFdTZdBCYAiq2xlfPN1FfzVEivFz2wM4FyMs6JE7UuiY7Kqq5aFEJQAFZWemadUqfy
- lzj6mJBzkfym9xln0JekW1JNxqqLmiEFz+C8uXhJihx3EbMXILGR2vGhQjuv+V3hOUFhEzdTnBe
- 0ln3x3c8Jhd3QIXzgVdR7yxbPh46PIlyE3u9XseMGlRBlV9MJDCBiB1JY9wiuEqY5H/kTbANadH
- fTdNPN46bd/TzDNLREXLW9L6MQZCFYjFx90Ay2n8Xyp56Q0QkIn6ZlYnuFqCx+7qAMmJD0HHylo
- bcvt8wl4rgaH+KDM3Y9BghlwI0kOdW8qx+ACG3WL3B2g9vOURG8NcxSZDkSBJY78ftFMtPIiEA2
- 2rJfYuX+W6jX/CA1MqEHFQoyORz648KxwJZTWZOMpRzX6lGq8SOSlRY1G6Ht8VYR3pQZaxhQBRr
- U1On0EwzXnzIy3dqBG62coXf4AA7K/eNkpi3/g9vp3NFemfjHLsKoOyZh9M75cepBfgJBSPytGm
- fqUP1cN3R4/ewnzbIRWKGkhNFdOhH8TJNoKM/1ob5bPAzua6T32pPW034p9gJJ5fIA2Sxbb4l6o
- v/K2/uRZr9ttUPXhwVwNDI3mKLKj4oauApcTNHKYkbjWUWggK+LDPw+uN0+VcoOuJOCf14bFpgK
- ZpMxnH48qUbrZB0vq8qUmIVg170mZ6Nqo+FSYmwdYld/waNn/saWLrfSz+82Mvgqq9hLTUnsmjE
- PDwaLaYuoGspNfqn58GTTdmlglafr4ruOCeqY18A==
-X-Received: by 2002:a05:6000:40db:b0:4a3:8b21:51c1 with SMTP id
- ffacd0b85a97d-4f00e1d937dmr6729252f8f.53.1797980746716; 
- Tue, 22 Dec 2026 15:05:46 -0800 (PST)
+ bh=/rRtNCVXFlNC2tyKTj/MzsfFg8SNDcRjaRZgr6kQ9dk=;
+ b=BUVx39wVk4E1qFn2t35k4NZDdIL7rOvwbyTbuE1hJMoEMxGCbJR8WITHNUcygvG27E
+ qvnQW1eAxmM1ct7i86MvDTQpmk69XJYy6N0ytBRoEdHUdPQusMMC6fBWPDymYQGzUYxs
+ 5cuXEyzwiOk1kvgzde4fQCrtIGd1R2r9djp0kO1cgvo7dHCNUypAgF7ak656Tj3T54T7
+ EZo8k+b7Q4CAZZmQJTxZkympPFzGiy9h1AiQCQSa9xWcJW11kxKi2aF6JCalXP9+LXeF
+ 26sS74Wfs+WoRCwQGYvi1SX+wlOARrEesk9lBHX57IPUV6c9+qsHNn2eJVf23S8HOZm2
+ JYFw==
+X-Gm-Message-State: AB4q+uFMfOoSnAzni1c3ZFbltGW9Y/wVajClDnnmfXWBUAE8YuL1RWU2
+ u//BZG0+aMi7AziJ2397dm1RxEHkRNELGnZLuySg1kntJFhaoIG5HsUgDAx4ptzZHx0ac98CvQH
+ KTJ4gZ6Yetjw6obt7yNK8EuTMpN9uJE4eUBidg8h4X0uN+daxK9UUxXWB7bEfOsuc3sH+/bEIGD
+ /TcMm2Og==
+X-Gm-Gg: AZFdTZevSXJs9lg0tD2wmpheWZudkD7P1JIaek9iEdkqbk9u2lnsj8mfouQnbzGwBl+
+ DATQw/yXUn48Xr26397KRjmY/X3KhLD23MJzSaIKhqKu3m4RCpxDfqmFsTQvZ1oKMXCrFBjQNg+
+ Lr14RO3+oZmwMZmeMQEtZCs1qYcmcxcezBbWETWr3MSYSbTaw+D2qBWu1fnZNWkEEHLOFSyMP5q
+ k++9dAdPsgaHWts2Xc9XFD8m9F+XbqnZzhfuo067CSD+HzsMsJYbb325z2naKQaIayqpzZEgq1u
+ CtLAcVaeg1a2QBk0HXerajdAjgHI8sYlCxI7indlmpjBoa8ZLXZJ4GmtF+rsvxmjDuRizhl98j+
+ 5HbKWOv0dIw/j8AB/cgKJhpX++gKrfBXrf6x2wE8ryM/T3ZA4j+5AnJSq/Zmj6aqngdqbAeDVdR
+ 6jUt7fiFlQxJlwtZeF6RHYrHc8Q98PjmpBUzB/H12zDG7mR3D888sP2nR+SrmYFLxnECUSSSJup
+ D3u6I/UFWB4MezYfX0TCGxfXgXmy3C45WIqjNtLQWM1JLkRE3jsb7sqE9JewFSpaM4mZEZzD/c0
+ rIyFRIeSafMVxq48AmoRJrIW5nkv2Ea3bC16fhzzmQlWTQjiEcm2Wkaj9HCsESM8cGx2GAtGPZC
+ VukA6aUfkVc5hqrswsc+CxXqP/VvR5iMPD2etgwsO2aQwCtwvP5sWqPqbFdI35XWOad84qdr5Jf
+ VBI9FHN0VW79Hf66HfWNRGr1Ydlwk3VlS4UxocoY0=
+X-Received: by 2002:a05:600d:2:b0:4bd:c114:f2ba with SMTP id
+ 5b1f17b1804b1-4bdcf85bcdbmr56073835e9.4.1797984008200; 
+ Tue, 22 Dec 2026 16:00:08 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff9fd21dasm9061610f8f.47.2026.12.22.15.05.46
+ 5b1f17b1804b1-4bdd83888d2sm12672605e9.4.2026.12.22.16.00.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 15:05:46 -0800 (PST)
+ Tue, 22 Dec 2026 16:00:07 -0800 (PST)
 X-Google-Original-From: "Herman Semenoff (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Tue, 22 Dec 2026 23:05:46 +0000
+Date: Wed, 23 Dec 2026 00:00:07 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: Icb13d514b1258eedfcf59d2be8c4626840626e24
-X-Gerrit-Change-Number: 2468
+X-Gerrit-Change-Id: Ib37dba4526202605a40122695ef0a652598d9970
+X-Gerrit-Change-Number: 2469
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2468?usp=email>
-X-Gerrit-Commit: 1708e794934328a5b7c6e5ca64f72d964929fe3e
-References: <gerrit.1797980745000.Icb13d514b1258eedfcf59d2be8c4626840626e24@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk3OTgwNzQ1MDAwLkljYjEzZDUxNGIxMjU4ZWVkZmNmNTlkMmJlOGM0NjI2ODQwNjI2ZTI0QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <6778eca0bf048f7ee64bdfe97948dd28ec486e9e-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2469?usp=email>
+X-Gerrit-Commit: 8bcd9b8694cc17a9e85a6a660a4c6fd04ded411e
+References: <gerrit.1797984005000.Ib37dba4526202605a40122695ef0a652598d9970@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk3OTg0MDA1MDAwLkliMzdkYmE0NTI2MjAyNjA1YTQwMTIyNjk1ZWYwYTY1MjU5OGQ5OTcwQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <93b54c0201441792b7669208a8ed7a46bb19f762-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xg8vZ-000000002uh-1oPH
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: Reduce idle and peak
- RSS memory usage via lazy buffer allocation
+X-Headers-End: 1xg9mB-000000004Cy-0tcY
+Subject: [Openvpn-devel] [L] Change in openvpn[master]: Reduce binary and
+ Flash size by moving hot-expanded inline helpers ou...
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -144,21 +144,21 @@ From: "Herman Semenoff \(Code Review\) via Openvpn-devel"
 Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
 Cc: "Herman Semenoff \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8847663635348864555=="
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============6012384539488862435=="
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,SPF_HELO_PASS,
+	SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8847663635348864555==
+--===============6012384539488862435==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="98BJ0pmolhw="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="uoRMfk6n16A="; charset=UTF-8
 
---98BJ0pmolhw=
+--uoRMfk6n16A=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -171,317 +171,1384 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2468?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2469?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: Reduce idle and peak RSS memory usage via lazy buffer all=
-ocation
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: Reduce binary and Flash size by moving hot-expanded inlin=
+e helpers out-of-line
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E
 
-Redu=
-ce idle and peak RSS memory usage via lazy buffer allocation
+Reduce binary and Flash size by moving hot-expanded inline helpe=
+rs out-of-line
 
-Lazily alloca=
-te rarely used buffers instead of preallocating them
-unconditionally, reduc=
-ing private heap usage on memory-constrained
-systems (e=2Eg=2E, OpenWrt / m=
-usl) with no compile-flag changes and no
-features disabled:
+Reduce compiled code size and Flash footprint (=2Etext, =2E=
+ipk, data=2Etar=2Egz,
+and xz-compressed payload) on memory-constrained targ=
+ets (e=2Eg=2E, OpenWrt
+/ musl / --enable-small) without changing compile fl=
+ags or disabling
+features:
 
-- reliable: st=
-op preallocating all RELIABLE_CAPACITY (6 send + 12 rec)
-  buffers in relia=
-ble_init(); allocate on demand in reliable_get_buf()
-  and free via free_bu=
-f(&e->buf) when marked inactive/deleted=2E
-- ssl: stop preallocating plaint=
-ext_write_buf and ack_write_buf in
-  key_state_init(); allocate plaintext_w=
-rite_buf on demand when writing
-  key_method_2 (and free once active and em=
-pty), and use a temporary
-  buffer for dedicated ACKs=2E
-- init, forward: s=
-kip preallocating compress_buf and decompress_buf in
-  init_context_buffers=
-(); allocate on demand in forward=2Ec only when
-  c->c2=2Ecomp_context is a=
-ctive=2E
+- error: move msg_test() out-of-line into error=
+=2Ec (and mock_msg=2Ec for
+  unit tests), keeping msg() short-circuit and c=
+heck_debug_level() inline=2E
+- buffer: move gc_free() (373 call sites) and =
+secure_memzero() (65 call
+  sites) from static inline in buffer=2Eh to buff=
+er=2Ec=2E
+- buffer: move 24 multi-branch buffer manipulation helpers out-of=
+-line
+  into buffer=2Ec, leaving tiny 1-2 instruction accessors inline=2E
+-=
+ error: add 2-arg assert_failed_nocond(filename, line) for ENABLE_SMALL
+  A=
+SSERT() to eliminate the redundant NULL 3rd argument at ~862 sites=2E
 
-Measured 3-run median on OpenWrt 24=2E10=2E5 (mipsel_24kc, musl, =
-mbedTLS):
-- Idle RssAnon: 320 kB -> 232 kB (-88 kB / -27=2E5%)
-- Idle VmDat=
-a:  316 kB -> 216 kB (-100 kB / -31=2E6%)
-- Peak RssAnon: 320 kB -> 236 kB =
-(-84 kB / -26=2E3%)
-- Peak VmData:  316 kB -> 216 kB (-100 kB / -31=2E6%)
+Meas=
+ured on OpenWrt 24=2E10=2E5 (mipsel_24kc, musl, mbedTLS, --enable-small):
+-=
+ mips_text:   355,091 B -> 346,947 B (-8,144 B)
+- LOAD[0]:     355,456 B ->=
+ 347,328 B (-8,128 B)
+- =2Eipk:        197,846 B -> 193,432 B (-4,414 B)
+- =
+data=2Etar=2Egz: 197,229 B -> 192,920 B (-4,309 B)
+- code_xz:     157,416 B=
+ -> 154,228 B (-3,188 B)
+- Router RSS (3-run median): RssAnon 316 kB, VmDat=
+a 316 kB (no regression)
 
-=
-Change-Id: Icb13d514b1258eedfcf59d2be8c4626840626e24
+Change-Id: Ib37dba4526202605a40122695ef0a652598d9=
+970
 ---
-M src/openvpn/forw=
-ard=2Ec
-M src/openvpn/init=2Ec
-M src/openvpn/reliable=2Ec
-M src/openvpn/rel=
-iable=2Eh
-M src/openvpn/ssl=2Ec
-5 files changed, 26 insertions(+), 14 delet=
-ions(-)
+M src/openvpn/buffer=2Ec
+M src/openvpn/buffer=2Eh
+M src/openvpn/err=
+or=2Ec
+M src/openvpn/error=2Eh
+M tests/unit_tests/openvpn/mock_msg=2Ec
+5 fi=
+les changed, 410 insertions(+), 328 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/chang=
-es/68/2468/1
+  git pull ssh://gerrit=
+=2Eopenvpn=2Enet:29418/openvpn refs/changes/69/2469/1
 
-diff --git a/src/openvpn/forward=2Ec b/src/openvpn/forward=2E=
-c
-index e952663=2E=2E1f964b6 100644
---- a/src/openvpn/forward=2Ec
-+++ b/src=
-/openvpn/forward=2Ec
-@@ -680,6 +680,10 @@
-         /* Compress the packet=
-=2E */
-         if (c->c2=2Ecomp_context)
-         {
-+            if (!buf_=
-defined(&b->compress_buf))
-+            {
-+                b->compress_buf =
-=3D alloc_buf(BUF_SIZE(&c->c2=2Eframe));
-+            }
-             (*c->c=
-2=2Ecomp_context->alg=2Ecompress)(&c->c2=2Ebuf, b->compress_buf, c->c2=2Eco=
-mp_context,
-                                                 &c->c2=2Eframe=
+diff --git a/src/ope=
+nvpn/buffer=2Ec b/src/openvpn/buffer=2Ec
+index 126de0c=2E=2Ea538569 100644
+=
+--- a/src/openvpn/buffer=2Ec
++++ b/src/openvpn/buffer=2Ec
+@@ -1455,3 +1455,=
+354 @@
+ #if defined(__GNUC__) || defined(__clang__)
+ #pragma GCC diagnostic=
+ pop
+ #endif
++
++void
++secure_memzero(void *data, size_t len)
++{
++#if define=
+d(_WIN32)
++    SecureZeroMemory(data, len);
++#elif defined(__GNUC__) || def=
+ined(__clang__)
++    memset(data, 0, len);
++    __asm__ __volatile__("" : :=
+ "r"(data) : "memory");
++#else
++    volatile char *p =3D (volatile char *)d=
+ata;
++    while (len--)
++    {
++        *p++ =3D 0;
++    }
++#endif
++}
++
++vo=
+id
++gc_free(struct gc_arena *a)
++{
++    if (a->list)
++    {
++        x_gc_f=
+ree(a);
++    }
++    if (a->list_special)
++    {
++        x_gc_freespecial(a=
 );
-         }
-@@ -1164,6 +1168,10 @@
-         /* decompress the incoming pa=
-cket */
-         if (c->c2=2Ecomp_context)
-         {
-+            if (!buf=
-_defined(&c->c2=2Ebuffers->decompress_buf))
-+            {
-+               =
- c->c2=2Ebuffers->decompress_buf =3D alloc_buf(BUF_SIZE(&c->c2=2Eframe));
++    }
++}
++
++#if defined(__GNUC__) || defined(__clang__)
++#pragma GCC di=
+agnostic push
++#pragma GCC diagnostic ignored "-Wsign-conversion"
++#endif
 +=
-            }
-             (*c->c2=2Ecomp_context->alg=2Edecompress)(&c->c2=
-=2Ebuf, c->c2=2Ebuffers->decompress_buf,
-                                  =
-                 c->c2=2Ecomp_context, &c->c2=2Eframe);
-         }
-diff --g=
-it a/src/openvpn/init=2Ec b/src/openvpn/init=2Ec
-index fdb26ab=2E=2E908f18a=
- 100644
---- a/src/openvpn/init=2Ec
-+++ b/src/openvpn/init=2Ec
-@@ -3587,11 +=
-3587,6 @@
-     b->encrypt_buf =3D alloc_buf(buf_size);
-     b->decrypt_buf =
-=3D alloc_buf(buf_size);
- 
--#ifdef USE_COMP
--    b->compress_buf =3D alloc_=
-buf(buf_size);
--    b->decompress_buf =3D alloc_buf(buf_size);
--#endif
--
-  =
-   return b;
- }
- 
-diff --git a/src/openvpn/reliable=2Ec b/src/openvpn/relia=
-ble=2Ec
-index 21aed2f=2E=2E1236786 100644
---- a/src/openvpn/reliable=2Ec
-++=
-+ b/src/openvpn/reliable=2Ec
-@@ -323,13 +323,8 @@
-     ASSERT(array_size > =
-0 && array_size <=3D RELIABLE_CAPACITY);
-     rel->hold =3D hold;
-     rel-=
->size =3D array_size;
-+    rel->buf_size =3D buf_size;
-     rel->offset =3D=
- offset;
--    for (int i =3D 0; i < rel->size; ++i)
+
++bool
++buf_safe_bidir(const struct buffer *buf, int len)
++{
++    if (buf_v=
+alid(buf) && buf_size_valid_signed(len))
++    {
++        int newlen =3D buf=
+->len + len;
++        return newlen >=3D 0 && buf->offset + newlen <=3D buf=
+->capacity;
++    }
++    else
++    {
++        return false;
++    }
++}
++
++siz=
+e_t
++buf_forward_capacity(const struct buffer *buf)
++{
++    if (buf_valid(b=
+uf))
++    {
++        int ret =3D buf->capacity - (buf->offset + buf->len);
+=
++        if (ret < 0)
++        {
++            ret =3D 0;
++        }
++      =
+  return (size_t)ret;
++    }
++    else
++    {
++        return 0;
++    }
++}
+=
++
++size_t
++buf_forward_capacity_total(const struct buffer *buf)
++{
++    if =
+(buf_valid(buf))
++    {
++        int ret =3D buf->capacity - buf->offset;
++=
+        if (ret < 0)
++        {
++            ret =3D 0;
++        }
++       =
+ return (size_t)ret;
++    }
++    else
++    {
++        return 0;
++    }
++}
++=
+
++bool
++buf_inc_len(struct buffer *buf, int inc)
++{
++    if (!buf_safe_bidi=
+r(buf, inc))
++    {
++        return false;
++    }
++    buf->len +=3D inc;
++=
+    return true;
++}
++
++uint8_t *
++buf_prepend(struct buffer *buf, ssize_t s=
+ize)
++{
++    if (!buf_valid(buf) || size < 0 || size > buf->offset)
++    {
+=
++        return NULL;
++    }
++    buf->offset -=3D (int)size;
++    buf->len=
+ +=3D (int)size;
++    return BPTR(buf);
++}
++
++bool
++buf_advance(struct buff=
+er *buf, ssize_t size)
++{
++    if (!buf_valid(buf) || size < 0 || buf->len =
+< size)
++    {
++        return false;
++    }
++    buf->offset +=3D (int)siz=
+e;
++    buf->len -=3D (int)size;
++    return true;
++}
++
++uint8_t *
++buf_wri=
+te_alloc(struct buffer *buf, size_t size)
++{
++    uint8_t *ret;
++    if (!b=
+uf_safe(buf, size))
++    {
++        return NULL;
++    }
++    ret =3D BPTR(b=
+uf) + buf->len;
++    buf->len +=3D (int)size;
++    return ret;
++}
++
++uint8_=
+t *
++buf_read_alloc(struct buffer *buf, int size)
++{
++    uint8_t *ret;
++  =
+  if (size < 0 || buf->len < size)
++    {
++        return NULL;
++    }
++   =
+ ret =3D BPTR(buf);
++    buf->offset +=3D size;
++    buf->len -=3D size;
++ =
+   return ret;
++}
++
++bool
++buf_write(struct buffer *dest, const void *src, =
+size_t size)
++{
++    uint8_t *cp =3D buf_write_alloc(dest, size);
++    if (=
+!cp)
++    {
++        return false;
++    }
++    memcpy(cp, src, size);
++    =
+return true;
++}
++
++bool
++buf_write_prepend(struct buffer *dest, const void =
+*src, int size)
++{
++    uint8_t *cp =3D buf_prepend(dest, size);
++    if (!=
+cp)
++    {
++        return false;
++    }
++    memcpy(cp, src, size);
++    r=
+eturn true;
++}
++
++bool
++buf_write_u8(struct buffer *dest, uint8_t data)
++{
+=
++    return buf_write(dest, &data, sizeof(uint8_t));
++}
++
++bool
++buf_write_=
+u16(struct buffer *dest, uint16_t data)
++{
++    uint16_t u16 =3D htons(data=
+);
++    return buf_write(dest, &u16, sizeof(uint16_t));
++}
++
++bool
++buf_wri=
+te_u32(struct buffer *dest, uint32_t data)
++{
++    uint32_t u32 =3D htonl(d=
+ata);
++    return buf_write(dest, &u32, sizeof(uint32_t));
++}
++
++bool
++buf_=
+write_u64(struct buffer *dest, uint64_t data)
++{
++    uint64_t u64 =3D hton=
+ll(data);
++    return buf_write(dest, &u64, sizeof(uint64_t));
++}
++
++bool
++=
+buf_copy_n(struct buffer *dest, struct buffer *src, int n)
++{
++    const ui=
+nt8_t *cp =3D buf_read_alloc(src, n);
++    if (!cp)
++    {
++        return =
+false;
++    }
++    return buf_write(dest, cp, n);
++}
++
++bool
++buf_copy_rang=
+e(struct buffer *dest, int dest_index, const struct buffer *src, int src_in=
+dex,
++               int src_len)
++{
++    if (src_index < 0 || src_len < 0 =
+|| src_index + src_len > src->len || dest_index < 0
++        || dest->offse=
+t + dest_index + src_len > dest->capacity)
++    {
++        return false;
++ =
+   }
++    memcpy(dest->data + dest->offset + dest_index, src->data + src->o=
+ffset + src_index, src_len);
++    if (dest_index + src_len > dest->len)
++  =
+  {
++        dest->len =3D dest_index + src_len;
++    }
++    return true;
++=
+}
++
++bool
++buf_copy_excess(struct buffer *dest, struct buffer *src, int len=
+)
++{
++    if (len < 0)
++    {
++        return false;
++    }
++    if (src->l=
+en > len)
++    {
++        struct buffer b =3D *src;
++        src->len =3D l=
+en;
++        if (!buf_advance(&b, len))
++        {
++            return fals=
+e;
++        }
++        return buf_copy(dest, &b);
++    }
++    else
++    {
++=
+        return true;
++    }
++}
++
++bool
++buf_read(struct buffer *src, void *=
+dest, int size)
++{
++    const uint8_t *cp =3D buf_read_alloc(src, size);
++ =
+   if (!cp)
++    {
++        return false;
++    }
++    memcpy(dest, cp, size=
+);
++    return true;
++}
++
++int
++buf_read_u8(struct buffer *buf)
++{
++    int=
+ ret =3D buf_peek_u8(buf);
++    if (ret >=3D 0)
++    {
++        buf_advance=
+(buf, 1);
++    }
++    return ret;
++}
++
++int
++buf_read_u16(struct buffer *bu=
+f)
++{
++    uint16_t ret;
++    if (!buf_read(buf, &ret, sizeof(uint16_t)))
++=
+    {
++        return -1;
++    }
++    return ntohs(ret);
++}
++
++uint32_t
++bu=
+f_read_u32(struct buffer *buf, bool *good)
++{
++    uint32_t ret;
++    if (!=
+buf_read(buf, &ret, sizeof(uint32_t)))
++    {
++        if (good)
++        {=
+
++            *good =3D false;
++        }
++        return 0;
++    }
++    el=
+se
++    {
++        if (good)
++        {
++            *good =3D true;
++     =
+   }
++        return ntohl(ret);
++    }
++}
++
++uint64_t
++buf_read_u64(struct=
+ buffer *buf, bool *good)
++{
++    uint64_t ret;
++    if (!buf_read(buf, &re=
+t, sizeof(uint64_t)))
++    {
++        if (good)
++        {
++            *go=
+od =3D false;
++        }
++        return 0;
++    }
++    else
++    {
++      =
+  if (good)
++        {
++            *good =3D true;
++        }
++        ret=
+urn ntohll(ret);
++    }
++}
++
++bool
++buf_string_match(const struct buffer *s=
+rc, const void *match, int size)
++{
++    if (size !=3D src->len)
++    {
++  =
+      return false;
++    }
++    return memcmp(CBPTR(src), match, size) =3D=
+=3D 0;
++}
++
++bool
++buf_string_match_head(const struct buffer *src, const vo=
+id *match, int size)
++{
++    if (size < 0 || size > src->len)
++    {
++     =
+   return false;
++    }
++    return memcmp(CBPTR(src), match, size) =3D=3D =
+0;
++}
++
++#if defined(__GNUC__) || defined(__clang__)
++#pragma GCC diagnosti=
+c pop
++#endif
+diff --git a/src/openvpn/buffer=2Eh b/src/openvpn/buffer=2Eh
+=
+index 09ef677=2E=2E96c245d 100644
+--- a/src/openvpn/buffer=2Eh
++++ b/src/op=
+envpn/buffer=2Eh
+@@ -744,22 +744,7 @@
+  * @param data  Pointer to data to z=
+eroise=2E
+  * @param len   Length of data, in bytes=2E
+  */
+-static inline =
+void
+-secure_memzero(void *data, size_t len)
+-{
+-#if defined(_WIN32)
+-    S=
+ecureZeroMemory(data, len);
+-#elif defined(__GNUC__) || defined(__clang__)
+=
+-    memset(data, 0, len);
+-    __asm__ __volatile__("" : : "r"(data) : "me=
+mory");
+-#else
+-    volatile char *p =3D (volatile char *)data;
+-    while =
+(len--)
 -    {
--        struct =
-reliable_entry *e =3D &rel->array[i];
--        e->buf =3D alloc_buf(buf_siz=
-e);
--        ASSERT(buf_init(&e->buf, offset));
+-        *p++ =3D 0;
 -    }
+-#endif
+-}
++void secure_memzero(=
+void *data, size_t len);
+ 
+ /**
+  * printf-style append to a buffer with ov=
+erflow check=2E
+@@ -1009,19 +994,7 @@
+  * @return true if the resulting len=
+gth would remain non-negative and within
+  *         the allocated capacity=
+=2E
+  */
+-static inline bool
+-buf_safe_bidir(const struct buffer *buf, int =
+len)
+-{
+-    if (buf_valid(buf) && buf_size_valid_signed(len))
+-    {
+-    =
+    int newlen =3D buf->len + len;
+-        return newlen >=3D 0 && buf->of=
+fset + newlen <=3D buf->capacity;
+-    }
+-    else
+-    {
+-        return f=
+alse;
+-    }
+-}
++bool buf_safe_bidir(const struct buffer *buf, int len);
+ 
+=
+ /**
+  * Return the number of bytes that can still be appended to the buffe=
+r=2E
+@@ -1034,23 +1007,7 @@
+  * @return Number of bytes available for appen=
+ding, or 0 if \c buf is
+  *         invalid=2E
+  */
+-static inline size_t
+-=
+buf_forward_capacity(const struct buffer *buf)
+-{
+-    if (buf_valid(buf))
+=
+-    {
+-        int ret =3D buf->capacity - (buf->offset + buf->len);
+-    =
+    if (ret < 0)
+-        {
+-            ret =3D 0;
+-        }
+-        ret=
+urn (size_t)ret;
+-    }
+-    else
+-    {
+-        return 0;
+-    }
+-}
++size=
+_t buf_forward_capacity(const struct buffer *buf);
+ 
+ /**
+  * Return the to=
+tal number of bytes available from the current offset to the
+@@ -1063,23 +1=
+020,7 @@
+  *
+  * @return Capacity minus offset, or 0 if \c buf is invalid=
+=2E
+  */
+-static inline size_t
+-buf_forward_capacity_total(const struct buf=
+fer *buf)
+-{
+-    if (buf_valid(buf))
+-    {
+-        int ret =3D buf->capa=
+city - buf->offset;
+-        if (ret < 0)
+-        {
+-            ret =3D 0=
+;
+-        }
+-        return (size_t)ret;
+-    }
+-    else
+-    {
+-        =
+return 0;
+-    }
+-}
++size_t buf_forward_capacity_total(const struct buffer =
+*buf);
+ 
+ /**
+  * Return the number of bytes available for prepending to th=
+e buffer=2E
+@@ -1115,16 +1056,7 @@
+  *
+  * @return true on success, false i=
+f the adjustment would violate bounds=2E
+  */
+-static inline bool
+-buf_inc_=
+len(struct buffer *buf, int inc)
+-{
+-    if (!buf_safe_bidir(buf, inc))
+-  =
+  {
+-        return false;
+-    }
+-    buf->len +=3D inc;
+-    return true;=
+
+-}
++bool buf_inc_len(struct buffer *buf, int inc);
+ 
+ /**
+  * Make space a=
+t the front of a buffer for prepending data=2E
+@@ -1138,17 +1070,7 @@
+  * @=
+return Pointer to the newly reserved space (new content start), or NULL
+  *=
+         if \c buf is invalid or there is insufficient prepend capacity=2E
+=
+  */
+-static inline uint8_t *
+-buf_prepend(struct buffer *buf, ssize_t size=
+)
+-{
+-    if (!buf_valid(buf) || size < 0 || size > buf->offset)
+-    {
+-  =
+      return NULL;
+-    }
+-    buf->offset -=3D (int)size;
+-    buf->len +=
+=3D (int)size;
+-    return BPTR(buf);
+-}
++uint8_t * buf_prepend(struct buff=
+er *buf, ssize_t size);
+ 
+ /**
+  * Advance the content start of a buffer, c=
+onsuming bytes from the front=2E
+@@ -1161,17 +1083,7 @@
+  * @return true on=
+ success, false if \c buf is invalid or \c size exceeds
+  *         the cur=
+rent length=2E
+  */
+-static inline bool
+-buf_advance(struct buffer *buf, ss=
+ize_t size)
+-{
+-    if (!buf_valid(buf) || size < 0 || buf->len < size)
+-  =
+  {
+-        return false;
+-    }
+-    buf->offset +=3D (int)size;
+-    buf=
+->len -=3D (int)size;
+-    return true;
+-}
++bool buf_advance(struct buffer =
+*buf, ssize_t size);
+ 
+ /**
+  * Reserve space at the end of a buffer for wr=
+iting=2E
+@@ -1185,18 +1097,7 @@
+  * @return Pointer to the start of the res=
+erved space, or NULL if there is
+  *         insufficient capacity=2E
+  */
+=
+-static inline uint8_t *
+-buf_write_alloc(struct buffer *buf, size_t size)
+=
+-{
+-    uint8_t *ret;
+-    if (!buf_safe(buf, size))
+-    {
+-        return=
+ NULL;
+-    }
+-    ret =3D BPTR(buf) + buf->len;
+-    buf->len +=3D (int)si=
+ze;
+-    return ret;
+-}
++uint8_t * buf_write_alloc(struct buffer *buf, size=
+_t size);
+ 
+ /**
+  * Consume bytes from the front of a buffer for reading=
+=2E
+@@ -1210,19 +1111,7 @@
+  * @return Pointer to the start of the consumed=
+ region, or NULL if \c size
+  *         is negative or exceeds the current =
+length=2E
+  */
+-static inline uint8_t *
+-buf_read_alloc(struct buffer *buf,=
+ int size)
+-{
+-    uint8_t *ret;
+-    if (size < 0 || buf->len < size)
+-   =
+ {
+-        return NULL;
+-    }
+-    ret =3D BPTR(buf);
+-    buf->offset +=
+=3D size;
+-    buf->len -=3D size;
+-    return ret;
+-}
++uint8_t * buf_read_=
+alloc(struct buffer *buf, int size);
+ 
+ /**
+  * Append data to a buffer=2E
+=
+@@ -1235,17 +1124,7 @@
+  *
+  * @return true on success, false if there is i=
+nsufficient capacity=2E
+  */
+-static inline bool
+-buf_write(struct buffer *=
+dest, const void *src, size_t size)
+-{
+-    uint8_t *cp =3D buf_write_alloc=
+(dest, size);
+-    if (!cp)
+-    {
+-        return false;
+-    }
+-    memcp=
+y(cp, src, size);
+-    return true;
+-}
++bool buf_write(struct buffer *dest,=
+ const void *src, size_t size);
+ 
+ #if defined(__GNUC__) || defined(__clang=
+__)
+ #pragma GCC diagnostic push
+@@ -1264,17 +1143,7 @@
+  *
+  * @return tru=
+e on success, false if there is insufficient prepend capacity=2E
+  */
+-stat=
+ic inline bool
+-buf_write_prepend(struct buffer *dest, const void *src, int=
+ size)
+-{
+-    uint8_t *cp =3D buf_prepend(dest, size);
+-    if (!cp)
+-    =
+{
+-        return false;
+-    }
+-    memcpy(cp, src, size);
+-    return tru=
+e;
+-}
++bool buf_write_prepend(struct buffer *dest, const void *src, int siz=
+e);
+ 
+ /**
+  * Append a uint8_t to a buffer=2E
+@@ -1284,11 +1153,7 @@
+  *
+ =
+ * @return true on success, false if there is insufficient capacity=2E
+  */=
+
+-static inline bool
+-buf_write_u8(struct buffer *dest, uint8_t data)
+-{
+- =
+   return buf_write(dest, &data, sizeof(uint8_t));
+-}
++bool buf_write_u8(st=
+ruct buffer *dest, uint8_t data);
+ 
+ /**
+  * Append a uint16_t to a buffer =
+in network byte order=2E
+@@ -1298,12 +1163,7 @@
+  *
+  * @return true on suc=
+cess, false if there is insufficient capacity=2E
+  */
+-static inline bool
+-=
+buf_write_u16(struct buffer *dest, uint16_t data)
+-{
+-    uint16_t u16 =3D =
+htons(data);
+-    return buf_write(dest, &u16, sizeof(uint16_t));
+-}
++bool =
+buf_write_u16(struct buffer *dest, uint16_t data);
+ 
+ /**
+  * Append a uint=
+32_t to a buffer in network byte order=2E
+@@ -1313,12 +1173,7 @@
+  *
+  * @r=
+eturn true on success, false if there is insufficient capacity=2E
+  */
+-sta=
+tic inline bool
+-buf_write_u32(struct buffer *dest, uint32_t data)
+-{
+-    =
+uint32_t u32 =3D htonl(data);
+-    return buf_write(dest, &u32, sizeof(uint=
+32_t));
+-}
++bool buf_write_u32(struct buffer *dest, uint32_t data);
+ 
+ /**
+=
+  * Append a uint64_t to a buffer in network byte order=2E
+@@ -1328,12 +118=
+3,7 @@
+  *
+  * @return true on success, false if there is insufficient capa=
+city=2E
+  */
+-static inline bool
+-buf_write_u64(struct buffer *dest, uint64=
+_t data)
+-{
+-    uint64_t u64 =3D htonll(data);
+-    return buf_write(dest,=
+ &u64, sizeof(uint64_t));
+-}
++bool buf_write_u64(struct buffer *dest, uint6=
+4_t data);
+ 
+ /**
+  * Copy the content of one buffer to the end of another=
+=2E
+@@ -1361,16 +1211,7 @@
+  * @return true on success, false if \c src has=
+ fewer than \c n bytes or
+  *         \c dest has insufficient capacity=2E
+=
+  */
+-static inline bool
+-buf_copy_n(struct buffer *dest, struct buffer *sr=
+c, int n)
+-{
+-    const uint8_t *cp =3D buf_read_alloc(src, n);
+-    if (!c=
+p)
+-    {
+-        return false;
+-    }
+-    return buf_write(dest, cp, n);=
+
+-}
++bool buf_copy_n(struct buffer *dest, struct buffer *src, int n);
+ 
+ /*=
+*
+  * Copy a range of bytes from one buffer into a specific position in ano=
+ther=2E
+@@ -1388,22 +1229,7 @@
+  *
+  * @return true on success, false if an=
+y index or length is out of range=2E
+  */
+-static inline bool
+-buf_copy_ran=
+ge(struct buffer *dest, int dest_index, const struct buffer *src, int src_i=
+ndex,
+-               int src_len)
+-{
+-    if (src_index < 0 || src_len < 0=
+ || src_index + src_len > src->len || dest_index < 0
+-        || dest->offs=
+et + dest_index + src_len > dest->capacity)
+-    {
+-        return false;
+-=
+    }
+-    memcpy(dest->data + dest->offset + dest_index, src->data + src->=
+offset + src_index, src_len);
+-    if (dest_index + src_len > dest->len)
+- =
+   {
+-        dest->len =3D dest_index + src_len;
+-    }
+-    return true;
+=
+-}
++bool buf_copy_range(struct buffer *dest, int dest_index, const struct b=
+uffer *src, int src_index, int src_len);
+ 
+ /**
+  * Truncate \c src to \c l=
+en bytes and copy any excess to \c dest=2E
+@@ -1418,28 +1244,7 @@
+  *
+  * @=
+return true on success, false if \c len is negative or copying fails=2E
+  *=
+/
+-static inline bool
+-buf_copy_excess(struct buffer *dest, struct buffer *=
+src, int len)
+-{
+-    if (len < 0)
+-    {
+-        return false;
+-    }
+-  =
+  if (src->len > len)
+-    {
+-        struct buffer b =3D *src;
+-        sr=
+c->len =3D len;
+-        if (!buf_advance(&b, len))
+-        {
+-           =
+ return false;
+-        }
+-        return buf_copy(dest, &b);
+-    }
+-    e=
+lse
+-    {
+-        return true;
+-    }
+-}
++bool buf_copy_excess(struct buf=
+fer *dest, struct buffer *src, int len);
+ 
+ /**
+  * Read bytes from the fro=
+nt of a buffer into a caller-supplied destination=2E
+@@ -1452,17 +1257,7 @@=
+
+  *
+  * @return true on success, false if \c src has fewer than \c size by=
+tes=2E
+  */
+-static inline bool
+-buf_read(struct buffer *src, void *dest, i=
+nt size)
+-{
+-    const uint8_t *cp =3D buf_read_alloc(src, size);
+-    if (=
+!cp)
+-    {
+-        return false;
+-    }
+-    memcpy(dest, cp, size);
+-   =
+ return true;
+-}
++bool buf_read(struct buffer *src, void *dest, int size);
+=
+ 
+ /**
+  * Return the first byte of the buffer without consuming it=2E
+@@ -=
+1491,16 +1286,7 @@
+  *
+  * @return The byte value (0=E2=80=93255), or -1 if=
+ the buffer is empty=2E
+  */
+-static inline int
+-buf_read_u8(struct buffer =
+*buf)
+-{
+-    int ret =3D buf_peek_u8(buf);
+-    if (ret >=3D 0)
+-    {
+-  =
+      buf_advance(buf, 1);
+-    }
+-    return ret;
+-}
++int buf_read_u8(stru=
+ct buffer *buf);
+ 
+ /**
+  * Read and consume a uint16_t from the front of a=
+ buffer=2E
+@@ -1512,16 +1298,7 @@
+  * @return The host-byte-order value, or=
+ -1 if the buffer has fewer than 2
+  *         bytes=2E
+  */
+-static inline=
+ int
+-buf_read_u16(struct buffer *buf)
+-{
+-    uint16_t ret;
+-    if (!buf_=
+read(buf, &ret, sizeof(uint16_t)))
+-    {
+-        return -1;
+-    }
+-    r=
+eturn ntohs(ret);
+-}
++int buf_read_u16(struct buffer *buf);
+ 
+ /**
+  * Read=
+ and consume a uint32_t from the front of a buffer=2E
+@@ -1534,27 +1311,7 @=
+@
+  * @return The host-byte-order value, or 0 if the buffer has fewer than =
+4
+  *         bytes (check \c *good to distinguish from a legitimate zero)=
+=2E
+  */
+-static inline uint32_t
+-buf_read_u32(struct buffer *buf, bool *go=
+od)
+-{
+-    uint32_t ret;
+-    if (!buf_read(buf, &ret, sizeof(uint32_t)))
+=
+-    {
+-        if (good)
+-        {
+-            *good =3D false;
+-       =
+ }
+-        return 0;
+-    }
+-    else
+-    {
+-        if (good)
+-        {=
+
+-            *good =3D true;
+-        }
+-        return ntohl(ret);
+-    }=
+
+-}
++uint32_t buf_read_u32(struct buffer *buf, bool *good);
+ 
+ /**
+  * Read=
+ and consume a uint64_t from the front of a buffer=2E
+@@ -1567,27 +1324,7 @=
+@
+  * @return The host-byte-order value, or 0 if the buffer has fewer than =
+8
+  *         bytes (check \c *good to distinguish from a legitimate zero)=
+=2E
+  */
+-static inline uint64_t
+-buf_read_u64(struct buffer *buf, bool *go=
+od)
+-{
+-    uint64_t ret;
+-    if (!buf_read(buf, &ret, sizeof(uint64_t)))
+=
+-    {
+-        if (good)
+-        {
+-            *good =3D false;
+-       =
+ }
+-        return 0;
+-    }
+-    else
+-    {
+-        if (good)
+-        {=
+
+-            *good =3D true;
+-        }
+-        return ntohll(ret);
+-    =
+}
+-}
++uint64_t buf_read_u64(struct buffer *buf, bool *good);
+ 
+ /** Return =
+true if buffer contents are equal */
+ static inline bool
+@@ -1600,29 +1337,=
+13 @@
+  * Compare src buffer contents with match=2E
+  * *NOT* constant time=
+=2E Do not use when comparing HMACs=2E
+  */
+-static inline bool
+-buf_string=
+_match(const struct buffer *src, const void *match, int size)
+-{
+-    if (s=
+ize !=3D src->len)
+-    {
+-        return false;
+-    }
+-    return memcmp(=
+CBPTR(src), match, size) =3D=3D 0;
+-}
++bool buf_string_match(const struct b=
+uffer *src, const void *match, int size);
+ 
+ /**
+  * Compare first size byt=
+es of src buffer contents with match=2E
+  * *NOT* constant time=2E Do not u=
+se when comparing HMACs=2E
+  */
+-static inline bool
+-buf_string_match_head(=
+const struct buffer *src, const void *match, int size)
+-{
+-    if (size < 0=
+ || size > src->len)
+-    {
+-        return false;
+-    }
+-    return memcm=
+p(CBPTR(src), match, size) =3D=3D 0;
+-}
++bool buf_string_match_head(const s=
+truct buffer *src, const void *match, int size);
+ 
+ #if defined(__GNUC__) |=
+| defined(__clang__)
+ #pragma GCC diagnostic pop
+@@ -1970,18 +1691,7 @@
+  *=
+
+  * @param a  The arena to free=2E
+  */
+-static inline void
+-gc_free(struc=
+t gc_arena *a)
+-{
+-    if (a->list)
+-    {
+-        x_gc_free(a);
+-    }
+- =
+   if (a->list_special)
+-    {
+-        x_gc_freespecial(a);
+-    }
+-}
++voi=
+d gc_free(struct gc_arena *a);
+ 
+ /**
+  * Free all allocations in a garbage=
+ collection arena and reinitialise it=2E
+diff --git a/src/openvpn/error=2Ec=
+ b/src/openvpn/error=2Ec
+index 18d0b57=2E=2Efc9c8bd 100644
+--- a/src/openvp=
+n/error=2Ec
++++ b/src/openvpn/error=2Ec
+@@ -382,6 +382,12 @@
+  * Apply muti=
+ng filter=2E
+  */
+ bool
++msg_test(msglvl_t flags)
++{
++    return check_debu=
+g_level(flags) && dont_mute(flags);
++}
++
++bool
+ dont_mute(msglvl_t flags)
+ =
+{
+     bool ret =3D true;
+@@ -416,6 +422,12 @@
  }
  
  void
-@@ -410,6=
- +405,7 @@
-                 }
- #endif
-                 e->active =3D false;=
-
-+                free_buf(&e->buf);
-             }
- 
-             /* Order=
- the two by their distance below rel->packet_id, as
-@@ -537,6 +533,10 @@
-  =
-       struct reliable_entry *e =3D &rel->array[i];
-         if (!e->active=
-)
-         {
-+            if (!buf_defined(&e->buf))
-+            {
-+      =
-          e->buf =3D alloc_buf(rel->buf_size);
-+            }
-             =
-ASSERT(buf_init(&e->buf, rel->offset));
-             return &e->buf;
-      =
-   }
-@@ -829,6 +829,7 @@
-         if (buf =3D=3D &e->buf)
-         {
-      =
-       e->active =3D false;
-+            free_buf(&e->buf);
-             re=
-l->packet_id =3D e->packet_id + 1;
-             return;
-         }
-diff --g=
-it a/src/openvpn/reliable=2Eh b/src/openvpn/reliable=2Eh
-index 7f05d3e=2E=
-=2E9da4ab6 100644
---- a/src/openvpn/reliable=2Eh
-+++ b/src/openvpn/reliable=
-=2Eh
-@@ -104,6 +104,7 @@
- struct reliable
++assert_failed_no=
+cond(const char *filename, int line)
++{
++    assert_failed(filename, line, =
+NULL);
++}
++
++void
+ assert_failed(const char *filename, int line, const char=
+ *condition)
  {
-     int size;
-+    size_t buf=
-_size;
-     interval_t initial_timeout;
-     packet_id_type packet_id; /**<=
- Packet ID for the next packet to be sent out=2E */
-     int offset;       =
-        /**< Offset of the bufs in the reliable_entry array */
-diff --git a=
-/src/openvpn/ssl=2Ec b/src/openvpn/ssl=2Ec
-index 86543e8=2E=2Ecdd6d24 10064=
-4
---- a/src/openvpn/ssl=2Ec
-+++ b/src/openvpn/ssl=2Ec
-@@ -868,8 +868,6 @@
- =
-
-     /* allocate buffers */
-     ks->plaintext_read_buf =3D alloc_buf(TLS_=
-CHANNEL_BUF_SIZE);
--    ks->plaintext_write_buf =3D alloc_buf(TLS_CHANNEL_B=
-UF_SIZE);
--    ks->ack_write_buf =3D alloc_buf(BUF_SIZE(&session->opt->fram=
-e));
-     reliable_init(ks->send_reliable, BUF_SIZE(&session->opt->frame),
-=
-                   session->opt->frame=2Ebuf=2Eheadroom, TLS_RELIABLE_N_SEN=
-D_BUFFERS,
-                   ks->key_id ? false : session->opt->xmit_hold)=
-;
-@@ -2992,6 +2990,10 @@
-         && ((ks->state =3D=3D S_START && !session=
-->opt->server)
-             || (ks->state =3D=3D S_GOT_KEY && session->opt-=
->server)))
-     {
-+        if (!buf_defined(buf))
-+        {
-+            *=
-buf =3D alloc_buf(TLS_CHANNEL_BUF_SIZE);
-+        }
-         if (!key_metho=
-d_2_write(buf, multi, session))
-         {
-             goto error;
-@@ -302=
-8,6 +3030,10 @@
-             msg(D_TLS_ERRORS, "TLS ERROR: Outgoing Plainte=
-xt -> TLS object write error");
-             goto error;
-         }
-+      =
-  if (ks->state >=3D S_ACTIVE && !buf->len)
-+        {
-+            free_bu=
-f(buf);
-+        }
-         if (status =3D=3D 1)
-         {
-             co=
-ntinue_tls_process =3D true;
-@@ -3233,10 +3239,11 @@
-         }
-         el=
-se
-         {
--            struct buffer buf =3D ks->ack_write_buf;
-+      =
-      struct buffer buf =3D alloc_buf(BUF_SIZE(&multi->opt=2Eframe));
-     =
-        ASSERT(buf_init(&buf, multi->opt=2Eframe=2Ebuf=2Eheadroom));
-      =
-       write_control_auth(session, ks, &buf, &multi->to_link_buf, to_link_a=
-ddr, P_ACK_V1,
-                                RELIABLE_ACK_SIZE, false);
-+=
-            free_buf(&buf);
-             *to_link =3D multi->to_link_buf;
- =
-            dmsg(D_TLS_DEBUG, "Dedicated ACK -> TCP/UDP");
-         }
+     if (condition)
+diff --git a/src/openvpn/error=2Eh b/sr=
+c/openvpn/error=2Eh
+index 91d4ffe=2E=2E6fb2604 100644
+--- a/src/openvpn/err=
+or=2Eh
++++ b/src/openvpn/error=2Eh
+@@ -227,13 +227,20 @@
+         }        =
+                                  \
+     } while (false)
+ #else
+-#define AS=
+SERT(x)                                    \
+-    do                       =
+                        \
+-    {                                           =
+     \
+-        if (!(x))                                    \
+-        {  =
+                                          \
+-            assert_failed(__FI=
+LE__, __LINE__, NULL); \
+-        }                                        =
+    \
++void
++assert_failed_nocond(const char *filename, int line)
++#ifndef =
+_MSC_VER
++    __attribute__((__noreturn__))
++#endif
++    ;
++
++#define ASSER=
+T(x)                             \
++    do                                 =
+       \
++    {                                         \
++        if (!(x)=
+)                             \
++        {                                 =
+    \
++            assert_failed_nocond(__FILE__, __LINE__); \
++        }  =
+                                   \
+     } while (false)
+ #endif
+ 
+@@ -256=
+,11 +263,7 @@
+ }
+ 
+ /** Return true if flags represent an enabled, not mute=
+d log level */
+-static inline bool
+-msg_test(msglvl_t flags)
+-{
+-    return=
+ check_debug_level(flags) && dont_mute(flags);
+-}
++bool msg_test(msglvl_t f=
+lags);
+ 
+ #if PORT_SHARE
+ /* Call if we forked */
+diff --git a/tests/unit_t=
+ests/openvpn/mock_msg=2Ec b/tests/unit_tests/openvpn/mock_msg=2Ec
+index 456=
+b859=2E=2E8a1c720 100644
+--- a/tests/unit_tests/openvpn/mock_msg=2Ec
++++ b/=
+tests/unit_tests/openvpn/mock_msg=2Ec
+@@ -144,6 +144,12 @@
+ }
+ 
+ bool
++msg_=
+test(msglvl_t flags)
++{
++    return check_debug_level(flags) && dont_mute(f=
+lags);
++}
++
++bool
+ dont_mute(msglvl_t flags)
+ {
+     return true;
 
 -- 
-=
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2468?usp=3Demail
-=
-To unsubscribe, or for help writing mail filters, visit https://gerrit=2Eop=
-envpn=2Enet/settings?usp=3Demail
+To v=
+iew, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2469?usp=3Demail
+To u=
+nsubscribe, or for help writing mail filters, visit https://gerrit=2Eopenvp=
+n=2Enet/settings?usp=3Demail
 
 Gerrit-MessageType: newchange
-Gerrit-Proj=
-ect: openvpn
+Gerrit-Project:=
+ openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: Icb13d514b1258eedfcf59=
-d2be8c4626840626e24
-Gerrit-Change-Number: 2468
+Gerrit-Change-Id: Ib37dba4526202605a40122695=
+ef0a652598d9970
+Gerrit-Change-Number: 2469
 Gerrit-PatchSet: 1
-Gerrit-Ow=
-ner: Herman Semenoff
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2E=
-org>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Ger=
-rit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Owner:=
+ Herman Semenoff
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
 
---98BJ0pmolhw=
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-=
+Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+
+--uoRMfk6n16A=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -490,200 +1557,962 @@ rently required from: Arne Schwabe=2E </p>
 <p>Herman Semenoff would like Ar=
 ne Schwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"http=
-s://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2468?usp=3Demail">View Change</a></p=
+s://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2469?usp=3Demail">View Change</a></p=
 ><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spa=
-ce: pre-wrap;">Reduce idle and peak RSS memory usage via lazy buffer alloca=
-tion<br><br>Lazily allocate rarely used buffers instead of preallocating th=
-em<br>unconditionally, reducing private heap usage on memory-constrained<br=
->systems (e=2Eg=2E, OpenWrt / musl) with no compile-flag changes and no<br>=
-features disabled:<br><br>- reliable: stop preallocating all RELIABLE_CAPAC=
-ITY (6 send + 12 rec)<br>  buffers in reliable_init(); allocate on demand i=
-n reliable_get_buf()<br>  and free via free_buf(&amp;e-&gt;buf) when marked=
- inactive/deleted=2E<br>- ssl: stop preallocating plaintext_write_buf and a=
-ck_write_buf in<br>  key_state_init(); allocate plaintext_write_buf on dema=
-nd when writing<br>  key_method_2 (and free once active and empty), and use=
- a temporary<br>  buffer for dedicated ACKs=2E<br>- init, forward: skip pre=
-allocating compress_buf and decompress_buf in<br>  init_context_buffers(); =
-allocate on demand in forward=2Ec only when<br>  c-&gt;c2=2Ecomp_context is=
- active=2E<br><br>Measured 3-run median on OpenWrt 24=2E10=2E5 (mipsel_24kc=
-, musl, mbedTLS):<br>- Idle RssAnon: 320 kB -&gt; 232 kB (-88 kB / -27=2E5%=
-)<br>- Idle VmData:  316 kB -&gt; 216 kB (-100 kB / -31=2E6%)<br>- Peak Rss=
-Anon: 320 kB -&gt; 236 kB (-84 kB / -26=2E3%)<br>- Peak VmData:  316 kB -&g=
-t; 216 kB (-100 kB / -31=2E6%)<br><br>Change-Id: Icb13d514b1258eedfcf59d2be=
-8c4626840626e24<br>---<br>M src/openvpn/forward=2Ec<br>M src/openvpn/init=
-=2Ec<br>M src/openvpn/reliable=2Ec<br>M src/openvpn/reliable=2Eh<br>M src/o=
-penvpn/ssl=2Ec<br>5 files changed, 26 insertions(+), 14 deletions(-)<br><br=
-></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; whi=
-te-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn re=
-fs/changes/68/2468/1</pre><pre style=3D"font-family: monospace,monospace; w=
-hite-space: pre-wrap;"><span>diff --git a/src/openvpn/forward=2Ec b/src/ope=
-nvpn/forward=2Ec</span><br><span>index e952663=2E=2E1f964b6 100644</span><b=
-r><span>--- a/src/openvpn/forward=2Ec</span><br><span>+++ b/src/openvpn/for=
-ward=2Ec</span><br><span>@@ -680,6 +680,10 @@</span><br><span>         /* C=
-ompress the packet=2E */</span><br><span>         if (c-&gt;c2=2Ecomp_conte=
-xt)</span><br><span>         {</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+            if (!buf_defined(&amp;b-&gt;compress_buf))</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+                b-&gt;compress_buf =
-=3D alloc_buf(BUF_SIZE(&amp;c-&gt;c2=2Eframe));</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+            }</span><br><span>             (*c-=
-&gt;c2=2Ecomp_context-&gt;alg=2Ecompress)(&amp;c-&gt;c2=2Ebuf, b-&gt;compre=
-ss_buf, c-&gt;c2=2Ecomp_context,</span><br><span>                          =
-                       &amp;c-&gt;c2=2Eframe);</span><br><span>         }</=
-span><br><span>@@ -1164,6 +1168,10 @@</span><br><span>         /* decompres=
-s the incoming packet */</span><br><span>         if (c-&gt;c2=2Ecomp_conte=
-xt)</span><br><span>         {</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+            if (!buf_defined(&amp;c-&gt;c2=2Ebuffers-&gt;decompr=
-ess_buf))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
-  {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+                =
-c-&gt;c2=2Ebuffers-&gt;decompress_buf =3D alloc_buf(BUF_SIZE(&amp;c-&gt;c2=
-=2Eframe));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
-    }</span><br><span>             (*c-&gt;c2=2Ecomp_context-&gt;alg=2Edeco=
-mpress)(&amp;c-&gt;c2=2Ebuf, c-&gt;c2=2Ebuffers-&gt;decompress_buf,</span><=
-br><span>                                                   c-&gt;c2=2Ecomp=
-_context, &amp;c-&gt;c2=2Eframe);</span><br><span>         }</span><br><spa=
-n>diff --git a/src/openvpn/init=2Ec b/src/openvpn/init=2Ec</span><br><span>=
-index fdb26ab=2E=2E908f18a 100644</span><br><span>--- a/src/openvpn/init=2E=
-c</span><br><span>+++ b/src/openvpn/init=2Ec</span><br><span>@@ -3587,11 +3=
-587,6 @@</span><br><span>     b-&gt;encrypt_buf =3D alloc_buf(buf_size);</s=
-pan><br><span>     b-&gt;decrypt_buf =3D alloc_buf(buf_size);</span><br><sp=
-an> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-#ifdef USE_COMP</=
-span><br><span style=3D"color: hsl(0, 100%, 40%);">-    b-&gt;compress_buf =
-=3D alloc_buf(buf_size);</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">-    b-&gt;decompress_buf =3D alloc_buf(buf_size);</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-#endif</span><br><span style=3D"color: hsl(=
-0, 100%, 40%);">-</span><br><span>     return b;</span><br><span> }</span><=
-br><span> </span><br><span>diff --git a/src/openvpn/reliable=2Ec b/src/open=
-vpn/reliable=2Ec</span><br><span>index 21aed2f=2E=2E1236786 100644</span><b=
-r><span>--- a/src/openvpn/reliable=2Ec</span><br><span>+++ b/src/openvpn/re=
-liable=2Ec</span><br><span>@@ -323,13 +323,8 @@</span><br><span>     ASSERT=
-(array_size &gt; 0 &amp;&amp; array_size &lt;=3D RELIABLE_CAPACITY);</span>=
-<br><span>     rel-&gt;hold =3D hold;</span><br><span>     rel-&gt;size =3D=
- array_size;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    rel=
--&gt;buf_size =3D buf_size;</span><br><span>     rel-&gt;offset =3D offset;=
-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    for (int i =3D 0;=
- i &lt; rel-&gt;size; ++i)</span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        str=
-uct reliable_entry *e =3D &amp;rel-&gt;array[i];</span><br><span style=3D"c=
-olor: hsl(0, 100%, 40%);">-        e-&gt;buf =3D alloc_buf(buf_size);</span=
-><br><span style=3D"color: hsl(0, 100%, 40%);">-        ASSERT(buf_init(&am=
-p;e-&gt;buf, offset));</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--    }</span><br><span> }</span><br><span> </span><br><span> void</span><br=
-><span>@@ -410,6 +405,7 @@</span><br><span>                 }</span><br><sp=
-an> #endif</span><br><span>                 e-&gt;active =3D false;</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+                free_buf(&a=
-mp;e-&gt;buf);</span><br><span>             }</span><br><span> </span><br><=
-span>             /* Order the two by their distance below rel-&gt;packet_i=
-d, as</span><br><span>@@ -537,6 +533,10 @@</span><br><span>         struct =
-reliable_entry *e =3D &amp;rel-&gt;array[i];</span><br><span>         if (!=
-e-&gt;active)</span><br><span>         {</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+            if (!buf_defined(&amp;e-&gt;buf))</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+                e-&gt;buf =3D allo=
-c_buf(rel-&gt;buf_size);</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+            }</span><br><span>             ASSERT(buf_init(&amp;e-&gt;=
-buf, rel-&gt;offset));</span><br><span>             return &amp;e-&gt;buf;<=
-/span><br><span>         }</span><br><span>@@ -829,6 +829,7 @@</span><br><s=
-pan>         if (buf =3D=3D &amp;e-&gt;buf)</span><br><span>         {</spa=
-n><br><span>             e-&gt;active =3D false;</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+            free_buf(&amp;e-&gt;buf);</span><b=
-r><span>             rel-&gt;packet_id =3D e-&gt;packet_id + 1;</span><br><=
-span>             return;</span><br><span>         }</span><br><span>diff -=
--git a/src/openvpn/reliable=2Eh b/src/openvpn/reliable=2Eh</span><br><span>=
-index 7f05d3e=2E=2E9da4ab6 100644</span><br><span>--- a/src/openvpn/reliabl=
-e=2Eh</span><br><span>+++ b/src/openvpn/reliable=2Eh</span><br><span>@@ -10=
-4,6 +104,7 @@</span><br><span> struct reliable</span><br><span> {</span><br=
-><span>     int size;</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    size_t buf_size;</span><br><span>     interval_t initial_timeout;</sp=
-an><br><span>     packet_id_type packet_id; /**&lt; Packet ID for the next =
-packet to be sent out=2E */</span><br><span>     int offset;               =
-/**&lt; Offset of the bufs in the reliable_entry array */</span><br><span>d=
-iff --git a/src/openvpn/ssl=2Ec b/src/openvpn/ssl=2Ec</span><br><span>index=
- 86543e8=2E=2Ecdd6d24 100644</span><br><span>--- a/src/openvpn/ssl=2Ec</spa=
-n><br><span>+++ b/src/openvpn/ssl=2Ec</span><br><span>@@ -868,8 +868,6 @@</=
-span><br><span> </span><br><span>     /* allocate buffers */</span><br><spa=
-n>     ks-&gt;plaintext_read_buf =3D alloc_buf(TLS_CHANNEL_BUF_SIZE);</span=
-><br><span style=3D"color: hsl(0, 100%, 40%);">-    ks-&gt;plaintext_write_=
-buf =3D alloc_buf(TLS_CHANNEL_BUF_SIZE);</span><br><span style=3D"color: hs=
-l(0, 100%, 40%);">-    ks-&gt;ack_write_buf =3D alloc_buf(BUF_SIZE(&amp;ses=
-sion-&gt;opt-&gt;frame));</span><br><span>     reliable_init(ks-&gt;send_re=
-liable, BUF_SIZE(&amp;session-&gt;opt-&gt;frame),</span><br><span>         =
-          session-&gt;opt-&gt;frame=2Ebuf=2Eheadroom, TLS_RELIABLE_N_SEND_B=
-UFFERS,</span><br><span>                   ks-&gt;key_id ? false : session-=
-&gt;opt-&gt;xmit_hold);</span><br><span>@@ -2992,6 +2990,10 @@</span><br><s=
-pan>         &amp;&amp; ((ks-&gt;state =3D=3D S_START &amp;&amp; !session-&=
-gt;opt-&gt;server)</span><br><span>             || (ks-&gt;state =3D=3D S_G=
-OT_KEY &amp;&amp; session-&gt;opt-&gt;server)))</span><br><span>     {</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (!buf_defined=
-(buf))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+            *buf =3D al=
-loc_buf(TLS_CHANNEL_BUF_SIZE);</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+        }</span><br><span>         if (!key_method_2_write(buf, =
-multi, session))</span><br><span>         {</span><br><span>             go=
-to error;</span><br><span>@@ -3028,6 +3030,10 @@</span><br><span>          =
-   msg(D_TLS_ERRORS, &quot;TLS ERROR: Outgoing Plaintext -&gt; TLS object w=
-rite error&quot;);</span><br><span>             goto error;</span><br><span=
->         }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
-if (ks-&gt;state &gt;=3D S_ACTIVE &amp;&amp; !buf-&gt;len)</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+            free_buf(buf);</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span>         if (=
-status =3D=3D 1)</span><br><span>         {</span><br><span>             co=
-ntinue_tls_process =3D true;</span><br><span>@@ -3233,10 +3239,11 @@</span>=
-<br><span>         }</span><br><span>         else</span><br><span>        =
- {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            struct =
-buffer buf =3D ks-&gt;ack_write_buf;</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+            struct buffer buf =3D alloc_buf(BUF_SIZE(&amp;=
-multi-&gt;opt=2Eframe));</span><br><span>             ASSERT(buf_init(&amp;=
-buf, multi-&gt;opt=2Eframe=2Ebuf=2Eheadroom));</span><br><span>            =
- write_control_auth(session, ks, &amp;buf, &amp;multi-&gt;to_link_buf, to_l=
-ink_addr, P_ACK_V1,</span><br><span>                                RELIABL=
-E_ACK_SIZE, false);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-            free_buf(&amp;buf);</span><br><span>             *to_link =3D m=
-ulti-&gt;to_link_buf;</span><br><span>             dmsg(D_TLS_DEBUG, &quot;=
-Dedicated ACK -&gt; TCP/UDP&quot;);</span><br><span>         }</span><br></=
-pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+=
-/2468?usp=3Demail">change 2468</a>=2E To unsubscribe, or for help writing m=
-ail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=
-=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg=
-/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=
-=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2468?usp=3Demail"/><meta itemprop=3D"name" content=3D"Vi=
-ew Change"/></div></div>
+ce: pre-wrap;">Reduce binary and Flash size by moving hot-expanded inline h=
+elpers out-of-line<br><br>Reduce compiled code size and Flash footprint (=
+=2Etext, =2Eipk, data=2Etar=2Egz,<br>and xz-compressed payload) on memory-c=
+onstrained targets (e=2Eg=2E, OpenWrt<br>/ musl / --enable-small) without c=
+hanging compile flags or disabling<br>features:<br><br>- error: move msg_te=
+st() out-of-line into error=2Ec (and mock_msg=2Ec for<br>  unit tests), kee=
+ping msg() short-circuit and check_debug_level() inline=2E<br>- buffer: mov=
+e gc_free() (373 call sites) and secure_memzero() (65 call<br>  sites) from=
+ static inline in buffer=2Eh to buffer=2Ec=2E<br>- buffer: move 24 multi-br=
+anch buffer manipulation helpers out-of-line<br>  into buffer=2Ec, leaving =
+tiny 1-2 instruction accessors inline=2E<br>- error: add 2-arg assert_faile=
+d_nocond(filename, line) for ENABLE_SMALL<br>  ASSERT() to eliminate the re=
+dundant NULL 3rd argument at ~862 sites=2E<br><br>Measured on OpenWrt 24=2E=
+10=2E5 (mipsel_24kc, musl, mbedTLS, --enable-small):<br>- mips_text:   355,=
+091 B -&gt; 346,947 B (-8,144 B)<br>- LOAD[0]:     355,456 B -&gt; 347,328 =
+B (-8,128 B)<br>- =2Eipk:        197,846 B -&gt; 193,432 B (-4,414 B)<br>- =
+data=2Etar=2Egz: 197,229 B -&gt; 192,920 B (-4,309 B)<br>- code_xz:     157=
+,416 B -&gt; 154,228 B (-3,188 B)<br>- Router RSS (3-run median): RssAnon 3=
+16 kB, VmData 316 kB (no regression)<br><br>Change-Id: Ib37dba4526202605a40=
+122695ef0a652598d9970<br>---<br>M src/openvpn/buffer=2Ec<br>M src/openvpn/b=
+uffer=2Eh<br>M src/openvpn/error=2Ec<br>M src/openvpn/error=2Eh<br>M tests/=
+unit_tests/openvpn/mock_msg=2Ec<br>5 files changed, 410 insertions(+), 328 =
+deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monos=
+pace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2En=
+et:29418/openvpn refs/changes/69/2469/1</pre><pre style=3D"font-family: mon=
+ospace,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/bu=
+ffer=2Ec b/src/openvpn/buffer=2Ec</span><br><span>index 126de0c=2E=2Ea53856=
+9 100644</span><br><span>--- a/src/openvpn/buffer=2Ec</span><br><span>+++ b=
+/src/openvpn/buffer=2Ec</span><br><span>@@ -1455,3 +1455,354 @@</span><br><=
+span> #if defined(__GNUC__) || defined(__clang__)</span><br><span> #pragma =
+GCC diagnostic pop</span><br><span> #endif</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+secure_memz=
+ero(void *data, size_t len)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if define=
+d(_WIN32)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    Secure=
+ZeroMemory(data, len);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+#elif defined(__GNUC__) || defined(__clang__)</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+    memset(data, 0, len);</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    __asm__ __volatile__(&quot;&quot; : =
+: &quot;r&quot;(data) : &quot;memory&quot;);</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+#else</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    volatile char *p =3D (volatile char *)data;</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    while (len--)</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        *p++ =3D 0;</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+gc_free(struct gc_arena *a)</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+    if (a-&gt;list)</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+   x_gc_free(a);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (a-&gt;lis=
+t_special)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        x_gc_freespecia=
+l(a);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+#if defined(__GNUC__) || defined(__clang__)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+#pragma GCC diagnostic push</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+#pragma GCC diagnostic ignored &q=
+uot;-Wsign-conversion&quot;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+buf_safe_bidir(const struct buffer *buf=
+, int len)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    if (buf_valid(buf) &amp=
+;&amp; buf_size_valid_signed(len))</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        int newlen =3D buf-&gt;len + len;</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+        return newlen &gt;=3D 0 &amp;&amp; buf-&gt;o=
+ffset + newlen &lt;=3D buf-&gt;capacity;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    else</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return fal=
+se;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+size_t</span><br><span style=3D"color: hsl(120, 100%, 40%);">+buf_f=
+orward_capacity(const struct buffer *buf)</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+    if (buf_valid(buf))</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  int ret =3D buf-&gt;capacity - (buf-&gt;offset + buf-&gt;len);</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+        if (ret &lt; 0)</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+            ret =3D 0;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        return (size_t)ret;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    else</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+        return 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+size_t</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+buf_forward_capacity_total(const struct buffer *buf)</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    if (buf_valid(buf))</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+        int ret =3D buf-&gt;capacity - buf-&gt;offset;</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (ret &lt; 0)=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+            ret =3D 0;</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        return (size_t)ret;</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    else</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+        return 0;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+buf_inc_len(struct buffer *buf, int inc)</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    if (!buf_safe_bidir(buf, inc))</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        return false;</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    buf-&gt;len +=3D inc;</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    return true;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+uint8_t *</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+buf_prepend(struct buffer *buf, ssiz=
+e_t size)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    if (!buf_valid(buf) || s=
+ize &lt; 0 || size &gt; buf-&gt;offset)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        return NULL;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    buf=
+-&gt;offset -=3D (int)size;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    buf-&gt;len +=3D (int)size;</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    return BPTR(buf);</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+buf_advance(struct buffer *buf=
+, ssize_t size)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!buf_valid(buf=
+) || size &lt; 0 || buf-&gt;len &lt; size)</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+        return false;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ buf-&gt;offset +=3D (int)size;</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    buf-&gt;len -=3D (int)size;</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+    return true;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+uint8_t *</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+buf_write_alloc(struct buf=
+fer *buf, size_t size)</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint8_t *re=
+t;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!buf_safe=
+(buf, size))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return NULL;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    ret =3D BPTR(buf) + buf-&gt;le=
+n;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    buf-&gt;len +=
+=3D (int)size;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    r=
+eturn ret;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+uint8_t *</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+buf_read_alloc(struct buffer *buf, int size)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    uint8_t *ret;</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+    if (size &lt; 0 || buf-&gt;len &lt; size)</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        return NULL;</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    ret =3D BPTR(buf);</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    buf-&gt;offset +=3D size;</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    buf-&gt;len -=3D size;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    return ret;</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+buf_write(str=
+uct buffer *dest, const void *src, size_t size)</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+    uint8_t *cp =3D buf_write_alloc(dest, size);</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    if (!cp)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        return false;</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    memcpy(cp, src, size);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    return true;</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+buf_write_prepend(struct buffer *dest, c=
+onst void *src, int size)</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint8_t =
+*cp =3D buf_prepend(dest, size);</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    if (!cp)</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+return false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    memcpy(cp, src, =
+size);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    return tr=
+ue;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+buf_write_u8(struct buffer *dest, uint8_t data)</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+    return buf_write(dest, &amp;data, sizeof(uint8_t));</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++buf_write_u16(struct buffer *dest, uint16_t data)</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    uint16_t u16 =3D htons(data);</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+    return buf_write(dest, &amp;u16, sizeof(uint=
+16_t));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+buf_write_u32(struct buffer *dest, uint32_t data)</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    uint32_t u32 =3D htonl(data);</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    return buf_write(dest, &amp;u32, s=
+izeof(uint32_t));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+buf_write_u64(struct buffer *dest, uint64_t data)</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    uint64_t u64 =3D htonll(data);</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+    return buf_write(dest,=
+ &amp;u64, sizeof(uint64_t));</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+buf_copy_n(struct buffer *dest, struct bu=
+ffer *src, int n)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const uint8_t *c=
+p =3D buf_read_alloc(src, n);</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+    if (!cp)</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        ret=
+urn false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+    return buf_write(de=
+st, cp, n);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+buf_copy_range(struct buffer *dest, int dest_index, const st=
+ruct buffer *src, int src_index,</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+               int src_len)</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    if (src_index &lt; 0 || src_len &lt; 0 || src_index + src_len &gt; s=
+rc-&gt;len || dest_index &lt; 0</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        || dest-&gt;offset + dest_index + src_len &gt; dest-&gt=
+;capacity)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        return false;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    memcpy(dest-&gt;data + dest-&gt=
+;offset + dest_index, src-&gt;data + src-&gt;offset + src_index, src_len);<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (dest_index +=
+ src_len &gt; dest-&gt;len)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  dest-&gt;len =3D dest_index + src_len;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    return true;</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+buf_copy_excess(struct buffer *dest, struct buff=
+er *src, int len)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (len &lt; 0)<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        return false;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+    if (src-&gt;len &gt; len)</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        struct buffer b =3D *src;</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        src-&gt;len =3D len;</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+        if (!buf_advance(&a=
+mp;b, len))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            return=
+ false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        return buf_cop=
+y(dest, &amp;b);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    else</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        return true;</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+buf_read(struct buffer *src, vo=
+id *dest, int size)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    const uint8_t =
+*cp =3D buf_read_alloc(src, size);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    if (!cp)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  return false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    memcpy(dest, c=
+p, size);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    return=
+ true;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+int</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+buf_read_u8(struct buffer *buf)</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    int ret =3D buf_peek_u8(buf);</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+    if (ret &gt;=3D 0)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        buf_advance(buf, 1);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    return ret;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+int</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+buf_read_u16(struct buffer *buf)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    uint16_t ret;</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+    if (!buf_read(buf, &amp;ret, sizeof(uint16_t)))</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        return -1;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+    return ntohs(ret);</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+uint32_t</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+buf_read_u32(struct buffe=
+r *buf, bool *good)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    uint32_t ret;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!buf_read(bu=
+f, &amp;ret, sizeof(uint32_t)))</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      if (good)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            *g=
+ood =3D false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+   }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return =
+0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    else</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        if (good)</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+            *good =3D true;</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        return ntohl(ret);</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+uint64_t</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+buf_read_u64(struct buffer *buf, bool *good)</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    uint64_t ret;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    if (!buf_read(buf, &amp;ret, sizeof(u=
+int64_t)))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (good)</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+            *good =3D false;</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        return 0;</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    else</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      if (good)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            *g=
+ood =3D true;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return n=
+tohll(ret);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++buf_string_match(const struct buffer *src, const void *match, int size)</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    if (size !=3D src-&gt;len)</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        return false;</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    return memcmp(CBPTR(src), match, size) =3D=3D 0;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+buf_string_match_head(const struct buffer *src, const void *match, int s=
+ize)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    if (size &lt; 0 || size &gt; =
+src-&gt;len)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return false;=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    return memcmp(CBPTR(src), mat=
+ch, size) =3D=3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+#if defined(__GNUC__) || defined(__cl=
+ang__)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#pragma GCC d=
+iagnostic pop</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif=
+</span><br><span>diff --git a/src/openvpn/buffer=2Eh b/src/openvpn/buffer=
+=2Eh</span><br><span>index 09ef677=2E=2E96c245d 100644</span><br><span>--- =
+a/src/openvpn/buffer=2Eh</span><br><span>+++ b/src/openvpn/buffer=2Eh</span=
+><br><span>@@ -744,22 +744,7 @@</span><br><span>  * @param data  Pointer to=
+ data to zeroise=2E</span><br><span>  * @param len   Length of data, in byt=
+es=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-static inline void</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-secure_memzero(void *data, size_t len)</span><br><span style=3D"color: hs=
+l(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#=
+if defined(_WIN32)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+ SecureZeroMemory(data, len);</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-#elif defined(__GNUC__) || defined(__clang__)</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    memset(data, 0, len);</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-    __asm__ __volatile__(&quot;&quot; :=
+ : &quot;r&quot;(data) : &quot;memory&quot;);</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-#else</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-    volatile char *p =3D (volatile char *)data;</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    while (len--)</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-        *p++ =3D 0;</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-#e=
+ndif</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+void secure_memzero(void *data, siz=
+e_t len);</span><br><span> </span><br><span> /**</span><br><span>  * printf=
+-style append to a buffer with overflow check=2E</span><br><span>@@ -1009,1=
+9 +994,7 @@</span><br><span>  * @return true if the resulting length would =
+remain non-negative and within</span><br><span>  *         the allocated ca=
+pacity=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-static inline bool</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-buf_safe_bidir(const struct buffer *buf, int len)</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-    if (buf_valid(buf) &amp;&amp; buf_size_valid_signed(len))=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-        int newlen =3D buf-&gt;len + =
+len;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        return ne=
+wlen &gt;=3D 0 &amp;&amp; buf-&gt;offset + newlen &lt;=3D buf-&gt;capacity;=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-    else</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-        return false;</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+bool buf_safe_bidir(const=
+ struct buffer *buf, int len);</span><br><span> </span><br><span> /**</span=
+><br><span>  * Return the number of bytes that can still be appended to the=
+ buffer=2E</span><br><span>@@ -1034,23 +1007,7 @@</span><br><span>  * @retu=
+rn Number of bytes available for appending, or 0 if \c buf is</span><br><sp=
+an>  *         invalid=2E</span><br><span>  */</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-static inline size_t</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-buf_forward_capacity(const struct buffer *buf)</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-    if (buf_valid(buf))</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-        int ret =3D buf-&gt;capacity - (buf-&gt;offset + bu=
+f-&gt;len);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        if=
+ (ret &lt; 0)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        =
+{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            ret =3D =
+0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        }</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-        return (size_t)ret;</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    else</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-        return 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+size_t buf_forward_capacity(const=
+ struct buffer *buf);</span><br><span> </span><br><span> /**</span><br><spa=
+n>  * Return the total number of bytes available from the current offset to=
+ the</span><br><span>@@ -1063,23 +1020,7 @@</span><br><span>  *</span><br><=
+span>  * @return Capacity minus offset, or 0 if \c buf is invalid=2E</span>=
+<br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-static =
+inline size_t</span><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_forw=
+ard_capacity_total(const struct buffer *buf)</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    if (buf_valid(buf))</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        int=
+ ret =3D buf-&gt;capacity - buf-&gt;offset;</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-        if (ret &lt; 0)</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-            ret =3D 0;</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-        return (size_t)ret;</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    else<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-        return 0;</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+s=
+ize_t buf_forward_capacity_total(const struct buffer *buf);</span><br><span=
+> </span><br><span> /**</span><br><span>  * Return the number of bytes avai=
+lable for prepending to the buffer=2E</span><br><span>@@ -1115,16 +1056,7 @=
+@</span><br><span>  *</span><br><span>  * @return true on success, false if=
+ the adjustment would violate bounds=2E</span><br><span>  */</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-static inline bool</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-buf_inc_len(struct buffer *buf, int inc=
+)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-    if (!buf_safe_bidir(buf, inc))</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        return false;</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    buf-&gt;len +=3D inc;</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-    return true;</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+boo=
+l buf_inc_len(struct buffer *buf, int inc);</span><br><span> </span><br><sp=
+an> /**</span><br><span>  * Make space at the front of a buffer for prepend=
+ing data=2E</span><br><span>@@ -1138,17 +1070,7 @@</span><br><span>  * @ret=
+urn Pointer to the newly reserved space (new content start), or NULL</span>=
+<br><span>  *         if \c buf is invalid or there is insufficient prepend=
+ capacity=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-static inline uint8_t *</span><br><span style=3D"color: hsl(0, =
+100%, 40%);">-buf_prepend(struct buffer *buf, ssize_t size)</span><br><span=
+ style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    if (!buf_valid(buf) || size &lt; 0 || size &gt; buf-&=
+gt;offset)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-        return NULL;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    buf-&gt;offset -=3D (int)size;</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-    buf-&gt;len +=3D (int)size=
+;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return BPTR(buf)=
+;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+uint8_t * buf_prepend(struct buffer *b=
+uf, ssize_t size);</span><br><span> </span><br><span> /**</span><br><span> =
+ * Advance the content start of a buffer, consuming bytes from the front=2E=
+</span><br><span>@@ -1161,17 +1083,7 @@</span><br><span>  * @return true on=
+ success, false if \c buf is invalid or \c size exceeds</span><br><span>  *=
+         the current length=2E</span><br><span>  */</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-static inline bool</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-buf_advance(struct buffer *buf, ssize_t size)<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    if (!buf_valid(buf) || size &lt; 0 || =
+buf-&gt;len &lt; size)</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        return =
+false;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    buf-&gt;offset +=3D (int)si=
+ze;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    buf-&gt;len -=
+=3D (int)size;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ret=
+urn true;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+bool buf_advance(struct buffer=
+ *buf, ssize_t size);</span><br><span> </span><br><span> /**</span><br><spa=
+n>  * Reserve space at the end of a buffer for writing=2E</span><br><span>@=
+@ -1185,18 +1097,7 @@</span><br><span>  * @return Pointer to the start of t=
+he reserved space, or NULL if there is</span><br><span>  *         insuffic=
+ient capacity=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-static inline uint8_t *</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-buf_write_alloc(struct buffer *buf, size_t size)</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    uint8_t *ret;</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-    if (!buf_safe(buf, size))</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-        return NULL;</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+ret =3D BPTR(buf) + buf-&gt;len;</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-    buf-&gt;len +=3D (int)size;</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-    return ret;</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+uin=
+t8_t * buf_write_alloc(struct buffer *buf, size_t size);</span><br><span> <=
+/span><br><span> /**</span><br><span>  * Consume bytes from the front of a =
+buffer for reading=2E</span><br><span>@@ -1210,19 +1111,7 @@</span><br><spa=
+n>  * @return Pointer to the start of the consumed region, or NULL if \c si=
+ze</span><br><span>  *         is negative or exceeds the current length=2E=
+</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+static inline uint8_t *</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-buf_read_alloc(struct buffer *buf, int size)</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-    uint8_t *ret;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    if (size &lt; 0 || buf-&gt;len &lt; size)</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-        return NULL;</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    ret =
+=3D BPTR(buf);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    buf=
+-&gt;offset +=3D size;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    buf-&gt;len -=3D size;</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-    return ret;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+uint8_t * buf_read=
+_alloc(struct buffer *buf, int size);</span><br><span> </span><br><span> /*=
+*</span><br><span>  * Append data to a buffer=2E</span><br><span>@@ -1235,1=
+7 +1124,7 @@</span><br><span>  *</span><br><span>  * @return true on succes=
+s, false if there is insufficient capacity=2E</span><br><span>  */</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-static inline bool</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-buf_write(struct buffer *dest, co=
+nst void *src, size_t size)</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    uint8_t *c=
+p =3D buf_write_alloc(dest, size);</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-    if (!cp)</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        retu=
+rn false;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-    memcpy(cp, src, size);</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return true;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+bool buf_write(struct buffer *dest, const void=
+ *src, size_t size);</span><br><span> </span><br><span> #if defined(__GNUC_=
+_) || defined(__clang__)</span><br><span> #pragma GCC diagnostic push</span=
+><br><span>@@ -1264,17 +1143,7 @@</span><br><span>  *</span><br><span>  * @=
+return true on success, false if there is insufficient prepend capacity=2E<=
+/span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-s=
+tatic inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_=
+write_prepend(struct buffer *dest, const void *src, int size)</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-    uint8_t *cp =3D buf_prepend(dest, size);</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-    if (!cp)</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-        return false;</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-    memcpy(cp, src, size);</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-    return true;</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool buf_write_p=
+repend(struct buffer *dest, const void *src, int size);</span><br><span> </=
+span><br><span> /**</span><br><span>  * Append a uint8_t to a buffer=2E</sp=
+an><br><span>@@ -1284,11 +1153,7 @@</span><br><span>  *</span><br><span>  *=
+ @return true on success, false if there is insufficient capacity=2E</span>=
+<br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-static =
+inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_write_=
+u8(struct buffer *dest, uint8_t data)</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+return buf_write(dest, &amp;data, sizeof(uint8_t));</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+bool buf_write_u8(struct buffer *dest, uint8_t data);</span><=
+br><span> </span><br><span> /**</span><br><span>  * Append a uint16_t to a =
+buffer in network byte order=2E</span><br><span>@@ -1298,12 +1163,7 @@</spa=
+n><br><span>  *</span><br><span>  * @return true on success, false if there=
+ is insufficient capacity=2E</span><br><span>  */</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-static inline bool</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-buf_write_u16(struct buffer *dest, uint16_t data)<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    uint16_t u16 =3D htons(data);</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-    return buf_write(dest, &am=
+p;u16, sizeof(uint16_t));</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool buf_write=
+_u16(struct buffer *dest, uint16_t data);</span><br><span> </span><br><span=
+> /**</span><br><span>  * Append a uint32_t to a buffer in network byte ord=
+er=2E</span><br><span>@@ -1313,12 +1173,7 @@</span><br><span>  *</span><br>=
+<span>  * @return true on success, false if there is insufficient capacity=
+=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-static inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+buf_write_u32(struct buffer *dest, uint32_t data)</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-    uint32_t u32 =3D htonl(data);</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-    return buf_write(dest, &amp;u32, sizeof(uint32_t));=
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+bool buf_write_u32(struct buffer *dest,=
+ uint32_t data);</span><br><span> </span><br><span> /**</span><br><span>  *=
+ Append a uint64_t to a buffer in network byte order=2E</span><br><span>@@ =
+-1328,12 +1183,7 @@</span><br><span>  *</span><br><span>  * @return true on=
+ success, false if there is insufficient capacity=2E</span><br><span>  */</=
+span><br><span style=3D"color: hsl(0, 100%, 40%);">-static inline bool</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_write_u64(struct buffe=
+r *dest, uint64_t data)</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    uint64_t u64 =
+=3D htonll(data);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+return buf_write(dest, &amp;u64, sizeof(uint64_t));</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+bool buf_write_u64(struct buffer *dest, uint64_t data);</span=
+><br><span> </span><br><span> /**</span><br><span>  * Copy the content of o=
+ne buffer to the end of another=2E</span><br><span>@@ -1361,16 +1211,7 @@</=
+span><br><span>  * @return true on success, false if \c src has fewer than =
+\c n bytes or</span><br><span>  *         \c dest has insufficient capacity=
+=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-static inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+buf_copy_n(struct buffer *dest, struct buffer *src, int n)</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-    const uint8_t *cp =3D buf_read_alloc(src, n);</span><b=
+r><span style=3D"color: hsl(0, 100%, 40%);">-    if (!cp)</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-        return false;</span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-    return buf_write(dest, cp, n);</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+b=
+ool buf_copy_n(struct buffer *dest, struct buffer *src, int n);</span><br><=
+span> </span><br><span> /**</span><br><span>  * Copy a range of bytes from =
+one buffer into a specific position in another=2E</span><br><span>@@ -1388,=
+22 +1229,7 @@</span><br><span>  *</span><br><span>  * @return true on succe=
+ss, false if any index or length is out of range=2E</span><br><span>  */</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-static inline bool</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_copy_range(struct buffe=
+r *dest, int dest_index, const struct buffer *src, int src_index,</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-               int src_len)</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    if (src_index &lt; 0 || src_len &lt; 0 =
+|| src_index + src_len &gt; src-&gt;len || dest_index &lt; 0</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-        || dest-&gt;offset + dest_in=
+dex + src_len &gt; dest-&gt;capacity)</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+        return false;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    memcpy(dest-=
+&gt;data + dest-&gt;offset + dest_index, src-&gt;data + src-&gt;offset + sr=
+c_index, src_len);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+ if (dest_index + src_len &gt; dest-&gt;len)</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-        dest-&gt;len =3D dest_index + src_len;</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    return true;</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool bu=
+f_copy_range(struct buffer *dest, int dest_index, const struct buffer *src,=
+ int src_index, int src_len);</span><br><span> </span><br><span> /**</span>=
+<br><span>  * Truncate \c src to \c len bytes and copy any excess to \c des=
+t=2E</span><br><span>@@ -1418,28 +1244,7 @@</span><br><span>  *</span><br><=
+span>  * @return true on success, false if \c len is negative or copying fa=
+ils=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40=
+%);">-static inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-buf_copy_excess(struct buffer *dest, struct buffer *src, int len)</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"c=
+olor: hsl(0, 100%, 40%);">-    if (len &lt; 0)</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-        return false;</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if =
+(src-&gt;len &gt; len)</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        struct =
+buffer b =3D *src;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
+     src-&gt;len =3D len;</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-        if (!buf_advance(&amp;b, len))</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-            return false;</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-        return buf_copy(dest, &amp;b);</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-    else</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span=
+><br><span style=3D"color: hsl(0, 100%, 40%);">-        return true;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+bool buf_copy_excess(struct buffer *dest, struct buffer *src,=
+ int len);</span><br><span> </span><br><span> /**</span><br><span>  * Read =
+bytes from the front of a buffer into a caller-supplied destination=2E</spa=
+n><br><span>@@ -1452,17 +1257,7 @@</span><br><span>  *</span><br><span>  * =
+@return true on success, false if \c src has fewer than \c size bytes=2E</s=
+pan><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-sta=
+tic inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%);">-buf_re=
+ad(struct buffer *src, void *dest, int size)</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    const uint8_t *cp =3D buf_read_alloc(src, size);</span><br><span sty=
+le=3D"color: hsl(0, 100%, 40%);">-    if (!cp)</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-        return false;</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    mem=
+cpy(dest, cp, size);</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+   return true;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+bool buf_read(struct buf=
+fer *src, void *dest, int size);</span><br><span> </span><br><span> /**</sp=
+an><br><span>  * Return the first byte of the buffer without consuming it=
+=2E</span><br><span>@@ -1491,16 +1286,7 @@</span><br><span>  *</span><br><s=
+pan>  * @return The byte value (0=E2=80=93255), or -1 if the buffer is empt=
+y=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-static inline int</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+buf_read_u8(struct buffer *buf)</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    int re=
+t =3D buf_peek_u8(buf);</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-    if (ret &gt;=3D 0)</span><br><span style=3D"color: hsl(0, 100%, 40%);=
+">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        buf_a=
+dvance(buf, 1);</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return ret;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+int buf_read_u8(struct buffer *buf);</span><br=
+><span> </span><br><span> /**</span><br><span>  * Read and consume a uint16=
+_t from the front of a buffer=2E</span><br><span>@@ -1512,16 +1298,7 @@</sp=
+an><br><span>  * @return The host-byte-order value, or -1 if the buffer has=
+ fewer than 2</span><br><span>  *         bytes=2E</span><br><span>  */</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-static inline int</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-buf_read_u16(struct buffer *b=
+uf)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-    uint16_t ret;</span><br><span styl=
+e=3D"color: hsl(0, 100%, 40%);">-    if (!buf_read(buf, &amp;ret, sizeof(ui=
+nt16_t)))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-        return -1;</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-    return ntohs(ret);</span><br><span style=3D=
+"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+int buf_read_u16(struct buffer *buf);</span><br><span> </span><b=
+r><span> /**</span><br><span>  * Read and consume a uint32_t from the front=
+ of a buffer=2E</span><br><span>@@ -1534,27 +1311,7 @@</span><br><span>  * =
+@return The host-byte-order value, or 0 if the buffer has fewer than 4</spa=
+n><br><span>  *         bytes (check \c *good to distinguish from a legitim=
+ate zero)=2E</span><br><span>  */</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-static inline uint32_t</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-buf_read_u32(struct buffer *buf, bool *good)</span><br><span s=
+tyle=3D"color: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    uint32_t ret;</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-    if (!buf_read(buf, &amp;ret, sizeof(uint32_t)))</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-        if (good)</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-            *good =3D false;</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-        return 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    else</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        if (good)</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-            *good =3D true;</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%=
+, 40%);">-        return ntohl(ret);</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+uint32_t buf_read_u=
+32(struct buffer *buf, bool *good);</span><br><span> </span><br><span> /**<=
+/span><br><span>  * Read and consume a uint64_t from the front of a buffer=
+=2E</span><br><span>@@ -1567,27 +1324,7 @@</span><br><span>  * @return The =
+host-byte-order value, or 0 if the buffer has fewer than 8</span><br><span>=
+  *         bytes (check \c *good to distinguish from a legitimate zero)=2E=
+</span><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+static inline uint64_t</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
+-buf_read_u64(struct buffer *buf, bool *good)</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-    uint64_t ret;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+    if (!buf_read(buf, &amp;ret, sizeof(uint64_t)))</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-        if (good)</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+            *good =3D false;</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
+   return 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-    else</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-        if (good)</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-            *good =3D true;</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+       return ntohll(ret);</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+uint64_t buf_read_u64(struct =
+buffer *buf, bool *good);</span><br><span> </span><br><span> /** Return tru=
+e if buffer contents are equal */</span><br><span> static inline bool</span=
+><br><span>@@ -1600,29 +1337,13 @@</span><br><span>  * Compare src buffer c=
+ontents with match=2E</span><br><span>  * *NOT* constant time=2E Do not use=
+ when comparing HMACs=2E</span><br><span>  */</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-static inline bool</span><br><span style=3D"color: =
+hsl(0, 100%, 40%);">-buf_string_match(const struct buffer *src, const void =
+*match, int size)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (size !=3D src-&g=
+t;len)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-        return false;</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"=
+color: hsl(0, 100%, 40%);">-    return memcmp(CBPTR(src), match, size) =3D=
+=3D 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+bool buf_string_match(const struc=
+t buffer *src, const void *match, int size);</span><br><span> </span><br><s=
+pan> /**</span><br><span>  * Compare first size bytes of src buffer content=
+s with match=2E</span><br><span>  * *NOT* constant time=2E Do not use when =
+comparing HMACs=2E</span><br><span>  */</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-static inline bool</span><br><span style=3D"color: hsl(0,=
+ 100%, 40%);">-buf_string_match_head(const struct buffer *src, const void *=
+match, int size)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (size &lt; 0 || si=
+ze &gt; src-&gt;len)</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
+   {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        return fa=
+lse;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-    return memcmp(CBPTR(src), mat=
+ch, size) =3D=3D 0;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-}<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool buf_string_matc=
+h_head(const struct buffer *src, const void *match, int size);</span><br><s=
+pan> </span><br><span> #if defined(__GNUC__) || defined(__clang__)</span><b=
+r><span> #pragma GCC diagnostic pop</span><br><span>@@ -1970,18 +1691,7 @@<=
+/span><br><span>  *</span><br><span>  * @param a  The arena to free=2E</spa=
+n><br><span>  */</span><br><span style=3D"color: hsl(0, 100%, 40%);">-stati=
+c inline void</span><br><span style=3D"color: hsl(0, 100%, 40%);">-gc_free(=
+struct gc_arena *a)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (a-&gt;list)</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-        x_gc_free(a);</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hs=
+l(0, 100%, 40%);">-    if (a-&gt;list_special)</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: hsl(0, 100%,=
+ 40%);">-        x_gc_freespecial(a);</span><br><span style=3D"color: hsl(0=
+, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(0, 100%, 40%);">-=
+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void gc_free(struc=
+t gc_arena *a);</span><br><span> </span><br><span> /**</span><br><span>  * =
+Free all allocations in a garbage collection arena and reinitialise it=2E</=
+span><br><span>diff --git a/src/openvpn/error=2Ec b/src/openvpn/error=2Ec</=
+span><br><span>index 18d0b57=2E=2Efc9c8bd 100644</span><br><span>--- a/src/=
+openvpn/error=2Ec</span><br><span>+++ b/src/openvpn/error=2Ec</span><br><sp=
+an>@@ -382,6 +382,12 @@</span><br><span>  * Apply muting filter=2E</span><b=
+r><span>  */</span><br><span> bool</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+msg_test(msglvl_t flags)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+    return check_debug_level(flags) &amp;&amp; dont_mute(flags);</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+bool</span><br><span> dont_mute(msglvl_t flags)</span><br><span> =
+{</span><br><span>     bool ret =3D true;</span><br><span>@@ -416,6 +422,12=
+ @@</span><br><span> }</span><br><span> </span><br><span> void</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+assert_failed_nocond(const char =
+*filename, int line)</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_failed=
+(filename, line, NULL);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+void</span><br><span> assert_fail=
+ed(const char *filename, int line, const char *condition)</span><br><span> =
+{</span><br><span>     if (condition)</span><br><span>diff --git a/src/open=
+vpn/error=2Eh b/src/openvpn/error=2Eh</span><br><span>index 91d4ffe=2E=2E6f=
+b2604 100644</span><br><span>--- a/src/openvpn/error=2Eh</span><br><span>++=
++ b/src/openvpn/error=2Eh</span><br><span>@@ -227,13 +227,20 @@</span><br><=
+span>         }                                          \</span><br><span>=
+     } while (false)</span><br><span> #else</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-#define ASSERT(x)                                    =
+\</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    do              =
+                                 \</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-    {                                                \</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-        if (!(x))            =
+                        \</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-        {                                            \</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-            assert_failed(__FILE__, __=
+LINE__, NULL); \</span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
+   }                                            \</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+assert_failed_nocond(const char *filename, int line)</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+#ifndef _MSC_VER</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    __attribute__((__noreturn_=
+_))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    ;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+#define ASSERT(x)                             \</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    do                          =
+              \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+{                                         \</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        if (!(x))                             \</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+        {              =
+                       \</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+            assert_failed_nocond(__FILE__, __LINE__); \</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        }                         =
+            \</span><br><span>     } while (false)</span><br><span> #endif<=
+/span><br><span> </span><br><span>@@ -256,11 +263,7 @@</span><br><span> }</=
+span><br><span> </span><br><span> /** Return true if flags represent an ena=
+bled, not muted log level */</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-static inline bool</span><br><span style=3D"color: hsl(0, 100%, 40%)=
+;">-msg_test(msglvl_t flags)</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-{</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    return ch=
+eck_debug_level(flags) &amp;&amp; dont_mute(flags);</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-}</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+bool msg_test(msglvl_t flags);</span><br><span> </span><br><s=
+pan> #if PORT_SHARE</span><br><span> /* Call if we forked */</span><br><spa=
+n>diff --git a/tests/unit_tests/openvpn/mock_msg=2Ec b/tests/unit_tests/ope=
+nvpn/mock_msg=2Ec</span><br><span>index 456b859=2E=2E8a1c720 100644</span><=
+br><span>--- a/tests/unit_tests/openvpn/mock_msg=2Ec</span><br><span>+++ b/=
+tests/unit_tests/openvpn/mock_msg=2Ec</span><br><span>@@ -144,6 +144,12 @@<=
+/span><br><span> }</span><br><span> </span><br><span> bool</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+msg_test(msglvl_t flags)</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    return check_debug_level(flags) &amp;&amp; do=
+nt_mute(flags);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+bool</span><br><span> dont_mute(msglvl_t =
+flags)</span><br><span> {</span><br><span>     return true;</span><br></pre=
+><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/24=
+69?usp=3Demail">change 2469</a>=2E To unsubscribe, or for help writing mail=
+ filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Dem=
+ail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/Emai=
+lMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eor=
+g/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet=
+/c/openvpn/+/2469?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Cha=
+nge"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: =
-newchange </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn </div=
->
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"d=
-isplay:none"> Gerrit-Change-Id: Icb13d514b1258eedfcf59d2be8c4626840626e24 <=
-/div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2468 </div>
-<div s=
-tyle=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none=
-"> Gerrit-Owner: Herman Semenoff </div>
-<div style=3D"display:none"> Gerrit=
--Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div styl=
-e=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esour=
-ceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arn=
-e Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newcha=
+nge </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div=
+ style=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display=
+:none"> Gerrit-Change-Id: Ib37dba4526202605a40122695ef0a652598d9970 </div>
+=
+<div style=3D"display:none"> Gerrit-Change-Number: 2469 </div>
+<div style=
+=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> G=
+errit-Owner: Herman Semenoff </div>
+<div style=3D"display:none"> Gerrit-Rev=
+iewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D=
+"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourcefo=
+rge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Arne Sc=
+hwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
 </body></html>
---98BJ0pmolhw=--
+--uoRMfk6n16A=--
 
 
---===============8847663635348864555==
+--===============6012384539488862435==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8847663635348864555==
+--===============6012384539488862435==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -694,5 +2523,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8847663635348864555==--
+--===============6012384539488862435==--
 
