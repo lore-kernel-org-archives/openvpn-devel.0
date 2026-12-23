@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B86A606A31A
-	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AC7606A31A
+	for <openvpn-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=OuJn9j+7;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=WMAWYf7t;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=l9XEm24U;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=EViNHN4d
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=dgZFECnv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=Iyh9Z1gS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=O8Y/RuOY;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=YKXPXXd0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tRZTirs8yjbShFwcGP0OTpvSzwRiMI73SARflzb1Rzw=; b=OuJn9j+7NatNZg5c5NrJIbxKO6
-	nP5bN/Ivby29kc4sR0L0IJqzFImpk6CsFrEzKJBEm7Mulsuyg8eBAdfqtEatdl6ok4Q/SrRHRlgPW
-	3O9X6pHtwGw+BCOudAUZtNC1QMGNFqqiDxZs88r6TzVrMNDm8+d8EmN+YzTxySqSRqUY=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=2BFFr3JcmHC06GmztNW2s10FdZr7XlGEMANxbPUlXUw=; b=dgZFECnvgGp4oaRRAnwHFCpuuo
+	fLFnvMx7EDGlfmBT43HQC9gsjJswuQelx252PUF6RCLwGo+uAJOa1q4NxbMHbcYCwWd345ib5Y1/Y
+	bdsyC72V5tCmEtUwONISd8Xk2pR3T4JlmXw/rtVrgpY5aSmeNm1Jz0TVSazCjGRFUrQA=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgCI7-000000002TZ-2N0Y;
-	Wed, 23 Dec 2026 02:41:23 +0000
+	id 1xgCNU-000000003iI-3OtK;
+	Wed, 23 Dec 2026 02:46:56 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xgCHt-000000002S1-0byZ
+ (envelope-from <gerrit@openvpn.net>) id 1xgCNT-000000003i9-1V1D
  for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 02:41:09 +0000
+ Wed, 23 Dec 2026 02:46:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
  Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=O0y6aG/XMK0RHbMenv3JiOYNXN6SRSC/id2xtYOrmus=; b=WMAWYf7tn6ngEwVVx3xXtMi7xc
- 8mfk9a+/2bRjtYfbPbTFT3mWgJFB6UmC5ALNkG5XyhwkACLp6Iytips9qrdSBAcSjUeZyhyzx42Jx
- v7GS/4fvNXTVTmEmjYz0qHyCJHGfzzoVBCipRtMNVRqpPCLy2cZIDbduPLxKfDm+EZHM=;
+ bh=dWIc/wRnshdH8tOlFO2Cx6tmNSQpA0Veau082wxBzzE=; b=Iyh9Z1gSfFSP6L+CwsF+HoGzX/
+ 14vUhl2XFSlsgU7NQcESImZTcPfCJr2iLr8AGhBWVeoNKtb2+7xoSVskvQ7X9G8keyG1IwnP1DNVk
+ Sri2vDCZg/4UwkSfsqdXfYDGsRqV5P/kL+uV/sr10xUqXh9n4r0r5mRlOh7M5wfDHItc=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,90 +45,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=O0y6aG/XMK0RHbMenv3JiOYNXN6SRSC/id2xtYOrmus=; b=l9XEm24UsZa2AqXKmtQN0PHJvK
- jYBo6t/qh5Nwbc/PIANqcgM0K8tlmykgdpNLrN/DLr/xtXawGws9imvdlMxFYvg4z04+bQL7mekw1
- NMwqh5Dy/lco19JdyqhlhpwTCj76mrUhiHZ1JwHmrih4K5diioXOc4WFtBcoeT+Ocxqs=;
-Received: from mail-wr1-f41.google.com ([209.85.221.41])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=dWIc/wRnshdH8tOlFO2Cx6tmNSQpA0Veau082wxBzzE=; b=O8Y/RuOYAUnAW/4w6M5Z7730aS
+ PIvd1I3raE2biz58CnGDeXamwuvLw92b4gbglG/nGbckoWCAG+E9Rst+1KMkC1hMMoD0Fv9qgJMNd
+ s260EIGymxRij8wJd1CsvDueIXYWVowE9TMrCS1pbG5G8yF4LvYtv9oQqMdXaqx1bfBY=;
+Received: from mail-wr1-f51.google.com ([209.85.221.51])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xgCHj-000000005Eg-0d3R for openvpn-devel@lists.sourceforge.net;
- Wed, 23 Dec 2026 02:41:02 +0000
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4f13c94e364so414121f8f.0
+ id 1xgCNR-000000007Og-0z6N for openvpn-devel@lists.sourceforge.net;
+ Wed, 23 Dec 2026 02:46:55 +0000
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4f10ba7c8e8so846053f8f.0
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 22 Dec 2026 18:40:59 -0800 (PST)
+ Tue, 22 Dec 2026 18:46:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1797993652; x=1798598452; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1797994007; x=1798598807; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=O0y6aG/XMK0RHbMenv3JiOYNXN6SRSC/id2xtYOrmus=;
- b=EViNHN4d2dgrhQSeJnD+peODQGVTlxtqgGrUoEl+V9EgTT8SoaSvpRN72CtXfJmyEz
- ZUT6vx2IRs/KoOLfLEHiTbCU8+hllkt3hrfaKVl2xjuA/JfWQlen6sGFPrwDcq7szFhX
- ge+LKQm82aKkJTSn88i2cJvqw9KgiCUxu6HzZxfTr4bhdivo7rwN8dpFK8S5DP2bAd/v
- rHkxjbooAxBDW+tet3UtO+GFD+S/CzkSD/7V6hN/aQowzK5LtuXeC8+BMVd9bydQZlhd
- FsPLCTijb/cMFvwhfman6fzx6CN3GDi2CjDctZ57qy8LuZGVTw9dkQi5PBouqadV8W8U
- NY1w==
+ bh=dWIc/wRnshdH8tOlFO2Cx6tmNSQpA0Veau082wxBzzE=;
+ b=YKXPXXd0Xc6ifyh5fE+y5tRxHAzg1CfyXytc0F/0I5RInvOKVaP6IxZufB6MF1go1s
+ 39EnhoQWArWDfirfSzllqSODP6Reks46QfSWq8hL3TU3mdM9E9d2Ym5n3p0s1PgDaGPa
+ Db5UfNflzzXiUbMu+ryYBcU7MvTM+Ou2DVXJa33ZdTZMoY/lJmtaODTcMqiqvrj7qd1i
+ jPlDDH8n7WkgvtgQe8+d2015xoUrU3LjORWfaFeIjHs1OrOWqu5ZUj92+LMO2ya29OeL
+ p3X7Mk0+8uIs9XdCHmZwtI+C4ffDCQwTsvwDCnPh0fbCR6bG+OSZZf+KwYFTIxN+ACIh
+ trCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797993652; x=1798598452;
+ d=1e100.net; s=20260707; t=1797994007; x=1798598807;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
  :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=O0y6aG/XMK0RHbMenv3JiOYNXN6SRSC/id2xtYOrmus=;
- b=q3GZtYEkw1rgxWNbORdmKRmghJeBZpUAw4auB0w6+A+KDVQSWRN6+P3qtwUuDi3NU9
- 4JtNw3v25PRnRUu6in/sgIceQr69D2vFXAsK6PUCTvq3xRCc/oqElZOBqyZFGec6K0Yv
- 95W5NfuBX4fpLDzmBtf5bTNqbkY/kUXgzV2AiPcL5Mu4a3JN/wPm5XTLJMJ5eMNaBudA
- 8Wg0FwziBD71HSkHyAuVXwaiyPUzmPYLgR1ERFIJ6mSsvO8aa6D35I3XnRdoevULOU4n
- dF4ZHTDBBPxJ8zpwYe27z34M9SRrlu7M2InlcduB538U2O+Ub78y9k+y3y1MC+HtJoz4
- /ngg==
-X-Gm-Message-State: AB4q+uGxM3SCJSboBaRaSI1eSYBHDtG0lmtd0eMN1uk+87YT7tBODP9p
- XQHvsM/xk9piVY5I4GeqI9kKnwEgiCDO5eBdEArPh1d4zWfIRXQD42o6A1f65rtNAju5ZeoMOl9
- QGF6ULXzZdbC1GxjEBbN35H353a+q34tPcf0StudysQ/Xk7kt0NW1OqBNwNrAXsBJ62r19/cz0b
- pqwTUuOg==
-X-Gm-Gg: AZFdTZemIDtlsdoiNPxCYrNvu2TBwVWhD0LN18ty9EqBeT7vYNQWWz/y3kgEtBaPAYi
- S1mVCIMSIzDOawcy/65BYYPkhzvXl17CS4vILbEJb6RGKBPDvUIZcgbxhsDvWIbQYWi7FBoAdU0
- SpWOCvIKF+cPnLqrxXB/KXIRULO/1uTi06SkAcbjcpDxCgY3CPZ3IIb0HTUq2jeMUoZSddFEj8c
- Ms+yH9FhUxvM/9IH9yeVQKZSGrOSQbN+4VN3hY16zmDWTKpSq/w/4WtMVP/6qX9iAI52UEuzcx6
- a8Jabg9+VodMkQzNYbTzBsNuhKT2pm0UNODvGJQxokTcOGuHUgd4a9c9uTup7J54xbYuqSKDHDD
- nnDcpDXINouwgrnU/8k4T8ztMAF/gZc+E1F3mCO4RZSjheot3maYMmzI39LjewzvNUos3yrV94+
- qLB9/HOVlaWwxu3ZtSHJzeCGX0pzvIUbB2luhCW4ZThanhVXl060A8ymyVhDnoiVe7rIqJOrk27
- sOX+D21ZD4tUBlOkAc3pI+880X52m/egfBQHyQ56lMNlPML3ibMxLQ+lKv3BwcKVjMMRmFiyaeV
- jm7eXCerRnShIqX3hYPOnLrxnfpN5FW2VH/x1kD0rLhu+xylDg/NegijhrfExt3yQw7SLoPV7wZ
- 4zqU944Hxz6itEYU99p72q0yADsTb1s7Qkv9d6fqY18gRWiXQGDdD1JCawGbs6YI1lm3yFrevA5
- 9Qyq+RurwerqdUO331r12+RtDLnoTco6l4avBB9yI=
-X-Received: by 2002:a05:6000:144d:b0:4ef:69d9:46b5 with SMTP id
- ffacd0b85a97d-4effbcba456mr6982249f8f.18.1797993652328; 
- Tue, 22 Dec 2026 18:40:52 -0800 (PST)
+ bh=dWIc/wRnshdH8tOlFO2Cx6tmNSQpA0Veau082wxBzzE=;
+ b=VyJIey0gqrAHNMeb/E9Sb0fNar088kBlf2sZ6dUcGjcwuRwbUKXwiGJlm75yTzKZe+
+ VXMihd3X7u6WeO+qAOIehYr6NE4XE6mM2S89tSWXkTTTeYNPv/EkzUz+0wiGKw2c1ULZ
+ bQ9ZfiYmE2VV82P+TeJCU1HLa7LPpPwy+zIXiazgEWnaJtCR03dqjEUHtL+bb8+EVEXp
+ 9IO+3IGOLysOwobfsUIjhgacQPppB4+y1b44DaKYOrvtiHtcWVJ4oUJnv+lMXLhodPQl
+ PgMOq4VjqyJJsgcrh9INRLT5Kp+myJN1O3Km3PD8AlY6NXQiL6QgfqPOT7VxoiNeu1g7
+ hgBg==
+X-Gm-Message-State: AB4q+uFGx37YWgxMyrdd3KQw6yXiPeFnRAKbdr8HPPUnYUL7xlSeEgHz
+ WdqswUd+pGicNASo/xtSAUAxR40qdBFxhK1FYNhWmnGA4tUekZfC0vc6R2Ouk8c1cIKNBZeV+GZ
+ rZkZ89X9SZuNjqQK/NfXotMjRZMGCzLorpJUQFy7AWv2OK+77O0dD78+yVbLuIl+FbJfsWf6skZ
+ DiN6KrfA==
+X-Gm-Gg: AZFdTZeBUZhNWo5qdznSDNZijLxzTvkj+q79np5YYCJ0yTwM93oRpKer47EH8fY8pUc
+ vqPneitq0uWkpOLCDflB9xF/L/lWD7ag2eq+9YU+IB0M8rtNG3asiwTQ706llIJQb0ZqOKy7e/S
+ dpSx+T/8ZNayT9ZcCF080hVDpMi69U1RYIoTd5VGIsgQvMnKx/ObZb2+IS0YyoBxJd0sHulLo0r
+ m8Kl23Jg+CnGw7uTN1UExOsBUdKiJauJKLc3etsRB/Wi9YV2bzRz/SPwouo0rafn1uDcXTMrXeY
+ 6C/6g5XaJA4W76xCR3XRBsKZcP+a5nTR6+9MlgDrpRgku+CcTZLZW7Xa1vW9wSABhTwhSAv3u7W
+ gKHKSzxtYB05A7SUdVoUfl1xBNhZ7ZwiCfI5H6cgq+96z+0JWuPDANSxyNr6GKmF36Ad0hwge8Z
+ 8GFJk+k/YVD0ONLFp9T/mNBODAWtpd0aNPmvbxSBVcffxyG+troiqouGTaBiZ0yplwkCL162FQP
+ e2mYbtJhNTOjjTr5GT6hTc2tDpVaO7Qg/rUUStIyTBCCSIxikAWRw3HOJ5lPQtqy0ZZIIfHBwYq
+ 8kJJ0oyhrBS3i2sssMQIHrqSqqCocyYyow8TXcSo/cJeVmQgksPrvZQXY6XXd0ugRBlUyX3cu5S
+ mEHVghvibzO70qEdInAlwpKz67grFOSEviNdmJUapvqZfzKDVpQNlhl7ARVzx0JoOLw+MaS5pVa
+ k/SmcF+PVpGSfo9FJK6JoujGNafPsYy5d3mT7Q3g==
+X-Received: by 2002:a05:6000:26ca:b0:4a7:1fca:e52e with SMTP id
+ ffacd0b85a97d-4f00e1d50bbmr7456765f8f.50.1797994006405; 
+ Tue, 22 Dec 2026 18:46:46 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef9d2c7288sm22850572f8f.58.2026.12.22.18.40.51
+ ffacd0b85a97d-4f0bcc1ee0bsm6675694f8f.4.2026.12.22.18.46.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 18:40:51 -0800 (PST)
+ Tue, 22 Dec 2026 18:46:46 -0800 (PST)
 X-Google-Original-From: "Arne Schwabe (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 23 Dec 2026 02:40:50 +0000
+Date: Wed, 23 Dec 2026 02:46:45 +0000
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 3
+X-Gerrit-PatchSet: 4
 X-Gerrit-Change-Id: I71c881694bceb118e43ac1722e4455f3dabac2ca
 X-Gerrit-Change-Number: 2466
 X-Gerrit-Project: openvpn
 X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2466?usp=email>
-X-Gerrit-Commit: 87690e06d65047a83ce2dcdec735eecd2edb14ce
+X-Gerrit-Commit: 454b3f25da9d65e0828c1280de2de85bb700b8b8
 In-Reply-To: <gerrit.1797971852000.I71c881694bceb118e43ac1722e4455f3dabac2ca@gerrit.openvpn.net>
 References: <gerrit.1797971852000.I71c881694bceb118e43ac1722e4455f3dabac2ca@gerrit.openvpn.net>
 Thread-Index: PGdlcnJpdC4xNzk3OTcxODUyMDAwLkk3MWM4ODE2OTRiY2ViMTE4ZTQzYWMxNzIyZTQ0NTVmM2RhYmFjMmNhQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <97ed0207e6d70ec004e648f2a76360af24c34c9f-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+Message-ID: <799b014eb0572989a22a2236df8b30b70791ee31-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: 1.0 (+)
-X-Headers-End: 1xgCHj-000000005Eg-0d3R
+X-Headers-End: 1xgCNR-000000007Og-0z6N
 Subject: [Openvpn-devel] [L] Change in openvpn[master]: Add variables for
  the tls parameters to environment
 X-BeenThere: openvpn-devel@lists.sourceforge.net
@@ -145,7 +145,7 @@ From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
 Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
 Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3149691972582958174=="
+Content-Type: multipart/mixed; boundary="===============2852606033446005921=="
 X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -154,16 +154,16 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3149691972582958174==
+--===============2852606033446005921==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="uAl7hbUkQO4="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="amw/Sv8Y0r4="; charset=UTF-8
 
---uAl7hbUkQO4=
+--amw/Sv8Y0r4=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Arne Schwabe has uploaded a new patch set (#3)=2E ( https://gerrit=2Eopenvp=
+Arne Schwabe has uploaded a new patch set (#4)=2E ( https://gerrit=2Eopenvp=
 n=2Enet/c/openvpn/+/2466?usp=3Demail )
 
 
@@ -209,7 +209,7 @@ s(+), 3 deletions(-)
 
 
   git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvp=
-n refs/changes/66/2466/3
+n refs/changes/66/2466/4
 
 diff --git a/doc/man-sections/script-options=2Ers=
 t b/doc/man-sections/script-options=2Erst
@@ -512,7 +512,7 @@ _t
 diff -=
 -git a/tests/unit_tests/openvpn/test_ssl=2Ec b/tests/unit_tests/openvpn/tes=
 t_ssl=2Ec
-index 9a28a9d=2E=2E6b5f556 100644
+index 9a28a9d=2E=2Eeca5194 100644
 --- a/tests/unit_tests/openvpn/=
 test_ssl=2Ec
 +++ b/tests/unit_tests/openvpn/test_ssl=2Ec
@@ -809,34 +809,34 @@ p_name(ks_ssl_server);
 M768")
 +        && strcmp(tls_group, "x25519"))
 +    {
-+        fail_msg(tl=
-s_group, "uncommon group or error: %s", np(tls_group));
++        fail_msg("u=
+ncommon group or error: %s", np(tls_group));
 +    }
 +#endif
 +
-+ =
-   const char *tls_cipher =3D tls_get_negotiated_cipher(ks_ssl_client);
-+  =
-  const char *tls_cipher_serv =3D tls_get_negotiated_cipher(ks_ssl_server);=
-
++    const ch=
+ar *tls_cipher =3D tls_get_negotiated_cipher(ks_ssl_client);
++    const cha=
+r *tls_cipher_serv =3D tls_get_negotiated_cipher(ks_ssl_server);
 +
-+    assert_string_equal(tls_cipher, tls_cipher_serv);
++    ass=
+ert_string_equal(tls_cipher, tls_cipher_serv);
 +
-+    if (strcmp=
-(tls_cipher, "TLS_AES_256_GCM_SHA384") && strcmp(tls_cipher, "TLS_CHACHA20_=
-POLY1305_SHA256")
++    if (strcmp(tls_cipher=
+, "TLS_AES_256_GCM_SHA384") && strcmp(tls_cipher, "TLS_CHACHA20_POLY1305_SH=
+A256")
 +        && strcmp(tls_cipher, "TLS_AES_128_GCM_SHA256")
-=
-+        && strcmp(tls_cipher, "TLS1-3-CHACHA20-POLY1305-SHA256"))
++        &&=
+ strcmp(tls_cipher, "TLS1-3-CHACHA20-POLY1305-SHA256"))
 +    {
-+=
-        fail_msg(tls_cipher, "unexpected tls cipher in unit test: %s", np(t=
-ls_cipher));
++        fai=
+l_msg("unexpected tls cipher in unit test: %s", np(tls_cipher));
 +    }
 +
-+    key_state_ssl_free(ks_ssl_client);
-+    key_stat=
-e_ssl_free(ks_ssl_server);
++=
+    key_state_ssl_free(ks_ssl_client);
++    key_state_ssl_free(ks_ssl_serve=
+r);
 +
 +    gc_free(&gc);
 +}
@@ -844,48 +844,48 @@ e_ssl_free(ks_ssl_server);
  int
  main(void)
  {
-@@=
- -1178,7 +1388,8 @@
-         cmocka_unit_test(test_parse_acc_parameters),
- =
-        cmocka_unit_test(test_acc_common_protocols),
-         cmocka_unit_t=
-est(test_acc_send_message),
--        cmocka_unit_test(test_list_intersectio=
-n)
-+        cmocka_unit_test(test_list_intersection),
-+        cmocka_unit_=
-test(test_ssl_handshake)
+@@ -1178,7 +1388,8 @@
+   =
+      cmocka_unit_test(test_parse_acc_parameters),
+         cmocka_unit_tes=
+t(test_acc_common_protocols),
+         cmocka_unit_test(test_acc_send_messa=
+ge),
+-        cmocka_unit_test(test_list_intersection)
++        cmocka_unit=
+_test(test_list_intersection),
++        cmocka_unit_test(test_ssl_handshake=
+)
      };
  
  #if defined(ENABLE_CRYPTO_OPENSSL)
 
--- =
-
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2466?usp=3Demail=
-
-To unsubscribe, or for help writing mail filters, visit https://gerrit=2Eo=
-penvpn=2Enet/settings?usp=3Demail
+-- 
+To view, visit https:/=
+/gerrit=2Eopenvpn=2Enet/c/openvpn/+/2466?usp=3Demail
+To unsubscribe, or for=
+ help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?u=
+sp=3Demail
 
 Gerrit-MessageType: newpatchset
-Gerrit-P=
-roject: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: I71c881694bceb118e4=
-3ac1722e4455f3dabac2ca
+Gerrit-Project: openvpn
+Gerrit-=
+Branch: master
+Gerrit-Change-Id: I71c881694bceb118e43ac1722e4455f3dabac2ca
+=
 Gerrit-Change-Number: 2466
-Gerrit-PatchSet: 3
-Gerrit=
--Owner: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel =
-<openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-PatchSet: 4
+Gerrit-Owner: Arne Schwabe <a=
+rne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2E=
+sourceforge=2Enet>
 
---uAl7hbUkQO4=
+--amw/Sv8Y0r4=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p>Arne Schwabe <str=
-ong>uploaded patch set #3</strong> to this change=2E</p><p><a href=3D"https=
+ong>uploaded patch set #4</strong> to this change=2E</p><p><a href=3D"https=
 ://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2466?usp=3Demail">View Change</a></p>=
 <pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
 e: pre-wrap;">Add variables for the tls parameters to environment<br><br>Th=
@@ -902,7 +902,7 @@ r>M tests/unit_tests/openvpn/mock_ssl_dependencies=2Ec<br>M tests/unit_test=
 s/openvpn/test_ssl=2Ec<br>8 files changed, 343 insertions(+), 3 deletions(-=
 )<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monosp=
 ace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/op=
-envpn refs/changes/66/2466/3</pre><pre style=3D"font-family: monospace,mono=
+envpn refs/changes/66/2466/4</pre><pre style=3D"font-family: monospace,mono=
 space; white-space: pre-wrap;"><span>diff --git a/doc/man-sections/script-o=
 ptions=2Erst b/doc/man-sections/script-options=2Erst</span><br><span>index =
 474c7fd=2E=2E90ce71c 100644</span><br><span>--- a/doc/man-sections/script-o=
@@ -1101,7 +1101,7 @@ cert_depth)</span><br><span> {</span><br><span style=3D"color: hsl(0, 100%,=
  40%);">+    return SUCCESS;</span><br><span> }</span><br><span> </span><br=
 ><span> void</span><br><span>diff --git a/tests/unit_tests/openvpn/test_ssl=
 =2Ec b/tests/unit_tests/openvpn/test_ssl=2Ec</span><br><span>index 9a28a9d=
-=2E=2E6b5f556 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_ss=
+=2E=2Eeca5194 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_ss=
 l=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_ssl=2Ec</span><br=
 ><span>@@ -132,6 +132,37 @@</span><br><span>     &quot;cYmo67DlvSOi496T3zrg=
 vp1HKfHD5ohMyvzw0+e8lmjJqJjn+PegMkM=3D\n&quot;</span><br><span>     &quot;-=
@@ -1341,80 +1341,80 @@ tls_group, &quot;secp256r1&quot;) &amp;&amp; strcmp(tls_group, &quot;X25519=
 MLKEM768&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
     &amp;&amp; strcmp(tls_group, &quot;x25519&quot;))</span><br><span style=
 =3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+        fail_msg(tls_group, &quot;uncommon group or err=
-or: %s&quot;, np(tls_group));</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#end=
-if</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    const char *tls_cipher =3D tls_g=
-et_negotiated_cipher(ks_ssl_client);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    const char *tls_cipher_serv =3D tls_get_negotiated_cip=
-her(ks_ssl_server);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_string_e=
-qual(tls_cipher, tls_cipher_serv);</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-if (strcmp(tls_cipher, &quot;TLS_AES_256_GCM_SHA384&quot;) &amp;&amp; strcm=
-p(tls_cipher, &quot;TLS_CHACHA20_POLY1305_SHA256&quot;)</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+        &amp;&amp; strcmp(tls_cipher, &=
-quot;TLS_AES_128_GCM_SHA256&quot;)</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+        &amp;&amp; strcmp(tls_cipher, &quot;TLS1-3-CHACHA20-=
-POLY1305-SHA256&quot;))</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        fa=
-il_msg(tls_cipher, &quot;unexpected tls cipher in unit test: %s&quot;, np(t=
-ls_cipher));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+    key_state_ssl_free(ks_ssl_client);</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    key_state_ssl_fre=
-e(ks_ssl_server);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span> int</span><br><span=
-> main(void)</span><br><span> {</span><br><span>@@ -1178,7 +1388,8 @@</span=
-><br><span>         cmocka_unit_test(test_parse_acc_parameters),</span><br>=
-<span>         cmocka_unit_test(test_acc_common_protocols),</span><br><span=
->         cmocka_unit_test(test_acc_send_message),</span><br><span style=3D=
-"color: hsl(0, 100%, 40%);">-        cmocka_unit_test(test_list_intersectio=
-n)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_un=
-it_test(test_list_intersection),</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+        cmocka_unit_test(test_ssl_handshake)</span><br><span> =
-    };</span><br><span> </span><br><span> #if defined(ENABLE_CRYPTO_OPENSSL=
-)</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2En=
-et/c/openvpn/+/2466?usp=3Demail">change 2466</a>=2E To unsubscribe, or for =
-help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/=
-settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://=
-schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"h=
-ttp://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/2466?usp=3Demail"/><meta itemprop=3D"name" co=
-ntent=3D"View Change"/></div></div>
+(120, 100%, 40%);">+        fail_msg(&quot;uncommon group or error: %s&quot=
+;, np(tls_group));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    const char *tls_cipher =3D tls_get_negotiat=
+ed_cipher(ks_ssl_client);</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    const char *tls_cipher_serv =3D tls_get_negotiated_cipher(ks_ssl_=
+server);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    assert_string_equal(tls_ci=
+pher, tls_cipher_serv);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (strcmp(=
+tls_cipher, &quot;TLS_AES_256_GCM_SHA384&quot;) &amp;&amp; strcmp(tls_ciphe=
+r, &quot;TLS_CHACHA20_POLY1305_SHA256&quot;)</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        &amp;&amp; strcmp(tls_cipher, &quot;TLS_AE=
+S_128_GCM_SHA256&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        &amp;&amp; strcmp(tls_cipher, &quot;TLS1-3-CHACHA20-POLY1305-SH=
+A256&quot;))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        fail_msg(&quo=
+t;unexpected tls cipher in unit test: %s&quot;, np(tls_cipher));</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    key_state_ssl_free(ks_ssl_client);</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    key_state_ssl_free(ks_ssl_server);</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+</span><br><span> int</span><br><span> main(void)</span><br=
+><span> {</span><br><span>@@ -1178,7 +1388,8 @@</span><br><span>         cm=
+ocka_unit_test(test_parse_acc_parameters),</span><br><span>         cmocka_=
+unit_test(test_acc_common_protocols),</span><br><span>         cmocka_unit_=
+test(test_acc_send_message),</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-        cmocka_unit_test(test_list_intersection)</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(test_list_inte=
+rsection),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        c=
+mocka_unit_test(test_ssl_handshake)</span><br><span>     };</span><br><span=
+> </span><br><span> #if defined(ENABLE_CRYPTO_OPENSSL)</span><br></pre><p>T=
+o view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2466?us=
+p=3Demail">change 2466</a>=2E To unsubscribe, or for help writing mail filt=
+ers, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">=
+settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMess=
+age"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/Vie=
+wAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/op=
+envpn/+/2466?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/=
+></div></div>
 
-<div style=3D"display:none"> Gerrit-Me=
-ssageType: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Project: =
-openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<d=
-iv style=3D"display:none"> Gerrit-Change-Id: I71c881694bceb118e43ac1722e445=
-5f3dabac2ca </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2466 =
-</div>
-<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
-<div style=3D=
-"display:none"> Gerrit-Owner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&g=
-t; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn=
--devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newpatchset=
+ </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div st=
+yle=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:no=
+ne"> Gerrit-Change-Id: I71c881694bceb118e43ac1722e4455f3dabac2ca </div>
+<di=
+v style=3D"display:none"> Gerrit-Change-Number: 2466 </div>
+<div style=3D"d=
+isplay:none"> Gerrit-PatchSet: 4 </div>
+<div style=3D"display:none"> Gerrit=
+-Owner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=
+=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourc=
+eforge=2Enet&gt; </div>
 
 </body></html>
---uAl7hbUkQO4=--
+--amw/Sv8Y0r4=--
 
 
---===============3149691972582958174==
+--===============2852606033446005921==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============3149691972582958174==
+--===============2852606033446005921==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1425,5 +1425,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============3149691972582958174==--
+--===============2852606033446005921==--
 
