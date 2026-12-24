@@ -1,129 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9F0606A31A
-	for <openvpn-devel@archiver.kernel.org>; Thu, 24 Dec 2026 17:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4907606A31A
+	for <openvpn-devel@archiver.kernel.org>; Thu, 24 Dec 2026 18:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=UKeCmvgd;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=R4tEBzVA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=DZAmigtp;
-	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COjgAdDY
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=cffniUHD;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=SenAwLiD;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Lc8ipc64;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=UkLF3o/j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:Content-Type:To:Message-ID:Date
-	:From:MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
-	bh=+a8QUVlpjNZGlCvpas6ZXdyL3YSx3tbxqW2EMpbTPxw=; b=UKeCmvgdnCMTQITfbunKhdt/wt
-	Ad7BwhCTZNl7Jc7z+ovQnBmH8Viz+Zo10F08e8O/iSJgn29+LyJ5Fh/PURhxbIbFx9evtcNy8Jhrb
-	Yea8CHdOF2tHWruKeR0+FObRaeKVkVqh5hjhECM6bXuKo3oCzedkeKqan3SeZvU0gR9Y=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w1HUWNLYaVNM0A0CWD+j8VxKpc17zLVNRzgHHhMQq8c=; b=cffniUHDQpOTluFCztvFkXmWWL
+	GxWzcbfnVtsU6j1lDvTDu7kEWk1DcFxgEuTsNzu2A1K/c8XW0ix7SW89bPXq9kqIa9HZxIBMtmLoS
+	DxW1MSSne3KIxojK50dnFjpw+4kI0APogdbOjPp6y8ZSTPRbHh/JgLIpDJ997E2ZJLwU=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgmZ2-000000000lS-2KHQ;
-	Thu, 24 Dec 2026 17:25:16 +0000
+	id 1xgn98-000000004KD-1PFz;
+	Thu, 24 Dec 2026 18:02:34 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <jhanglim@gmail.com>) id 1xgmZ0-000000000lM-3Ww3
+ (envelope-from <gerrit@openvpn.net>) id 1xgn96-000000004K6-26DH
  for openvpn-devel@lists.sourceforge.net;
- Thu, 24 Dec 2026 17:25:14 +0000
+ Thu, 24 Dec 2026 18:02:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:To:Subject:Message-ID:Date:From:
- MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
+ From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=N6NjPNsF55vegJkajshw0Vs0wwGQqpSW3YgeJCSXwYs=; b=R4tEBzVAqgwCwOpTCH+cVMPjhN
- uhIfXSJIamuqvqQP2j7KxKpj7CLbzGmtjqyKj61vHMAsaR5kU+3FUoS3AVMFopTiGPlQ3Hu9zQBuF
- 4W1ZWW1WlqsT/cEsqjE8wULTYAZ2xFaWr2q/AwcgTc+uiLAbfN7Wr1uAobaeKMBvNNrE=;
+ bh=rMqD3q8o8W+L779xtDX06jJtCV//Nz1+6nQBi8rjijU=; b=SenAwLiD4huFpQkuEIShuxZm2/
+ +aifIKgN4vqnDF6TO7gySi+s3OeMqt+EIx2zKfQsELKGCAeFXFF4XqcboPOzsEnlaZIzJpFrhFjOq
+ e3S9SFCXon0sApIgoghQRY5N+X72kQbTdf68QQZU4o6FvX4cqrYjv32xI0EbrmYPo4Co=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:To:Subject:Message-ID:Date:From:MIME-Version:Sender:Reply-To
- :Cc:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
- Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
- References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+ h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
+ Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
+ Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=N6NjPNsF55vegJkajshw0Vs0wwGQqpSW3YgeJCSXwYs=; b=DZAmigtp6dX0KJc4/hRmLuuFtb
- CO/yu9L0Y5LaL5gaoUEa4DM8bVTupoO/brFzv1rqLSHsv3roJt5Rfbu09eX6/wNYVF7Z7/9T8c8Ck
- 0Jyz+/XSZLWCHonlBZtj4HhaiSwKxoY9CX6ccDAeEmuGFXFbS22tgxCIgBZcv2QjUsAE=;
-Received: from mail-oo1-f45.google.com ([209.85.161.45])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=rMqD3q8o8W+L779xtDX06jJtCV//Nz1+6nQBi8rjijU=; b=Lc8ipc64h8UHaYMQQesvFQZF8d
+ X/r/1OntJB9t6yAXh2TN7NEsfyJ9BqmSlvCjHSav0/mTccrfiDAfqR8D25gxBA6UHlA/2oFj3GMak
+ wl7xCMeJvP7v0ANZhINTVZ8LaZprPM7BIOuEXlD9cKO4iByJ8ms23TXOcGuRNVYP0vDE=;
+Received: from mail-wm1-f54.google.com ([209.85.128.54])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xgmZ0-0000000032D-1XD9 for openvpn-devel@lists.sourceforge.net;
- Thu, 24 Dec 2026 17:25:14 +0000
-Received: by mail-oo1-f45.google.com with SMTP id
- 006d021491bc7-72fdbc0d8f7so1636215eaf.2
+ id 1xgn94-000000008MJ-36g7 for openvpn-devel@lists.sourceforge.net;
+ Thu, 24 Dec 2026 18:02:32 +0000
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bdc862b885so29105275e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Thu, 24 Dec 2026 09:25:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798133108; cv=none;
- d=google.com; s=arc-20260327;
- b=MLhkEmDlUeC6ThWLGuB50Dtp8s8C1ORIeeqK63pEn73HdJiMNASf+Xwu0G7jytBCep
- zW7xLKySGVmaJ5E5Hlr1/SmhTmGfHoAy025JtGA7jvJBKcY7j8FczKyfgY8bRzFMgYCh
- 5EUjIhhi1O0VEWO3tQ/FDslLxjNt26ZwyQmPma3/0fSns6EWgkODFcyawvmQPfLcnEQU
- s3BxNvYMHHs5MsNk5ONiY3p7XpjZ2A0+cVpGw6Ly0xpNQhoUjfx1EwB0Jgcc//8tmb27
- jVpRO7axPwCsctAcfKYAVMSvTPrTOOMH46yYHJ8nPuqKP1fGg6dADvbRqIc0LgC5ri8z
- Gafg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=N6NjPNsF55vegJkajshw0Vs0wwGQqpSW3YgeJCSXwYs=;
- fh=4NbAC/LsuMLI0S0hprUlLSLCiHwg6SCAifhH718Jh0Q=;
- b=mlNZAV3bpI4vYxzbLXvRZx9ftbuK6lz8Egytbzi+kKxZc865QYotZAEYGUT2M1NwbC
- imuuyysp6Iy+0AhdbI6ZrgDAhtZ27ik4d6/xtKapXHvuh871tnlNrQOL/FssHU12k/qM
- xrGLpNGStY1joRT/aR8i/uSwwRPRMCaIdebrdeiCY8XTajVpJnAa7BCwG+zzn+PM7GoM
- 8rmtDq8/gUXgnbFLlETSX0yMfQQVd4BmipgDAD4mPdoueA8TzSQ/0tt+UX0wGYOhj47a
- GAXQyExqWU0d08PPLm0vtGLlgUXbsbwxaSwtdQaXLBAsobUkyQCHFqANyhHjyqGCK9X3
- XuNQ==; darn=lists.sourceforge.net
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ Thu, 24 Dec 2026 10:02:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798133108; x=1798737908; darn=lists.sourceforge.net;
- h=content-type:to:subject:message-id:date:from:mime-version:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=N6NjPNsF55vegJkajshw0Vs0wwGQqpSW3YgeJCSXwYs=;
- b=COjgAdDYOxN7AyEmf6FMpdRUVppjUG2GudDJUABv8lQcB4/3tQRtyVOhXeuXKRnTS/
- wXVzmDa3Vk3KzPbZTRhJ+HpJi3JCz/Qv5peHEJu4M7MpCC1A/v6PaQ4QdEV7slX78R2E
- kQx6L3B/RmTej6WaOH+sGM4tKFwVefOqd1QFRISLTH/d2odac3eTtNhHlDVJe2RAxfJK
- E9xzUOttap7lc6V/dzxlpk16UE/J0swbjiObjxhLs6rkuEUHGTeCW1STWYhc5UXB4Eq4
- Up1FrikfJsTGCs13rhBAzJhom723swQ+ffd8NjBp5YWR807kEF2X1MOQOgoeOUKinqhE
- otpw==
+ d=openvpn.net; s=google; t=1798135344; x=1798740144; darn=lists.sourceforge.net;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=rMqD3q8o8W+L779xtDX06jJtCV//Nz1+6nQBi8rjijU=;
+ b=UkLF3o/jpCVBfW/JaY+HIZCwHzKJJFCoYTXQUwW0bOxKh4Tz5vwwYF8tSmcbZnF6ZX
+ hUTdHqPTeFwgxI12y/EG7fVksEhDP8rH+61sYKenGrNt8N6EeO9LjLFHY4KU13qo8JAn
+ 0IlgvQLzmN6jKRFlKqwoERLDAdQJl3G7IXovRSoGBnVE1N1pNoCUZeJDrTQEXMeYRSTO
+ EHX41RoPM41SVipRllgCvGb7nfPd97WZf7QXqq0twFoFfzHnB3Yv4ucNigoWVZ8CIJLP
+ t34ujfd6wnTLjbaBrjTMIm+CcN+/WpebEsrarV+e42G9B1Itl1FxuMPwgnXOciFAHVBG
+ kEFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798133108; x=1798737908;
- h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=N6NjPNsF55vegJkajshw0Vs0wwGQqpSW3YgeJCSXwYs=;
- b=Rr88rDpC9/0KkqV65vaE7PYdatP0rG6GRZjD+gws6jS5FO++3rQ8CXCHu8eU9qtnjf
- 4fttbznUxLAWpifxnOp4gOqIm5+w4xE97ziDiiRMU8VuVoDC8sv6uxIKWlhH9yeT4NFu
- 6+HQyPCobl/K2E5kkTuzrJEfyyvBXjGpLiwHuWlkR2XwLB8YZg8/rjawebgslB1r+VaG
- CRPnU5fAuNh7XRPmgRcaxo5pXwF+91CI+bsWXrqVWk7ui1VMXaT0z3JoEcEn5Hmj5c+7
- czPyY5eZGn5hWRZg0RTs9QsiORCBh3AYC2vxkp/0bTi/M1KqHUm8nBs2TP6QWXDGKsxA
- GAIw==
-X-Gm-Message-State: AB4q+uFJ8tUkYTZUVp6d/g8EGTaLrfo15ALi6Oa147LlQVcjCsXCoClv
- KS0cGq9/VfpanDXHbLgJQ/48elKWeaYK8WrhK+1BSvm4h/Uc/3bPce+rJm3a7gIqe3hckQTgtpC
- wT5PVMeFHcNeba10QTZJF/K9bzzPbMTLXAmhFVVM=
-X-Gm-Gg: AZFdTZfsrGTicejtctlri1ZtmfC+S046z0gwqGf3QKrax6fRcvar3CbOMv47bE5//EA
- vFN94yOYLdjjfaITOLo0OGw5BFQ2Lr5SLJYAHnXyA9jmR4Y2GuHVhucTvbVNdKIcwk1OIntSJTn
- 093sZWjNfB9cV5LjtlYLlNsSDPjS6MA/pYKMcoqKUc7Q88r4irsjycY6CFoBAqvblKIQD26kUt+
- jcYZXAqe9itnUxxuUPz06DbR/nzEvVbKa5vYBfEkjIRPGvlBbxmxrkQJsIgeqBrCXIgEXI+qRBT
- ZUbVp3HsTVXrhZfi3X49Mzz/2/mk43IFl4LUIXaVy979jbN9w3iXv3oTKPsuJ6H8TQK9+3/IzJN
- F1Jjhm6K5WIbgsfTrUHdW/m3tVXe5aBSGwVVEBCXMCFX0uzW4Tp7HTGbiK6VEMZILLpFa0/4zBT
- QrkJqqX5mA3wteLLBrzKqlwh7T8O1iI66NxJPR9RQ=
-X-Received: by 2002:a05:6820:f014:b0:732:2911:9747 with SMTP id
- 006d021491bc7-73ac78c34e0mr8265200eaf.64.1798133108540; Thu, 24 Dec 2026
- 09:25:08 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798135344; x=1798740144;
+ h=content-type:user-agent:content-disposition
+ :content-transfer-encoding:mime-version:message-id:reply-to:subject
+ :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
+ :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rMqD3q8o8W+L779xtDX06jJtCV//Nz1+6nQBi8rjijU=;
+ b=pUOgK0yObDkCzEb7mmiCOL0o6tD8CWVvzFkjngrB5ljiEnelmTodvNELm7k8YaV753
+ 7ibhfZZjAlYZ31fg8X/g8Ge8FNSmC6LTrpgniEBmlcZlD2gehCF44JWqVyBjfIM/Q61X
+ E829DMDporiKyjj9TynoaDzdHml7cLGY2uJuFNsPeuDT7sTt4FIovc94tYhp2LsxU2CF
+ mdBOuOC3rZR2J1kNMKluOdqwGfZqT96lmVJPWS7eozYxctTTiGtsyq0maVN7llgqCK3I
+ OSt1FTlzQU4XggHF0i5ZXZkMP5ORuT3erJrs90wmi0SV80RvwUosG23koU4Yy18Rw3/n
+ uhJQ==
+X-Gm-Message-State: AB4q+uEVmIPaSuQDpap9YrdNSyDKESRBDxNcaLNWjBBNnvs7hFCoqJ9P
+ JEptRnzAuL9ZeiikoFKA3uk6r3OKSSRW5nYpQSs9KBqW2Xy8zkQcOGbuuxO1ib8AOdcs4HIbJQb
+ 2/D8/qrLRBZbBx+GEw1jOxhweh80dSJf/GOq3xF4nqztWwM51OQEL25ICWJJqo/tbh0FZ+I8VoL
+ wqYqDElQ==
+X-Gm-Gg: AZFdTZd/La18J/X9T3heutX8haj9d7zIyoK9WU9QI3qHXoXYPKvLnn+Pb0OOPMSKYnt
+ hMMqXNvoF03c4hAD2NQaGNTAJGoKZWrPn/zYrk33uzvdRPcagWI/69jU1l7Ut8SdyHb67UsBPJV
+ eAj4eL6CMwQxFEpCVD7bDLYunhGOE2paLOQVJAnCjyhR0koXNBQWvnjgb9afFslHcxNmSLOuYG6
+ MWRrD9fMPUVfTJjrEIeZAvjwAnmCXNZlUuBiNuLg16sdkHJEMcHbqSd6WyKCEU2dG4C1XWPcJDE
+ xUkqoo/rNAK9EyKa2p4RJmv4zHvKDkM1MvaqvRAi6mWTD4PZ3yqm6e+fmnCT333IXPaaygK6b+U
+ BX9ltskoWoJMYGlXR0mo2xVupUbxErbtxWrnMGVmetwdVWCR6CeePQHqxYEoON4S/4QdiiTBNI0
+ EOuCGweu+Nu4nKopIaQVQDWsh/tflfhlZy+QpU1fOzy8WjOc6iBrGoF1RnyakDV3keJ4Os1NcRJ
+ 3AweQmlTSsFJLpb0/KvSRRM1s17EGTrPjVbBXnHEjfOWjVlGo9eKrGCQ7ec/9ulkjuvjJ/Eizsz
+ tLU8B7J8YhbxKDgu9pf1ql8fuV5hgw7nxOIOCd4TydLbkLNTtmMs2n4wtFFlF16N3iolDqi+RAB
+ M4bOkUsbsTn9wC4RkjCX5J2KZcCFr8vXhsJgRjcSfq8pezGygwPMG4cpU1qiZpkxfki+LB/JU6R
+ R4e/8H9DW3+VsbRIOQdb3sWFa4swkFV9skAn8AetQV7tPv8l60bsGTbgMrLUo=
+X-Received: by 2002:a05:600c:45c3:b0:4bd:ab80:92f5 with SMTP id
+ 5b1f17b1804b1-4bdcf8aa30bmr159567705e9.15.1798135343847; 
+ Thu, 24 Dec 2026 10:02:23 -0800 (PST)
+Received: from ip-10-18-1-162.eu-central-1.compute.internal
+ (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eee1cd030asm37409719f8f.50.2026.12.24.10.02.23
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 10:02:23 -0800 (PST)
+X-Google-Original-From: "Marek Zarychta (Code Review)"
+ <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
+Date: Thu, 24 Dec 2026 18:02:23 +0000
+To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Auto-Submitted: auto-generated
+X-Gerrit-MessageType: newchange
+X-Gerrit-PatchSet: 1
+X-Gerrit-Change-Id: I28d8c43c6c343df6778236e7285826f033f103c2
+X-Gerrit-Change-Number: 2474
+X-Gerrit-Project: openvpn
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2474?usp=email>
+X-Gerrit-Commit: 870a60e9abbd8caad11e1addbdc0849a083ded54
+References: <gerrit.1798135342000.I28d8c43c6c343df6778236e7285826f033f103c2@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4MTM1MzQyMDAwLkkyOGQ4YzQzYzZjMzQzZGY2Nzc4MjM2ZTcyODU4MjZmMDMzZjEwM2MyQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <7d3a51a172d9e0449b02be1509e7a074f24c9c47-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Seok Woo Jang <jhanglim@gmail.com>
-Date: Fri, 25 Dec 2026 02:24:57 +0900
-X-Gm-Features: Aa3M54pMgxVhxRL53gjXSOXLs6cAGPqf2GRKTHcPfscrGTFKpFFckpBaw9jt4Pw
-Message-ID: <CAKRwtW--epiJ2Hn2gQD2m0cW6mwTe3gu9XORLatbsEPBT1uVcg@mail.gmail.com>
-To: openvpn-devel@lists.sourceforge.net
-Content-Type: multipart/mixed; boundary="000000000000319ee60663647d13"
+User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xgmZ0-0000000032D-1XD9
-Subject: [Openvpn-devel] [PATCH release/2.6] ntlm: clear the NTLMv2 response
- buffer and fix its length check
+X-Headers-End: 1xgn94-000000008MJ-36g7
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: Add
+ --interface-table option
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -133,149 +139,412 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+From: "Marek Zarychta \(Code Review\) via Openvpn-devel"
+ <openvpn-devel@lists.sourceforge.net>
+Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
+Cc: "Marek Zarychta \(Code Review\)" <gerrit@openvpn.net>,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>
+Content-Type: multipart/mixed; boundary="===============6199383041306372918=="
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000319ee60663647d13
-Content-Type: text/plain; charset="UTF-8"
+--===============6199383041306372918==
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+Content-Type: multipart/alternative; boundary="PdYMBXpbZLc="; charset=UTF-8
 
-Hello,
+--PdYMBXpbZLc=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-I reported this issue to security@openvpn.net and was asked to send
-the patch through the normal process.
+Attention is currently required from: Arne Schwabe=2E
 
-This patch is for release/2.6. A second mail has the same change for
-release/2.7. NTLM support was removed in master, so there is no
-patch for master.
+Hello Arne Schwabe,
+=
 
-The patch is attached as a git format-patch file, because my mail
-client wraps long lines. Its commit message is:
+I'd like you to do a code review=2E
+Please visit
 
-ntlm: clear the NTLMv2 response buffer and fix its length check
+    https://gerrit=2Eope=
+nvpn=2Enet/c/openvpn/+/2474?usp=3Demail
 
-ntlm_phase_3() builds the NTLMv2 response in ntlmv2_response[256],
-which has no initial value. Only the first 128 bytes of the blob
-(offsets 16 to 143 of the array) are cleared. The blob that is sent
-is 0x20 + tib_len bytes long, and after the target information block
-only one more byte is written. So for a target information block of
-97 to 207 bytes, up to three bytes of uninitialised stack memory go
-into the NTLMv2 response that is sent to the HTTP proxy.
+to review the following change=2E
+=
 
-The proxy (or someone performing MITM on the plaintext pre-TLS proxy
-connection) chooses that length. By changing it between the
-connection attempts of a client, it can read offsets 144 to 254 of
-the array, up to three bytes per attempt.
 
-The length check also uses 0x1c where the response has 0x20 bytes
-besides the target information block. For a block of 209 to 211
-bytes, gen_hmac_md5() reads 1 to 3 bytes past the end of the array.
-For 208 to 211 the length of the response (256 to 259) does not fit
-into the one length byte that add_security_buffer() writes, so a
-truncated response is sent.
+Change subject: Add --interface-table option
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-Initialise the whole array, and use the real length of the response
-in the check. The longest target information block that is accepted
-is now 207 bytes. 208 to 211, which gave a truncated response
-before, are refused.
+Add --interface-table option
 
-The uninitialised bytes came with commit 62d14fcf ("NTLM: increase
-size of phase 2 response we can handle"), which made the array 256
-bytes and left the memset at 128.
+Add a Free=
+BSD-specific --interface-table option to specify the
+FIB (routing table) to=
+ which the tunnel interface is assigned=2E
 
-This is only needed in release/2.7 and release/2.6. NTLM support
-was removed in master.
+On FreeBSD, the table ID corres=
+ponds to the FIB number=2E To install
+routes seamlessly in a non-default FI=
+B, the tunnel interface must
+belong to the same FIB=2E
 
-Assisted-by: Claude Code:claude-mythos-5-2
-Signed-off-by: Seokwoo Jang <jhanglim@gmail.com>
+Change-Id: I28d8c43=
+c6c343df6778236e7285826f033f103c2
+---
+M doc/man-sections/vpn-network-option=
+s=2Erst
+M src/openvpn/options=2Ec
+M src/openvpn/tun=2Ec
+M src/openvpn/tun=
+=2Eh
+4 files changed, 44 insertions(+), 0 deletions(-)
 
-Tested on the tip of release/2.6 (a8ec2667) with clang 18 on Linux
-aarch64. With a test proxy, the last three bytes of the NTLMv2
-response are zero for a target information block of 97 to 207 bytes,
-and 208 to 212 are refused. "make check" passes for the unit tests,
-t_lpback and t_cltsrv.
 
-Regards,
-Seokwoo Jang
 
---000000000000319ee60663647d13
-Content-Type: application/octet-stream; 
-	name="0001-ntlm-clear-the-NTLMv2-response-buffer-and-fix-its-le.patch"
-Content-Disposition: attachment; 
-	filename="0001-ntlm-clear-the-NTLMv2-response-buffer-and-fix-its-le.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_my1u0e4g0>
-X-Attachment-Id: f_my1u0e4g0
+  git pull ssh://=
+gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/74/2474/1
 
-RnJvbSBjYzE0OTIwYmU5MmVkYjdlNzFlZDVjZTZlYzEwMzJlZWRlOGM3Nzk3IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBTZW9rd29vIEphbmcgPGpoYW5nbGltQGdtYWlsLmNvbT4KRGF0
-ZTogRnJpLCAyNSBEZWMgMjAyNiAwMTo1Mjo1MiArMDkwMApTdWJqZWN0OiBbUEFUQ0ggcmVsZWFz
-ZS8yLjZdIG50bG06IGNsZWFyIHRoZSBOVExNdjIgcmVzcG9uc2UgYnVmZmVyIGFuZCBmaXgKIGl0
-cyBsZW5ndGggY2hlY2sKCm50bG1fcGhhc2VfMygpIGJ1aWxkcyB0aGUgTlRMTXYyIHJlc3BvbnNl
-IGluIG50bG12Ml9yZXNwb25zZVsyNTZdLAp3aGljaCBoYXMgbm8gaW5pdGlhbCB2YWx1ZS4gIE9u
-bHkgdGhlIGZpcnN0IDEyOCBieXRlcyBvZiB0aGUgYmxvYgoob2Zmc2V0cyAxNiB0byAxNDMgb2Yg
-dGhlIGFycmF5KSBhcmUgY2xlYXJlZC4gIFRoZSBibG9iIHRoYXQgaXMgc2VudAppcyAweDIwICsg
-dGliX2xlbiBieXRlcyBsb25nLCBhbmQgYWZ0ZXIgdGhlIHRhcmdldCBpbmZvcm1hdGlvbiBibG9j
-awpvbmx5IG9uZSBtb3JlIGJ5dGUgaXMgd3JpdHRlbi4gIFNvIGZvciBhIHRhcmdldCBpbmZvcm1h
-dGlvbiBibG9jayBvZgo5NyB0byAyMDcgYnl0ZXMsIHVwIHRvIHRocmVlIGJ5dGVzIG9mIHVuaW5p
-dGlhbGlzZWQgc3RhY2sgbWVtb3J5IGdvCmludG8gdGhlIE5UTE12MiByZXNwb25zZSB0aGF0IGlz
-IHNlbnQgdG8gdGhlIEhUVFAgcHJveHkuCgpUaGUgcHJveHkgKG9yIHNvbWVvbmUgcGVyZm9ybWlu
-ZyBNSVRNIG9uIHRoZSBwbGFpbnRleHQgcHJlLVRMUyBwcm94eQpjb25uZWN0aW9uKSBjaG9vc2Vz
-IHRoYXQgbGVuZ3RoLiAgQnkgY2hhbmdpbmcgaXQgYmV0d2VlbiB0aGUKY29ubmVjdGlvbiBhdHRl
-bXB0cyBvZiBhIGNsaWVudCwgaXQgY2FuIHJlYWQgb2Zmc2V0cyAxNDQgdG8gMjU0IG9mCnRoZSBh
-cnJheSwgdXAgdG8gdGhyZWUgYnl0ZXMgcGVyIGF0dGVtcHQuCgpUaGUgbGVuZ3RoIGNoZWNrIGFs
-c28gdXNlcyAweDFjIHdoZXJlIHRoZSByZXNwb25zZSBoYXMgMHgyMCBieXRlcwpiZXNpZGVzIHRo
-ZSB0YXJnZXQgaW5mb3JtYXRpb24gYmxvY2suICBGb3IgYSBibG9jayBvZiAyMDkgdG8gMjExCmJ5
-dGVzLCBnZW5faG1hY19tZDUoKSByZWFkcyAxIHRvIDMgYnl0ZXMgcGFzdCB0aGUgZW5kIG9mIHRo
-ZSBhcnJheS4KRm9yIDIwOCB0byAyMTEgdGhlIGxlbmd0aCBvZiB0aGUgcmVzcG9uc2UgKDI1NiB0
-byAyNTkpIGRvZXMgbm90IGZpdAppbnRvIHRoZSBvbmUgbGVuZ3RoIGJ5dGUgdGhhdCBhZGRfc2Vj
-dXJpdHlfYnVmZmVyKCkgd3JpdGVzLCBzbyBhCnRydW5jYXRlZCByZXNwb25zZSBpcyBzZW50LgoK
-SW5pdGlhbGlzZSB0aGUgd2hvbGUgYXJyYXksIGFuZCB1c2UgdGhlIHJlYWwgbGVuZ3RoIG9mIHRo
-ZSByZXNwb25zZQppbiB0aGUgY2hlY2suICBUaGUgbG9uZ2VzdCB0YXJnZXQgaW5mb3JtYXRpb24g
-YmxvY2sgdGhhdCBpcyBhY2NlcHRlZAppcyBub3cgMjA3IGJ5dGVzLiAgMjA4IHRvIDIxMSwgd2hp
-Y2ggZ2F2ZSBhIHRydW5jYXRlZCByZXNwb25zZQpiZWZvcmUsIGFyZSByZWZ1c2VkLgoKVGhlIHVu
-aW5pdGlhbGlzZWQgYnl0ZXMgY2FtZSB3aXRoIGNvbW1pdCA2MmQxNGZjZiAoIk5UTE06IGluY3Jl
-YXNlCnNpemUgb2YgcGhhc2UgMiByZXNwb25zZSB3ZSBjYW4gaGFuZGxlIiksIHdoaWNoIG1hZGUg
-dGhlIGFycmF5IDI1NgpieXRlcyBhbmQgbGVmdCB0aGUgbWVtc2V0IGF0IDEyOC4KClRoaXMgaXMg
-b25seSBuZWVkZWQgaW4gcmVsZWFzZS8yLjcgYW5kIHJlbGVhc2UvMi42LiAgTlRMTSBzdXBwb3J0
-CndhcyByZW1vdmVkIGluIG1hc3Rlci4KCkFzc2lzdGVkLWJ5OiBDbGF1ZGUgQ29kZTpjbGF1ZGUt
-bXl0aG9zLTUtMgpTaWduZWQtb2ZmLWJ5OiBTZW9rd29vIEphbmcgPGpoYW5nbGltQGdtYWlsLmNv
-bT4KLS0tCgpOb3RlczoKICAgIFNhbWUgY2hhbmdlIGFzIHRoZSBwYXRjaCBmb3IgcmVsZWFzZS8y
-LjcsIHdoaWNoIGRvZXMgbm90IGFwcGx5IHRvCiAgICByZWxlYXNlLzIuNiBiZWNhdXNlIHRoZSBj
-b2RlIGlzIGluZGVudGVkIGRpZmZlcmVudGx5IHRoZXJlLgoKIHNyYy9vcGVudnBuL250bG0uYyB8
-IDQgKystLQogMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkK
-CmRpZmYgLS1naXQgYS9zcmMvb3BlbnZwbi9udGxtLmMgYi9zcmMvb3BlbnZwbi9udGxtLmMKaW5k
-ZXggYzc0ODQ0MTIuLjkzNmMzOGFhIDEwMDY0NAotLS0gYS9zcmMvb3BlbnZwbi9udGxtLmMKKysr
-IGIvc3JjL29wZW52cG4vbnRsbS5jCkBAIC0yMTgsNyArMjE4LDcgQEAgbnRsbV9waGFzZV8zKGNv
-bnN0IHN0cnVjdCBodHRwX3Byb3h5X2luZm8gKnAsIGNvbnN0IGNoYXIgKnBoYXNlXzIsCiAgICAg
-dWludDhfdCBjaGFsbGVuZ2VbOF0sIG50bG1fcmVzcG9uc2VbMjRdOwogICAgIGludCBpLCByZXRf
-dmFsOwogCi0gICAgdWludDhfdCBudGxtdjJfcmVzcG9uc2VbMjU2XTsKKyAgICB1aW50OF90IG50
-bG12Ml9yZXNwb25zZVsyNTZdID0geyAwIH07CiAgICAgY2hhciB1c2VyZG9tYWluX3VbMjU2XTsg
-ICAgIC8qIGZvciB1cHBlcmNhc2UgdW5pY29kZSB1c2VybmFtZSBhbmQgZG9tYWluICovCiAgICAg
-Y2hhciB1c2VyZG9tYWluWzEyOF07ICAgICAgIC8qIHRoZSBzYW1lIGFzIHByZXZpb3VzIGJ1dCBh
-c2NpaSAqLwogICAgIHVpbnQ4X3QgbnRsbXYyX2hhc2hbTUQ1X0RJR0VTVF9MRU5HVEhdOwpAQCAt
-MzMzLDcgKzMzMyw3IEBAIG50bG1fcGhhc2VfMyhjb25zdCBzdHJ1Y3QgaHR0cF9wcm94eV9pbmZv
-ICpwLCBjb25zdCBjaGFyICpwaGFzZV8yLAogICAgICAgICBpZiAoKGZsYWdzICYgMHgwMDgwMDAw
-MCkgPT0gMHgwMDgwMDAwMCkKICAgICAgICAgewogICAgICAgICAgICAgdGliX2xlbiA9IGJ1ZjJb
-MHgyOF07ICAgICAgICAgICAgLyogR2V0IFRhcmdldCBJbmZvcm1hdGlvbiBibG9jayBzaXplICov
-Ci0gICAgICAgICAgICBpZiAodGliX2xlbiArIDB4MWMgKyAxNiA+PSBzaXplb2YobnRsbXYyX3Jl
-c3BvbnNlKSkKKyAgICAgICAgICAgIGlmICh0aWJfbGVuICsgMHgyMCArIDE2ID49IHNpemVvZihu
-dGxtdjJfcmVzcG9uc2UpKQogICAgICAgICAgICAgewogICAgICAgICAgICAgICAgIG1zZyhNX1dB
-Uk4sICJOVExNOiB0YXJnZXQgaW5mb3JtYXRpb24gYnVmZmVyIHRvbyBsb25nIGZvciByZXNwb25z
-ZSAobGVuPSVkKSIsIHRpYl9sZW4pOwogICAgICAgICAgICAgICAgIHJldHVybiBOVUxMOwotLSAK
-Mi41Mi4wCgo=
---000000000000319ee60663647d13
+diff --git a/d=
+oc/man-sections/vpn-network-options=2Erst b/doc/man-sections/vpn-network-op=
+tions=2Erst
+index f282982=2E=2Ef78b9c8 100644
+--- a/doc/man-sections/vpn-ne=
+twork-options=2Erst
++++ b/doc/man-sections/vpn-network-options=2Erst
+@@ -30=
+4,6 +304,14 @@
+   which occasionally annoy more experienced users by trigge=
+ring "false
+   positive" warnings=2E
+ 
++--ifconfig-table id
++  Specify the =
+FIB number to assign to the tunnel interface=2E
++  On FreeBSD, the table id=
+ corresponds to the FIB number=2E
++  By default, the tunnel interface is as=
+signed to the default
++  FIB (0), regardless of the FIB OpenVPN runs in=2E
+=
++
++  (Supported on FreeBSD only, on other platforms this is a no-op)=2E
++
+ =
+--lladdr address
+   Specify the link layer address, more commonly known as =
+the MAC address=2E
+   Only applied to TAP devices=2E
+diff --git a/src/openv=
+pn/options=2Ec b/src/openvpn/options=2Ec
+index 68d8062=2E=2E0e9a631 100644
+=
+--- a/src/openvpn/options=2Ec
++++ b/src/openvpn/options=2Ec
+@@ -230,6 +230,=
+10 @@
+     "--route-table table_id : Specify a custom routing table for use=
+ with --route(-ipv6)=2E\n"
+     "                           If not specifie=
+d, the id of the default routing table will be used=2E\n"
+ #endif
++#ifdef T=
+ARGET_FREEBSD
++    "--ifconfig-table table_id : Configure the TUN/TAP inter=
+face in the specified FIB=2E\n"
++    "                           If not spe=
+cified, the default default FIB (0) will be used=2E\n"
++#endif
+     "--rout=
+e network [netmask] [gateway] [metric] :\n"
+     "                  Add rou=
+te to routing table after connection\n"
+     "                  is establis=
+hed=2E  Multiple routes can be specified=2E\n"
+@@ -5005,6 +5009,16 @@
+     =
+    goto err;
+ #endif
+     }
++    else if (streq(p[0], "ifconfig-table") &&=
+ p[1] && !p[2])
++    {
++        VERIFY_PERMISSION(OPT_P_UP);
++#ifdef TARGET=
+_FREEBSD
++        options->tuntap_options=2Eifconfig_table_id =3D positive_=
+atoi(p[1], msglevel);
++#else
++        msg(msglevel, "--ifconfig-table not s=
+upported on this OS");
++        goto err;
++#endif
++    }
+     else if (stre=
+q(p[0], "shaper") && p[1] && !p[2])
+     {
+         VERIFY_PERMISSION(OPT_P=
+_SHAPER);
+diff --git a/src/openvpn/tun=2Ec b/src/openvpn/tun=2Ec
+index d193=
+a2a=2E=2E3deaf19 100644
+--- a/src/openvpn/tun=2Ec
++++ b/src/openvpn/tun=2Ec=
+
+@@ -1133,6 +1133,14 @@
+     || defined(TARGET_FREEBSD) || defined(TARGET_D=
+RAGONFLY)
+     argv_printf(&argv, "%s %s inet6 %s/%d mtu %d up", IFCONFIG_P=
+ATH, ifname, ifconfig_ipv6_local,
+                 tt->netbits_ipv6, tun_mt=
+u);
++
++#if defined(TARGET_FREEBSD)
++    if (tt->options=2Eifconfig_table_id=
+ !=3D NET_ROUTE_TABLE_DEFAULT)
++    {
++        argv_printf_cat(&argv, "fib =
+%d", tt->options=2Eifconfig_table_id);
++    }
++#endif
++
+     argv_msg(M_INF=
+O, &argv);
+ 
+     openvpn_execve_check(&argv, es, S_FATAL, "generic BSD ifc=
+onfig inet6 failed");
+@@ -1492,6 +1500,13 @@
+                     tun_mtu);=
+
+     }
+ 
++#if defined(TARGET_FREEBSD)
++    if (tt->options=2Eifconfig_tabl=
+e_id !=3D NET_ROUTE_TABLE_DEFAULT)
++    {
++        argv_printf_cat(&argv, "=
+fib %d", tt->options=2Eifconfig_table_id);
++    }
++#endif
++
+     argv_msg(M=
+_INFO, &argv);
+     openvpn_execve_check(&argv, es, S_FATAL, "FreeBSD/Drago=
+nFly ifconfig failed");
+ 
+diff --git a/src/openvpn/tun=2Eh b/src/openvpn/tu=
+n=2Eh
+index d8680c6=2E=2Eee7318e 100644
+--- a/src/openvpn/tun=2Eh
++++ b/src=
+/openvpn/tun=2Eh
+@@ -152,6 +152,13 @@
+     int txqueuelen;
+ };
+ 
++#elif def=
+ined(TARGET_FREEBSD)
++
++struct tuntap_options
++{
++    int ifconfig_table_id=
+;
++};
++
+ #else  /* if defined(_WIN32) || defined(TARGET_ANDROID) */
+ 
+ stru=
+ct tuntap_options
+
+-- 
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/open=
+vpn/+/2474?usp=3Demail
+To unsubscribe, or for help writing mail filters, vi=
+sit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+
+Gerrit-MessageType=
+: newchange
+Gerrit-Project: openvpn
+Gerrit-Branch: master
+Gerrit-Change-Id:=
+ I28d8c43c6c343df6778236e7285826f033f103c2
+Gerrit-Change-Number: 2474
+Gerri=
+t-PatchSet: 1
+Gerrit-Owner: Marek Zarychta
+Gerrit-Reviewer: Arne Schwabe <a=
+rne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2E=
+sourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eo=
+rg>
+
+--PdYMBXpbZLc=
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
+rently required from: Arne Schwabe=2E </p>
+<p>Marek Zarychta would like Arn=
+e Schwabe to <strong>review</strong> this change=2E
+</p><p><a href=3D"https=
+://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail">View Change</a></p>=
+<pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
+e: pre-wrap;">Add --interface-table option<br><br>Add a FreeBSD-specific --=
+interface-table option to specify the<br>FIB (routing table) to which the t=
+unnel interface is assigned=2E<br><br>On FreeBSD, the table ID corresponds =
+to the FIB number=2E To install<br>routes seamlessly in a non-default FIB, =
+the tunnel interface must<br>belong to the same FIB=2E<br><br>Change-Id: I2=
+8d8c43c6c343df6778236e7285826f033f103c2<br>---<br>M doc/man-sections/vpn-ne=
+twork-options=2Erst<br>M src/openvpn/options=2Ec<br>M src/openvpn/tun=2Ec<b=
+r>M src/openvpn/tun=2Eh<br>4 files changed, 44 insertions(+), 0 deletions(-=
+)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monosp=
+ace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/op=
+envpn refs/changes/74/2474/1</pre><pre style=3D"font-family: monospace,mono=
+space; white-space: pre-wrap;"><span>diff --git a/doc/man-sections/vpn-netw=
+ork-options=2Erst b/doc/man-sections/vpn-network-options=2Erst</span><br><s=
+pan>index f282982=2E=2Ef78b9c8 100644</span><br><span>--- a/doc/man-section=
+s/vpn-network-options=2Erst</span><br><span>+++ b/doc/man-sections/vpn-netw=
+ork-options=2Erst</span><br><span>@@ -304,6 +304,14 @@</span><br><span>   w=
+hich occasionally annoy more experienced users by triggering &quot;false</s=
+pan><br><span>   positive&quot; warnings=2E</span><br><span> </span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+--ifconfig-table id</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+  Specify the FIB number to assig=
+n to the tunnel interface=2E</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+  On FreeBSD, the table id corresponds to the FIB number=2E</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+  By default, the tunnel i=
+nterface is assigned to the default</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+  FIB (0), regardless of the FIB OpenVPN runs in=2E</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+  (Supported on FreeBSD only, on other platfor=
+ms this is a no-op)=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span> --lladdr address</span><br><span>   Specify the link l=
+ayer address, more commonly known as the MAC address=2E</span><br><span>   =
+Only applied to TAP devices=2E</span><br><span>diff --git a/src/openvpn/opt=
+ions=2Ec b/src/openvpn/options=2Ec</span><br><span>index 68d8062=2E=2E0e9a6=
+31 100644</span><br><span>--- a/src/openvpn/options=2Ec</span><br><span>+++=
+ b/src/openvpn/options=2Ec</span><br><span>@@ -230,6 +230,10 @@</span><br><=
+span>     &quot;--route-table table_id : Specify a custom routing table for=
+ use with --route(-ipv6)=2E\n&quot;</span><br><span>     &quot;            =
+               If not specified, the id of the default routing table will b=
+e used=2E\n&quot;</span><br><span> #endif</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+#ifdef TARGET_FREEBSD</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+    &quot;--ifconfig-table table_id : Configure the=
+ TUN/TAP interface in the specified FIB=2E\n&quot;</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    &quot;                           If not =
+specified, the default default FIB (0) will be used=2E\n&quot;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><span>     &quo=
+t;--route network [netmask] [gateway] [metric] :\n&quot;</span><br><span>  =
+   &quot;                  Add route to routing table after connection\n&qu=
+ot;</span><br><span>     &quot;                  is established=2E  Multipl=
+e routes can be specified=2E\n&quot;</span><br><span>@@ -5005,6 +5009,16 @@=
+</span><br><span>         goto err;</span><br><span> #endif</span><br><span=
+>     }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    else if =
+(streq(p[0], &quot;ifconfig-table&quot;) &amp;&amp; p[1] &amp;&amp; !p[2])<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        VERIFY_PERMISSION(OPT_P_UP=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifdef TARGET_FRE=
+EBSD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        options=
+-&gt;tuntap_options=2Eifconfig_table_id =3D positive_atoi(p[1], msglevel);<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#else</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        msg(msglevel, &quot;--ifco=
+nfig-table not supported on this OS&quot;);</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+        goto err;</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+    }</span><br><span>     else if (streq(p[0], &quot;shaper&quot;=
+) &amp;&amp; p[1] &amp;&amp; !p[2])</span><br><span>     {</span><br><span>=
+         VERIFY_PERMISSION(OPT_P_SHAPER);</span><br><span>diff --git a/src/=
+openvpn/tun=2Ec b/src/openvpn/tun=2Ec</span><br><span>index d193a2a=2E=2E3d=
+eaf19 100644</span><br><span>--- a/src/openvpn/tun=2Ec</span><br><span>+++ =
+b/src/openvpn/tun=2Ec</span><br><span>@@ -1133,6 +1133,14 @@</span><br><spa=
+n>     || defined(TARGET_FREEBSD) || defined(TARGET_DRAGONFLY)</span><br><s=
+pan>     argv_printf(&amp;argv, &quot;%s %s inet6 %s/%d mtu %d up&quot;, IF=
+CONFIG_PATH, ifname, ifconfig_ipv6_local,</span><br><span>                 =
+tt-&gt;netbits_ipv6, tun_mtu);</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if defi=
+ned(TARGET_FREEBSD)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    if (tt-&gt;options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAULT)</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        argv_printf_cat(&amp;argv, &=
+quot;fib %d&quot;, tt-&gt;options=2Eifconfig_table_id);</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+</span><br><span>     argv_msg(M_INFO, &amp;argv);</span><br><span=
+> </span><br><span>     openvpn_execve_check(&amp;argv, es, S_FATAL, &quot;=
+generic BSD ifconfig inet6 failed&quot;);</span><br><span>@@ -1492,6 +1500,=
+13 @@</span><br><span>                     tun_mtu);</span><br><span>     }=
+</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#=
+if defined(TARGET_FREEBSD)</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    if (tt-&gt;options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFA=
+ULT)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+        argv_printf_cat(&amp;=
+argv, &quot;fib %d&quot;, tt-&gt;options=2Eifconfig_table_id);</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+</span><br><span>     argv_msg(M_INFO, &amp;argv);</span><b=
+r><span>     openvpn_execve_check(&amp;argv, es, S_FATAL, &quot;FreeBSD/Dra=
+gonFly ifconfig failed&quot;);</span><br><span> </span><br><span>diff --git=
+ a/src/openvpn/tun=2Eh b/src/openvpn/tun=2Eh</span><br><span>index d8680c6=
+=2E=2Eee7318e 100644</span><br><span>--- a/src/openvpn/tun=2Eh</span><br><s=
+pan>+++ b/src/openvpn/tun=2Eh</span><br><span>@@ -152,6 +152,13 @@</span><b=
+r><span>     int txqueuelen;</span><br><span> };</span><br><span> </span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+#elif defined(TARGET_FREEBSD=
+)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+struct tuntap_options</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    int ifconfig_table_id;</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+};</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+</span><br><span> #else  /* if defined(_WIN32) || defined(TARGE=
+T_ANDROID) */</span><br><span> </span><br><span> struct tuntap_options</spa=
+n><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/o=
+penvpn/+/2474?usp=3Demail">change 2474</a>=2E To unsubscribe, or for help w=
+riting mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settin=
+gs?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=
+=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://=
+schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eop=
+envpn=2Enet/c/openvpn/+/2474?usp=3Demail"/><meta itemprop=3D"name" content=
+=3D"View Change"/></div></div>
+
+<div style=3D"display:none"> Gerrit-Message=
+Type: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn=
+ </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div styl=
+e=3D"display:none"> Gerrit-Change-Id: I28d8c43c6c343df6778236e7285826f033f1=
+03c2 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2474 </div>
+=
+<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"displa=
+y:none"> Gerrit-Owner: Marek Zarychta </div>
+<div style=3D"display:none"> G=
+errit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div=
+ style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=
+=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attenti=
+on: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+
+</body></html>
+--PdYMBXpbZLc=--
+
+
+--===============6199383041306372918==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---000000000000319ee60663647d13
+--===============6199383041306372918==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -286,5 +555,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---000000000000319ee60663647d13--
+--===============6199383041306372918==--
 
