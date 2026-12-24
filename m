@@ -1,76 +1,76 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D364606A31A
-	for <openvpn-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6613F606A31A
+	for <openvpn-devel@archiver.kernel.org>; Thu, 24 Dec 2026 15:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ghuQjciO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=aTKl0KYj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=CzTqQcrs
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=l+O0yKJy;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=CNLgJifF;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Rs4W61cw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Transfer-Encoding:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:References:In-Reply-To:Message-ID:Date:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:Subject:References:In-Reply-To:To:From:Message-Id:
+	Date:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PZsNX10BkereQECIGuU1R4WrSHFcCahkT9zf9W2w+6k=; b=ghuQjciOsf2ivb
-	bhX6jcyaWfBbBakx062qt3vWbyqItcVWsIp0y8NVk6zOdrS/0Z5wBiRzRbJyxbb4jE6d9rT91VuWi
-	5sWvVQu5/G9+dRRmFzC+roaHovv4bzPxAjF2goWr1AUD2qUJ5hT44x+eVhU3Z7WCWzcZFUmM42kGT
-	QPg=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	List-Owner; bh=5GvLKdLvG4XWkM4v3Tgkxo6GnZes7fI+zBe3/OBhtts=; b=l+O0yKJyqHpLti
+	Vte650bWrEiw77r07D1GMlXZ8Dwy9H74qvpYQM72qswx49sb1YTAQHZiNPgnyawsMOMwLur7gcdyY
+	Pt7Uy3rA2yua80GydSz/wAdHCQjC1EZd1V/LhI4zEOWlRYdDyOVfBokh3BaQUCg5qFyUWXRJ5B/PN
+	HmM=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgiG2-000000006Ix-0rAV;
-	Thu, 24 Dec 2026 12:49:22 +0000
+	id 1xgl79-000000001Pi-3tn9;
+	Thu, 24 Dec 2026 15:52:23 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gert@blue4.greenie.muc.de>)
- id 1xgiG0-000000006Ij-2aPk for openvpn-devel@lists.sourceforge.net;
- Thu, 24 Dec 2026 12:49:20 +0000
+ (envelope-from <gert@chekov.greenie.muc.de>)
+ id 1xgl77-000000001Pb-2wkn for openvpn-devel@lists.sourceforge.net;
+ Thu, 24 Dec 2026 15:52:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Transfer-Encoding:MIME-Version:References:
- In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=wJ+vh5tQvJabuObP7sY8dv7hVmRrw8InGLuAtAPliuo=; b=aTKl0KYjN6zPrYl4tbhNRuXbxl
- YoXNxYp69B56uTMhJASMo/6SJKv36kJ8j7vU1w0EDZXxz0hcgd9jIvrAFmVs/Ejf9PRnXWF7k9g8S
- l+HMtZUywct25KLz5pS1rOOjHrML5x63XeGC2lVFEgneNmhaNChWVc8aWMn4VtEbZAR0=;
+ d=sourceforge.net; s=x; h=References:In-Reply-To:Subject:Cc:To:From:
+ Message-Id:Date:Sender:Reply-To:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=YMU5sXkDob279jAFyyLqL/EgvJ4GPklyE4DYBzIfA5c=; b=C
+ NLgJifFKAKx10/nMW/tdC3TBgxKEMvW2McGK+oTcSBV8ZM0YruoIERwXGJWfcs0C23C6I3PzVqRca
+ CIEkAMfbswOCeLwoRfFgXZvdSL+D9q2YIR/K/NVKcgQu8NOiWe0VY/8+rn10MeDwu26NCwuN9CI29
+ exropJ9I3N0zf9xA=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:
- Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+ h=References:In-Reply-To:Subject:Cc:To:From:Message-Id:Date:Sender:Reply-To
+ :MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
  Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
  :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=wJ+vh5tQvJabuObP7sY8dv7hVmRrw8InGLuAtAPliuo=; b=CzTqQcrsLatWHSIayWn44FdcP8
- 2LP1gGHe77PxvloRwANt0O2ZAi/sabGfKa+3jn1PpkU59D4kJ4SkdS3JItCpqj85XGp3KeIWqR3UG
- IJyk95bkXaSF09N0VdyCIkAoTaEhDTmH7/8P3mOn8u8o3ZKLxiGjtl+RMGEzv8q/U6xU=;
-Received: from [193.149.48.129] (helo=blue.greenie.muc.de)
+ bh=YMU5sXkDob279jAFyyLqL/EgvJ4GPklyE4DYBzIfA5c=; b=Rs4W61cwSXBEf8DOSeLDjPIt7f
+ PQtWbdVrZM1UzzZ9tzEHYJjs91vDrXQxduVi1MSC3DGe9dZKe2lw6cASNyJcH4FefUR9uAfHN8utk
+ YdIWE/bhzpLpX8OW7qfG6U5V7UzEtJFePE1teisZTQfioXHHaObkfW3LjSoQPsfG7prk=;
+Received: from chekov.greenie.muc.de ([193.149.48.178])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256) (Exim 4.100.1)
- id 1xgiFx-000000004UT-25cZ for openvpn-devel@lists.sourceforge.net;
- Thu, 24 Dec 2026 12:49:20 +0000
-Received: from blue.greenie.muc.de (localhost [127.0.0.1])
- by blue.greenie.muc.de (8.18.1/8.18.1) with ESMTP id 6BOCnANi026554
- for <openvpn-devel@lists.sourceforge.net>; Thu, 24 Dec 2026 13:49:10 +0100
+ id 1xgl76-000000000gf-1xMu for openvpn-devel@lists.sourceforge.net;
+ Thu, 24 Dec 2026 15:52:21 +0000
+Received: from chekov.greenie.muc.de (localhost [IPv6:0:0:0:0:0:0:0:1])
+ by chekov.greenie.muc.de (8.18.2/8.18.1) with ESMTP id 6BOFqDg1084082;
+ Thu, 24 Dec 2026 16:52:13 +0100 (CET)
+ (envelope-from gert@chekov.greenie.muc.de)
 Received: (from gert@localhost)
- by blue.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BOCnA4Q026553
- for openvpn-devel@lists.sourceforge.net; Thu, 24 Dec 2026 13:49:10 +0100
+ by chekov.greenie.muc.de (8.18.2/8.18.1/Submit) id 6BOFqCuq084079;
+ Thu, 24 Dec 2026 16:52:12 +0100 (CET) (envelope-from gert)
+Date: Thu, 24 Dec 2026 16:52:12 +0100 (CET)
+Message-Id: <202612241552.6BOFqCuq084079@chekov.greenie.muc.de>
 From: Gert Doering <gert@greenie.muc.de>
-To: openvpn-devel@lists.sourceforge.net
-Date: Thu, 24 Dec 2026 13:49:05 +0100
-Message-ID: <20261224124910.26523-1-gert@greenie.muc.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <gerrit.1794832614000.Ic3e13e414b3c64cdafb57dcfe9d396159f8f5f44@gerrit.openvpn.net>
-References: <gerrit.1794832614000.Ic3e13e414b3c64cdafb57dcfe9d396159f8f5f44@gerrit.openvpn.net>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Spam-Score: 1.3 (+)
-X-Headers-End: 1xgiFx-000000004UT-25cZ
-Subject: [Openvpn-devel] [PATCH v3] socks: convert service port to host byte
- order
+To: Razvan Cojocaru <razvanc@mailbox.org>
+X-Patchwork-State: Accepted
+In-Reply-To: <20261224124910.26523-1-gert@greenie.muc.de>
+References: <20261224124910.26523-1-gert@greenie.muc.de>
+X-Spam-Score: 0.0 (/)
+X-Headers-End: 1xgl76-000000000gf-1xMu
+Subject: [Openvpn-devel] [PATCH applied] Re: socks: convert service port to
+ host byte order
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,57 +80,45 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
+Cc: openvpn-devel@lists.sourceforge.net
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Razvan Cojocaru <razvanc@mailbox.org>
+Took me a bit to figure out how to reproduce it (must use --proto tcp,
+for whatever reason the "--proto udp-over-socks" path resolves differently),
+and then it was obviously correct.  Also we had another report with a 
+similar patch in Github today (added credits).
 
-getservbyname() returns s_port in network byte order, but the caller
-splits the port as a host-order value. On little-endian hosts a remote
-port given as a service name (e.g. "https") was sent byte-swapped in the
-SOCKS5 CONNECT request.
+Your patch has been applied to the master branch.
 
-To test, connect with "--remote foobar https --socks-proxy <host> <port>"
-and check the port the SOCKS proxy is asked to connect to: 443 with the
-fix, 47873 (0xbb01) without it.
+commit d6641e809aea115dd4ac3af00b453276602f3107 (master)
+commit 5606dcbf26817599f13d96096065eb7bd1f601de (release/2.7)
+Author: Razvan Cojocaru
+Date:   Thu Dec 24 13:49:05 2026 +0100
 
-Also reported in Github: OpenVPN/openvpn#1211
+     socks: convert service port to host byte order
 
-Change-Id: Ic3e13e414b3c64cdafb57dcfe9d396159f8f5f44
-Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
-Acked-by: Gert Doering <gert@greenie.muc.de>
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2192
----
+     Signed-off-by: Razvan Cojocaru <razvanc@mailbox.org>
+     Acked-by: Gert Doering <gert@greenie.muc.de>
+     Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2192
+     Message-Id: <20261224124910.26523-1-gert@greenie.muc.de>
+     URL: https://lore.kernel.org/openvpn-devel/20261224124910.26523-1-gert@greenie.muc.de
+     Signed-off-by: Gert Doering <gert@greenie.muc.de>
 
-This change was reviewed on Gerrit and approved by at least one
-developer. I request to merge it to master.
 
-Gerrit URL: https://gerrit.openvpn.net/c/openvpn/+/2192
-This mail reflects revision 3 of this Change.
+--
+kind regards,
 
-Acked-by according to Gerrit (reflected above):
-Gert Doering <gert@greenie.muc.de>
+Gert Doering
 
-        
-diff --git a/src/openvpn/socks.c b/src/openvpn/socks.c
-index 51e3a1e..5cd6d8b 100644
---- a/src/openvpn/socks.c
-+++ b/src/openvpn/socks.c
-@@ -332,7 +332,7 @@
-     const struct servent *service = getservbyname(servname, NULL);
-     if (service)
-     {
--        return service->s_port;
-+        return ntohs((uint16_t)service->s_port);
-     }
- 
-     return 0;
 
 
 _______________________________________________
