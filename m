@@ -1,134 +1,137 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7930E606A31A
-	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 19:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACD6606A31A
+	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 19:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mKsSoMT0;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=gmtglFaN;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=HsXN/Any;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=YicT7xcT
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Pt0tfME2;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GuQtn8ju;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=f4dvJtFe;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=HHm1kE9W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Q7y+iHlaS+M8V3Az9XQ4gY/e8tbg8MkuQIAV50GWqpE=; b=mKsSoMT0Wix8CFHzgUtdsd1GaA
-	AuU0MjclozK1HS7ggFGps7On5ZqObDQGYAqWRzZUWOneyLm7it8sc6UwJm5P4yver4hpElgpdf5ut
-	VZbQevsDfJqwtjPxJ60k2n+8UUgQX3lUiZHZ2hkxBL1ANCMj3hfB5yHQ8CB7kQGqy4G4=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=77eLqVoZhWsYlx8h/h4vnfx70UJwLfyA8I/m2cZxG8w=; b=Pt0tfME20OhdVp2CLZDMKGrmYR
+	NTDABZ+GGQEOZHKcsoSXdaoT+dL8r015Wa+On/PgilEtHcRGJf57q0xM+192Nc1QV6qQzeFl3BHQB
+	3qCoN1YleTzkfnmwOHjoWWuxqKyVl/fYG85/gp4YVfBQu9DB6dwerPvkNTgAIWjlwO0M=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xhAjf-000000004Hx-1qAz;
-	Fri, 25 Dec 2026 19:13:51 +0000
+	id 1xhAzC-000000001NS-19dI;
+	Fri, 25 Dec 2026 19:29:54 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xhAjR-000000004Hj-43PM
+ (envelope-from <gerrit@openvpn.net>) id 1xhAzA-000000001NC-3scd
  for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 19:13:37 +0000
+ Fri, 25 Dec 2026 19:29:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
  :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=COIuiF1u9ZSaBRE+ByahQ55rVlZmPRkBUvg+tASCKIc=; b=gmtglFaNtiRatsFtZDAMmq4ovn
- uiCOMVXdsPPR90eekaa73fFqZRHlhZvfFGAftk2I5RzUS6kZHd7Ol1LHmoly9F0Z1PBwFKnjy8u3W
- 7HOpO5RXlACyB5zv9nqmfJGaB3CVlPCGb3cWbxwTd0pbq5XJBWDJOqhcisqZuM8pjnHo=;
+ bh=N0RYXggkt9JkbK8CzAxVhE8LhIrcSPaCZOdxLLZLvHs=; b=GuQtn8ju/bTMzxbrE/NMkot4hx
+ c6/W+S6yS72u/DWKdOsTqd2GneL1R8YJMMmb5jrYEh4ZQo2kV9BqttskuNl/q0ujBpuKt0KsygcLp
+ ECwQy2Q9PlzMYYDGhmqm8gLtkcWtUni6tLu35BJIJm+PbCCwp5oSpAiz8FwtURzMskAs=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:Date:From:Sender:
+ To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
  Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=COIuiF1u9ZSaBRE+ByahQ55rVlZmPRkBUvg+tASCKIc=; b=HsXN/AnyHwdr0RGE1c09CDIjUM
- iqhmmfAlE3pI4XM99ayGA8/VhVoatka8fjuJwwhV5XfLPCZstc31dBL2PX2MJrj0ZCaQ6TiCZWW9W
- at0mkzeEJTi6KmfoEhY9u7q2oZhL4gT5yIOpds/8hIglpBXT1gYJPCZqaw9dyCbYywGo=;
-Received: from mail-wm1-f49.google.com ([209.85.128.49])
+ bh=N0RYXggkt9JkbK8CzAxVhE8LhIrcSPaCZOdxLLZLvHs=; b=f4dvJtFerdR5BzHwXZKP9gmCYg
+ B/ABuYnc+6Z6kqBiq1HstKBdXjs74StSDi1ggboDO+LNu/ML882e4ezAcBre4/S2GzTRn3LBcqNcd
+ WVB3WMz7lw7Z0+x1Zhj8BseTaT3HF3qmrSg5HRYeFJoi2Bewo5LnfSLi8rN3BXwzA9+4=;
+Received: from mail-wr1-f42.google.com ([209.85.221.42])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xhAjQ-000000008LR-3DYw for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 19:13:37 +0000
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bd8c5f3c53so26016425e9.0
+ id 1xhAz9-000000000Ag-3y4U for openvpn-devel@lists.sourceforge.net;
+ Fri, 25 Dec 2026 19:29:52 +0000
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4efce145bdbso2167658f8f.0
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 25 Dec 2026 11:13:36 -0800 (PST)
+ Fri, 25 Dec 2026 11:29:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798226010; x=1798830810; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798226985; x=1798831785; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=COIuiF1u9ZSaBRE+ByahQ55rVlZmPRkBUvg+tASCKIc=;
- b=YicT7xcToRGoPIPbBvbs16kh82fUowKjbE2o7qDQkb3ppGqzUZu5ffY9fXljf8BgPu
- NxqsXaBbglCPDx32HsMb8saTAQMe11h3ivmgmpI3D1SZwwbWZBdOV+jJb5yEcctcYwKx
- n6xaFnRldAgb5huv5TJeH/07HI0nUQvDnwqDVQLcR15MOQND0sLJhpVISCBoPc3IUGXC
- WTpu9YT6ptuI5n4S/5/sUhzTEI0KOyQpnVgzLVcl1x8iXBI12AysTWSW1Oq+hBAW76Yz
- +3bIEv+J1A+YCsOonu1w+P2kIm3HajtjatgFla8REVafhyWfb1mjnp6KMQTcry5YSmmN
- 5fFw==
+ bh=N0RYXggkt9JkbK8CzAxVhE8LhIrcSPaCZOdxLLZLvHs=;
+ b=HHm1kE9WozuZNubD0AsdGYBdeEnlmBvyxTjQJ5WCJObTPBdus0/cCo7OBAuIWOYSbl
+ nevwqAZ+iKStZuAGfKZCbNBehsgo10C6Yjd5icSZVfl+5wBLL/6G3ruj73pEWkrwqRky
+ ZeiOg8hFlaTvhYqM8pkjxdzRi40NmuZExX3YW/UzoT1yGGBn/G1f0QJ5TJCoOW8Ra0Is
+ ECkZqJeoBazl58h6k2sbqNK/G1A0WP/Tg8fJyVQtTPBbBKzU8K6cBQcanJbmrk8dOBR2
+ rpWX93a00Jj9gra+LIvNiRqRfp3euFVJpVLSgljue9BN8f0mm2Spkl13B1SIdkeKbVyr
+ JqvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798226010; x=1798830810;
+ d=1e100.net; s=20260707; t=1798226985; x=1798831785;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=COIuiF1u9ZSaBRE+ByahQ55rVlZmPRkBUvg+tASCKIc=;
- b=wpoU6y6BcILcvECiq+QtXm21ZVx6O/z7Z8gsOGp4sYuQi8kuNW+CUrbfYkhDBfTkTI
- 2XnM2ASFBEmaFG8q1X7Xi4NylrTM1W4PqbhMcTzODDnwbHhL6C/3DQV2OufGu4IY8ypR
- 2LLeHOV0xxPNw3sRWvKgynIHnwNimPbhQlsNBjqkTSZEiHGXucYgOlaXOSozEHdQ0ndz
- genvo8qmceuYjBbZLRpHcPLG50kc3K+Y5gwDayNwPzLb3dl017//js0iOTcn4pddDiv3
- 2tqU1oudseVal+gWyAagZt7xFyTdvvP9CHlF8v0P762pqox+SxyzwTN8Nnt4VQZlEQqr
- 6M0A==
-X-Gm-Message-State: AB4q+uFF8zoR6Hh+dExcycl4SbNJ2Ij7hUexg7OIA5X5+jEtBgIbPIzV
- kopWNx+LJlMaHSKoE+BlbYOxOdPKNVnZdKdL6/d20lmG5dcEubm9O+PMN0CeDh7PUy1i7u3C791
- WOIgSW5PKCmJZVW8iBLKsZg9eOs/uLcSajda/vvRocwci6fwjvFfYod8I0peNG+/olnb8
-X-Gm-Gg: AZFdTZeeJFfhicYsRp3BYQFuJDV7HdqOrL7Z+45iO1UyFDuu30OavoQcwrU7uqJIeOI
- YL7pjlctkJw3rlHPjSZ/ggVp3VJRbBqeJFp5lFut7KqVRObJTjiV1o3L8+Aek05z1lwNwEDe7y4
- /6pLgmQgsaVm9f5r8BPa2YPLfekeHU2JvEFBdhfZukMmUaMYWMJE+j5uaJhSskFCkOM802lpXlQ
- rqqfICehK3QyadqTJZUk+kq8OVefrDUWh3zgvEtr3HQvfdKRpe3w/gl1IA2qnpPL3ga553tx4Ri
- MZFwEQNhW0QHjWQeSbGm+rSpkE/EEySuxK3Btjx0xURRUbgW4F7/+y8m4Ivu3x2aSG6UNz++vy8
- A7sT1/2kFBMSb2d+UHCPrw5HGqNb03FpqdKqDl9ZnTBTtah+khk14jb1lkzkS6/GErpb0WDmzdH
- qlD++R9qwf11g6M2OM1f4CoEW2n0kL607LKdiaMzWTVQs3GYL9IxBdubZ58j7A+x/HpecWJLQxN
- znnmG9FQ86Pgmc+N2ZSYKMctUZ0v806Lmyl5tpE3bY1oPzT/tQEkhtynxY0u7madTR3MWKhRLX5
- QzCbOWBD99sLE5VTK+FgN8vY10Cy+c8MTwd+BJQf8wKBxuC3LH5wk7/wY7hUCN4WGJd7jXjySLE
- KU2I+L04UmYKPztxHIsGPLpeZpyFrIdBhJHpCHODsRKKBPNULM7YjoRZQPMzNVnJnQ/4A2HlY9Q
- XCWtyA5/CxCBePB2XeochfUJhflS7SuDi6YMeKmA==
-X-Received: by 2002:a05:600c:4688:b0:4bd:b787:3d6c with SMTP id
- 5b1f17b1804b1-4bdcf8c0d86mr214430465e9.12.1798226009630; 
- Fri, 25 Dec 2026 11:13:29 -0800 (PST)
+ :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=N0RYXggkt9JkbK8CzAxVhE8LhIrcSPaCZOdxLLZLvHs=;
+ b=NEAxnvbkyNQ7gXTmElP1lVWq2PGgOO4XhIUgYV9Yls+AnikUhgdLz4pTsfY8+OMraH
+ v2CK72mMxgQOuqI1w1UNkJH8M/ZYOdsuMXy+FhkoX/jHCcRRnMWb/ucb08ezzNBcjzU/
+ QB4QqUhJZ0+dBUra6qn9WHpn6D7UNtQJ9t8e3hvxeg7hw5h+0WfishKLvQ06K/7nltWc
+ 9GtEVfsihtQ5DW7iBqBT7pTeGbHpD7cmcNwvtPwPhhSm0ikJvDsjoKXjPlUrsakhltmT
+ RC9u+wKLfH5IdeYjGNmoJcAALHDaLB+MHyEL44X1MRZkXM/P1ZMIoRWKP63xM6AcPXyI
+ +EAQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE5jgNzg5ZK1OvWoNSLFkCL7s4pGDFpotkWOXD3Q5Ke3Y0MR2Dao4pi6NsB0IqkQMnitRe0zWfSXf66/4+G@lists.sourceforge.net
+X-Gm-Message-State: AB4q+uHl6eyIigPdieeWVsJ8jOmSzKviQ/McqUQSTJF6z5+6QM09sjwW
+ CiHaot15Y7X7yJiSDyeXQjX7ovc86mgQmzDhiWAWxR9L31rFBHB0OH3MBLRaqIiUI8xiAsUBB29
+ 3/Ac3vewg39Cr5yvh9gKCr6O5K3EwxpQBcxLdTOT4qsbBC4dClSQJqsj80RDKlNQZ1AxRmfvOwD
+ LD1bHTIA==
+X-Gm-Gg: AZFdTZcqvhnTONrSNqPYeipHhw16zytoRk2vqBdgAGV35PxlwpTves9Ed3AEHua2afR
+ yn/+UrbcD6cipbv5d+9koc2uKLkAyR+XcfiRbwCo/34wnZ/t5W2I5kqOEyeuHnASShzYE08dXFa
+ wlVSeH06gNOWGMqCFg8OK0FsUDCbxoO45VWOTDsAm/pmK7PkyjU97wKViXVlQ7NA48L5X0WPEA8
+ vm5UQGMHJ7s/8bDy5uiw2GjJbQbTNrBzigGnDKv5Eh+eDg6FgDOzq9Z3TnJVfBRaMaQy4nzrHUI
+ 7Iy0tjPYgNtWzChNlSpSsNsmn8sxRmUpg484Mp64JEgxbpTh9QZRxB3DNUrA+3ZRI9IfUyZs+W6
+ fzMrkwhpb2R33uAONQSoL9XeSxKeyWchzwEJwyLmNWdhXku0+7zP3ZHjg3AQB0cXHeDvSD6cfuN
+ 1DPQY2ptkEe4qwbcABnd0hWnthsKahYJBCXKQiqKxZYCnF8v/IzmQzVm40b9kw7KHI8mZxGu7ir
+ v1W1+Zj/6wdCXRS+W7mJgVvCgJT2aNauFqM7WR3XjZ+qAj23RPscPaaSzq5/mqengaOD2Llc0+C
+ OEJRKtO/a6zwCskGClRu/uWKrveP/x2im8XNrEitk3FR5qMkAzkfkVceHd9CAnie2i7ku7y0G98
+ 2/V6Jipy9dfeqDHKBsgRmIz2T+8J3vUPFyhvstJ1jyXkqFSqI50cfC80qnMmluhd5KfG5Gselqt
+ oncL04RNTOifJ5t/L3uqIhak09gyDWlGNnIX5HOg==
+X-Received: by 2002:a05:6000:2c01:b0:4f1:494e:ce5d with SMTP id
+ ffacd0b85a97d-4f1494ed5ddmr13013463f8f.23.1798226985159; 
+ Fri, 25 Dec 2026 11:29:45 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdc96c7b69sm138257675e9.3.2026.12.25.11.13.28
+ ffacd0b85a97d-4f14e68a620sm13325745f8f.2.2026.12.25.11.29.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 11:13:29 -0800 (PST)
+ Fri, 25 Dec 2026 11:29:44 -0800 (PST)
 X-Google-Original-From: "Marek Zarychta (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 25 Dec 2026 19:13:28 +0000
-To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Fri, 25 Dec 2026 19:29:44 +0000
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
+X-Gerrit-MessageType: comment
 X-Gerrit-PatchSet: 3
 X-Gerrit-Change-Id: I28d8c43c6c343df6778236e7285826f033f103c2
 X-Gerrit-Change-Number: 2474
 X-Gerrit-Project: openvpn
 X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2474?usp=email>
 X-Gerrit-Commit: d9210f686b5349e0ad8d3048729006ac0d6c8033
+X-Gerrit-Comment-Date: Fri, 25 Dec 2026 19:29:44 +0000
 In-Reply-To: <gerrit.1798135342000.I28d8c43c6c343df6778236e7285826f033f103c2@gerrit.openvpn.net>
 References: <gerrit.1798135342000.I28d8c43c6c343df6778236e7285826f033f103c2@gerrit.openvpn.net>
 Thread-Index: PGdlcnJpdC4xNzk4MTM1MzQyMDAwLkkyOGQ4YzQzYzZjMzQzZGY2Nzc4MjM2ZTcyODU4MjZmMDMzZjEwM2MyQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <1e12d0db79bfb250de24aee685f45de6c62d7a72-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+Message-ID: <196498622f679cb7a55a983137d6b2d2430eff6f-EmailReviewComments-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xhAjQ-000000008LR-3DYw
+X-Spam-Score: 1.0 (+)
+X-Headers-End: 1xhAz9-000000000Ag-3y4U
 Subject: [Openvpn-devel] [S] Change in openvpn[master]: Add --ifconfig-table
  option
 X-BeenThere: openvpn-devel@lists.sourceforge.net
@@ -145,452 +148,188 @@ From: "Marek Zarychta \(Code Review\) via Openvpn-devel"
 Reply-To: zarychtam@plan-b.pwste.edu.pl, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net, gert@greenie.muc.de
 Cc: "Marek Zarychta \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8339758003934672884=="
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+ openvpn-devel <openvpn-devel@lists.sourceforge.net>,
+ Arne Schwabe <arne-openvpn@rfc2549.org>
+Content-Type: multipart/mixed; boundary="===============8128729439136877535=="
+X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8339758003934672884==
+--===============8128729439136877535==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="6KhKLOZ8uDE="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="ZxHkP9kBiyY="; charset=UTF-8
 
---6KhKLOZ8uDE=
+--ZxHkP9kBiyY=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Gert Doering, Marek Zar=
-ychta=2E
+Attention is currently required from: Arne Schwabe, Gert Doering=2E
 
-Hello Arne Schwabe, Gert Doering, 
+Marek =
+Zarychta has posted comments on this change by Marek Zarychta=2E ( https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail )
 
-I'd like you to reexamine a c=
-hange=2E Please visit
-
-    https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?=
-usp=3Demail
-
-to look at the new patch set (#3)=2E
-
-The following approvals =
-got outdated and were removed:
-Code-Review-1 by Gert Doering
-
-
-Change subje=
-ct: Add --ifconfig-table option
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: Add =
+--ifconfig-table option
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E
-
-Add --ifconfig-table option
-
-Add a FreeBSD-specific --i=
-fconfig-table option to specify the
-FIB (routing table) to which the tunnel=
- interface is assigned=2E
-
-On FreeBSD, the table ID corresponds to the FIB =
-number=2E To install
-routes seamlessly in a non-default FIB, the tunnel int=
-erface must
-belong to the same FIB=2E
-
-Change-Id: I28d8c43c6c343df6778236e7=
-285826f033f103c2
----
-M doc/man-sections/vpn-network-options=2Erst
-M src/ope=
-nvpn/options=2Ec
-M src/openvpn/tun=2Ec
-M src/openvpn/tun=2Eh
-4 files change=
-d, 47 insertions(+), 0 deletions(-)
+=2E=2E=2E
 
 
-  git pull ssh://gerrit=2Eopenvpn=2En=
-et:29418/openvpn refs/changes/74/2474/3
+Patch Set 3:
 
-diff --git a/doc/man-sections/vpn-=
-network-options=2Erst b/doc/man-sections/vpn-network-options=2Erst
-index f2=
-82982=2E=2Ef78b9c8 100644
---- a/doc/man-sections/vpn-network-options=2Erst
-=
-+++ b/doc/man-sections/vpn-network-options=2Erst
-@@ -304,6 +304,14 @@
-   wh=
-ich occasionally annoy more experienced users by triggering "false
-   posit=
-ive" warnings=2E
- 
-+--ifconfig-table id
-+  Specify the FIB number to assign=
- to the tunnel interface=2E
-+  On FreeBSD, the table id corresponds to the =
-FIB number=2E
-+  By default, the tunnel interface is assigned to the defaul=
-t
-+  FIB (0), regardless of the FIB OpenVPN runs in=2E
-+
-+  (Supported on F=
-reeBSD only, on other platforms this is a no-op)=2E
-+
- --lladdr address
-   =
-Specify the link layer address, more commonly known as the MAC address=2E
- =
-  Only applied to TAP devices=2E
-diff --git a/src/openvpn/options=2Ec b/src=
-/openvpn/options=2Ec
-index 68d8062=2E=2Eb76d411 100644
---- a/src/openvpn/op=
-tions=2Ec
-+++ b/src/openvpn/options=2Ec
-@@ -230,6 +230,10 @@
-     "--route-=
-table table_id : Specify a custom routing table for use with --route(-ipv6)=
-=2E\n"
-     "                           If not specified, the id of the def=
-ault routing table will be used=2E\n"
- #endif
-+#ifdef TARGET_FREEBSD
-+    "=
---ifconfig-table table_id : Configure the TUN/TAP interface in the specifie=
-d FIB=2E\n"
-+    "                           If not specified, the default =
-default FIB (0) will be used=2E\n"
-+#endif
-     "--route network [netmask] =
-[gateway] [metric] :\n"
-     "                  Add route to routing table =
-after connection\n"
-     "                  is established=2E  Multiple rou=
-tes can be specified=2E\n"
-@@ -845,6 +849,9 @@
- #ifdef ENABLE_FEATURE_TUN_P=
-ERSIST
-     o->persist_mode =3D 1;
- #endif
-+#ifdef TARGET_FREEBSD
-+    o->t=
-untap_options=2Eifconfig_table_id =3D NET_ROUTE_TABLE_DEFAULT;
-+#endif
- #if=
-def _WIN32
- #if 0
-     o->tuntap_options=2Eip_win32_type =3D IPW32_SET_ADAP=
-TIVE;
-@@ -5005,6 +5012,16 @@
-         goto err;
- #endif
-     }
-+    else if=
- (streq(p[0], "ifconfig-table") && p[1] && !p[2])
-+    {
-+        VERIFY_PE=
-RMISSION(OPT_P_UP);
-+#ifdef TARGET_FREEBSD
-+        options->tuntap_options=
-=2Eifconfig_table_id =3D positive_atoi(p[1], msglevel);
-+#else
-+        msg=
-(msglevel, "--ifconfig-table not supported on this OS");
-+        goto err;=
+(2 comments)
 
-+#endif
-+    }
-     else if (streq(p[0], "shaper") && p[1] && !p[2])
-     =
-{
-         VERIFY_PERMISSION(OPT_P_SHAPER);
-diff --git a/src/openvpn/tun=2E=
-c b/src/openvpn/tun=2Ec
-index d193a2a=2E=2E3deaf19 100644
---- a/src/openvpn=
-/tun=2Ec
-+++ b/src/openvpn/tun=2Ec
-@@ -1133,6 +1133,14 @@
-     || defined(T=
-ARGET_FREEBSD) || defined(TARGET_DRAGONFLY)
-     argv_printf(&argv, "%s %s =
-inet6 %s/%d mtu %d up", IFCONFIG_PATH, ifname, ifconfig_ipv6_local,
-       =
-          tt->netbits_ipv6, tun_mtu);
-+
-+#if defined(TARGET_FREEBSD)
-+    i=
-f (tt->options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAULT)
-+    {
-+  =
-      argv_printf_cat(&argv, "fib %d", tt->options=2Eifconfig_table_id);
-+ =
-   }
-+#endif
-+
-     argv_msg(M_INFO, &argv);
- 
-     openvpn_execve_check(&a=
-rgv, es, S_FATAL, "generic BSD ifconfig inet6 failed");
-@@ -1492,6 +1500,13=
- @@
-                     tun_mtu);
-     }
- 
-+#if defined(TARGET_FREEBSD)
-+ =
-   if (tt->options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAULT)
-+    {=
+Patchset:
 
-+        argv_printf_cat(&argv, "fib %d", tt->options=2Eifconfig_table_id)=
-;
-+    }
-+#endif
-+
-     argv_msg(M_INFO, &argv);
-     openvpn_execve_check(=
-&argv, es, S_FATAL, "FreeBSD/DragonFly ifconfig failed");
- 
-diff --git a/sr=
-c/openvpn/tun=2Eh b/src/openvpn/tun=2Eh
-index d8680c6=2E=2Eee7318e 100644
--=
--- a/src/openvpn/tun=2Eh
-+++ b/src/openvpn/tun=2Eh
-@@ -152,6 +152,13 @@
-   =
-  int txqueuelen;
- };
- 
-+#elif defined(TARGET_FREEBSD)
-+
-+struct tuntap_opt=
-ions
-+{
-+    int ifconfig_table_id;
-+};
-+
- #else  /* if defined(_WIN32) || =
-defined(TARGET_ANDROID) */
- 
- struct tuntap_options
+PS3: 
+Thanks for the exc=
+ellent catch and the explanation! I hadn't considered the importance of kee=
+ping the distinction between an unset value and explicitly selecting FIB 0 =
+because it always defaults to 0, but indeed, in the future it might change=
+=2E I've incorporated this suggestion=2E
+
+
+File src/openvpn/tun=2Ec:
+
+https=
+://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474/comment/73ff1aca_bfc3339d?usp=3D=
+email :
+PS2, Line 1138:     if (tt->options=2Eifconfig_table_id !=3D NET_RO=
+UTE_TABLE_DEFAULT)
+> If the "this is not active" flag is `NET_ROUTE_TABLE_D=
+EFAULT` (which is `-1`), this needs to be init [=E2=80=A6]
+Done
+
+
 
 -- 
-To view, visit htt=
-ps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail
-To unsubscribe, or=
- for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settin=
-gs?usp=3Demail
+To v=
+iew, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail
+To u=
+nsubscribe, or for help writing mail filters, visit https://gerrit=2Eopenvp=
+n=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newpatchset
-Gerrit-Project: openvpn
-Ger=
-rit-Branch: master
-Gerrit-Change-Id: I28d8c43c6c343df6778236e7285826f033f10=
-3c2
+Gerrit-MessageType: comment
+Gerrit-Project: o=
+penvpn
+Gerrit-Branch: master
+Gerrit-Change-Id: I28d8c43c6c343df6778236e7285=
+826f033f103c2
 Gerrit-Change-Number: 2474
 Gerrit-PatchSet: 3
-Gerrit-Owner: Marek Zaryc=
-hta <zarychtam@plan-b=2Epwste=2Eedu=2Epl>
-Gerrit-Reviewer: Arne Schwabe <ar=
-ne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer: Gert Doering <gert@greenie=2Emuc=
-=2Ede>
-Gerrit-Reviewer: Marek Zarychta <zarychtam@plan-b=2Epwste=2Eedu=2Epl=
->
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit=
--Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Attention: Ger=
-t Doering <gert@greenie=2Emuc=2Ede>
-Gerrit-Attention: Marek Zarychta <zaryc=
-htam@plan-b=2Epwste=2Eedu=2Epl>
+Gerrit-Owner: M=
+arek Zarychta <zarychtam@plan-b=2Epwste=2Eedu=2Epl>
+Gerrit-Reviewer: Arne S=
+chwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Reviewer: Gert Doering <gert@gre=
+enie=2Emuc=2Ede>
+Gerrit-Reviewer: Marek Zarychta <zarychtam@plan-b=2Epwste=
+=2Eedu=2Epl>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2E=
+net>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Att=
+ention: Gert Doering <gert@greenie=2Emuc=2Ede>
+Gerrit-Comment-Date: Fri, 25=
+ Dec 2026 19:29:44 +0000
+Gerrit-HasComments: Yes
+Gerrit-Has-Labels: No
+Comm=
+ent-In-Reply-To: Gert Doering <gert@greenie=2Emuc=2Ede>
 
---6KhKLOZ8uDE=
+--ZxHkP9kBiyY=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
 <!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Gert Doering, Marek Zarychta=2E </p>
-<p=
->Marek Zarychta <strong>uploaded patch set #3</strong> to this change=2E</p=
-><p><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail"=
->View Change</a></p><p>The following approvals got outdated and were remove=
-d:
-Code-Review-1 by Gert Doering</p><pre class=3D"blocks" style=3D"font-fam=
-ily: monospace,monospace; white-space: pre-wrap;">Add --ifconfig-table opti=
-on<br><br>Add a FreeBSD-specific --ifconfig-table option to specify the<br>=
-FIB (routing table) to which the tunnel interface is assigned=2E<br><br>On =
-FreeBSD, the table ID corresponds to the FIB number=2E To install<br>routes=
- seamlessly in a non-default FIB, the tunnel interface must<br>belong to th=
-e same FIB=2E<br><br>Change-Id: I28d8c43c6c343df6778236e7285826f033f103c2<b=
-r>---<br>M doc/man-sections/vpn-network-options=2Erst<br>M src/openvpn/opti=
-ons=2Ec<br>M src/openvpn/tun=2Ec<br>M src/openvpn/tun=2Eh<br>4 files change=
-d, 47 insertions(+), 0 deletions(-)<br><br></pre><pre class=3D"blocks" styl=
-e=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pull ssh=
-://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/74/2474/3</pre><pre st=
-yle=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>diff=
- --git a/doc/man-sections/vpn-network-options=2Erst b/doc/man-sections/vpn-=
-network-options=2Erst</span><br><span>index f282982=2E=2Ef78b9c8 100644</sp=
-an><br><span>--- a/doc/man-sections/vpn-network-options=2Erst</span><br><sp=
-an>+++ b/doc/man-sections/vpn-network-options=2Erst</span><br><span>@@ -304=
-,6 +304,14 @@</span><br><span>   which occasionally annoy more experienced =
-users by triggering &quot;false</span><br><span>   positive&quot; warnings=
-=2E</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+--ifconfig-table id</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+  Specify the FIB number to assign to the tunnel interface=2E</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+  On FreeBSD, the table id corr=
-esponds to the FIB number=2E</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+  By default, the tunnel interface is assigned to the default</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+  FIB (0), regardless of=
- the FIB OpenVPN runs in=2E</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  (Supporte=
-d on FreeBSD only, on other platforms this is a no-op)=2E</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span> --lladdr address</s=
-pan><br><span>   Specify the link layer address, more commonly known as the=
- MAC address=2E</span><br><span>   Only applied to TAP devices=2E</span><br=
-><span>diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec</span=
-><br><span>index 68d8062=2E=2Eb76d411 100644</span><br><span>--- a/src/open=
-vpn/options=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</span><br><sp=
-an>@@ -230,6 +230,10 @@</span><br><span>     &quot;--route-table table_id :=
- Specify a custom routing table for use with --route(-ipv6)=2E\n&quot;</spa=
-n><br><span>     &quot;                           If not specified, the id =
-of the default routing table will be used=2E\n&quot;</span><br><span> #endi=
-f</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifdef TARGET_FREE=
-BSD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    &quot;--ifco=
-nfig-table table_id : Configure the TUN/TAP interface in the specified FIB=
-=2E\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    &quo=
-t;                           If not specified, the default default FIB (0) =
-will be used=2E\n&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+#endif</span><br><span>     &quot;--route network [netmask] [gateway] [=
-metric] :\n&quot;</span><br><span>     &quot;                  Add route to=
- routing table after connection\n&quot;</span><br><span>     &quot;        =
-          is established=2E  Multiple routes can be specified=2E\n&quot;</s=
-pan><br><span>@@ -845,6 +849,9 @@</span><br><span> #ifdef ENABLE_FEATURE_TU=
-N_PERSIST</span><br><span>     o-&gt;persist_mode =3D 1;</span><br><span> #=
-endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifdef TARGET_=
-FREEBSD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    o-&gt;tu=
-ntap_options=2Eifconfig_table_id =3D NET_ROUTE_TABLE_DEFAULT;</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><span> #ifdef _W=
-IN32</span><br><span> #if 0</span><br><span>     o-&gt;tuntap_options=2Eip_=
-win32_type =3D IPW32_SET_ADAPTIVE;</span><br><span>@@ -5005,6 +5012,16 @@</=
-span><br><span>         goto err;</span><br><span> #endif</span><br><span> =
-    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    else if (s=
-treq(p[0], &quot;ifconfig-table&quot;) &amp;&amp; p[1] &amp;&amp; !p[2])</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+        VERIFY_PERMISSION(OPT_P_UP);=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#ifdef TARGET_FREEB=
-SD</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        options-&=
-gt;tuntap_options=2Eifconfig_table_id =3D positive_atoi(p[1], msglevel);</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+#else</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+        msg(msglevel, &quot;--ifconf=
-ig-table not supported on this OS&quot;);</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        goto err;</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    }</span><br><span>     else if (streq(p[0], &quot;shaper&quot;) =
-&amp;&amp; p[1] &amp;&amp; !p[2])</span><br><span>     {</span><br><span>  =
-       VERIFY_PERMISSION(OPT_P_SHAPER);</span><br><span>diff --git a/src/op=
-envpn/tun=2Ec b/src/openvpn/tun=2Ec</span><br><span>index d193a2a=2E=2E3dea=
-f19 100644</span><br><span>--- a/src/openvpn/tun=2Ec</span><br><span>+++ b/=
-src/openvpn/tun=2Ec</span><br><span>@@ -1133,6 +1133,14 @@</span><br><span>=
-     || defined(TARGET_FREEBSD) || defined(TARGET_DRAGONFLY)</span><br><spa=
-n>     argv_printf(&amp;argv, &quot;%s %s inet6 %s/%d mtu %d up&quot;, IFCO=
-NFIG_PATH, ifname, ifconfig_ipv6_local,</span><br><span>                 tt=
--&gt;netbits_ipv6, tun_mtu);</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if define=
-d(TARGET_FREEBSD)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  if (tt-&gt;options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAULT)</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+        argv_printf_cat(&amp;argv, &qu=
-ot;fib %d&quot;, tt-&gt;options=2Eifconfig_table_id);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+</span><br><span>     argv_msg(M_INFO, &amp;argv);</span><br><span> =
-</span><br><span>     openvpn_execve_check(&amp;argv, es, S_FATAL, &quot;ge=
-neric BSD ifconfig inet6 failed&quot;);</span><br><span>@@ -1492,6 +1500,13=
- @@</span><br><span>                     tun_mtu);</span><br><span>     }</=
-span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if=
- defined(TARGET_FREEBSD)</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+    if (tt-&gt;options=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAUL=
-T)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+        argv_printf_cat(&amp;ar=
-gv, &quot;fib %d&quot;, tt-&gt;options=2Eifconfig_table_id);</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+#endif</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+</span><br><span>     argv_msg(M_INFO, &amp;argv);</span><br>=
-<span>     openvpn_execve_check(&amp;argv, es, S_FATAL, &quot;FreeBSD/Drago=
-nFly ifconfig failed&quot;);</span><br><span> </span><br><span>diff --git a=
-/src/openvpn/tun=2Eh b/src/openvpn/tun=2Eh</span><br><span>index d8680c6=2E=
-=2Eee7318e 100644</span><br><span>--- a/src/openvpn/tun=2Eh</span><br><span=
->+++ b/src/openvpn/tun=2Eh</span><br><span>@@ -152,6 +152,13 @@</span><br><=
-span>     int txqueuelen;</span><br><span> };</span><br><span> </span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+#elif defined(TARGET_FREEBSD)</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+struct tuntap_options</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    int ifconfig_table_id;</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+};</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+</span><br><span> #else  /* if defined(_WIN32) || defined(TARGET_A=
-NDROID) */</span><br><span> </span><br><span> struct tuntap_options</span><=
-br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/open=
-vpn/+/2474?usp=3Demail">change 2474</a>=2E To unsubscribe, or for help writ=
-ing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?=
-usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2E=
-org/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://sch=
-ema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenv=
-pn=2Enet/c/openvpn/+/2474?usp=3Demail"/><meta itemprop=3D"name" content=3D"=
-View Change"/></div></div>
+rently required from: Arne Schwabe, Gert Doering=2E </p>
+<p>Marek Zarychta =
+has posted comments on this change by Marek Zarychta=2E</p><p><a href=3D"ht=
+tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail">View Change</a><=
+/p><p>2 comments:</p><ul style=3D"list-style: none; padding: 0;"><li style=
+=3D"margin: 0; padding: 0;"><p>Patchset:</p><ul style=3D"list-style: none; =
+padding: 0;"><li style=3D"margin: 0; padding: 0 0 0 16px;"><p style=3D"marg=
+in-bottom: 4px;"><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474=
+?tab=3Dcomments&amp;usp=3Demail">Patch Set #3:</a> </p><p class=3D"blocks" =
+style=3D"white-space: pre-wrap; word-wrap: break-word;">Thanks for the exce=
+llent catch and the explanation! I hadn&#39;t considered the importance of =
+keeping the distinction between an unset value and explicitly selecting FIB=
+ 0 because it always defaults to 0, but indeed, in the future it might chan=
+ge=2E I&#39;ve incorporated this suggestion=2E</p></li></ul></li><li style=
+=3D"margin: 0; padding: 0;"><p>File src/openvpn/tun=2Ec:</p><ul style=3D"li=
+st-style: none; padding: 0;"><li style=3D"margin: 0; padding: 0 0 0 16px;">=
+<p style=3D"margin-bottom: 4px;"><a href=3D"https://gerrit=2Eopenvpn=2Enet/=
+c/openvpn/+/2474/comment/73ff1aca_bfc3339d?usp=3Demail">Patch Set #2, Line =
+1138:</a> <code style=3D"font-family:monospace,monospace">    if (tt-&gt;op=
+tions=2Eifconfig_table_id !=3D NET_ROUTE_TABLE_DEFAULT)</code></p><p><block=
+quote style=3D"border-left: 1px solid #aaa; margin: 10px 0; padding: 0 10px=
+;">If the &quot;this is not active&quot; flag is `NET_ROUTE_TABLE_DEFAULT` =
+(which is `-1`), this needs to be init [=E2=80=A6]</blockquote></p><p class=
+=3D"blocks" style=3D"white-space: pre-wrap; word-wrap: break-word;">Done</p=
+></li></ul></li></ul><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=
+=2Enet/c/openvpn/+/2474?usp=3Demail">change 2474</a>=2E To unsubscribe, or =
+for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
+net/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"htt=
+p://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=
+=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2474?usp=3Demail"/><meta itemprop=3D"nam=
+e" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType=
-: newpatchset </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn <=
-/div>
+<div style=3D"display:none"> Gerr=
+it-MessageType: comment </div>
+<div style=3D"display:none"> Gerrit-Project:=
+ openvpn </div>
 <div style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=
-=3D"display:none"> Gerrit-Change-Id: I28d8c43c6c343df6778236e7285826f033f10=
-3c2 </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2474 </div>
 <=
-div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
-<div style=3D"display=
-:none"> Gerrit-Owner: Marek Zarychta &lt;zarychtam@plan-b=2Epwste=2Eedu=2Ep=
-l&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt=
-;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-=
-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
-<div style=3D=
-"display:none"> Gerrit-Reviewer: Marek Zarychta &lt;zarychtam@plan-b=2Epwst=
+div style=3D"display:none"> Gerrit-Change-Id: I28d8c43c6c343df6778236e72858=
+26f033f103c2 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2474=
+ </div>
+<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
+<div style=
+=3D"display:none"> Gerrit-Owner: Marek Zarychta &lt;zarychtam@plan-b=2Epwst=
 e=2Eedu=2Epl&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-dev=
-el &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"dis=
-play:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&g=
-t; </div>
-<div style=3D"display:none"> Gerrit-Attention: Gert Doering &lt;g=
-ert@greenie=2Emuc=2Ede&gt; </div>
-<div style=3D"display:none"> Gerrit-Atten=
-tion: Marek Zarychta &lt;zarychtam@plan-b=2Epwste=2Eedu=2Epl&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: Arne =
+Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:non=
+e"> Gerrit-Reviewer: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+<d=
+iv style=3D"display:none"> Gerrit-Reviewer: Marek Zarychta &lt;zarychtam@pl=
+an-b=2Epwste=2Eedu=2Epl&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: =
+openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2=
+549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Gert Do=
+ering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
+<div style=3D"display:none"> G=
+errit-Comment-Date: Fri, 25 Dec 2026 19:29:44 +0000 </div>
+<div style=3D"di=
+splay:none"> Gerrit-HasComments: Yes </div>
+<div style=3D"display:none"> Ge=
+rrit-Has-Labels: No </div>
+<div style=3D"display:none"> Comment-In-Reply-To=
+: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
 
-</=
-body></html>
---6KhKLOZ8uDE=--
+</body></html>
+--ZxHkP9kBiyY=--
 
 
---===============8339758003934672884==
+--===============8128729439136877535==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8339758003934672884==
+--===============8128729439136877535==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -601,5 +340,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8339758003934672884==--
+--===============8128729439136877535==--
 
