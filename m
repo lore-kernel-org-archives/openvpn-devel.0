@@ -1,135 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98AC606A31A
-	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 22:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A19D606A31A
+	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 23:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=b8qUcEUf;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=EE/DsvNc;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TFavTlzg;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=CWXDFCwL
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=LkcHy81c;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=aS160C9E;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=AX+mbOnM;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=ALjxokXg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=82PUTl4gr8nbAySKu/vLnhgcz+Tj2WYQphI9o8yifq8=; b=b8qUcEUfyQnarwb9JBY20hrbQd
-	zIw9CKc/q6Kwmyi05jgwjg1QEfd/lGI3PelOjMkonxi/wnb4NxAZaOnuXg2V9fCvSE9wW/0qe8DG/
-	24fEDcs0znYOL6lhvBFE5avO+XIf/ZISexLJTsMHep91YUEcmCudA9yif8ct80B6YNqw=;
+	bh=7kOrNh1LGOcP2aNhxOUGOlHX5Dd/rseSrWl9Wcp111g=; b=LkcHy81cQwf83FATpyZeZ7lysa
+	s935W5gl0yDYfmH97U6GHhRcFeQn85l3xaaLSRrl3xN2/92s+GmjRBARF7FLU/VqYMI1szWzdZ6NZ
+	AasPFY/d3HQnUMMIbvzn1jUhhXXz+NYbl0+4q8bdfcZLbGwJfREQg4uYeQwinC9qwJT4=;
 Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
 	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xhEF5-000000006Eb-2xl4;
-	Fri, 25 Dec 2026 22:58:31 +0000
+	id 1xhEuy-000000007Av-3g2Q;
+	Fri, 25 Dec 2026 23:41:48 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
  by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xhEF5-000000006EV-0s1w
+ (envelope-from <gerrit@openvpn.net>) id 1xhEux-000000007Ap-1o4U
  for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 22:58:31 +0000
+ Fri, 25 Dec 2026 23:41:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
- From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:Date:From
+ :Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=dlTDtqB7WOSkJssmKFBE7WAiJDwcbBmHjd2FT4OFjJA=; b=EE/DsvNcq8qOJryBm5EdUzNJDQ
- unxjrI7BCP/U7ggxy4RcRSFDlw0GP96cXwKx+cUobGiWzAlXMgIA5MH6R6kmadfNUZ9G4DFdFs7HH
- MO0U189fGEEL1BXM50vfvmszrbqencj/DsTVbPo+94T/M4sVSptdFrlQBz49q2EGf/CY=;
+ bh=SZtMw70bcrvZrknZvSJDqGmZtsHFZXg+fdriSytf+ss=; b=aS160C9E1Lv7DIo8hi98MyBdRL
+ Dtdgve03SgG2tyyyAb3DqAFFRPoQa+52/POoisSeD9N3SmcQM3RlA4j+36thGIuBY5vA+q1pioA43
+ z6sFm52+G0x+G/17L9GecluD/Z9vZWRK2ZG1c3JVUyU4gwZU0jHEklNNoQ4ojMuEfvqw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ Subject:References:List-Unsubscribe:List-Id:Cc:Date:From:Sender:To:Content-ID
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=dlTDtqB7WOSkJssmKFBE7WAiJDwcbBmHjd2FT4OFjJA=; b=TFavTlzgH8hg/u1UtQIhy/eQhj
- hmXFd2ijK2UZZIupR65MqUInmHI3Ik3MWhVTdupEyMFngcwkEsEX/OWq69TKbm0cVA/speg1D2VkW
- 0eW6W2DeF95rTnMhvFoQl8lWV63w0xWp3zNKsSQCfxX9hFTEpSgkH7/dbovwSj5AVhLc=;
-Received: from mail-wr1-f52.google.com ([209.85.221.52])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=SZtMw70bcrvZrknZvSJDqGmZtsHFZXg+fdriSytf+ss=; b=AX+mbOnMjB1AdHcxpfxk2+N2Pv
+ uFK8BOPQE4BwPaLp9z3oGGvyF5mJNJZSduPlvvFB9TwThEaKFk4XaLOcS5PhMoTI+0mbztq7Es1Jv
+ MlrJKeLs5qDaGYrokNUKicpn1Tp2CaCxBdF+4UICV7fpMN0eb251/tHTONBxbBF5ceI4=;
+Received: from mail-wm1-f48.google.com ([209.85.128.48])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xhEF3-000000000xB-0J7Z for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 22:58:31 +0000
-Received: by mail-wr1-f52.google.com with SMTP id
- ffacd0b85a97d-4f15bc78ad7so271425f8f.0
+ id 1xhEuw-000000005Nu-2ST7 for openvpn-devel@lists.sourceforge.net;
+ Fri, 25 Dec 2026 23:41:47 +0000
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bd97590eb2so30632365e9.2
  for <openvpn-devel@lists.sourceforge.net>;
- Fri, 25 Dec 2026 14:58:28 -0800 (PST)
+ Fri, 25 Dec 2026 15:41:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798239502; x=1798844302; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798242100; x=1798846900; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=dlTDtqB7WOSkJssmKFBE7WAiJDwcbBmHjd2FT4OFjJA=;
- b=CWXDFCwLKyiGJBwPtCMSdb6HZJI/0qBSqBCUDZ2U8QGeztyBtUoucVhINW4iTRTXXU
- yGvdV/6bACOGQPjOvT3nDehEfhN2HmKvyl1N/kp6VCBYR1cM+44XsE94AlHevdtOw3VO
- 6wSQvaMGCKokajsc6kY3xZKx4jClyIpFC4v7cNyrZtAUnldFLnh3Ddg0ICUeeIYpihEe
- SrA62x0l906N1utEkesq7IY9XORL/A82+9rTYOZEJ6sTH0azAhva/dKxjLFXgibsO/UL
- dEaClM2HCz8OWRykm1AQm7BP2AHfU4Izqh96cwoApP0kS+JKm3Ijjflf3ADvueALj4Rh
- U6gg==
+ :date:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=SZtMw70bcrvZrknZvSJDqGmZtsHFZXg+fdriSytf+ss=;
+ b=ALjxokXg03qrxlQs8HaWHQJSLjrG92K/Plwx+g0FcbAwCam7tl5M6x6DCMg+LRVAqe
+ WsOyejeCRGwbPpcW9K85RfCoWoLNuH1lf0Nc58LKTUcwbyhdkK1QHPZY7KAc5MZAqCJ5
+ YzjcnwQ7tEXuAFYkUo8zy7+BkOqWpwhpFBpfHxXAA8nnZHo7b5dX5rZxlYYDcbWSqoiC
+ ikp7gBCAPnMfvRxYECieHf8INErf3dUVd5nCj8CDwVqhn89Icn6kf2USFjPGsmXy4EEf
+ 5DCnfYfXIlpNOrgtgVFIMV/V6ZUxMR537eP65yqHvpveISDAwyUwyjivCT9T9FGcEt+v
+ sryA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798239502; x=1798844302;
+ d=1e100.net; s=20260707; t=1798242100; x=1798846900;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dlTDtqB7WOSkJssmKFBE7WAiJDwcbBmHjd2FT4OFjJA=;
- b=SlNi+5pQZTtb25myxwjKH3p0S9wSMEXDNnHcSQZLUz3e47Awt8QKKEcvOR5lfW0btt
- DUat2jfHyVUc6H0Z4IOnhGWiK85UjFka9lhUGpVuAM/inGPPGDuFbFPNMou0u2lhh50u
- LjQ0FP0xYcml9erXqARSE/cmGFxhnpD3N3y1G2hcglgbld9u1EvWXZHqCgYA3UEvnhvb
- Q/NMzDiHV5oyyDd6IpTdBrgxJ90nUF/Co8+W228LzaN/RBTuYzfuIYR7+Zoi9X1Fiq1t
- I3OB1ervEXEhKIzqhCfUrRYth09okKkg1ODstBOJF93xF/RO+2PRnUjgu8kBCMyTmLoS
- 3rng==
-X-Gm-Message-State: AB4q+uEk7mCmluZz06i/2iz0KMj8lZD280OrzHfvsw+JNXSrCrt2UvLS
- 0MTh17chIWwIK1/BgSqfeoX12cXbMkCIE2HeHERKorQesNEGe+0NuyTSdM2vsCpFirhxfz0f1RO
- T933Cc5wWT7a+shvqD7RdNgsJAD/8TVeb9IxEB4S496BIhSOOsKYJmGqjASDtEJV790erICEusa
- DtafZoPA==
-X-Gm-Gg: AZFdTZewkwUm3hTlXdu8qheyTY01l9rwtTodzA4Lg8yBWXzoadvTPLn1Ga4WdpZxVSh
- ag6tCNqWcNf0whNS24d/Y7NVfi9TEl0AvPzVuCyDw5uy2P7rMcncPm39wc8V7G6UsW0zPc2E891
- GYCAKanzDgUk5TkKa1dwtMsQrXibonBOcp7mPzwUgAt00rXxknushdr1AYr0BUgDxIiSNyZT2Fe
- ZpVeRBupyHK4gtY6gC/Z3I1x2ImD7CnwWia1jK23vxAeHFrWQ+53JkSdVNDm5xrL2aPs1RFSZK+
- UFDTIiWiBKl06l3JwxRdMB+XZdSG1AcCFw/BuScP9wyvaO7uY+zMKIz7mJCaTGJmq3N3ZRApvL7
- U2D9u/7SeNEJ+IY1p9OKjxRVq5Ou6sHCMKxdi3NxyTcQGUkj88m6/cuTTIfmD+LEjAQ+rD4FprW
- GScETSdeYmYZh9wg5eGvwLiuTt5ytnU3RGdQ7N4AxnzDH6otEoSwl/L1qZIplrnv6PfVsIFZrlG
- iI3OAqlExncaDiRDXI5aSyg/cnGVTj6h2MQvZfpQSRf9Gmho46XpXMwKni6QaX28cf/cqGdnDpt
- ktsFEf/09Su84xsCq0sQcNQ+HtpXmMG8EazA6IvE/YYw1DEdx1N4FFIq+VzJJjT2E+9dFXI2/2Y
- tJAyGE6GoRQhZBIEHs2nMDwXK522MDm5iFQO7DZtyW/NnAcviaz85u1SXHKXGrR4eIL51MfETyx
- ueUsmBZOiAX/SIdSAb1DaCASvkYzihPNDb96To/w==
-X-Received: by 2002:a05:6000:3113:b0:4ef:f876:986a with SMTP id
- ffacd0b85a97d-4f00dbfa038mr21389410f8f.49.1798239502208; 
- Fri, 25 Dec 2026 14:58:22 -0800 (PST)
+ bh=SZtMw70bcrvZrknZvSJDqGmZtsHFZXg+fdriSytf+ss=;
+ b=ZwuRf9phHN79Ehm52AhwvZn19pJQBKQYV1hTV1BxTA0F4RGO/m5csmkax0PF+QSQix
+ soF+xhs+3xZSYDK6602yfTlagI5ZRS+B+zOvZzw+/C9R+6g7NgonlsnX5yOq+QCddonB
+ HWmkLJPRqYj4TdC5Amk71hzOU4cMD0kDlEWJnOu2GxDUY7lkh8yZgVe0hVwUPPpxdKqZ
+ HRQHAfDfq7HZCJHMTcomusQoGJ9v1y/sX41c0g6GpvkH7w8jz20R+K19cmPSvUeqgcLj
+ WsRjd9C20MuIkCEMrI4HUrpGTguIlxYCHPEwUNyaVtfX/BWMXrm9V1NRrXg9ttrIuZ7f
+ PG0A==
+X-Gm-Message-State: AB4q+uG9FMu8FaRi7qqBo7DwSA725397VZzfcYiQXDTJLOsP+QfzoUwd
+ JUjObJCB1UOMnEuqC53ze4cI4RsRTigpghboGvg50hLG1hYHg/gkQ4Bu+Ix3zKxg29km6FzGQpe
+ cFpEu218/WGkNLZDLgDHqwFNEogqOBufLVslGpVEqTqP/W3i4mTV/rO1bzFp60czYieZs8SJJVL
+ B6mcpnGg==
+X-Gm-Gg: AZFdTZduYAyDmSZoZLnnELQB73GitALtKxDPSoTEdDOxBldFb5usstwGFK1XecS5rf7
+ TBWTl1xzfIsSeFFBknG45KZpzziYmTDrtEJLcMI43miljDYuuh+MLblENMts8/6XJ0ohQJJtKLM
+ Y/cPzJWJlSZqhxVRNhv/Z7nGrHWU6hFUm5rxkiW6O+dILVMG2SXEVcMBl4quDFj9Ii3kwJHhG0y
+ dmPM5dlXRP4/YOsF7Zne5M4BUYpnRnHZM58rJCofs0NT3UuXoUYhU0oYi5aQIOWC8fkJIkh5buB
+ b+BtjRdsiUDqw4W+D+ENf2RM/UiYKI75aBJzjSb3ncdEp71RMWJsGzZHPxXeVIhk6HvcLz9xG7S
+ nkITc7IaD4AQEMzhHsTZp3Gx+L4pUMDupoEnu5+3aCm575EYTVD1YiOTFWz+xr0ww6fyX22ojIu
+ Drq5+vWmtHVz8jpZHzT1f+4CECza7mxxhKRofN77sepnraTm61TCUioR4KRav2AGDxDZDo24fP+
+ 1nZv4h4d3dCz+L6XT19lBAlmtSMKcIKPkxhyY7kZe2dHU6ESn3N+ecWy/ZkhxgN27ZaJNY0RE67
+ stbZq193S3UAaU9qWsKgttZ4M4RGT9PQP6ptvunNcdeu7HO2oTcDEV5elvvyHyP/OEgzoshdl8s
+ p1+96NMiVzD1qiVa2a+B5GSr6Og3paXpL+5EMFWCQzupa6LSSswoxnt2755Vb8T9tIshYcwdhbh
+ d5UJ2Ehrv8R7qtDbQ6Qte7bcTaDb+e4DrE2OYTYw==
+X-Received: by 2002:a05:600c:4684:b0:4bd:9135:5a95 with SMTP id
+ 5b1f17b1804b1-4bdcf85c88dmr226939015e9.2.1798242099786; 
+ Fri, 25 Dec 2026 15:41:39 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef405b942dsm47476506f8f.20.2026.12.25.14.58.21
+ ffacd0b85a97d-4ef56b43259sm43693377f8f.30.2026.12.25.15.41.39
+ for <openvpn-devel@lists.sourceforge.net>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 14:58:21 -0800 (PST)
-X-Google-Original-From: "Nexory (Code Review)"
+ Fri, 25 Dec 2026 15:41:39 -0800 (PST)
+X-Google-Original-From: "Arne Schwabe (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 25 Dec 2026 22:58:21 +0000
-To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Fri, 25 Dec 2026 23:41:39 +0000
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I3d0f15a55bb8e8467b75a5cea7e5787e528df131
-X-Gerrit-Change-Number: 2483
+X-Gerrit-Change-Id: I59e74992c6faef0900b525abcf6419df820ec806
+X-Gerrit-Change-Number: 2484
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2483?usp=email>
-X-Gerrit-Commit: 8c108a1bde98da8e07e6aa5b610dda6e99ec20c7
-References: <gerrit.1798239500000.I3d0f15a55bb8e8467b75a5cea7e5787e528df131@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4MjM5NTAwMDAwLkkzZDBmMTVhNTViYjhlODQ2N2I3NWE1Y2VhN2U1Nzg3ZTUyOGRmMTMxQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <b9cdd10868be0f2d0e17b19193f78c2e8ee316ac-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2484?usp=email>
+X-Gerrit-Commit: 30a9fa4ca8b9d41af2239a9b792c8d75a2a4054e
+References: <gerrit.1798242098000.I59e74992c6faef0900b525abcf6419df820ec806@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4MjQyMDk4MDAwLkk1OWU3NDk5MmM2ZmFlZjA5MDBiNTI1YWJjZjY0MTlkZjgyMGVjODA2QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <154a90e9d86bc754049e16a51dd602699102a8ae-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xhEF3-000000000xB-0J7Z
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: ssl_openssl: don't
- use a partially loaded CRL file
+X-Spam-Score: 1.0 (+)
+X-Headers-End: 1xhEuw-000000005Nu-2ST7
+Subject: [Openvpn-devel] [XS] Change in openvpn[master]: Clarify that
+ --peer-fingerprint trust model is pinning certificates
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -139,653 +139,227 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Nexory \(Code Review\) via Openvpn-devel"
+From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: NexoryOSS@gmail.com, arne-openvpn@rfc2549.org,
- openvpn-devel@lists.sourceforge.net
-Cc: "Nexory \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
+Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8819771193963172036=="
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============5628629841041950923=="
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,
 	SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8819771193963172036==
+--===============5628629841041950923==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="HskAKooVzbQ="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="RdIdIPbF2fQ="; charset=UTF-8
 
---HskAKooVzbQ=
+--RdIdIPbF2fQ=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe=2E
-
-Hello Arne Schwabe,
-=
-
-I'd like you to do a code review=2E
-Please visit
-
-    https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2483?usp=3Demail
-
-to review the following change=2E
-=
+Arne Schwabe has uploaded this change for review=2E ( https://gerrit=2Eopen=
+vpn=2Enet/c/openvpn/+/2484?usp=3Demail )
 
 
-Change subject: ssl_openssl: don't use a partially loaded CRL file
-=2E=2E=
+Change subject: Clarify that --p=
+eer-fingerprint trust model is pinning certificates
+=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-ssl_openssl: don't =
-use a partially loaded CRL file
+Clarify that --peer-fingerprint tr=
+ust model is pinning certificates
 
-If one of several CRLs in the --crl-verify=
- file is damaged,
-backend_tls_ctx_reload_crl() keeps the CRLs before it and=
- skips the
-rest=2E A missing CRL only causes a warning in verify_callback()=
-, so
-revoked certificates whose CRL was skipped are accepted=2E A read erro=
-r or
-a block of zeros between two CRLs counts as the end of the file=2E
+The trust model of peer-fingerprint was =
+always to pin certificates and
+establish trust by the fingerprint of the ce=
+rtificate=2E Explicitly state
+this in the manual page and also ensure that =
+--crl-verify errors out
+when used with --peer-fingerpint and not being sile=
+ntly ignored=2E
 
-Dr=
-op all CRLs in these cases, so all certificates are rejected until
-the size=
- or modification time of the file changes=2E This already happens
-if the fi=
-rst CRL can't be parsed, and with Mbed TLS=2E Keeping the
-previous list wou=
-ld still accept certificates revoked since then, and at
-startup there is no=
-ne=2E
-
-Damage that makes OpenSSL skip a CRL without an error, e=2Eg=2E in a=
- BEGIN
-or END line, is still not detected, and neither are zeros before a C=
-RL
-in the --ca file=2E wolfSSL is left unchanged, as it doesn't report the
-=
-end of a valid file reliably=2E
-
-Add a unit test that fails with OpenSSL wi=
-thout this change=2E
-
-Change-Id: I3d0f15a55bb8e8467b75a5cea7e5787e528df131
-=
-Signed-off-by: Nexory <St4yl3r30@hotmail=2Ede>
+Reported-By: tikipiya
+Change-Id: I59e74992c6faef0900b525ab=
+cf6419df820ec806
+Signed-off-by: Arne Schwabe <arne@rfc2549=2Eorg>
 ---
-M Changes=2Emd
-M README=
-=2Ewolfssl
-M doc/man-sections/tls-options=2Erst
-M src/openvpn/ssl_openssl=
-=2Ec
-M tests/unit_tests/openvpn/test_ssl=2Ec
-5 files changed, 101 insertion=
-s(+), 1 deletion(-)
+M doc=
+/man-sections/tls-options=2Erst
+M src/openvpn/options=2Ec
+2 files changed, =
+9 insertions(+), 0 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvp=
-n refs/changes/83/2483/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:=
+29418/openvpn refs/changes/84/2484/1
 
-diff --git a/Changes=2Emd b/Changes=2Emd
-index a2=
-f2a69=2E=2E92ba604 100644
---- a/Changes=2Emd
-+++ b/Changes=2Emd
-@@ -23,6 +2=
-3,14 @@
-   the characters mentioned above were already escaped=2E However, =
-the behavior of
-   Mbed TLS is slightly different from OpenSSL in that it a=
-lso escapes "=3D"=2E
- 
-+* **A damaged `--crl-verify` file is no longer used=
- in part**
-+
-+  (OpenSSL backend, except with wolfSSL:) If a CRL in the fil=
-e cannot be
-+  parsed, or if reading the file fails, OpenVPN now rejects al=
-l certificates,
-+  as it already did with Mbed TLS=2E Before, this CRL and =
-all CRLs after it were
-+  ignored, so certificates revoked in them were acc=
-epted=2E If all peers are
-+  rejected and the log says "VERIFY ERROR: CRL n=
-ot loaded", check this file=2E
-+
- * **`secret` has been removed**
- 
-   Stat=
-ic key mode (non-TLS) is no longer considered "good and secure enough" for
-=
-diff --git a/README=2Ewolfssl b/README=2Ewolfssl
-index 3e531ae=2E=2Eabc5d70=
- 100644
---- a/README=2Ewolfssl
-+++ b/README=2Ewolfssl
-@@ -30,6 +30,8 @@
-  *=
- Windows CryptoAPI support
-  * No TLS1=2E0 PRF support (No compaitbility wi=
-th OpenVPN 2=2E5 or older or
-    other build that do not support TLS EKM)
-+=
- * Rejecting all certificates if the --crl-verify file is damaged, the CRLs=
-
-+   before the damage are still used
- 
- 
- ********************************=
-*****************************************
-diff --git a/doc/man-sections/tls=
--options=2Erst b/doc/man-sections/tls-options=2Erst
-index 3aa710c=2E=2Ee926=
-985 100644
+diff --git a/doc/man-sections/tls-opt=
+ions=2Erst b/doc/man-sections/tls-options=2Erst
+index 3aa710c=2E=2E47aba61 =
+100644
 --- a/doc/man-sections/tls-options=2Erst
-+++ b/doc/man-sections/=
-tls-options=2Erst
-@@ -155,7 +155,11 @@
++++ b/doc/man-sections/tls-=
+options=2Erst
+@@ -676,6 +676,10 @@
+   optional=2E This allows the he ``--pe=
+er-fingerprint`` to be used as alternative to a PKI with
+   self-signed cer=
+tificates for small setups=2E See the examples section for such a setup=2E
+=
  
-      VERIFY WARNING: depth=3D0, u=
-nable to get certificate CRL
- 
--  but the connection will be allowed=2E  If=
- the optional :code:`dir` flag
-+  but the connection will be allowed=2E  If=
- a CRL in the file cannot be parsed,
-+  or if reading the file fails, all c=
-ertificates are rejected until the size
-+  or modification time of the file=
- changes=2E  With OpenSSL, a damaged BEGIN or
-+  END line may cause a CRL t=
-o be skipped without an error=2E  With wolfSSL, the
-+  CRLs before the dama=
-ge are still used=2E  If the optional :code:`dir` flag
-   is specified, ena=
-ble a different mode where the ``crl-verify`` is
-   pointed at a directory =
-containing files named as revoked serial numbers
-   (the files may be empty=
-, the contents are never read)=2E If a client
-diff --git a/src/openvpn/ssl_=
-openssl=2Ec b/src/openvpn/ssl_openssl=2Ec
-index 41ec9c3=2E=2E3bf9dc6 100644=
-
---- a/src/openvpn/ssl_openssl=2Ec
-+++ b/src/openvpn/ssl_openssl=2Ec
-@@ -13=
-98,6 +1398,24 @@
-              * raised last; ERR_peek_error() would be the=
- oldest queued one=2E
-              */
-             bool eof =3D ERR_GET_RE=
-ASON(ERR_peek_last_error()) =3D=3D PEM_R_NO_START_LINE;
-+#if !defined(ENABL=
-E_CRYPTO_WOLFSSL)
-+            /*
-+             * The same error is raised =
-if reading the file fails, so ask the
-+             * BIO too=2E If this is=
- not the end of the file, don't use any of
-+             * the CRLs read so=
- far=2E A CRL that is missing only causes a
-+             * warning in veri=
-fy_callback(), but without any CRL
-+             * tls_verify_crl_missing()=
- makes us reject all certificates=2E
-+             *
-+             * With w=
-olfSSL, neither the error nor BIO_eof() reliably tells
-+             * the =
-end of a valid file from a damaged CRL=2E
-+             */
-+            if =
-(!eof || !BIO_eof(in))
-+            {
-+                sk_X509_CRL_pop_free=
-(crls, X509_CRL_free);
-+                crls =3D NULL;
-+                num=
-_crls_loaded =3D 0;
-+            }
-+#endif
-             /* but warn if no C=
-RLs have been loaded */
-             if (num_crls_loaded > 0 && eof)
-      =
-       {
-diff --git a/tests/unit_tests/openvpn/test_ssl=2Ec b/tests/unit_te=
-sts/openvpn/test_ssl=2Ec
-index 9a28a9d=2E=2E121c71e 100644
---- a/tests/unit=
-_tests/openvpn/test_ssl=2Ec
-+++ b/tests/unit_tests/openvpn/test_ssl=2Ec
-@@ =
--1082,6 +1082,73 @@
-     free_certificate(cert);
- }
- 
-+/* Generated with an=
- empty index=2Etxt as database of the CA and
-+ * openssl req -x509 -newkey =
-ec -pkeyopt ec_paramgen_curve:prime256v1 -keyout ca=2Ekey -noenc \
-+ * -sha=
-256 -days 3650 -subj '/CN=3Dovpn-test-ca' -out ca=2Ecrt
-+ * openssl ca -gen=
-crl -config ca=2Ecnf -cert ca=2Ecrt -keyfile ca=2Ekey -md sha256 -crldays 3=
-650 */
-+#define UNITTEST_CRL                                               =
-      \
-+    "-----BEGIN X509 CRL-----\n"                                  =
-       \
-+    "MIGbMEMwCgYIKoZIzj0EAwIwFzEVMBMGA1UEAwwMb3Zwbi10ZXN0LWNhFw0y=
-NjEy\n" \
-+    "MjUxMDIxMDhaFw0zNjEyMjIxMDIxMDhaMAoGCCqGSM49BAMCA0gAMEUCIQC=
-SqdWH\n" \
-+    "3jBAHNXQ//f2UIZ94yGK/yzr0YQKkNj7De/zegIgXgbAi6fRM+OgySB4SG=
-Zj8OzZ\n" \
-+    "S9hCosYrcm2s41ydDZM=3D\n"                                =
-             \
-+    "-----END X509 CRL-----\n"
++  Note: the ``--peer-fingerprint`` options pins certificates that are al=
+lowed
++  to connect=2E This also mean that many typical conditions that inv=
+alidate a
++  certificate such as certificate expiry are ignored as well=2E
+=
 +
-+static bool
-+crl_missing_=
-after_reload(struct tls_root_ctx *ctx, const char *crl, bool crl_inline)
-+{=
-
-+    const struct tls_options opt =3D { =2Essl_ctx =3D ctx, =2Ecrl_file =
-=3D crl };
-+
-+    backend_tls_ctx_reload_crl(ctx, crl, crl_inline);
-+    re=
-turn tls_verify_crl_missing(&opt);
-+}
-+
-+static void
-+test_reload_crl_bundl=
-e(void **state)
-+{
-+#if defined(ENABLE_CRYPTO_WOLFSSL)
-+    /* see backend_=
-tls_ctx_reload_crl() */
-+    skip();
-+    return;
-+#endif
-+
-+    const char=
- *bundle =3D "# first\n" UNITTEST_CRL "\n# second\n" UNITTEST_CRL;
-+    con=
-st char *bad_first =3D "-----BEGIN X509 CRL-----\n%\n-----END X509 CRL-----=
-\n" UNITTEST_CRL;
-+    const char *bad_second =3D
-+        UNITTEST_CRL "--=
----BEGIN X509 CRL-----\n%\n-----END X509 CRL-----\n" UNITTEST_CRL;
-+    con=
-st char *truncated =3D UNITTEST_CRL "-----BEGIN X509 CRL-----\nMIGw\n";
-+
+ --verify-x509-name args
+   Accept connections only if a host's X=2E509 n=
+ame is equal to **name=2E** The
+   remote host must also pass all other tes=
+ts of verification=2E
+diff --git a/src/openvpn/options=2Ec b/src/openvpn/op=
+tions=2Ec
+index 68d8062=2E=2Ed513752 100644
+--- a/src/openvpn/options=2Ec
 +=
-    struct tls_root_ctx ctx =3D { 0 };
-+    tls_ctx_new(&ctx);
-+
-+    asser=
-t_false(crl_missing_after_reload(&ctx, bundle, true));
-+#if defined(ENABLE_=
-CRYPTO_OPENSSL)
-+    assert_int_equal(sk_X509_CRL_num(ctx=2Ecrls), 2);
-+#en=
-dif
-+
-+    /* a list that is only partially readable must not be used at al=
-l */
-+    assert_true(crl_missing_after_reload(&ctx, bad_first, true));
+++ b/src/openvpn/options=2Ec
+@@ -3131,6 +3131,11 @@
+         o->verify_hash=
+_no_ca =3D true;
+     }
+ 
++    if (o->crl_file && o->verify_hash_no_ca)
 +  =
-  assert_true(crl_missing_after_reload(&ctx, bad_second, true));
-+    asser=
-t_true(crl_missing_after_reload(&ctx, truncated, true));
-+    assert_false(=
-crl_missing_after_reload(&ctx, bundle, true));
+  {
++        msg(M_USAGE, "Option 'crl-verfy' must used together with 'ca' =
+or 'capath'");
++    }
 +
-+    /* zeros between two =
-CRLs, as a crash can leave them, are not EOF */
-+    struct gc_arena gc =3D=
- gc_new();
-+    const char *crlfile =3D platform_create_temp_file(platform_=
-get_tmp_dir(), "crl", &gc);
-+    const char zeros[512] =3D { 0 };
-+    FILE=
- *fp =3D fopen(crlfile, "wb");
-+    assert_non_null(fp);
-+    assert_true(f=
-puts(UNITTEST_CRL, fp) >=3D 0);
-+    assert_int_equal(fwrite(zeros, sizeof(=
-zeros), 1, fp), 1);
-+    assert_true(fputs(UNITTEST_CRL, fp) >=3D 0);
-+    =
-assert_int_equal(fclose(fp), 0);
-+    assert_true(crl_missing_after_reload(=
-&ctx, crlfile, false));
-+
-+    unlink(crlfile);
-+    gc_free(&gc);
-+    tls=
-_ctx_free(&ctx);
-+}
-+
- void
- ssl_test_extract_peer_info(void **state)
- {
-@@=
- -1173,6 +1240,7 @@
-         cmocka_unit_test(ssl_test_reject_null_in_cert_=
-subject),
-         cmocka_unit_test(ssl_test_escape_rfc_2253_chars_in_subje=
-ct),
-         cmocka_unit_test(ssl_test_escape_ctrl_chars_in_subject),
-+   =
-     cmocka_unit_test(test_reload_crl_bundle),
-         cmocka_unit_test(ss=
-l_test_extract_peer_info),
-         cmocka_unit_test(test_acc_parse_client_=
-messages),
-         cmocka_unit_test(test_parse_acc_parameters),
+     if (o->config && streq(o->config, "stdin") && =
+o->remap_sigusr1 =3D=3D SIGHUP)
+     {
+         msg(M_USAGE, "Options 'conf=
+ig stdin' and 'remap-usr1 SIGHUP' are "
 
 -- 
-To vi=
-ew, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2483?usp=3Demail
-To un=
-subscribe, or for help writing mail filters, visit https://gerrit=2Eopenvpn=
-=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=
+=2Eopenvpn=2Enet/c/openvpn/+/2484?usp=3Demail
+To unsubscribe, or for help w=
+riting mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Dem=
+ail
 
 Gerrit-MessageType: newchange
-Gerrit-Project: =
-openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: I3d0f15a55bb8e8467b75a5cea7=
-e5787e528df131
-Gerrit-Change-Number: 2483
+Gerrit-Project: openvpn
+Gerrit-Branch: m=
+aster
+Gerrit-Change-Id: I59e74992c6faef0900b525abcf6419df820ec806
+Gerrit-Ch=
+ange-Number: 2484
 Gerrit-PatchSet: 1
-Gerrit-Owner: =
-Nexory <NexoryOSS@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@=
-rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=
-=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-Owner: Arne Schwabe <arne-openv=
+pn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourcefor=
+ge=2Enet>
 
---HskAKooVzbQ=
+--RdIdIPbF2fQ=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe=2E </p>
-<p>Nexory would like Arne Schwab=
-e to <strong>review</strong> this change=2E
-</p><p><a href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/2483?usp=3Demail">View Change</a></p><pre cla=
-ss=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-w=
-rap;">ssl_openssl: don&#39;t use a partially loaded CRL file<br><br>If one =
-of several CRLs in the --crl-verify file is damaged,<br>backend_tls_ctx_rel=
-oad_crl() keeps the CRLs before it and skips the<br>rest=2E A missing CRL o=
-nly causes a warning in verify_callback(), so<br>revoked certificates whose=
- CRL was skipped are accepted=2E A read error or<br>a block of zeros betwee=
-n two CRLs counts as the end of the file=2E<br><br>Drop all CRLs in these c=
-ases, so all certificates are rejected until<br>the size or modification ti=
-me of the file changes=2E This already happens<br>if the first CRL can&#39;=
-t be parsed, and with Mbed TLS=2E Keeping the<br>previous list would still =
-accept certificates revoked since then, and at<br>startup there is none=2E<=
-br><br>Damage that makes OpenSSL skip a CRL without an error, e=2Eg=2E in a=
- BEGIN<br>or END line, is still not detected, and neither are zeros before =
-a CRL<br>in the --ca file=2E wolfSSL is left unchanged, as it doesn&#39;t r=
-eport the<br>end of a valid file reliably=2E<br><br>Add a unit test that fa=
-ils with OpenSSL without this change=2E<br><br>Change-Id: I3d0f15a55bb8e846=
-7b75a5cea7e5787e528df131<br>Signed-off-by: Nexory &lt;St4yl3r30@hotmail=2Ed=
-e&gt;<br>---<br>M Changes=2Emd<br>M README=2Ewolfssl<br>M doc/man-sections/=
-tls-options=2Erst<br>M src/openvpn/ssl_openssl=2Ec<br>M tests/unit_tests/op=
-envpn/test_ssl=2Ec<br>5 files changed, 101 insertions(+), 1 deletion(-)<br>=
-<br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; =
-white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn=
- refs/changes/83/2483/1</pre><pre style=3D"font-family: monospace,monospace=
-; white-space: pre-wrap;"><span>diff --git a/Changes=2Emd b/Changes=2Emd</s=
-pan><br><span>index a2f2a69=2E=2E92ba604 100644</span><br><span>--- a/Chang=
-es=2Emd</span><br><span>+++ b/Changes=2Emd</span><br><span>@@ -23,6 +23,14 =
-@@</span><br><span>   the characters mentioned above were already escaped=
-=2E However, the behavior of</span><br><span>   Mbed TLS is slightly differ=
-ent from OpenSSL in that it also escapes &quot;=3D&quot;=2E</span><br><span=
-> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+* **A damaged `--=
-crl-verify` file is no longer used in part**</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+  (OpenSSL backend, except with wolfSSL:) If a CRL in the file cannot=
- be</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  parsed, or if =
-reading the file fails, OpenVPN now rejects all certificates,</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+  as it already did with Mbed TLS=
-=2E Before, this CRL and all CRLs after it were</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+  ignored, so certificates revoked in them were=
- accepted=2E If all peers are</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+  rejected and the log says &quot;VERIFY ERROR: CRL not loaded&qu=
-ot;, check this file=2E</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+</span><br><span> * **`secret` has been removed**</span><br><span> </sp=
-an><br><span>   Static key mode (non-TLS) is no longer considered &quot;goo=
-d and secure enough&quot; for</span><br><span>diff --git a/README=2Ewolfssl=
- b/README=2Ewolfssl</span><br><span>index 3e531ae=2E=2Eabc5d70 100644</span=
-><br><span>--- a/README=2Ewolfssl</span><br><span>+++ b/README=2Ewolfssl</s=
-pan><br><span>@@ -30,6 +30,8 @@</span><br><span>  * Windows CryptoAPI suppo=
-rt</span><br><span>  * No TLS1=2E0 PRF support (No compaitbility with OpenV=
-PN 2=2E5 or older or</span><br><span>    other build that do not support TL=
-S EKM)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * Rejecting =
-all certificates if the --crl-verify file is damaged, the CRLs</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+   before the damage are still u=
-sed</span><br><span> </span><br><span> </span><br><span> ******************=
-*******************************************************</span><br><span>dif=
-f --git a/doc/man-sections/tls-options=2Erst b/doc/man-sections/tls-options=
-=2Erst</span><br><span>index 3aa710c=2E=2Ee926985 100644</span><br><span>--=
-- a/doc/man-sections/tls-options=2Erst</span><br><span>+++ b/doc/man-sectio=
-ns/tls-options=2Erst</span><br><span>@@ -155,7 +155,11 @@</span><br><span> =
-</span><br><span>      VERIFY WARNING: depth=3D0, unable to get certificate=
- CRL</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--  but the connection will be allowed=2E  If the optional :code:`dir` flag<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+  but the connection=
- will be allowed=2E  If a CRL in the file cannot be parsed,</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+  or if reading the file fails, all=
- certificates are rejected until the size</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+  or modification time of the file changes=2E  With O=
-penSSL, a damaged BEGIN or</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+  END line may cause a CRL to be skipped without an error=2E  With w=
-olfSSL, the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  CRLs b=
-efore the damage are still used=2E  If the optional :code:`dir` flag</span>=
-<br><span>   is specified, enable a different mode where the ``crl-verify``=
- is</span><br><span>   pointed at a directory containing files named as rev=
-oked serial numbers</span><br><span>   (the files may be empty, the content=
-s are never read)=2E If a client</span><br><span>diff --git a/src/openvpn/s=
-sl_openssl=2Ec b/src/openvpn/ssl_openssl=2Ec</span><br><span>index 41ec9c3=
-=2E=2E3bf9dc6 100644</span><br><span>--- a/src/openvpn/ssl_openssl=2Ec</spa=
-n><br><span>+++ b/src/openvpn/ssl_openssl=2Ec</span><br><span>@@ -1398,6 +1=
-398,24 @@</span><br><span>              * raised last; ERR_peek_error() wou=
-ld be the oldest queued one=2E</span><br><span>              */</span><br><=
-span>             bool eof =3D ERR_GET_REASON(ERR_peek_last_error()) =3D=3D=
- PEM_R_NO_START_LINE;</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+#if !defined(ENABLE_CRYPTO_WOLFSSL)</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+            /*</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+             * The same error is raised if reading the file fa=
-ils, so ask the</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-         * BIO too=2E If this is not the end of the file, don&#39;t use any=
- of</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             * t=
-he CRLs read so far=2E A CRL that is missing only causes a</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+             * warning in verify_cal=
-lback(), but without any CRL</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+             * tls_verify_crl_missing() makes us reject all certif=
-icates=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
-   *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             * =
-With wolfSSL, neither the error nor BIO_eof() reliably tells</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+             * the end of a valid =
-file from a damaged CRL=2E</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+             */</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+            if (!eof || !BIO_eof(in))</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+            {</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+                sk_X509_CRL_pop_free(crls, X509_CRL_free);</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+                crls =
-=3D NULL;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
-      num_crls_loaded =3D 0;</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+            }</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+#endif</span><br><span>             /* but warn if no CRLs have been loa=
-ded */</span><br><span>             if (num_crls_loaded &gt; 0 &amp;&amp; e=
-of)</span><br><span>             {</span><br><span>diff --git a/tests/unit_=
-tests/openvpn/test_ssl=2Ec b/tests/unit_tests/openvpn/test_ssl=2Ec</span><b=
-r><span>index 9a28a9d=2E=2E121c71e 100644</span><br><span>--- a/tests/unit_=
-tests/openvpn/test_ssl=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/t=
-est_ssl=2Ec</span><br><span>@@ -1082,6 +1082,73 @@</span><br><span>     fre=
-e_certificate(cert);</span><br><span> }</span><br><span> </span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+/* Generated with an empty index=2Etx=
-t as database of the CA and</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+ * openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256=
-v1 -keyout ca=2Ekey -noenc \</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+ * -sha256 -days 3650 -subj &#39;/CN=3Dovpn-test-ca&#39; -out ca=
-=2Ecrt</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * openssl ca=
- -gencrl -config ca=2Ecnf -cert ca=2Ecrt -keyfile ca=2Ekey -md sha256 -crld=
-ays 3650 */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#define =
-UNITTEST_CRL                                                     \</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    &quot;-----BEGIN X509 CR=
-L-----\n&quot;                                         \</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    &quot;MIGbMEMwCgYIKoZIzj0EAwIwFzEV=
-MBMGA1UEAwwMb3Zwbi10ZXN0LWNhFw0yNjEy\n&quot; \</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    &quot;MjUxMDIxMDhaFw0zNjEyMjIxMDIxMDhaMAoGCC=
-qGSM49BAMCA0gAMEUCIQCSqdWH\n&quot; \</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    &quot;3jBAHNXQ//f2UIZ94yGK/yzr0YQKkNj7De/zegIgXgbAi6fR=
-M+OgySB4SGZj8OzZ\n&quot; \</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    &quot;S9hCosYrcm2s41ydDZM=3D\n&quot;                            =
-                 \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-   &quot;-----END X509 CRL-----\n&quot;</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+static bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+crl_mis=
-sing_after_reload(struct tls_root_ctx *ctx, const char *crl, bool crl_inlin=
-e)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    const struct tls_options opt =
-=3D { =2Essl_ctx =3D ctx, =2Ecrl_file =3D crl };</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    backend_tls_ctx_reload_crl(ctx, crl, crl_inline);</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    return tls_verify_crl_missi=
-ng(&amp;opt);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+static void</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+test_reload_crl_bundle(void **state)</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+#if defined(ENABLE_CRYPTO_WOLFSSL)</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    /* see backend_tls_ctx_reload_c=
-rl() */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    skip();<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    return;</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    const char *bundle =3D &quot;# first\n&quot; UNITTEST_CR=
-L &quot;\n# second\n&quot; UNITTEST_CRL;</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    const char *bad_first =3D &quot;-----BEGIN X509 CR=
-L-----\n%\n-----END X509 CRL-----\n&quot; UNITTEST_CRL;</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    const char *bad_second =3D</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+        UNITTEST_CRL &quot;-=
-----BEGIN X509 CRL-----\n%\n-----END X509 CRL-----\n&quot; UNITTEST_CRL;</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    const char *trunca=
-ted =3D UNITTEST_CRL &quot;-----BEGIN X509 CRL-----\nMIGw\n&quot;;</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    struct tls_root_ctx ctx =3D { 0 };</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_new(&amp;ctx);</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+    assert_false(crl_missing_after_reloa=
-d(&amp;ctx, bundle, true));</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+#if defined(ENABLE_CRYPTO_OPENSSL)</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+    assert_int_equal(sk_X509_CRL_num(ctx=2Ecrls), 2)=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    /* a list that is only partially readable must=
- not be used at all */</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+    assert_true(crl_missing_after_reload(&amp;ctx, bad_first, true));</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_true(crl_mi=
-ssing_after_reload(&amp;ctx, bad_second, true));</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    assert_true(crl_missing_after_reload(&amp;=
-ctx, truncated, true));</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    assert_false(crl_missing_after_reload(&amp;ctx, bundle, true));</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    /* zeros between two CRLs, as a crash=
- can leave them, are not EOF */</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    struct gc_arena gc =3D gc_new();</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    const char *crlfile =3D platform_create_te=
-mp_file(platform_get_tmp_dir(), &quot;crl&quot;, &amp;gc);</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    const char zeros[512] =3D { 0 };=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    FILE *fp =3D fo=
-pen(crlfile, &quot;wb&quot;);</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    assert_non_null(fp);</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    assert_true(fputs(UNITTEST_CRL, fp) &gt;=3D 0);</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(fwrite(=
-zeros, sizeof(zeros), 1, fp), 1);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+    assert_true(fputs(UNITTEST_CRL, fp) &gt;=3D 0);</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(fclose(f=
-p), 0);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_t=
-rue(crl_missing_after_reload(&amp;ctx, crlfile, false));</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    unlink(crlfile);</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    gc_free(&amp;gc);</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    tls_ctx_free(&amp;ctx);</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+</span><br><span> void</span><br><span> ssl_test_extract_peer_in=
-fo(void **state)</span><br><span> {</span><br><span>@@ -1173,6 +1240,7 @@</=
-span><br><span>         cmocka_unit_test(ssl_test_reject_null_in_cert_subje=
-ct),</span><br><span>         cmocka_unit_test(ssl_test_escape_rfc_2253_cha=
-rs_in_subject),</span><br><span>         cmocka_unit_test(ssl_test_escape_c=
-trl_chars_in_subject),</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+        cmocka_unit_test(test_reload_crl_bundle),</span><br><span>      =
-   cmocka_unit_test(ssl_test_extract_peer_info),</span><br><span>         c=
-mocka_unit_test(test_acc_parse_client_messages),</span><br><span>         c=
-mocka_unit_test(test_parse_acc_parameters),</span><br></pre><p>To view, vis=
-it <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2483?usp=3Demail">=
-change 2483</a>=2E To unsubscribe, or for help writing mail filters, visit =
-<a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a=
->=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div i=
-temscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><l=
-ink itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/248=
-3?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/></div></di=
-v>
+<!DOCTYPE html><html><head><style></style></head><body><p>Arne Schwabe has =
+uploaded this change for <strong>review</strong>=2E</p><p><a href=3D"https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2484?usp=3Demail">View Change</a></p><=
+pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-space=
+: pre-wrap;">Clarify that --peer-fingerprint trust model is pinning certifi=
+cates<br><br>The trust model of peer-fingerprint was always to pin certific=
+ates and<br>establish trust by the fingerprint of the certificate=2E Explic=
+itly state<br>this in the manual page and also ensure that --crl-verify err=
+ors out<br>when used with --peer-fingerpint and not being silently ignored=
+=2E<br><br>Reported-By: tikipiya<br>Change-Id: I59e74992c6faef0900b525abcf6=
+419df820ec806<br>Signed-off-by: Arne Schwabe &lt;arne@rfc2549=2Eorg&gt;<br>=
+---<br>M doc/man-sections/tls-options=2Erst<br>M src/openvpn/options=2Ec<br=
+>2 files changed, 9 insertions(+), 0 deletions(-)<br><br></pre><pre class=
+=3D"blocks" style=3D"font-family: monospace,monospace; white-space: pre-wra=
+p;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/84/248=
+4/1</pre><pre style=3D"font-family: monospace,monospace; white-space: pre-w=
+rap;"><span>diff --git a/doc/man-sections/tls-options=2Erst b/doc/man-secti=
+ons/tls-options=2Erst</span><br><span>index 3aa710c=2E=2E47aba61 100644</sp=
+an><br><span>--- a/doc/man-sections/tls-options=2Erst</span><br><span>+++ b=
+/doc/man-sections/tls-options=2Erst</span><br><span>@@ -676,6 +676,10 @@</s=
+pan><br><span>   optional=2E This allows the he ``--peer-fingerprint`` to b=
+e used as alternative to a PKI with</span><br><span>   self-signed certific=
+ates for small setups=2E See the examples section for such a setup=2E</span=
+><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+  Note:=
+ the ``--peer-fingerprint`` options pins certificates that are allowed</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+  to connect=2E This als=
+o mean that many typical conditions that invalidate a</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+  certificate such as certificate expiry =
+are ignored as well=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+</span><br><span> --verify-x509-name args</span><br><span>   Accept conn=
+ections only if a host&#39;s X=2E509 name is equal to **name=2E** The</span=
+><br><span>   remote host must also pass all other tests of verification=2E=
+</span><br><span>diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=
+=2Ec</span><br><span>index 68d8062=2E=2Ed513752 100644</span><br><span>--- =
+a/src/openvpn/options=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</sp=
+an><br><span>@@ -3131,6 +3131,11 @@</span><br><span>         o-&gt;verify_h=
+ash_no_ca =3D true;</span><br><span>     }</span><br><span> </span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    if (o-&gt;crl_file &amp;&amp; =
+o-&gt;verify_hash_no_ca)</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        m=
+sg(M_USAGE, &quot;Option &#39;crl-verfy&#39; must used together with &#39;c=
+a&#39; or &#39;capath&#39;&quot;);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++</span><br><span>     if (o-&gt;config &amp;&amp; streq(o-&gt;config, &quo=
+t;stdin&quot;) &amp;&amp; o-&gt;remap_sigusr1 =3D=3D SIGHUP)</span><br><spa=
+n>     {</span><br><span>         msg(M_USAGE, &quot;Options &#39;config st=
+din&#39; and &#39;remap-usr1 SIGHUP&#39; are &quot;</span><br></pre><p>To v=
+iew, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2484?usp=
+=3Demail">change 2484</a>=2E To unsubscribe, or for help writing mail filte=
+rs, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">s=
+ettings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessa=
+ge"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/View=
+Action"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/ope=
+nvpn/+/2484?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"/>=
+</div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newchange </div>
-<div =
-style=3D"display:none"> Gerrit-Project: openvpn </div>
-<div style=3D"displa=
-y:none"> Gerrit-Branch: master </div>
-<div style=3D"display:none"> Gerrit-C=
-hange-Id: I3d0f15a55bb8e8467b75a5cea7e5787e528df131 </div>
-<div style=3D"di=
-splay:none"> Gerrit-Change-Number: 2483 </div>
-<div style=3D"display:none">=
- Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none"> Gerrit-Owner: Nexor=
-y &lt;NexoryOSS@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-=
-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newchange </=
+div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
 <div style=
-=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourc=
-eforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne=
- Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:none"=
+> Gerrit-Change-Id: I59e74992c6faef0900b525abcf6419df820ec806 </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Change-Number: 2484 </div>
+<div style=3D"disp=
+lay:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-Ow=
+ner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforg=
+e=2Enet&gt; </div>
 
 </body></html>
---HskAKooVzbQ=--
+--RdIdIPbF2fQ=--
 
 
---===============8819771193963172036==
+--===============5628629841041950923==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8819771193963172036==
+--===============5628629841041950923==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -796,5 +370,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8819771193963172036==--
+--===============5628629841041950923==--
 
