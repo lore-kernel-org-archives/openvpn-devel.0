@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B01606A31A
-	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 04:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2AB606A31A
+	for <openvpn-devel@archiver.kernel.org>; Fri, 25 Dec 2026 04:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=DI3sCCrd;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=kadZhWnW;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=X8LEdIjs;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=bBrSIhsC
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PxpCrc14;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PoJkLMF8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=jxen/4ko;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=VbXy2rdm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bJZ+dRJP8jmH64cSqYG9Ya7QeZ5auRt+LK3VBOFiqso=; b=DI3sCCrdFZjCWWMFb9P1tqGDxd
-	wg39G6hMCLgj0Y3p5PbcPp8ZhObm5fYLKR1GXVfCaSWemXK5oswatobdy08eR5uqe3Yow9qHw2EOV
-	MKxeG8tEs859BJgm/KYs9tEkOcVmyOpiXmToRpwlKhniYpCcHFcz7g06wv+ZJBPPXHLI=;
-Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
-	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=Eodx0nnGJGwromHyAs5xBgUZgSByIMbeyalOXqbF54o=; b=PxpCrc143oPDR8rh7kGLpBapzZ
+	6UMJBheR1rjcmqJwre8wiLFRA5SnXV6gl7xS4LxBCJY6XWvBeSn5yWjCmmbY3gtEo7OQjGbFWAVIS
+	6shGttiwx7ehg/EzBM8XLMhfyKx5oFs8KZ5Z728hSWqzBK01Qa2VrmSqtAC1HDy4ixLs=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xgwzB-000000000C4-1BdB;
-	Fri, 25 Dec 2026 04:32:57 +0000
+	id 1xgwzC-000000008FS-0y87;
+	Fri, 25 Dec 2026 04:32:58 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xgwzA-000000000Bu-1dBh
+ (envelope-from <gerrit@openvpn.net>) id 1xgwz9-000000008FI-3rpZ
  for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 04:32:56 +0000
+ Fri, 25 Dec 2026 04:32:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e3fevwOUC0Mb9TucZM59Vk1B0wdy0V+txvJZgwzrmpY=; b=kadZhWnWikzMe0XdHBQAqXZ9cj
- pwpfKsrL3di7pNXlDc0jAKCJ7VLs3BWCLUt1ZJ9MeiGevgTwjlkzdLo3Alc5KEabT99CwtXM3rNeq
- xexnxRO5JeE+eNYj8/BKkGnSEMDzIihKD6nEweAE1vpmyj3gktWxeiRWWym3x2aZ6pyY=;
+ bh=h+Al+3MFRPNscQbK/cmdGCf3ts+gp5pHQqfXG9iStdk=; b=PoJkLMF8HNp0P11kfTAY11HamS
+ 4QukccDecrDJZITjK9bOE9OU/sNs7SJE95JUj31j312NO7U7tzg0L5fnbI/vZfth1yEIadS2Fi2cr
+ De7nnovQl4Yn8VPeM+jiFE0b3tKrGQWoHzI4YMvT/lSpjHnkOitp/cTsKPZQ3B4u3Xwk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e3fevwOUC0Mb9TucZM59Vk1B0wdy0V+txvJZgwzrmpY=; b=X8LEdIjsiCX4H1pg+Ik5topdTI
- bIfnAODQw7wPdzHR+7hDlhCea8skwgB3ypzU+Sd76+vObb3GQp8Mz8cTBARt99o73+A9td4b9UbEa
- oW+Biiuq1Mbox1WyxBPw0uiXFJrwGvceJdU8VvKUZ2nHmBNFg92OZtJ1owQbWJBb1n/0=;
-Received: from mail-wm1-f51.google.com ([209.85.128.51])
+ bh=h+Al+3MFRPNscQbK/cmdGCf3ts+gp5pHQqfXG9iStdk=; b=jxen/4koiSffSxuQSnAFNoPmj/
+ 2FcT4v9R3/JjqyXq8hxsKnG+pJD+KZBVCXhnlnQU2iMr6UBRK/bz0kKdlDfuOyVpYg/6rRy65TSnK
+ X2F10vuFXP9wE1owFOXOrI8LAORmtR2WSc/azot2X7L5gFB0QrSqpvs55P3pC0O8fLC8=;
+Received: from mail-wr1-f43.google.com ([209.85.221.43])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xgwz9-000000003gZ-2OkZ for openvpn-devel@lists.sourceforge.net;
- Fri, 25 Dec 2026 04:32:56 +0000
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bdc46187d0so22498065e9.3
+ id 1xgwz8-000000003gY-3rBl for openvpn-devel@lists.sourceforge.net;
+ Fri, 25 Dec 2026 04:32:55 +0000
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-4ef523ef9aeso2923760f8f.1
  for <openvpn-devel@lists.sourceforge.net>;
- Thu, 24 Dec 2026 20:32:55 -0800 (PST)
+ Thu, 24 Dec 2026 20:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798173169; x=1798777969; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798173168; x=1798777968; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=e3fevwOUC0Mb9TucZM59Vk1B0wdy0V+txvJZgwzrmpY=;
- b=bBrSIhsC9tNE2cLHFLpdTuy18nikmV0GbjniNnUfgkPqOPMZ8oeJrBrWKIeHe+vFVX
- MK7rBcTm4yzFSMa8wpeMEKcX/Voen7/4qLE5Jb7SbYv3PHeNLfrfVqUuXD2iFJ7e3sH8
- tQQQ2cFWSbwBlnyuJ07RH7yPBqGt7wRZgr9rMeVbURBU/12EocBHi9O0QxtqNgsDctRe
- HvYPgPmYukusBzARH/sjfp/bvcneFww+uIix5MMFbL6dfY3w9mWdkhHkfLOAp0U6q7UN
- 62BNVeIMgQE+xuITsNBKiZq+VSBmBVRU6M0KmL1YLBREJzFTd4mcKXrM1Yk88HE5AiTf
- 4zCA==
+ :content-type; bh=h+Al+3MFRPNscQbK/cmdGCf3ts+gp5pHQqfXG9iStdk=;
+ b=VbXy2rdmqNVSYE00C8pPJdhbhspKrnHYbU20Xt5b5Ma6ViMbSP4BeYoJN7a0QDBfro
+ YjoAwYL3P3A/4Za4ivwYc4xWSfCnhGxNmypk4poOITglkz//Zt2NYQpBdca2NmSF5dyd
+ Tfx5d0It64gSZBxi7Xnq122kPhBNL9/B4izNAdaMU5sh/u+yGYcPjbymEdmMcoMm9wGC
+ 8Qe4Ha3bJ2M8JM5nJrlz1R32UZhGPn5wktX80fNgsp+Wz90wzCGND2/R0s3V4JQIehv/
+ AzdNL955Uq+3z6rjS6qk9JWwFAaEJCqzWJ9jwMN6Js8DXJwo5AE+gQp+pG5cqPxPKE8S
+ JC5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798173169; x=1798777969;
+ d=1e100.net; s=20260707; t=1798173168; x=1798777968;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=e3fevwOUC0Mb9TucZM59Vk1B0wdy0V+txvJZgwzrmpY=;
- b=DCHXhgeXgJLoFAVZ+MLYPbA0VTFTXQPGCHXhSDZ0sNbdqq21qcJD8PrXfmLCAvFdse
- ebmgchRt2C7QcgypZIYIGYf40rx9W/YSgPbuDez7BeYD9+kQIuBx//khUDEeAXmM6wCU
- fCC5cCx0gpvLpvwMmD45SSvuLhp6XxRNYXZtgvx44LW0cwLZti/051gpUHVSDgzw+O5e
- pbXo87FLuQKNi1oV0IFoDsZ5oAV/lQ7ezZy6aNPo99pNpesy/99QJnrRfUeVu2vTQ4Nv
- P50K/RtbvXPY0tGhAOIqzbBSKRG2QPYf4NwT8nQEghI1HHeOyzCXnwFClLnhecVw5a+v
- sE5Q==
-X-Gm-Message-State: AB4q+uGd8wYRJfLljenv6SIaWPpnyAUaotGp+UtUJiXl4ih8K8w/9lPo
- xM4JmitAA/NRXlEhTqF3tkvLS7CmIL5Mw/o/+CXVBR/vOH1Szu4W1zdosukgWA1s0ArHQSqpsDv
- ZhbwfrQOKsTXO4BZ/dHoXg2smOCrTXEOpdFRb8Kqj8SQlmahDcJdVWxJ2IY5KYkhj6966ItHZJh
- ShY+NGrw==
-X-Gm-Gg: AZFdTZcOumM884WWZRwiNXqaaHbDNhYzXb+CEjYHuIu6jzV6ZMWa8YJQJHC21DPnnbk
- cGwtySNflKnYVywCAlwONSG4wae1T3U+BaKi8gSePDNPAwJcptU4/TyHeboQlrZMduNTN4xLOrI
- HS1PvkUJQue2NkrhtLrJl69TWnNXIR5nSTQwPNnFecDfds5BgxQDKoe6wZ/KTkvXVCepLTwuusS
- xUuHXmpKpAjUXvDC8AOpiee3/qdY0khuP5qtskhLxKUKEMS/A3eRsG/6s5TdXxkn8AoI/vlR+Sw
- glEcPfXNrIOc3FYOnQDjy2t/i6+pZWj2E0PRF4DI9jScQVe9BOxSWovn1dAKF9LML1FLcXhp7B3
- P3ZaSYJxk8ymIqpYOEU0vg/VO+t/7+8BG8hwLbq59A0yqe5rHQcRhzlqZWmv/n0Moy/VmafdAo3
- f386rRzFU8LgQ9p/r0cmSIFe+ky+Q9EZAAYqB0y5xbnX9aKzDDfRPC1y+EupDmzzTi/2VhFJdNw
- h6mCXrJASvhB4Zf4fieI41YDLFW8vBhMCYhcPFDDJdsyO8N3FNuFOkc1xZhTlv1dlC4PYy9JQ44
- 7yXMLsxft7LdOtnFgjZROU4LpDXcsdNSN453ZznvuUSjqdYn+FFMV8JbjRhdfYawKjyetMCdM/t
- pyipvDjZUlhH8ExgkRGobOdsue9gd1WLhvH5d6oTEnJSBZGFI9XZsC1Ggrc5GNtvjX4xpLxrswh
- Gs2d/eUzbrRUHL4Z0Z9gLZXHAvZ1Iw9wYxCsPW1yg=
-X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id
- 5b1f17b1804b1-4bdcf896660mr169957095e9.15.1798173168813; 
+ bh=h+Al+3MFRPNscQbK/cmdGCf3ts+gp5pHQqfXG9iStdk=;
+ b=fyFFDqXDHV1a5pBW4D/z3AXeVoUDhu2Inn1jsLMNsYF7PRsh2fHmhmXy8Ny0RNRmj4
+ aG0V+qMNqxDFfHeORI1U52YeCrs1CQs/ya30qM75roYkqQx+b00iZaa16qJEzK340uFi
+ s6M1e4rzVeTCdpfN4xqOI8gxAiDz89VT0xnTG4IT00Pb0wriNMKZJaNYomo1fA0aJCRZ
+ XN/RTKa4Bpgvf5Djyg5O+fyvJ5h9UvVIRS4zScett+6K2nfHL2d3cU7fah4mcqIvzCxq
+ 9/HXdY4v3k53oXzjfOJ0GCuUZOfO1mzjdGgeO203Ica24XbrKhkB496sU66hlOZWSqBG
+ 12tA==
+X-Gm-Message-State: AB4q+uFk4l+iFCYqOG/Xo4WvE7NVMI3R0dmwDeqsKV59z2U/0QkJlhQr
+ kjzOuZzY/QBmf2SAS/RbTHDLHXY/OciYGWHsctOzgKanDDh2poSdwvI14awz4su7eadj24J6/zq
+ hVXOJCZK1OfeH9WCbNIIiQeyTqdbXDA+2sJRhjKUCObRRAZSjLJ2axgR91bVE2TsmsnsZh+2bUj
+ TRCCgb1g==
+X-Gm-Gg: AZFdTZdqIarxTaVt80pRZ6HDQe0HSD1UaKRdFoH611vEkSQBy6SCq7FOr7QC9kN6mLQ
+ NQYdKMgOZU8S/jGQWbcJ6esv1eUwlvIXg6G8joDqzkt+CfaIfUTT0453nbw1nXVBDQ4hbso6F3U
+ MDYroNHt9m9ArLWCxGheZnqF7PDHSgymu4rLA+AdEJ9gQm+BsnN0lPSDMroGGt/3HnpKDR2txeD
+ 6dmWXzvfACCNL2cG2z7BSm88wJFDb9i7CFKNRdHTNYLWcsUmqpcdD4KJ4GxQPHs2j797rE7lheo
+ HWlvtQzSDQIX/6Y0VbBPms7+dO/fjubJF+3XA+uo8vaeGz7Nq29ijnkPWDHi+suGRWweGSsqPk9
+ PfEZPrfduTJ8DXOTEEAFXVSPPAKQQJS8MYVcwO+F82N57UFCRmh/ygNKxD2kBesVfMB1602n5l3
+ QNXq2uf5XfDuT8XaHf94KekQE06gM5bpB9sCkSAw6RY5ycf+kcWV92Tzg9cIhVBSQIzNOwsoFtp
+ 7tZH75rLOIyvzAXY0xuxc9LIAShD9qdS+tDkbqiqnlCWNtAqQG+rI/WVuQrVRl6a7XvxOtO82IR
+ e1/t249c8n2NciB+o79TkxUJWLWHBHUXFkPeZgPt3qxyudEy3r24CN4Ui097E0V8Wu3awiL5Iub
+ HP6axtyvLGYJC+IJrFDQeJC/2eU5I2l79t/b0PRO2ZrzAKhgtwN11Am9NQ8YUw9yVSiDvo9DMui
+ EsthtMLpJLsm7d+QgbXcSsgp2qD7XQWqCpy7rymY4=
+X-Received: by 2002:a5d:64c6:0:b0:4f1:5a9b:4016 with SMTP id
+ ffacd0b85a97d-4f15a9b433bmr667676f8f.4.1798173168189; 
  Thu, 24 Dec 2026 20:32:48 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad9a82sm332332365e9.3.2026.12.24.20.32.48
+ ffacd0b85a97d-4efa439c8b8sm38456830f8f.19.2026.12.24.20.32.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 20:32:48 -0800 (PST)
+ Thu, 24 Dec 2026 20:32:47 -0800 (PST)
 X-Google-Original-From: "Hansaem Wi (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 25 Dec 2026 04:32:48 +0000
+Date: Fri, 25 Dec 2026 04:32:47 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I99819f9982be9a7bb35fd436ce2ca26c454afb28
-X-Gerrit-Change-Number: 2476
+X-Gerrit-Change-Id: I9a4395488e34f8b2410a370335ff05671bc9608f
+X-Gerrit-Change-Number: 2475
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2476?usp=email>
-X-Gerrit-Commit: 3ecf4c558db17ef4fa6c8092e5266f17ed2dcfa3
-References: <gerrit.1798173165000.I99819f9982be9a7bb35fd436ce2ca26c454afb28@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4MTczMTY1MDAwLkk5OTgxOWY5OTgyYmU5YTdiYjM1ZmQ0MzZjZTJjYTI2YzQ1NGFmYjI4QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <79dff4b76e4b4167634aa03b26d598159cc58fa8-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2475?usp=email>
+X-Gerrit-Commit: 3446cbb8e32143f38bce952ad2b6266531883ea8
+References: <gerrit.1798173165000.I9a4395488e34f8b2410a370335ff05671bc9608f@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4MTczMTY1MDAwLkk5YTQzOTU0ODhlMzRmOGIyNDEwYTM3MDMzNWZmMDU2NzFiYzk2MDhmQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <12f53e38ae928105c13dd6c0be1972210f1bcea8-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xgwz9-000000003gZ-2OkZ
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: options: bound both
- --route-delay values
+X-Headers-End: 1xgwz8-000000003gY-3rBl
+Subject: [Openvpn-devel] [XS] Change in openvpn[master]: options: constrain
+ a pushed --peer-id to the valid range
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +145,7 @@ Reply-To: hansaemw@gmail.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: "Hansaem Wi \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8872956322363918120=="
+Content-Type: multipart/mixed; boundary="===============7257341161226225731=="
 X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -154,12 +154,12 @@ X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8872956322363918120==
+--===============7257341161226225731==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="odV3uPcFF4U="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="b83QpPc1Jq8="; charset=UTF-8
 
---odV3uPcFF4U=
+--b83QpPc1Jq8=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,164 +172,132 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2476?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2475?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: options: bound both --route-delay values
-=2E=2E=2E=2E=2E=
+Change subject: options: constrain a pushed --peer-id to the valid range
+=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-options: bound both --route-=
-delay values
+options: cons=
+train a pushed --peer-id to the valid range
 
---route-delay is in the pull permission mask, so a server can=
- push
-"route-delay 1 2147483647"=2E  Both values were parsed with
-positive_=
-atoi(), which accepts everything up to INT_MAX, and do_up() and
-do_update()=
- add them as interval_t, that is int:
+--peer-id only ever comes from=
+ a server push, the command line and the
+config file are turned down by VER=
+IFY_PERMISSION()=2E  The pushed string
+was taken with atoi_warn(), which ha=
+s no range check: a string that does
+not parse ("abc", "12x") becomes 0 and=
+ still sets use_peer_id, and
+negative values or values of MAX_PEER_ID and a=
+bove are stored in the
+uint32_t peer_id and handed to tx_peer_id/rx_peer_id=
+ by
+do_deferred_options()=2E  tls_prepend_opcode_v2() then masks the value
+=
+with 0xFFFFFF when it writes the P_DATA_V2 header, so the client tags
+its d=
+ata packets with a peer-id the server never assigned: "abc" goes
+out as 0x0=
+00000, "-16777215" as 0x000001 and "-1" as 0xffffff, which a
+server reads a=
+s "peer-id disabled"=2E  do_deferred_options() meanwhile
+derives datav2_ena=
+bled from tx_peer_id < MAX_PEER_ID, so for those
+values the epoch data chec=
+k looks at a state the client does not use on
+the wire=2E
 
-  event_timeout_init(&c->c2=2Eroute_=
-wakeup_expire,
-                     c->options=2Eroute_delay + c->options=
-=2Eroute_delay_window,
-                     now);
+Measured on the =
+pushed string with the parser from options_util=2Ec, then
+stored and masked=
+ the way options=2Ec, init=2Ec and ssl=2Ec do:
 
-The sum overflows, and e=
-vent_timeout_init() clamps the wrapped negative
-value to 0, so the longest =
-window that can be asked for becomes no
-window at all: the next check_add_r=
-outes() finds route_wakeup_expire
-already triggered and installs the routes=
- with ISC_ERRORS instead of
-waiting for the interface to come up=2E
+  "abc"        atoi_warn 0 =
+         -> peer_id 0x00000000, wire 0x000000
+  "-1"         atoi_warn -1  =
+       -> peer_id 0xffffffff, wire 0xffffff
+  "-16777215"  atoi_warn -16777=
+215  -> peer_id 0xff000001, wire 0x000001
+  "16777216"   atoi_warn 16777216=
+   -> peer_id 0x01000000, wire 0x000000
 
-Reprod=
-uced with a UBSan build (clang -fsanitize=3Dundefined,integer,
---enable-wer=
-ror) and a loopback p2p pair, --route-delay 1 2147483647 on
-one side:
+Accept only what a server can assi=
+gn, 0 to MAX_PEER_ID - 1, which is the
+bound --max-clients already uses, an=
+d turn anything else down=2E
 
-  in=
-it=2Ec:2394:59: runtime error: signed integer overflow:
-  1 + 2147483647 ca=
-nnot be represented in type 'int'
-      #0 do_up init=2Ec:2394:59
-      #1 =
-check_connection_established forward=2Ec:375:18
-
-Bound both values by BIG_T=
-IMEOUT, which common=2Eh already defines as the
-upper bound for timeouts, s=
-o the sum stays representable and a delay or
-window beyond one week is turn=
-ed down rather than quietly inverted=2E
-
-Change-Id: I99819f9982be9a7bb35fd4=
-36ce2ca26c454afb28
+Change-Id: I9a4395488e34f8b2410a370335ff05671=
+bc9608f
 Signed-off-by: Hansaem Wi <hansaemw@gmail=2Ecom>
-Assiste=
-d-by: Claude Code:claude-opus-5-5
+Assisted-by: Claud=
+e Code:claude-opus-5-5
 ---
-M doc/man-sections/vpn-network-option=
-s=2Erst
 M src/openvpn/options=2Ec
-2 files changed, 11 insertions(+), 3 dele=
-tions(-)
+1 file changed, 4 inse=
+rtions(+), 1 deletion(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/chan=
-ges/76/2476/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/o=
+penvpn refs/changes/75/2475/1
 
-diff --git a/doc/man-sections/vpn-network-options=2Erst b/do=
-c/man-sections/vpn-network-options=2Erst
-index f282982=2E=2Ea7789fa 100644
-=
---- a/doc/man-sections/vpn-network-options=2Erst
-+++ b/doc/man-sections/vpn=
--network-options=2Erst
-@@ -474,6 +474,9 @@
-   ``w`` seconds (default :code:=
-`30`) for the TAP-Win32 adapter
-   to come up before adding routes=2E
- 
-+  =
-``n`` and ``w`` must each be between :code:`0` and :code:`604800`
-+  (one w=
-eek)=2E
-+
- --route-ipv6 args
-   Setup IPv6 routing in the system to send th=
-e specified IPv6 network into
-   OpenVPN's *tun*=2E
-diff --git a/src/openvp=
-n/options=2Ec b/src/openvpn/options=2Ec
-index 0bba803=2E=2Ec10bc41 100644
--=
--- a/src/openvpn/options=2Ec
+diff --git a/src/openvpn/options=2Ec b/src/o=
+penvpn/options=2Ec
+index 68d8062=2E=2E0bba803 100644
+--- a/src/openvpn/opti=
+ons=2Ec
 +++ b/src/openvpn/options=2Ec
-@@ -5380,10 +538=
-0,15 @@
-         options->route_delay_defined =3D true;
-         if (p[1])
+@@ -7736,8 +7736,11 @@
+     else if (=
+streq(p[0], "peer-id") && p[1] && !p[2])
+     {
+         VERIFY_PERMISSION(=
+OPT_P_PEER_ID);
++        if (!atoi_constrained(p[1], (int *)&options->peer_=
+id, p[0], 0, MAX_PEER_ID - 1, msglevel))
++        {
++            goto err;
 =
-         {
--            options->route_delay =3D positive_atoi(p[1], msglev=
-el);
--            if (p[2])
-+            if (!atoi_constrained(p[1], &optio=
-ns->route_delay, p[0], 0, BIG_TIMEOUT, msglevel))
-             {
--         =
-       options->route_delay_window =3D positive_atoi(p[2], msglevel);
-+    =
-            goto err;
-+            }
-+            if (p[2]
-+               =
- && !atoi_constrained(p[2], &options->route_delay_window, "route-delay wind=
-ow", 0,
-+                                     BIG_TIMEOUT, msglevel))
-+    =
-        {
-+                goto err;
-             }
-         }
-         els=
-e
++        }
+         options->use_peer_id =3D true;
+-        options->peer_i=
+d =3D atoi_warn(p[1], msglevel);
+     }
+     else if (streq(p[0], "keying-m=
+aterial-exporter") && p[1] && p[2])
+     {
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2476?usp=
-=3Demail
-To unsubscribe, or for help writing mail filters, visit https://ge=
-rrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerr=
+it=2Eopenvpn=2Enet/c/openvpn/+/2475?usp=3Demail
+To unsubscribe, or for help=
+ writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3D=
+email
 
 Gerrit-MessageType: newchange
-Ge=
-rrit-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: I99819f9982be=
-9a7bb35fd436ce2ca26c454afb28
-Gerrit-Change-Number: 2476
+Gerrit-Project: openvpn
+Gerrit-Branch:=
+ master
+Gerrit-Change-Id: I9a4395488e34f8b2410a370335ff05671bc9608f
+Gerrit-=
+Change-Number: 2475
 Gerrit-PatchSet: 1
-=
-Gerrit-Owner: Hansaem Wi <hansaemw@gmail=2Ecom>
-Gerrit-Reviewer: Arne Schwa=
-be <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lis=
-ts=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc254=
-9=2Eorg>
+Gerrit-Owner: Hansaem Wi <hansaemw@g=
+mail=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerr=
+it-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Atten=
+tion: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---odV3uPcFF4U=
+--b83QpPc1Jq8=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -338,112 +306,96 @@ rently required from: Arne Schwabe=2E </p>
 <p>Hansaem Wi would like Arne Sc=
 hwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"https://g=
-errit=2Eopenvpn=2Enet/c/openvpn/+/2476?usp=3Demail">View Change</a></p><pre=
+errit=2Eopenvpn=2Enet/c/openvpn/+/2475?usp=3Demail">View Change</a></p><pre=
  class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: p=
-re-wrap;">options: bound both --route-delay values<br><br>--route-delay is =
-in the pull permission mask, so a server can push<br>&quot;route-delay 1 21=
-47483647&quot;=2E  Both values were parsed with<br>positive_atoi(), which a=
-ccepts everything up to INT_MAX, and do_up() and<br>do_update() add them as=
- interval_t, that is int:<br><br>  event_timeout_init(&amp;c-&gt;c2=2Eroute=
-_wakeup_expire,<br>                     c-&gt;options=2Eroute_delay + c-&gt=
-;options=2Eroute_delay_window,<br>                     now);<br><br>The sum=
- overflows, and event_timeout_init() clamps the wrapped negative<br>value t=
-o 0, so the longest window that can be asked for becomes no<br>window at al=
-l: the next check_add_routes() finds route_wakeup_expire<br>already trigger=
-ed and installs the routes with ISC_ERRORS instead of<br>waiting for the in=
-terface to come up=2E<br><br>Reproduced with a UBSan build (clang -fsanitiz=
-e=3Dundefined,integer,<br>--enable-werror) and a loopback p2p pair, --route=
--delay 1 2147483647 on<br>one side:<br><br>  init=2Ec:2394:59: runtime erro=
-r: signed integer overflow:<br>  1 + 2147483647 cannot be represented in ty=
-pe &#39;int&#39;<br>      #0 do_up init=2Ec:2394:59<br>      #1 check_conne=
-ction_established forward=2Ec:375:18<br><br>Bound both values by BIG_TIMEOU=
-T, which common=2Eh already defines as the<br>upper bound for timeouts, so =
-the sum stays representable and a delay or<br>window beyond one week is tur=
-ned down rather than quietly inverted=2E<br><br>Change-Id: I99819f9982be9a7=
-bb35fd436ce2ca26c454afb28<br>Signed-off-by: Hansaem Wi &lt;hansaemw@gmail=
-=2Ecom&gt;<br>Assisted-by: Claude Code:claude-opus-5-5<br>---<br>M doc/man-=
-sections/vpn-network-options=2Erst<br>M src/openvpn/options=2Ec<br>2 files =
-changed, 11 insertions(+), 3 deletions(-)<br><br></pre><pre class=3D"blocks=
-" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pu=
-ll ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/76/2476/1</pre><=
-pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><spa=
-n>diff --git a/doc/man-sections/vpn-network-options=2Erst b/doc/man-section=
-s/vpn-network-options=2Erst</span><br><span>index f282982=2E=2Ea7789fa 1006=
-44</span><br><span>--- a/doc/man-sections/vpn-network-options=2Erst</span><=
-br><span>+++ b/doc/man-sections/vpn-network-options=2Erst</span><br><span>@=
-@ -474,6 +474,9 @@</span><br><span>   ``w`` seconds (default :code:`30`) fo=
-r the TAP-Win32 adapter</span><br><span>   to come up before adding routes=
-=2E</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+  ``n`` and ``w`` must each be between :code:`0` and :code:`604800`</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+  (one week)=2E</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> --route-ipv=
-6 args</span><br><span>   Setup IPv6 routing in the system to send the spec=
-ified IPv6 network into</span><br><span>   OpenVPN&#39;s *tun*=2E</span><br=
-><span>diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec</span=
-><br><span>index 0bba803=2E=2Ec10bc41 100644</span><br><span>--- a/src/open=
-vpn/options=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</span><br><sp=
-an>@@ -5380,10 +5380,15 @@</span><br><span>         options-&gt;route_delay=
-_defined =3D true;</span><br><span>         if (p[1])</span><br><span>     =
-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            opti=
-ons-&gt;route_delay =3D positive_atoi(p[1], msglevel);</span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-            if (p[2])</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+            if (!atoi_constrained(p[1], =
-&amp;options-&gt;route_delay, p[0], 0, BIG_TIMEOUT, msglevel))</span><br><s=
-pan>             {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-   =
-             options-&gt;route_delay_window =3D positive_atoi(p[2], msgleve=
-l);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+                =
-goto err;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
-  }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            if (=
-p[2]</span><br><span style=3D"color: hsl(120, 100%, 40%);">+               =
- &amp;&amp; !atoi_constrained(p[2], &amp;options-&gt;route_delay_window, &q=
-uot;route-delay window&quot;, 0,</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+                                     BIG_TIMEOUT, msglevel))</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+                goto err;</=
-span><br><span>             }</span><br><span>         }</span><br><span>  =
-       else</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2476?usp=3Demail">change 2476</a>=2E To unsubscrib=
-e, or for help writing mail filters, visit <a href=3D"https://gerrit=2Eopen=
-vpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=
-=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" it=
-emtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2476?usp=3Demail"/><meta itemprop=
-=3D"name" content=3D"View Change"/></div></div>
+re-wrap;">options: constrain a pushed --peer-id to the valid range<br><br>-=
+-peer-id only ever comes from a server push, the command line and the<br>co=
+nfig file are turned down by VERIFY_PERMISSION()=2E  The pushed string<br>w=
+as taken with atoi_warn(), which has no range check: a string that does<br>=
+not parse (&quot;abc&quot;, &quot;12x&quot;) becomes 0 and still sets use_p=
+eer_id, and<br>negative values or values of MAX_PEER_ID and above are store=
+d in the<br>uint32_t peer_id and handed to tx_peer_id/rx_peer_id by<br>do_d=
+eferred_options()=2E  tls_prepend_opcode_v2() then masks the value<br>with =
+0xFFFFFF when it writes the P_DATA_V2 header, so the client tags<br>its dat=
+a packets with a peer-id the server never assigned: &quot;abc&quot; goes<br=
+>out as 0x000000, &quot;-16777215&quot; as 0x000001 and &quot;-1&quot; as 0=
+xffffff, which a<br>server reads as &quot;peer-id disabled&quot;=2E  do_def=
+erred_options() meanwhile<br>derives datav2_enabled from tx_peer_id &lt; MA=
+X_PEER_ID, so for those<br>values the epoch data check looks at a state the=
+ client does not use on<br>the wire=2E<br><br>Measured on the pushed string=
+ with the parser from options_util=2Ec, then<br>stored and masked the way o=
+ptions=2Ec, init=2Ec and ssl=2Ec do:<br><br>  &quot;abc&quot;        atoi_w=
+arn 0          -&gt; peer_id 0x00000000, wire 0x000000<br>  &quot;-1&quot; =
+        atoi_warn -1         -&gt; peer_id 0xffffffff, wire 0xffffff<br>  &=
+quot;-16777215&quot;  atoi_warn -16777215  -&gt; peer_id 0xff000001, wire 0=
+x000001<br>  &quot;16777216&quot;   atoi_warn 16777216   -&gt; peer_id 0x01=
+000000, wire 0x000000<br><br>Accept only what a server can assign, 0 to MAX=
+_PEER_ID - 1, which is the<br>bound --max-clients already uses, and turn an=
+ything else down=2E<br><br>Change-Id: I9a4395488e34f8b2410a370335ff05671bc9=
+608f<br>Signed-off-by: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt;<br>Assisted-=
+by: Claude Code:claude-opus-5-5<br>---<br>M src/openvpn/options=2Ec<br>1 fi=
+le changed, 4 insertions(+), 1 deletion(-)<br><br></pre><pre class=3D"block=
+s" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git p=
+ull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/75/2475/1</pre>=
+<pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><sp=
+an>diff --git a/src/openvpn/options=2Ec b/src/openvpn/options=2Ec</span><br=
+><span>index 68d8062=2E=2E0bba803 100644</span><br><span>--- a/src/openvpn/=
+options=2Ec</span><br><span>+++ b/src/openvpn/options=2Ec</span><br><span>@=
+@ -7736,8 +7736,11 @@</span><br><span>     else if (streq(p[0], &quot;peer-=
+id&quot;) &amp;&amp; p[1] &amp;&amp; !p[2])</span><br><span>     {</span><b=
+r><span>         VERIFY_PERMISSION(OPT_P_PEER_ID);</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+        if (!atoi_constrained(p[1], (int *)&=
+amp;options-&gt;peer_id, p[0], 0, MAX_PEER_ID - 1, msglevel))</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            goto err;</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span>         opti=
+ons-&gt;use_peer_id =3D true;</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-        options-&gt;peer_id =3D atoi_warn(p[1], msglevel);</span><b=
+r><span>     }</span><br><span>     else if (streq(p[0], &quot;keying-mater=
+ial-exporter&quot;) &amp;&amp; p[1] &amp;&amp; p[2])</span><br><span>     {=
+</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Ene=
+t/c/openvpn/+/2475?usp=3Demail">change 2475</a>=2E To unsubscribe, or for h=
+elp writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/s=
+ettings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://s=
+chema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"ht=
+tp://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=
+=2Eopenvpn=2Enet/c/openvpn/+/2475?usp=3Demail"/><meta itemprop=3D"name" con=
+tent=3D"View Change"/></div></div>
 
-<div style=3D"display:none=
-"> Gerrit-MessageType: newchange </div>
-<div style=3D"display:none"> Gerrit=
--Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master=
- </div>
-<div style=3D"display:none"> Gerrit-Change-Id: I99819f9982be9a7bb35=
-fd436ce2ca26c454afb28 </div>
-<div style=3D"display:none"> Gerrit-Change-Num=
-ber: 2476 </div>
+<div style=3D"display:none"> Gerrit-Mes=
+sageType: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: ope=
+nvpn </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div =
+style=3D"display:none"> Gerrit-Change-Id: I9a4395488e34f8b2410a370335ff0567=
+1bc9608f </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2475 </d=
+iv>
 <div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<di=
-v style=3D"display:none"> Gerrit-Owner: Hansaem Wi &lt;hansaemw@gmail=2Ecom=
-&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;=
-arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-C=
-C: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<di=
-v style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@r=
-fc2549=2Eorg&gt; </div>
+<div style=3D"di=
+splay:none"> Gerrit-Owner: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
+<=
+div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@=
+rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-de=
+vel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"di=
+splay:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&=
+gt; </div>
 
 </body></html>
---odV3uPcFF4U=--
+--b83QpPc1Jq8=--
 
 
---===============8872956322363918120==
+--===============7257341161226225731==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8872956322363918120==
+--===============7257341161226225731==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -454,5 +406,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8872956322363918120==--
+--===============7257341161226225731==--
 
