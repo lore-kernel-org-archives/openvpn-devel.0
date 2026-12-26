@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE982606A31A
-	for <openvpn-devel@archiver.kernel.org>; Sat, 26 Dec 2026 12:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29656606A31A
+	for <openvpn-devel@archiver.kernel.org>; Sat, 26 Dec 2026 12:28:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Ghp1w6qA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=iXAncss6;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hXzTES9h;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Qk4KABiu
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Mtv7ytzp;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=GOh9Sz1N;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=czQ84iQq;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=EfmsPS7G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TXO03+7JmwzRtaB2/oNqIPxn8LceOLw68Icxu42MVok=; b=Ghp1w6qAJjnpaPSnm/bepSycyX
-	MvQSTBzyXplO2cOEq3h6Di7QTIA+O9Jxy/gCtgaKWKXuGmCwESFf1+3vGj0H0Rho3V7QRls9WkT4x
-	AFIFoVf1eUmLj7NYdIRLYMLCcLwF+OqfIWiRUqupPK+jZM1ZsbVo9O5KlOQ+6MYLwceU=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=vZzRZgTbgtgU8vbxtR7KGHXg51MkaYWkcqV3EFBT7WQ=; b=Mtv7ytzp4MOcNB8E0HT4BJSeRz
+	jpq42FBW5HJtiZ8wtVKQnwn57VWiWtbLCm4+5DCcGowXfv8Sd7KfplW9/mtXKKFKMdj2GsBy00moL
+	noug/60Bwn/NG0tZjuftfo9haXipDKqKVXPNkVhEe9thpjArTDFaFy6dHRedfpqMvm14=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xhQt5-000000006jy-2Qw1;
-	Sat, 26 Dec 2026 12:28:39 +0000
+	id 1xhQtA-000000006hL-3bFv;
+	Sat, 26 Dec 2026 12:28:44 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xhQt3-000000006jq-345K
+ (envelope-from <gerrit@openvpn.net>) id 1xhQt9-000000006hE-1VYR
  for openvpn-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 12:28:37 +0000
+ Sat, 26 Dec 2026 12:28:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=; b=iXAncss6MS1iH9J0GyGCW9Qsvc
- 3shxIP9OasBs12TM1TGqwESAZ8lVCY6CL06ChO2DGdTPe/p2XPmmYVhGS7mt+MxXoaNWJauLMPXdZ
- f4SK1IwEfdjOVHtOUkudPj0lc2qKuEQ4wl5PkQzGJ52ybl7QkRdtoYWC8NZHOhdx/xiw=;
+ bh=tXlUwwyWj9o8ZWol3AOLwGbBjbPAgxuszwspx/tNAmA=; b=GOh9Sz1NY0LFoBopuAbvB0wL95
+ Ql9eKUkTC49hjudJBpvmfitwpj5NjX03C+gi2q6E/FencAYa4umbn5V8gK/L747JaMYvjSWeEPoPu
+ K69XYqfXM0ZBOyWrev7y2/YWBBoKhLcHCoxf/eOg9t8k7+kQaquEbLnL91utszJkA9B0=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=; b=hXzTES9hc1JgU4dLrgMtdPdFaq
- h+BsmhB5oue9eOGq9x1P5gT2dIIU4ISMX8N6lwBTY55ZB3fKDAKtsm79U9hKEQwS/is06wgIZiabX
- xKn6i+vATK7DHhzoDS5QxYcI7E5vOibuoB9MQY6hHDCMJ7FY85WJgiq2MzfNz2flEI1s=;
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
+ bh=tXlUwwyWj9o8ZWol3AOLwGbBjbPAgxuszwspx/tNAmA=; b=czQ84iQq/aCXnECiY/o0Ieyv17
+ /4WU8mimn8gsS3eaMSOq8JfqpEGfqnC1FjhyIN7j2oMCPFJYTVnqWlMKzi+6HtFJ1oFEUkUdiN1BO
+ Z51kda32O5/wfs5m1g7wn2hxIRsEA4U/1hOFvPudO5P8vVKsDBOpPoQZpDnpqutC9mzk=;
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xhQt2-000000006bm-3UDa for openvpn-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 12:28:37 +0000
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bdc46187d0so27503535e9.3
+ id 1xhQt7-000000006bs-3mK8 for openvpn-devel@lists.sourceforge.net;
+ Sat, 26 Dec 2026 12:28:43 +0000
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17cbeso32232755e9.1
  for <openvpn-devel@lists.sourceforge.net>;
- Sat, 26 Dec 2026 04:28:36 -0800 (PST)
+ Sat, 26 Dec 2026 04:28:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798288110; x=1798892910; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798288115; x=1798892915; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=;
- b=Qk4KABiu2Wyw5pqFc58XjgqcD4YWxj0+/BsSfwN14zD6Mr79SkcEHn/lGDd5vIj1pj
- vp4dfGHzNaZ0cSWzmaAvccvSTpUzNeYXeoZri780GucBden10qFgVDSnipn0x0NqoU3V
- rvLEidb/LGvkl+K7CKFw4Ukivhan+etiTb0NuhBT3oJQpOZR8zhgd73ctYLo+kImFyxW
- 3dBukO1kELqB1nTWZSWBnjqviHhGlc2m56gnWObUNXs4LZ1VoRm9bNjxeUboUL2IrNfa
- VpOkht5OABCIcBbiNVDTO7Fet+y6vg0c1p4O+YXbFmjbkFJbhW3ErV2ExL/JV+8VDeuQ
- C62w==
+ :content-type; bh=tXlUwwyWj9o8ZWol3AOLwGbBjbPAgxuszwspx/tNAmA=;
+ b=EfmsPS7GNh9NLUvGmcNqUBsr4gijl+DPpTRKcecj5lkxhxtE392uuQr13Si0F2UbAd
+ VEb/GclCQKBPBpP4zwDZvuEsb4Asm1MpqtAPHi+aqnZ88kVte3eTSRHDP2M7wg6OTrMK
+ bJX1h6Sa/oa7uacwXwFvYgKF9Xx+uaQUw9VpHaRBY7hm5edLB/SKioZn81l7d571Jx1S
+ itEE+fxeeeWzcxie41wrxAEBrxrvUtQnLIZlTApjMsAhFo5L0ktjnd9ymcVtINITCrEY
+ deNyPBrFwoNYfVZq4xNWvhDs12fOhoZGgmSv/TnTskgIaJlUsTb6FrJwubfM92A/o3Lh
+ d4oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798288110; x=1798892910;
+ d=1e100.net; s=20260707; t=1798288115; x=1798892915;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=;
- b=DS8W7S0dmHwT+b62jRNDf4nXgpDbImhK0pUAvsNEe10C8XgvN20rlhXwrxrM2/4GK4
- 3drFH/Nv40Wgl0XFyuCbBaKUsYHZHj4D3vmS52Yb5AdAzRA/uYuveTwwwYij16zy67Yz
- u3hKhXyoH0BcYzO6j1HgNLW25NeIKrlX/1h+JgZTD5zZNJhT6ZO/oVuMNmt3KSh0jizS
- B2NN5vY5Zqqyz08zBUmoOGO/wjAOwXavDVGoy+JKW9WsLs2il/g0jS7LIF+nUedV8ocF
- fPSb56N0L5YfwhiYsOsnf3AZwGNsvuXu1ON2BrdMf+ZqrgeSzbGTySIA3nn8Btnq4RZD
- WZew==
-X-Gm-Message-State: AB4q+uH3RAmr0oZONzfdwVT1lv4MZXZraniT2a67Z0F4vJQvoLU4Yu5H
- MGcX1rjJlSS3qMLZ9XGCEadRHJqok2d6lXZC0RLPzFqdHmKv4TwLEPVGpTPW60xPEAtW/UPzvdq
- xn1mXotQA0iZMwWi/xlUj8bMEpm6r4LSHxlXrQ/cNJaibg4jrxX8riMm4DS47jZ9Ns011oA2v7c
- k4MVCQEg==
-X-Gm-Gg: AZFdTZem6Oas3k/URI4PYd0dLaZn4fUEsXv98jwO9sh/fLZSTsk5IFvARrlCUzwk5Kz
- BzIEZ3d1V2BgdHvlBkeSbn6ERpDDKodn7zmBnMX6q/i5cAe71DC+OKehZosQBjG0+51XuU9b3GX
- XGJzTS4rZIX0aTFJFY6bopcTrsvxRNKdn+CdMvVXdPUCsLEV4XM999waiA+erU+7HEoerltUTxH
- Lrz+/Fr4j3Pk7Ra3M3tNIyvT2cnmBjnwXAzbxrUj3+l5kGrMFXJROcVRPYviRuXdOTOJjClViLO
- yLeMk35Hefb8yTVmK8YSLDb2kJdCPlIlH89hN/fTbdGcUOga6oCIIPcwWBeSvRW+JinzM/0LoFH
- LMo3VPK7QX3x8yPmy26KeI94lqf2CvAeE32v/bBEe8O/yiThpwHwxFgwIVFE23L22rh7WDTtgxV
- 8ZGp89kdbsE5Yx2R/bJdWUXfr9gACljdRjko2DSksVtVFZms09riaEG3P69hSI8txjVLye3Yg6B
- F1TjX16GH5FUxdT+tlJQC67xLTrOM6Eci+rxVG7UcxaWaJQNFVxXF7z3HlAWiCD51z/2I5gEyON
- YNIVqX74UZe571K0ePKOS2LiG3LASk1BtAsvTCuqmkj/GM0S9P9LEied5ILrfNXD7SOHoT7uuAc
- 0IUgmXQ8F2CAoDxcMvS3tHg5wXoX2cF94MxlYU6dPRgNPTJEiXGoC4l14ZyUq8Jt1TqdtM4qse5
- uxvFchbjs1q5TN5+Lu7n+hEH6Sk6ECteC4222seg==
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id
- 5b1f17b1804b1-4bdcf8b091emr245235775e9.24.1798288110059; 
- Sat, 26 Dec 2026 04:28:30 -0800 (PST)
+ bh=tXlUwwyWj9o8ZWol3AOLwGbBjbPAgxuszwspx/tNAmA=;
+ b=Tj2M9nEuTzArlhvpwNBmav5B2djnbb9XyZLhnoegpp9NxZqWST+IQ5tq60NUUUnMwJ
+ noPXbhze3IPiDR6Ecw6t8lGmhgNrLTZR5sT7Ql6XSZ9HtlyodwnTw+7Pc38ECCAU+1mi
+ CUuZT60WcDHtRNZ/qhVk2xHRsx6Vu7RNzgM3gFX/GJAZUrUKmpdEM6eGDbmy532mMFjV
+ ivLCHRz0lZUyzTVFeL5CRM5PrW3XEb9LCyJi23qjToSYk61qgY+hZH7dg8YnSVHPKJXK
+ jjKDTEh7KCdGaRKGfQzPOq5F26HyznMFtjY2ZdMLUXfHfPZraP+UZB2bThRawcgCBrue
+ 0EZA==
+X-Gm-Message-State: AB4q+uFTjbIQvx96LCszhFKPkpUaTwm8k+aGIqnCCWsrj0Qa9sL+ziag
+ ik+jtdIqYVME8SR4KynPsQzn049cCiqsQndDLHFJuos+vPV06BdJW+ceTnoguoB1nof3XvO5Amw
+ GH4f2VHxY4Zun93yv0jkNVG6cYz7bWmlXjTsaj2EiD7wUikAACBTCPCaTFEGCe7y/XbINULCTrW
+ Dq2LZ29w==
+X-Gm-Gg: AZFdTZdsVPGPmF/iHuHBpGiRpDrhb8e+GxBnwqXICmcXuFu7Bc15Qh/uRq5cXZ8dF6i
+ 8V49LeQytxHn9paHEcYsk06fF/9j9hOW6cl7vsrNRoBu6/j9vD6gMvAHxERaL6cPWpv4Rmj3gZd
+ a34kLVr7XE+35h6FcIg9Fx9g7irftG5zkEwsoh6xwaJfjjgNyF18PJ34/2Vgf2WSPl0Ld/pSnv0
+ +Vqab6Ca4cs8zEVONbU0XBSG2wQP1kX4kOyEMBTA2pEvr5pRTSvhqjhIi2ffRQviEU61cvSYVAx
+ mTr9bxB1zgcMa8Aq7ufNAKSabvoGCD8hCHFcZch0Wj0iXQ/Zepp4y9KB/AxOAX7h6kRibpYNoWw
+ VRylTZDQKc7gboEGqH8FDxOaU8C0/fqQHHOzN9Wfn+3BtZKEZZ3559Wr70xsQSW38PkciAz1n9i
+ rg8T5d6Vkivw0PfRG4eZNLd9fPe7LIB+sF604LptotGjI6kBcojP9bQl+bWp2Pw9OwGiktZ18YK
+ FwHpmiCLbUa5uzT+tP8118+Zlx584IXqxDYC4Pz3k5fMWq0dsim02h5CJJ8ys8WsN+gcvHryYym
+ FgR/UKvDz9MUPgMnhAXlO2ZNxvrL+gu34D/VOP8VAY5+ECmLIO1mNO5+TIOEmfEnPWgzZ2pnlMg
+ bvxfEFI19pRYcqo/uCjyS8iY4NGWCKCIKeaxgZkmEsEpTBrWnbUbQaNf5U0clmju7iwKQZj3iOQ
+ C9aPQATKH39fBsQ+XCQ7Bt/pCrXy1UZ8GU1CxBUGIZ4Z4M9bQARTupyrzY80k=
+X-Received: by 2002:a05:600c:4f4e:b0:4bb:68b9:f610 with SMTP id
+ 5b1f17b1804b1-4bdcf8bd431mr220118715e9.9.1798288115181; 
+ Sat, 26 Dec 2026 04:28:35 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad3e6esm421927695e9.2.2026.12.26.04.28.29
+ ffacd0b85a97d-4f0e76c8086sm25748688f8f.55.2026.12.26.04.28.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 04:28:29 -0800 (PST)
+ Sat, 26 Dec 2026 04:28:34 -0800 (PST)
 X-Google-Original-From: =?UTF-8?Q?Camilo_Andr=C3=A9s_Mendoza_Pava_=28Code_Review=29?=
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sat, 26 Dec 2026 12:28:29 +0000
+Date: Sat, 26 Dec 2026 12:28:34 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a9975836e2
-X-Gerrit-Change-Number: 2486
+X-Gerrit-Change-Id: I6767e771028809635f98de38912610ac83dfb1e7
+X-Gerrit-Change-Number: 2487
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2486?usp=email>
-X-Gerrit-Commit: 44ad53fdb6ae4307125914b285d25f56953b9c4c
-References: <gerrit.1798288108000.I790bfacc1e25133a3979d08e620176a9975836e2@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4Mjg4MTA4MDAwLkk3OTBiZmFjYzFlMjUxMzNhMzk3OWQwOGU2MjAxNzZhOTk3NTgzNmUyQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <4c06dc88575f65aaada19c0aa85d2a70a34b2326-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2487?usp=email>
+X-Gerrit-Commit: fd6fa293e3529dc05e00336a2a1faf1425a92650
+References: <gerrit.1798288113000.I6767e771028809635f98de38912610ac83dfb1e7@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4Mjg4MTEzMDAwLkk2NzY3ZTc3MTAyODgwOTYzNWY5OGRlMzg5MTI2MTBhYzgzZGZiMWU3QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <a35e8144514661bdb283539456cdc4a28e800d1a-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xhQt2-000000006bm-3UDa
-Subject: [Openvpn-devel] [XS] Change in openvpn[master]: manage: only accept
- complete numbers as CID, KID and TIMEOUT
+X-Headers-End: 1xhQt7-000000006bs-3mK8
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: manage: refuse
+ management command parameters that are not integers
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,21 +145,21 @@ Reply-To: camilomendoza.dev@outlook.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: =?UTF-8?Q?Camilo_Andr=C3=A9s_Mendoza_Pava_=28Code_Review=29?=
  <gerrit@openvpn.net>, openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1241528087279131531=="
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============5046385846165907198=="
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
+	SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1241528087279131531==
+--===============5046385846165907198==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="qKtO5bTMOg8="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="w8GN8OTx9Sw="; charset=UTF-8
 
---qKtO5bTMOg8=
+--w8GN8OTx9Sw=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,150 +172,415 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2486?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2487?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: manage: only accept complete numbers as CID, KID and TIME=
-OUT
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: manage: refuse management command parameters that are not=
+ integers
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-manage:=
- only accept complete numbers as CID, KID and TIMEOUT
+m=
+anage: refuse management command parameters that are not integers
 
-The management comma=
-nds that act on a client (client-auth,
-client-auth-nt, client-deny, client-=
-kill, client-pending-auth,
-client-acc-msg and push-update-cid) read the cli=
-ent ID, the key ID and
-the timeout with sscanf()=2E It stops at the first c=
-haracter that does
-not fit and does not report numbers that are too large=
-=2E "client-kill
-12abc" was applied to client 12 and, with glibc on 64 bit,=
- the key ID
-4294967296 was used as 0=2E
+The comm=
+ands version, env-filter, status, verb, mute, bytecount, log,
+state, echo, =
+kill, pkcs11-id-get, remote-entry-get and test read their
+numbers with atoi=
+(), which returns 0 if there is no number, stops at
+the first character tha=
+t does not fit and does not report numbers that
+are too large=2E "verb abc"=
+ set the verbosity to 0 and "bytecount x"
+turned the notifications off=2E "=
+kill tcp:192=2E0=2E2=2E1:1194x" was applied
+to port 1194=2E
 
-Use positive_atoll() and check tha=
-t the result fits into the type=2E The
-answer on the management interface i=
-s the one that was already sent
-for other input that cannot be parsed, e=2E=
-g=2E "ERROR: cannot parse CID"=2E
-Negative numbers, which sscanf() converte=
-d to large positive ones, get
-this answer too=2E
+Answer with an=
+ error instead and do not change anything=2E Integers that
+fit into an int =
+get the same answer as before, including negative
+ones=2E
 
-As before, if client-auth=
- or client-acc-msg is refused, the lines
-after it are read as commands=2E
+log, state, echo=
+ and kill already had an error message for a number
+that is out of range=2E=
+ Use it for these too=2E
 
-=
-Tested with a server and real clients: 10 of 16 checks failed before,
-becau=
-se the command with a malformed number was carried out, and none
-with the c=
-hange=2E
+"version" with an invalid number now gets an erro=
+r, also from clients
+that do not expect an answer to a valid version below =
+4=2E
+
+Tested with 50 correct and malformed commands to a server and a clien=
+t:
+19 did not have the expected answer before, all have it with the change=
+=2E
 
 Assisted-by: Claude Code:claude-opus-5-6
-Change-Id: I790bfacc1e25=
-133a3979d08e620176a9975836e2
-Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava=
- <camilomendoza=2Edev@outlook=2Ecom>
-Co-Authored-By: Claude Opus 5=2E6 <nor=
-eply@anthropic=2Ecom>
-Claude-Session: https://claude=2Eai/code/session_0194=
-Lx4Qj2w4EgeFxwakRVsr
+Change-Id: I6767e771028809635=
+f98de38912610ac83dfb1e7
+Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava <cam=
+ilomendoza=2Edev@outlook=2Ecom>
+Co-Authored-By: Claude Opus 5=2E6 <noreply@=
+anthropic=2Ecom>
+Claude-Session: https://claude=2Eai/code/session_0194Lx4Qj=
+2w4EgeFxwakRVsr
 ---
 M src/openvpn/manage=2Ec
-1 file changed, 7 inserti=
-ons(+), 2 deletions(-)
+1 file changed, 87 insertions(=
++), 26 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
-nvpn refs/changes/86/2486/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvp=
+n refs/changes/87/2487/1
 
-diff --git a/src/openvpn/manage=2Ec b/src/open=
-vpn/manage=2Ec
-index 36c2172=2E=2E135aab6 100644
---- a/src/openvpn/manage=
-=2Ec
+diff --git a/src/openvpn/manage=2Ec b/src/openvpn=
+/manage=2Ec
+index 36c2172=2E=2E6ac4233 100644
+--- a/src/openvpn/manage=2Ec
+=
 +++ b/src/openvpn/manage=2Ec
 @@ -31,6 +31,7 @@
  #include "error=2Eh"
- =
-#include "fdmisc=2Eh"
+ #incl=
+ude "fdmisc=2Eh"
  #include "options=2Eh"
 +#include "options_util=2Eh"
-=
- #include "base64=2Eh"
+ #inc=
+lude "base64=2Eh"
  #include "sig=2Eh"
  #include "event=2Eh"
-@@ -1231,8=
- +1232,10 @@
- static bool
- parse_cid(const char *str, unsigned long *cid)
- =
-{
--    if (sscanf(str, "%lu", cid) =3D=3D 1)
-+    int64_t value;
-+    if (p=
-ositive_atoll(str, &value, "CID", D_MANAGEMENT) && (uint64_t)value <=3D ULO=
-NG_MAX)
-     {
-+        *cid =3D (unsigned long)value;
-         return true=
-;
-     }
-     else
-@@ -1245,8 +1248,10 @@
- static bool
- parse_uint(const ch=
-ar *str, const char *what, unsigned int *uint)
+@@ -519,6 +520,=
+29 @@
+         command_name);
+ }
+ 
++/**
++ * Parses the integer parameter of=
+ a management command=2E If the parameter is
++ * not an integer, reports th=
+is to the management client=2E
++ *
++ * @param str       the parameter
++ * @=
+param what      name of the parameter for the error message
++ * @param valu=
+e     set to the integer, not changed on error
++ * @return          Return =
+whether str is an integer
++ */
++static bool
++parse_int(const char *str, con=
+st char *what, int *value)
++{
++    if (atoi_constrained(str, value, what, I=
+NT_MIN, INT_MAX, D_MANAGEMENT))
++    {
++        return true;
++    }
++    el=
+se
++    {
++        msg(M_CLIENT, "ERROR: cannot parse %s", what);
++        =
+return false;
++    }
++}
++
+ static void
+ man_status(struct management *man, =
+const int version, struct status_output *so)
  {
--    if (sscanf(str, "%u"=
-, uint) =3D=3D 1)
-+    int64_t value;
-+    if (positive_atoll(str, &value, =
-what, D_MANAGEMENT) && value <=3D UINT_MAX)
+@@ -627,7 +651,7 @@
+       =
+          getaddr(GETADDR_HOST_ORDER | GETADDR_MSG_VIRT_OUT, p2, 0, &status=
+, NULL);
+             if (status)
+             {
+-                const int=
+ port =3D atoi(p3);
++                const int port =3D positive_atoi(p3, D=
+_MANAGEMENT);
+                 const uint8_t proto =3D (streq(p1, "tcp"))  =
+ ? PROTO_TCP_SERVER
+                                       : (streq(p1, "ud=
+p")) ? PROTO_UDP
+                                                          =
+  : PROTO_NONE;
+@@ -706,7 +730,7 @@
+         *realtime =3D false;
+         =
+msg(M_CLIENT, "SUCCESS: real-time %s notification set to OFF", type);
+     =
+}
+-    else if (streq(parm, "all") || (n =3D atoi(parm)) > 0)
++    else if =
+(streq(parm, "all") || (n =3D positive_atoi(parm, D_MANAGEMENT)) > 0)
+     =
+{
+         const int size =3D log_history_size(log);
+         const int sta=
+rt =3D (n ? n : size) - 1;
+@@ -929,13 +953,23 @@
+     if (man->connection=
+=2Eclient_version >=3D MCV_MULTILINE_PKCS11_RESPONSE)
      {
-+        *uint =3D (unsi=
-gned int)value;
-         return true;
+         int c=
+ount =3D pkcs11_management_id_count();
+-        int from =3D atoi(p1);
+-   =
+     int to =3D p2 ? atoi(p2) : from + 1;
++        int from =3D 0;
++       =
+ int to =3D count;
+ 
+-        if (streq(p1, "all"))
++        if (!streq(p1,=
+ "all"))
+         {
+-            from =3D 0;
+-            to =3D count;
++  =
+          if (!parse_int(p1, "index", &from))
++            {
++             =
+   return;
++            }
++            if (!p2)
++            {
++           =
+     to =3D from + 1;
++            }
++            else if (!parse_int(p2, "=
+index", &to))
++            {
++                return;
++            }
+      =
+   }
+ 
+         bool error =3D false;
+@@ -963,7 +997,11 @@
      }
-     else
+     else=
+
+     {
+-        int index =3D atoi(p1);
++        int index =3D 0;
++       =
+ if (!parse_int(p1, "index", &index))
++        {
++            return;
++    =
+    }
+ 
+         char *id =3D NULL;
+         char *base64 =3D NULL;
+@@ -100=
+7,13 +1045,26 @@
+     {
+         unsigned int count =3D (*man->persist=2Eca=
+llback=2Eremote_entry_count)(man->persist=2Ecallback=2Earg);
+ 
+-        uns=
+igned int from =3D (unsigned int)atoi(p1);
+-        unsigned int to =3D p2 =
+? (unsigned int)atoi(p2) : from + 1;
++        unsigned int from =3D 0;
++   =
+     unsigned int to =3D count;
+ 
+-        if (!strcmp(p1, "all"))
++       =
+ if (strcmp(p1, "all") !=3D 0)
+         {
+-            from =3D 0;
+-       =
+     to =3D count;
++            int index =3D 0;
++            if (!parse_in=
+t(p1, "index", &index))
++            {
++                return;
++          =
+  }
++            from =3D (unsigned int)index;
++            to =3D from + 1=
+;
++            if (p2)
++            {
++                if (!parse_int(p2, "=
+index", &index))
++                {
++                    return;
++         =
+       }
++                to =3D (unsigned int)index;
++            }
+      =
+   }
+ 
+         for (unsigned int i =3D from; i < min_uint(to, count); i++)=
+
+@@ -1527,7 +1578,10 @@
+ {
+     if (version)
+     {
+-        man->connectio=
+n=2Eclient_version =3D atoi(version);
++        if (!parse_int(version, "ver=
+sion", &man->connection=2Eclient_version))
++        {
++            return;
+=
++        }
+         /* Until MCV_PKSIGN_ALG, we missed to respond to this c=
+ommand=2E Acknowledge only if version is newer */
+         if (man->connect=
+ion=2Eclient_version > MCV_PKSIGN_ALG)
+         {
+@@ -1610,11 +1664,10 @@
+ =
+    else if (streq(p[0], "env-filter"))
+     {
+         int level =3D 0;
+- =
+       if (p[1])
++        if (!p[1] || parse_int(p[1], "env-filter level", =
+&level))
+         {
+-            level =3D atoi(p[1]);
++            man_env=
+_filter(man, level);
+         }
+-        man_env_filter(man, level);
+     }=
+
+     else if (streq(p[0], "signal"))
+     {
+@@ -1642,11 +1695,10 @@
+     e=
+lse if (streq(p[0], "status"))
+     {
+         int version =3D 0;
+-        =
+if (p[1])
++        if (!p[1] || parse_int(p[1], "status version", &version)=
+)
+         {
+-            version =3D atoi(p[1]);
++            man_status(m=
+an, version, so);
+         }
+-        man_status(man, version, so);
+     }
+=
+     else if (streq(p[0], "kill"))
+     {
+@@ -1659,7 +1711,11 @@
+     {
+   =
+      if (p[1])
+         {
+-            const int level =3D atoi(p[1]);
++  =
+          int level =3D 0;
++            if (!parse_int(p[1], "verb level", =
+&level))
++            {
++                return;
++            }
+           =
+  if (set_debug_level(level, 0))
+             {
+                 msg(M_CLIE=
+NT, "SUCCESS: verb level changed");
+@@ -1678,7 +1734,11 @@
+     {
+         =
+if (p[1])
+         {
+-            const int level =3D atoi(p[1]);
++        =
+    int level =3D 0;
++            if (!parse_int(p[1], "mute level", &level=
+))
++            {
++                return;
++            }
+             if (=
+set_mute_cutoff(level))
+             {
+                 msg(M_CLIENT, "SUCC=
+ESS: mute level changed");
+@@ -1808,9 +1868,10 @@
+     }
+     else if (stre=
+q(p[0], "bytecount"))
+     {
+-        if (man_need(p, 1, 0))
++        int i=
+nterval =3D 0;
++        if (man_need(p, 1, 0) && parse_int(p[1], "bytecount=
+ interval", &interval))
+         {
+-            man_bytecount(man, atoi(p[1=
+]));
++            man_bytecount(man, interval);
+         }
+     }
+     else=
+ if (streq(p[0], "client-kill"))
+@@ -1926,10 +1987,10 @@
+ #if 1
+     else i=
+f (streq(p[0], "test"))
+     {
+-        if (man_need(p, 1, 0))
++        int=
+ n =3D 0;
++        if (man_need(p, 1, 0) && parse_int(p[1], "number of line=
+s", &n))
+         {
+             int i;
+-            const int n =3D atoi(p=
+[1]);
+             for (i =3D 0; i < n; ++i)
+             {
+               =
+  msg(M_CLIENT,
 
 -- 
-To view, visit =
-https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2486?usp=3Demail
-To unsubscribe,=
- or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/set=
-tings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvp=
+n/+/2487?usp=3Demail
+To unsubscribe, or for help writing mail filters, visi=
+t https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: newchange
+Gerrit-MessageType: =
+newchange
 Gerrit-Project: openvpn
-Ge=
-rrit-Branch: master
-Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a99758=
-36e2
-Gerrit-Change-Number: 2486
-Gerrit-PatchSet: 1
-Gerrit-Owner: Camilo And=
-r=C3=A9s Mendoza Pava <camilomendoza=2Edev@outlook=2Ecom>
-Gerrit-Reviewer: =
-Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn=
--devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-open=
-vpn@rfc2549=2Eorg>
+Gerrit-Branch: master
+Gerrit-Change-Id: I=
+6767e771028809635f98de38912610ac83dfb1e7
+Gerrit-Change-Number: 2487
+Gerrit-=
+PatchSet: 1
+Gerrit-Owner: Camilo Andr=C3=A9s Mendoza Pava <camilomendoza=2E=
+dev@outlook=2Ecom>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eor=
+g>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerri=
+t-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---qKtO5bTMOg8=
+--w8GN8OTx9Sw=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -324,103 +589,276 @@ rently required from: Arne Schwabe=2E </p>
 <p>Camilo Andr=C3=A9s Mendoza Pa=
 va would like Arne Schwabe to <strong>review</strong> this change=2E
 </p><p=
-><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2486?usp=3Demail">Vi=
+><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2487?usp=3Demail">Vi=
 ew Change</a></p><pre class=3D"blocks" style=3D"font-family: monospace,mono=
-space; white-space: pre-wrap;">manage: only accept complete numbers as CID,=
- KID and TIMEOUT<br><br>The management commands that act on a client (clien=
-t-auth,<br>client-auth-nt, client-deny, client-kill, client-pending-auth,<b=
-r>client-acc-msg and push-update-cid) read the client ID, the key ID and<br=
->the timeout with sscanf()=2E It stops at the first character that does<br>=
-not fit and does not report numbers that are too large=2E &quot;client-kill=
-<br>12abc&quot; was applied to client 12 and, with glibc on 64 bit, the key=
- ID<br>4294967296 was used as 0=2E<br><br>Use positive_atoll() and check th=
-at the result fits into the type=2E The<br>answer on the management interfa=
-ce is the one that was already sent<br>for other input that cannot be parse=
-d, e=2Eg=2E &quot;ERROR: cannot parse CID&quot;=2E<br>Negative numbers, whi=
-ch sscanf() converted to large positive ones, get<br>this answer too=2E<br>=
-<br>As before, if client-auth or client-acc-msg is refused, the lines<br>af=
-ter it are read as commands=2E<br><br>Tested with a server and real clients=
-: 10 of 16 checks failed before,<br>because the command with a malformed nu=
-mber was carried out, and none<br>with the change=2E<br><br>Assisted-by: Cl=
-aude Code:claude-opus-5-6<br>Change-Id: I790bfacc1e25133a3979d08e620176a997=
-5836e2<br>Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendoza=
-=2Edev@outlook=2Ecom&gt;<br>Co-Authored-By: Claude Opus 5=2E6 &lt;noreply@a=
-nthropic=2Ecom&gt;<br>Claude-Session: https://claude=2Eai/code/session_0194=
-Lx4Qj2w4EgeFxwakRVsr<br>---<br>M src/openvpn/manage=2Ec<br>1 file changed, =
-7 insertions(+), 2 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D=
-"font-family: monospace,monospace; white-space: pre-wrap;">git pull ssh://g=
-errit=2Eopenvpn=2Enet:29418/openvpn refs/changes/86/2486/1</pre><pre style=
-=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>diff --=
-git a/src/openvpn/manage=2Ec b/src/openvpn/manage=2Ec</span><br><span>index=
- 36c2172=2E=2E135aab6 100644</span><br><span>--- a/src/openvpn/manage=2Ec</=
-span><br><span>+++ b/src/openvpn/manage=2Ec</span><br><span>@@ -31,6 +31,7 =
-@@</span><br><span> #include &quot;error=2Eh&quot;</span><br><span> #includ=
-e &quot;fdmisc=2Eh&quot;</span><br><span> #include &quot;options=2Eh&quot;<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#include &quot;optio=
-ns_util=2Eh&quot;</span><br><span> #include &quot;base64=2Eh&quot;</span><b=
-r><span> #include &quot;sig=2Eh&quot;</span><br><span> #include &quot;event=
-=2Eh&quot;</span><br><span>@@ -1231,8 +1232,10 @@</span><br><span> static b=
-ool</span><br><span> parse_cid(const char *str, unsigned long *cid)</span><=
-br><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (ss=
-canf(str, &quot;%lu&quot;, cid) =3D=3D 1)</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+    int64_t value;</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    if (positive_atoll(str, &amp;value, &quot;CID&quot=
-;, D_MANAGEMENT) &amp;&amp; (uint64_t)value &lt;=3D ULONG_MAX)</span><br><s=
-pan>     {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        *=
-cid =3D (unsigned long)value;</span><br><span>         return true;</span><=
-br><span>     }</span><br><span>     else</span><br><span>@@ -1245,8 +1248,=
-10 @@</span><br><span> static bool</span><br><span> parse_uint(const char *=
-str, const char *what, unsigned int *uint)</span><br><span> {</span><br><sp=
-an style=3D"color: hsl(0, 100%, 40%);">-    if (sscanf(str, &quot;%u&quot;,=
- uint) =3D=3D 1)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
- int64_t value;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-if (positive_atoll(str, &amp;value, what, D_MANAGEMENT) &amp;&amp; value &l=
-t;=3D UINT_MAX)</span><br><span>     {</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+        *uint =3D (unsigned int)value;</span><br><span> =
-        return true;</span><br><span>     }</span><br><span>     else</span=
-><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/op=
-envpn/+/2486?usp=3Demail">change 2486</a>=2E To unsubscribe, or for help wr=
-iting mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/setting=
-s?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=
-=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://=
-schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eop=
-envpn=2Enet/c/openvpn/+/2486?usp=3Demail"/><meta itemprop=3D"name" content=
-=3D"View Change"/></div></div>
+space; white-space: pre-wrap;">manage: refuse management command parameters=
+ that are not integers<br><br>The commands version, env-filter, status, ver=
+b, mute, bytecount, log,<br>state, echo, kill, pkcs11-id-get, remote-entry-=
+get and test read their<br>numbers with atoi(), which returns 0 if there is=
+ no number, stops at<br>the first character that does not fit and does not =
+report numbers that<br>are too large=2E &quot;verb abc&quot; set the verbos=
+ity to 0 and &quot;bytecount x&quot;<br>turned the notifications off=2E &qu=
+ot;kill tcp:192=2E0=2E2=2E1:1194x&quot; was applied<br>to port 1194=2E<br><=
+br>Answer with an error instead and do not change anything=2E Integers that=
+<br>fit into an int get the same answer as before, including negative<br>on=
+es=2E<br><br>log, state, echo and kill already had an error message for a n=
+umber<br>that is out of range=2E Use it for these too=2E<br><br>&quot;versi=
+on&quot; with an invalid number now gets an error, also from clients<br>tha=
+t do not expect an answer to a valid version below 4=2E<br><br>Tested with =
+50 correct and malformed commands to a server and a client:<br>19 did not h=
+ave the expected answer before, all have it with the change=2E<br><br>Assis=
+ted-by: Claude Code:claude-opus-5-6<br>Change-Id: I6767e771028809635f98de38=
+912610ac83dfb1e7<br>Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava &lt;cami=
+lomendoza=2Edev@outlook=2Ecom&gt;<br>Co-Authored-By: Claude Opus 5=2E6 &lt;=
+noreply@anthropic=2Ecom&gt;<br>Claude-Session: https://claude=2Eai/code/ses=
+sion_0194Lx4Qj2w4EgeFxwakRVsr<br>---<br>M src/openvpn/manage=2Ec<br>1 file =
+changed, 87 insertions(+), 26 deletions(-)<br><br></pre><pre class=3D"block=
+s" style=3D"font-family: monospace,monospace; white-space: pre-wrap;">git p=
+ull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/87/2487/1</pre>=
+<pre style=3D"font-family: monospace,monospace; white-space: pre-wrap;"><sp=
+an>diff --git a/src/openvpn/manage=2Ec b/src/openvpn/manage=2Ec</span><br><=
+span>index 36c2172=2E=2E6ac4233 100644</span><br><span>--- a/src/openvpn/ma=
+nage=2Ec</span><br><span>+++ b/src/openvpn/manage=2Ec</span><br><span>@@ -3=
+1,6 +31,7 @@</span><br><span> #include &quot;error=2Eh&quot;</span><br><spa=
+n> #include &quot;fdmisc=2Eh&quot;</span><br><span> #include &quot;options=
+=2Eh&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#include =
+&quot;options_util=2Eh&quot;</span><br><span> #include &quot;base64=2Eh&quo=
+t;</span><br><span> #include &quot;sig=2Eh&quot;</span><br><span> #include =
+&quot;event=2Eh&quot;</span><br><span>@@ -519,6 +520,29 @@</span><br><span>=
+         command_name);</span><br><span> }</span><br><span> </span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+/**</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+ * Parses the integer parameter of a management co=
+mmand=2E If the parameter is</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+ * not an integer, reports this to the management client=2E</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+ *</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+ * @param str       the parameter</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+ * @param what      name of=
+ the parameter for the error message</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+ * @param value     set to the integer, not changed on err=
+or</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * @return       =
+   Return whether str is an integer</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+static bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+parse_in=
+t(const char *str, const char *what, int *value)</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    if (atoi_constrained(str, value, what, INT_MIN, INT_MAX, D_M=
+ANAGEMENT))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        return true;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+    else</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        msg(M_CLIENT, &quot;ERROR: cannot parse %s&quot;, wh=
+at);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        return =
+false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+</span><br><span> static void</span><br><span=
+> man_status(struct management *man, const int version, struct status_outpu=
+t *so)</span><br><span> {</span><br><span>@@ -627,7 +651,7 @@</span><br><sp=
+an>                 getaddr(GETADDR_HOST_ORDER | GETADDR_MSG_VIRT_OUT, p2, =
+0, &amp;status, NULL);</span><br><span>             if (status)</span><br><=
+span>             {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
+              const int port =3D atoi(p3);</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+                const int port =3D positive_atoi(p3,=
+ D_MANAGEMENT);</span><br><span>                 const uint8_t proto =3D (s=
+treq(p1, &quot;tcp&quot;))   ? PROTO_TCP_SERVER</span><br><span>           =
+                            : (streq(p1, &quot;udp&quot;)) ? PROTO_UDP</spa=
+n><br><span>                                                            : P=
+ROTO_NONE;</span><br><span>@@ -706,7 +730,7 @@</span><br><span>         *re=
+altime =3D false;</span><br><span>         msg(M_CLIENT, &quot;SUCCESS: rea=
+l-time %s notification set to OFF&quot;, type);</span><br><span>     }</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-    else if (streq(parm, &=
+quot;all&quot;) || (n =3D atoi(parm)) &gt; 0)</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    else if (streq(parm, &quot;all&quot;) || (n =
+=3D positive_atoi(parm, D_MANAGEMENT)) &gt; 0)</span><br><span>     {</span=
+><br><span>         const int size =3D log_history_size(log);</span><br><sp=
+an>         const int start =3D (n ? n : size) - 1;</span><br><span>@@ -929=
+,13 +953,23 @@</span><br><span>     if (man-&gt;connection=2Eclient_version=
+ &gt;=3D MCV_MULTILINE_PKCS11_RESPONSE)</span><br><span>     {</span><br><s=
+pan>         int count =3D pkcs11_management_id_count();</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-        int from =3D atoi(p1);</span><br=
+><span style=3D"color: hsl(0, 100%, 40%);">-        int to =3D p2 ? atoi(p2=
+) : from + 1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+  int from =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      int to =3D count;</span><br><span> </span><br><span style=3D"color: h=
+sl(0, 100%, 40%);">-        if (streq(p1, &quot;all&quot;))</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+        if (!streq(p1, &quot;all&qu=
+ot;))</span><br><span>         {</span><br><span style=3D"color: hsl(0, 100=
+%, 40%);">-            from =3D 0;</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-            to =3D count;</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+            if (!parse_int(p1, &quot;index&quot;, &amp;f=
+rom))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            {<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+                retu=
+rn;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+            if (!p2)</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+            {</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+                to =3D from=
+ + 1;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            }<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+            else if =
+(!parse_int(p2, &quot;index&quot;, &amp;to))</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+            {</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+                return;</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+            }</span><br><span>         }</span><br><=
+span> </span><br><span>         bool error =3D false;</span><br><span>@@ -9=
+63,7 +997,11 @@</span><br><span>     }</span><br><span>     else</span><br>=
+<span>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        i=
+nt index =3D atoi(p1);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+        int index =3D 0;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+        if (!parse_int(p1, &quot;index&quot;, &amp;index))</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+            return;</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span> </span><br>=
+<span>         char *id =3D NULL;</span><br><span>         char *base64 =3D=
+ NULL;</span><br><span>@@ -1007,13 +1045,26 @@</span><br><span>     {</span=
+><br><span>         unsigned int count =3D (*man-&gt;persist=2Ecallback=2Er=
+emote_entry_count)(man-&gt;persist=2Ecallback=2Earg);</span><br><span> </sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-        unsigned int from=
+ =3D (unsigned int)atoi(p1);</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-        unsigned int to =3D p2 ? (unsigned int)atoi(p2) : from + 1;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        unsigned int=
+ from =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+ unsigned int to =3D count;</span><br><span> </span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-        if (!strcmp(p1, &quot;all&quot;))</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+        if (strcmp(p1, &quot;=
+all&quot;) !=3D 0)</span><br><span>         {</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-            from =3D 0;</span><br><span style=3D"co=
+lor: hsl(0, 100%, 40%);">-            to =3D count;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            int index =3D 0;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+            if (!parse_int(p1, &=
+quot;index&quot;, &amp;index))</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+            {</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+                return;</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+            }</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+            from =3D (unsigned int)index;</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+            to =3D from + 1;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            if (p2)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+                if (!parse_int(p2, &quot;index&=
+quot;, &amp;index))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+                {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+                  return;</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+                }</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+                to =3D (unsigned int)index;</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+            }</span><br><span>         }</span>=
+<br><span> </span><br><span>         for (unsigned int i =3D from; i &lt; m=
+in_uint(to, count); i++)</span><br><span>@@ -1527,7 +1578,10 @@</span><br><=
+span> {</span><br><span>     if (version)</span><br><span>     {</span><br>=
+<span style=3D"color: hsl(0, 100%, 40%);">-        man-&gt;connection=2Ecli=
+ent_version =3D atoi(version);</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+        if (!parse_int(version, &quot;version&quot;, &amp;man-&g=
+t;connection=2Eclient_version))</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+            return;</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+        }</span><br><span>         /* Until MCV_PKSIGN_ALG, we missed to =
+respond to this command=2E Acknowledge only if version is newer */</span><b=
+r><span>         if (man-&gt;connection=2Eclient_version &gt; MCV_PKSIGN_AL=
+G)</span><br><span>         {</span><br><span>@@ -1610,11 +1664,10 @@</span=
+><br><span>     else if (streq(p[0], &quot;env-filter&quot;))</span><br><sp=
+an>     {</span><br><span>         int level =3D 0;</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        if (p[1])</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        if (!p[1] || parse_int(p[1], &quot;en=
+v-filter level&quot;, &amp;level))</span><br><span>         {</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-            level =3D atoi(p[1]);</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+            man_env_f=
+ilter(man, level);</span><br><span>         }</span><br><span style=3D"colo=
+r: hsl(0, 100%, 40%);">-        man_env_filter(man, level);</span><br><span=
+>     }</span><br><span>     else if (streq(p[0], &quot;signal&quot;))</spa=
+n><br><span>     {</span><br><span>@@ -1642,11 +1695,10 @@</span><br><span>=
+     else if (streq(p[0], &quot;status&quot;))</span><br><span>     {</span=
+><br><span>         int version =3D 0;</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-        if (p[1])</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        if (!p[1] || parse_int(p[1], &quot;status version&qu=
+ot;, &amp;version))</span><br><span>         {</span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-            version =3D atoi(p[1]);</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+            man_status(man, versio=
+n, so);</span><br><span>         }</span><br><span style=3D"color: hsl(0, 1=
+00%, 40%);">-        man_status(man, version, so);</span><br><span>     }</=
+span><br><span>     else if (streq(p[0], &quot;kill&quot;))</span><br><span=
+>     {</span><br><span>@@ -1659,7 +1711,11 @@</span><br><span>     {</span=
+><br><span>         if (p[1])</span><br><span>         {</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-            const int level =3D atoi(p[1=
+]);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            int =
+level =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+     if (!parse_int(p[1], &quot;verb level&quot;, &amp;level))</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+                return;</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+            }</span><br><span>    =
+         if (set_debug_level(level, 0))</span><br><span>             {</spa=
+n><br><span>                 msg(M_CLIENT, &quot;SUCCESS: verb level change=
+d&quot;);</span><br><span>@@ -1678,7 +1734,11 @@</span><br><span>     {</sp=
+an><br><span>         if (p[1])</span><br><span>         {</span><br><span =
+style=3D"color: hsl(0, 100%, 40%);">-            const int level =3D atoi(p=
+[1]);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            in=
+t level =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+       if (!parse_int(p[1], &quot;mute level&quot;, &amp;level))</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+                return;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+            }</span><br><span>  =
+           if (set_mute_cutoff(level))</span><br><span>             {</span=
+><br><span>                 msg(M_CLIENT, &quot;SUCCESS: mute level changed=
+&quot;);</span><br><span>@@ -1808,9 +1868,10 @@</span><br><span>     }</spa=
+n><br><span>     else if (streq(p[0], &quot;bytecount&quot;))</span><br><sp=
+an>     {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        if (=
+man_need(p, 1, 0))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+       int interval =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+        if (man_need(p, 1, 0) &amp;&amp; parse_int(p[1], &quot;bytec=
+ount interval&quot;, &amp;interval))</span><br><span>         {</span><br><=
+span style=3D"color: hsl(0, 100%, 40%);">-            man_bytecount(man, at=
+oi(p[1]));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+         =
+   man_bytecount(man, interval);</span><br><span>         }</span><br><span=
+>     }</span><br><span>     else if (streq(p[0], &quot;client-kill&quot;))=
+</span><br><span>@@ -1926,10 +1987,10 @@</span><br><span> #if 1</span><br><=
+span>     else if (streq(p[0], &quot;test&quot;))</span><br><span>     {</s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-        if (man_need(p, =
+1, 0))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        int n=
+ =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (=
+man_need(p, 1, 0) &amp;&amp; parse_int(p[1], &quot;number of lines&quot;, &=
+amp;n))</span><br><span>         {</span><br><span>             int i;</spa=
+n><br><span style=3D"color: hsl(0, 100%, 40%);">-            const int n =
+=3D atoi(p[1]);</span><br><span>             for (i =3D 0; i &lt; n; ++i)</=
+span><br><span>             {</span><br><span>                 msg(M_CLIENT=
+,</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2En=
+et/c/openvpn/+/2487?usp=3Demail">change 2487</a>=2E To unsubscribe, or for =
+help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/=
+settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://=
+schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"h=
+ttp://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerri=
+t=2Eopenvpn=2Enet/c/openvpn/+/2487?usp=3Demail"/><meta itemprop=3D"name" co=
+ntent=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-Message=
-Type: newchange </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn=
- </div>
+<div style=3D"display:none"> Gerrit-Me=
+ssageType: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: op=
+envpn </div>
 <div style=3D"display:none"> Gerrit-Branch: master </div>
-<div styl=
-e=3D"display:none"> Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a99758=
-36e2 </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2486 </div>
-=
+<div=
+ style=3D"display:none"> Gerrit-Change-Id: I6767e771028809635f98de38912610a=
+c83dfb1e7 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2487 </=
+div>
 <div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"displa=
-y:none"> Gerrit-Owner: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendoza=2E=
-dev@outlook=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: =
-Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"displa=
-y:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2En=
-et&gt; </div>
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &=
-lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-Owner: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendo=
+za=2Edev@outlook=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Revie=
+wer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"d=
+isplay:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforg=
+e=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Arne Schw=
+abe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
 </body></html>
---qKtO5bTMOg8=--
+--w8GN8OTx9Sw=--
 
 
---===============1241528087279131531==
+--===============5046385846165907198==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1241528087279131531==
+--===============5046385846165907198==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -431,5 +869,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1241528087279131531==--
+--===============5046385846165907198==--
 
