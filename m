@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A845606A31A
-	for <openvpn-devel@archiver.kernel.org>; Sat, 26 Dec 2026 12:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE982606A31A
+	for <openvpn-devel@archiver.kernel.org>; Sat, 26 Dec 2026 12:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=f40nq/8e;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=W4Bc6byQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=HHVGEEy5;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=UFH79NNz
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Ghp1w6qA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=iXAncss6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=hXzTES9h;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Qk4KABiu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FLF0wzO73UAbB0Z10arA3//5Rxg+n6PeyKBWVw2rF34=; b=f40nq/8e5e7Mh+ZuHyzvjowj9b
-	RAI/GoT7C2nbjk2PiVmOZfGL/oM2SMmAIw/tA1fMeY1QlQlxwuW4OEEmOKauq3C+RvF0E2789QnII
-	BAdTCWgBR3W/QkF5tFWfm3361cAbPXpbhxZuKmfozOpq7FECKsvwgNovO1KSHxPtM5wM=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=TXO03+7JmwzRtaB2/oNqIPxn8LceOLw68Icxu42MVok=; b=Ghp1w6qAJjnpaPSnm/bepSycyX
+	MvQSTBzyXplO2cOEq3h6Di7QTIA+O9Jxy/gCtgaKWKXuGmCwESFf1+3vGj0H0Rho3V7QRls9WkT4x
+	AFIFoVf1eUmLj7NYdIRLYMLCcLwF+OqfIWiRUqupPK+jZM1ZsbVo9O5KlOQ+6MYLwceU=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xhQso-000000005JQ-2yPz;
-	Sat, 26 Dec 2026 12:28:22 +0000
+	id 1xhQt5-000000006jy-2Qw1;
+	Sat, 26 Dec 2026 12:28:39 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xhQsm-000000005JB-3pfF
+ (envelope-from <gerrit@openvpn.net>) id 1xhQt3-000000006jq-345K
  for openvpn-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 12:28:20 +0000
+ Sat, 26 Dec 2026 12:28:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=f7HpiydlXrA2kEMHIQXH7ppiHb3LvxIm7Pxdolq7QHE=; b=W4Bc6byQG9B00cls/gw0EuiDBg
- bw8HH8twffe47zYTit2TH+Ah/0VDkUEOGlJhxdbM+5Vm+j7c8Qxz5/SiE/tZTsxOvZU91H2MYno1P
- hCDjcclgZ5dAza133ECIjCMID9iPjJtDkpK5/RHZR8Lber9FRkdBfzg0zaOuCPGu4m2U=;
+ bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=; b=iXAncss6MS1iH9J0GyGCW9Qsvc
+ 3shxIP9OasBs12TM1TGqwESAZ8lVCY6CL06ChO2DGdTPe/p2XPmmYVhGS7mt+MxXoaNWJauLMPXdZ
+ f4SK1IwEfdjOVHtOUkudPj0lc2qKuEQ4wl5PkQzGJ52ybl7QkRdtoYWC8NZHOhdx/xiw=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=f7HpiydlXrA2kEMHIQXH7ppiHb3LvxIm7Pxdolq7QHE=; b=HHVGEEy5SmarkMb+0k5beYepUG
- Aa/vMCrtjWYlB6R+4cY+9hHi3ZAhCf6jG5DRTl3TMMwxv/viBpr1gZUGRQUd43Vxy+v2H5zh7SS7Q
- ZxhT+ElAdPSsunDn762h8WkycrERlM+//m/3yuYD7dN7YdRPyiLWGE+2X1evGHrSWBRw=;
-Received: from mail-wr1-f44.google.com ([209.85.221.44])
+ bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=; b=hXzTES9hc1JgU4dLrgMtdPdFaq
+ h+BsmhB5oue9eOGq9x1P5gT2dIIU4ISMX8N6lwBTY55ZB3fKDAKtsm79U9hKEQwS/is06wgIZiabX
+ xKn6i+vATK7DHhzoDS5QxYcI7E5vOibuoB9MQY6hHDCMJ7FY85WJgiq2MzfNz2flEI1s=;
+Received: from mail-wm1-f46.google.com ([209.85.128.46])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xhQsl-000000006bH-0RB6 for openvpn-devel@lists.sourceforge.net;
- Sat, 26 Dec 2026 12:28:20 +0000
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4f137ad46d4so1593922f8f.2
+ id 1xhQt2-000000006bm-3UDa for openvpn-devel@lists.sourceforge.net;
+ Sat, 26 Dec 2026 12:28:37 +0000
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4bdc46187d0so27503535e9.3
  for <openvpn-devel@lists.sourceforge.net>;
- Sat, 26 Dec 2026 04:28:19 -0800 (PST)
+ Sat, 26 Dec 2026 04:28:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798288092; x=1798892892; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798288110; x=1798892910; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=f7HpiydlXrA2kEMHIQXH7ppiHb3LvxIm7Pxdolq7QHE=;
- b=UFH79NNzPFtE1D6zb9CMSp418Ho8v3tdD5QIoxrAn2Z/FiglFBDxsqzEfKkaDkrWPT
- BoH1Cg/eBnlMrY8UYD+R+7MioJL5VU//p4nr1pGpyx/ID35b/Regc1hJLeMXOUsmVOYo
- jfE6DbVVTIbDy1oXG7I1CN0k3mA7PFXsHLL6g1mj+TpNisEtDkr58m9yKvsRJHJITvFe
- zDyRbuJqDH5ahpCMsxMl7EU2m4+fdiAUcM6TbWzStx/boP3QRyLt25d8cywQWYQ57vBi
- Bmt1TEBJi9x6JLodCS8DvYI+/Kz5Dm7psTdL0SUdJ3rFU3HeNMZ6EVlYlCwcbFy8SfAL
- +Yrg==
+ :content-type; bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=;
+ b=Qk4KABiu2Wyw5pqFc58XjgqcD4YWxj0+/BsSfwN14zD6Mr79SkcEHn/lGDd5vIj1pj
+ vp4dfGHzNaZ0cSWzmaAvccvSTpUzNeYXeoZri780GucBden10qFgVDSnipn0x0NqoU3V
+ rvLEidb/LGvkl+K7CKFw4Ukivhan+etiTb0NuhBT3oJQpOZR8zhgd73ctYLo+kImFyxW
+ 3dBukO1kELqB1nTWZSWBnjqviHhGlc2m56gnWObUNXs4LZ1VoRm9bNjxeUboUL2IrNfa
+ VpOkht5OABCIcBbiNVDTO7Fet+y6vg0c1p4O+YXbFmjbkFJbhW3ErV2ExL/JV+8VDeuQ
+ C62w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798288092; x=1798892892;
+ d=1e100.net; s=20260707; t=1798288110; x=1798892910;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=f7HpiydlXrA2kEMHIQXH7ppiHb3LvxIm7Pxdolq7QHE=;
- b=HKfmZWo++JF7iatyZRD/NBP19s/2vkhW37a0+nGLOihGjYhsKhybGSQ66cICtk6Nol
- ig84BpM1P9umG4mQSeKFQTyyUmjDULDDgEUNCNcxMe0xxtqwUzwThhVb2CErM0X7fVy5
- caWgKPdW7LC4JH7owV4aTJZElfxpTM/8w2nxj/CMcbz5KsOLAfaJ32SclaxauYk0l/Ny
- YWGmEmZXT4osxBGFU8YJmnSrFrSiIvNSnIZNu+oJB2lUiL49MQXZvRdotF7YnK6AejdW
- FoXRvTXgl6Wu6UcB/gGOXvJDfQ6r4EWXeoFsNIeiZWZdqHGXfnuvmD/tqBw1WcB6M445
- Q4mQ==
-X-Gm-Message-State: AB4q+uHMrgylp1ZsEunZpmvHr0p1HcJCZoi8KTRVyrikauH4/biVoq2r
- quUh/XWbOyhg2lCSElZ7j13WdJam7FKPR4eDlHrZKVwoWsofuNDff62UnN09GwUtzeXrsW6XlKB
- 0Eqzl4Td15qq83GwXr2syCxPYLnocMiCTVRROXPFO7+71EqJ4q/bJVzXLJHCNJs8vobXvNQ6U5R
- huFVjQqg==
-X-Gm-Gg: AZFdTZeC1f4b3hUtV/nTQMMsjF0S7ngOgQkCHQFLQP/lUcxYVnIDljRhzSHbJjKUxGO
- jvrzTLXGJmCjB8jXtozJrY1UKMn3VECCHCs8fjkLk6o8MyhayrIwCE3qweZxYA+AyDiJCycxFx3
- S7WvH7aCLegUW4QTcEaKw2rwepjxUYU8M4uNLB1kmyTGv3K/IIqCQAsuBQnTD2ZtiQMxp8YJZjr
- l0Wpzp0CO1OOGGy1jeN5T5ULaPwi6hEuXcW9APklDLEqSAIwpyDs+ffGyUFB3OZ16GrmeQG0X+g
- K+2jdqlD7EaW4DmTmm2ih3W2nAaN3SDuobu1OMGhtJzs3S7gvvQSDOKTAqcTjSt3s2lsvRtKarb
- VHaeTwzrpXUatbEaVb0/oopZdJl40HDK4jxlySU2Hw985Rt2d6R8zQNDs7pW4fcVxA9fHAaE5xP
- amrarOzpFFKpPjcIsH6jHZfZzfY0z2ZPhmDsWfbP1mZZWGCQBt9YldbW5vC0xKv/Zy1JG2NbxmA
- XzroWEyN8BzISm9Z78WG6vXK2Psg7CHH6wSkKL2ncnmzFxtwzINWyCwideq1riATub4HQ+h9Xda
- NjGpxrHftOJLojmtPewXoDlteYVwDQR145P1HEFkSe8YBWpj0aLBEyEyxwkMfFVwkXzgNdxxNF8
- hsrY/NWkMVmkzon3lQWUiCoeL+HbR2WB/KxOCO7JyMWj56vaQSi8ry0jQaPHrNf+TzKlma/SO40
- ++zzs9+dEjPqipqGITkPmlKqOTrOWu/xb2uIiXYvUyFaDurrxQ5lXt4Pu9Jr8=
-X-Received: by 2002:a5d:5887:0:b0:4f1:5b9e:9234 with SMTP id
- ffacd0b85a97d-4f15b9e988fmr5811863f8f.13.1798288092245; 
- Sat, 26 Dec 2026 04:28:12 -0800 (PST)
+ bh=e51VMRkiq2nYSRrVbVnNucj5DyPUanmQynvk4yZF3Cs=;
+ b=DS8W7S0dmHwT+b62jRNDf4nXgpDbImhK0pUAvsNEe10C8XgvN20rlhXwrxrM2/4GK4
+ 3drFH/Nv40Wgl0XFyuCbBaKUsYHZHj4D3vmS52Yb5AdAzRA/uYuveTwwwYij16zy67Yz
+ u3hKhXyoH0BcYzO6j1HgNLW25NeIKrlX/1h+JgZTD5zZNJhT6ZO/oVuMNmt3KSh0jizS
+ B2NN5vY5Zqqyz08zBUmoOGO/wjAOwXavDVGoy+JKW9WsLs2il/g0jS7LIF+nUedV8ocF
+ fPSb56N0L5YfwhiYsOsnf3AZwGNsvuXu1ON2BrdMf+ZqrgeSzbGTySIA3nn8Btnq4RZD
+ WZew==
+X-Gm-Message-State: AB4q+uH3RAmr0oZONzfdwVT1lv4MZXZraniT2a67Z0F4vJQvoLU4Yu5H
+ MGcX1rjJlSS3qMLZ9XGCEadRHJqok2d6lXZC0RLPzFqdHmKv4TwLEPVGpTPW60xPEAtW/UPzvdq
+ xn1mXotQA0iZMwWi/xlUj8bMEpm6r4LSHxlXrQ/cNJaibg4jrxX8riMm4DS47jZ9Ns011oA2v7c
+ k4MVCQEg==
+X-Gm-Gg: AZFdTZem6Oas3k/URI4PYd0dLaZn4fUEsXv98jwO9sh/fLZSTsk5IFvARrlCUzwk5Kz
+ BzIEZ3d1V2BgdHvlBkeSbn6ERpDDKodn7zmBnMX6q/i5cAe71DC+OKehZosQBjG0+51XuU9b3GX
+ XGJzTS4rZIX0aTFJFY6bopcTrsvxRNKdn+CdMvVXdPUCsLEV4XM999waiA+erU+7HEoerltUTxH
+ Lrz+/Fr4j3Pk7Ra3M3tNIyvT2cnmBjnwXAzbxrUj3+l5kGrMFXJROcVRPYviRuXdOTOJjClViLO
+ yLeMk35Hefb8yTVmK8YSLDb2kJdCPlIlH89hN/fTbdGcUOga6oCIIPcwWBeSvRW+JinzM/0LoFH
+ LMo3VPK7QX3x8yPmy26KeI94lqf2CvAeE32v/bBEe8O/yiThpwHwxFgwIVFE23L22rh7WDTtgxV
+ 8ZGp89kdbsE5Yx2R/bJdWUXfr9gACljdRjko2DSksVtVFZms09riaEG3P69hSI8txjVLye3Yg6B
+ F1TjX16GH5FUxdT+tlJQC67xLTrOM6Eci+rxVG7UcxaWaJQNFVxXF7z3HlAWiCD51z/2I5gEyON
+ YNIVqX74UZe571K0ePKOS2LiG3LASk1BtAsvTCuqmkj/GM0S9P9LEied5ILrfNXD7SOHoT7uuAc
+ 0IUgmXQ8F2CAoDxcMvS3tHg5wXoX2cF94MxlYU6dPRgNPTJEiXGoC4l14ZyUq8Jt1TqdtM4qse5
+ uxvFchbjs1q5TN5+Lu7n+hEH6Sk6ECteC4222seg==
+X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id
+ 5b1f17b1804b1-4bdcf8b091emr245235775e9.24.1798288110059; 
+ Sat, 26 Dec 2026 04:28:30 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4effa7a9f11sm28057982f8f.15.2026.12.26.04.28.11
+ 5b1f17b1804b1-4bda4ad3e6esm421927695e9.2.2026.12.26.04.28.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 04:28:11 -0800 (PST)
+ Sat, 26 Dec 2026 04:28:29 -0800 (PST)
 X-Google-Original-From: =?UTF-8?Q?Camilo_Andr=C3=A9s_Mendoza_Pava_=28Code_Review=29?=
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Sat, 26 Dec 2026 12:28:11 +0000
+Date: Sat, 26 Dec 2026 12:28:29 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I2d514f3078278eb224e3ba7cef1889ddc5b837ab
-X-Gerrit-Change-Number: 2485
+X-Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a9975836e2
+X-Gerrit-Change-Number: 2486
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2485?usp=email>
-X-Gerrit-Commit: 87e75ee870c2d5d07138ce5d1f20c90bb4e9ca0b
-References: <gerrit.1798288090000.I2d514f3078278eb224e3ba7cef1889ddc5b837ab@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4Mjg4MDkwMDAwLkkyZDUxNGYzMDc4Mjc4ZWIyMjRlM2JhN2NlZjE4ODlkZGM1YjgzN2FiQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <31a51d8c60f3ce25ec2061a8d0de2002b23e598c-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2486?usp=email>
+X-Gerrit-Commit: 44ad53fdb6ae4307125914b285d25f56953b9c4c
+References: <gerrit.1798288108000.I790bfacc1e25133a3979d08e620176a9975836e2@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4Mjg4MTA4MDAwLkk3OTBiZmFjYzFlMjUxMzNhMzk3OWQwOGU2MjAxNzZhOTk3NTgzNmUyQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <4c06dc88575f65aaada19c0aa85d2a70a34b2326-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xhQsl-000000006bH-0RB6
-Subject: [Openvpn-devel] [S] Change in openvpn[master]: options_util: do not
- accept an empty string as integer
+X-Headers-End: 1xhQt2-000000006bm-3UDa
+Subject: [Openvpn-devel] [XS] Change in openvpn[master]: manage: only accept
+ complete numbers as CID, KID and TIMEOUT
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +145,7 @@ Reply-To: camilomendoza.dev@outlook.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: =?UTF-8?Q?Camilo_Andr=C3=A9s_Mendoza_Pava_=28Code_Review=29?=
  <gerrit@openvpn.net>, openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============3226665010765159256=="
+Content-Type: multipart/mixed; boundary="===============1241528087279131531=="
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -154,12 +154,12 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3226665010765159256==
+--===============1241528087279131531==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="UaWKcjcXu70="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="qKtO5bTMOg8="; charset=UTF-8
 
---UaWKcjcXu70=
+--qKtO5bTMOg8=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,252 +172,150 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2485?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2486?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: options_util: do not accept an empty string as integer
+Change subject: manage: only accept complete numbers as CID, KID and TIME=
+OUT
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+
+manage:=
+ only accept complete numbers as CID, KID and TIMEOUT
+
+The management comma=
+nds that act on a client (client-auth,
+client-auth-nt, client-deny, client-=
+kill, client-pending-auth,
+client-acc-msg and push-update-cid) read the cli=
+ent ID, the key ID and
+the timeout with sscanf()=2E It stops at the first c=
+haracter that does
+not fit and does not report numbers that are too large=
+=2E "client-kill
+12abc" was applied to client 12 and, with glibc on 64 bit,=
+ the key ID
+4294967296 was used as 0=2E
+
+Use positive_atoll() and check tha=
+t the result fits into the type=2E The
+answer on the management interface i=
+s the one that was already sent
+for other input that cannot be parsed, e=2E=
+g=2E "ERROR: cannot parse CID"=2E
+Negative numbers, which sscanf() converte=
+d to large positive ones, get
+this answer too=2E
+
+As before, if client-auth=
+ or client-acc-msg is refused, the lines
+after it are read as commands=2E
+
 =
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
-
-options_util:=
- do not accept an empty string as integer
-
-strtoll() returns 0 and leaves t=
-he end pointer at the start of the
-string when there is nothing to convert=
-=2E To detect trailing characters
-the integer helpers check that the end po=
-inter is at a '\0', which is
-also true for an empty string=2E So 'verb ""' =
-or 'route-delay ""' were
-read as 0 without any message, and valid_integer("=
-") returned true=2E
-
-Refuse it with the message that is already used for ot=
-her input that
-cannot be parsed=2E
-
-A configuration file with such an empty=
- number does not start any
-more=2E If the server pushes it, the client logs=
- the error and stays
-connected=2E 'auth-gen-token 0 "" external-auth' is re=
-fused as well,
-the empty renewal time was handled like a missing one=2E
-
-Te=
-sted by starting a client with correct, empty and malformed numbers in
-seve=
-ral options: 5 of 9 checks failed before, none with the change=2E The
-unit =
-test covers each helper=2E
+Tested with a server and real clients: 10 of 16 checks failed before,
+becau=
+se the command with a malformed number was carried out, and none
+with the c=
+hange=2E
 
 Assisted-by: Claude Code:claude-opus-5-6
-Change=
--Id: I2d514f3078278eb224e3ba7cef1889ddc5b837ab
-Signed-off-by: Camilo Andr=
-=C3=A9s Mendoza Pava <camilomendoza=2Edev@outlook=2Ecom>
-Co-Authored-By: Cl=
-aude Opus 5=2E6 <noreply@anthropic=2Ecom>
-Claude-Session: https://claude=2E=
-ai/code/session_0194Lx4Qj2w4EgeFxwakRVsr
+Change-Id: I790bfacc1e25=
+133a3979d08e620176a9975836e2
+Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava=
+ <camilomendoza=2Edev@outlook=2Ecom>
+Co-Authored-By: Claude Opus 5=2E6 <nor=
+eply@anthropic=2Ecom>
+Claude-Session: https://claude=2Eai/code/session_0194=
+Lx4Qj2w4EgeFxwakRVsr
 ---
-M src/openvpn/options_util=2Ec=
-
-M tests/unit_tests/openvpn/test_misc=2Ec
-2 files changed, 33 insertions(+)=
-, 5 deletions(-)
+M src/openvpn/manage=2Ec
+1 file changed, 7 inserti=
+ons(+), 2 deletions(-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn r=
-efs/changes/85/2485/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
+nvpn refs/changes/86/2486/1
 
-diff --git a/src/openvpn/options_util=2Ec b/src/open=
-vpn/options_util=2Ec
-index fbf2bed=2E=2Eeb1e864 100644
---- a/src/openvpn/op=
-tions_util=2Ec
-+++ b/src/openvpn/options_util=2Ec
-@@ -107,7 +107,7 @@
-     =
-char *endptr;
-     long long i =3D strtoll(str, &endptr, 10);
- 
--    if (i =
-< INT_MIN || (positive && i < 0) || *endptr !=3D '\0' || i > INT_MAX)
-+    =
-if (i < INT_MIN || (positive && i < 0) || endptr =3D=3D str || *endptr !=3D=
- '\0' || i > INT_MAX)
-     {
-         return false;
-     }
-@@ -123,7 +123,7=
- @@
-     char *endptr;
-     long long i =3D strtoll(str, &endptr, 10);
- 
-- =
-   if (i < 0 || *endptr !=3D '\0' || i > INT_MAX)
-+    if (i < 0 || endptr =
-=3D=3D str || *endptr !=3D '\0' || i > INT_MAX)
-     {
-         msg(msgleve=
-l, "Cannot parse argument '%s' as non-negative integer", str);
-         i =
-=3D 0;
-@@ -138,7 +138,7 @@
-     char *endptr;
-     long long ll =3D strtoll=
-(str, &endptr, 10);
- 
--    if (ll < 0 || *endptr !=3D '\0')
-+    if (ll < 0=
- || endptr =3D=3D str || *endptr !=3D '\0')
-     {
-         msg(msglevel, "=
-%s: Cannot parse '%s' as non-negative integer", name, str);
-         return=
- false;
-@@ -154,7 +154,7 @@
-     char *endptr;
-     long long i =3D strtoll=
-(str, &endptr, 10);
- 
--    if (i < INT_MIN || *endptr !=3D '\0' || i > INT_=
-MAX)
-+    if (i < INT_MIN || endptr =3D=3D str || *endptr !=3D '\0' || i > =
-INT_MAX)
-     {
-         msg(msglevel, "Cannot parse argument '%s' as integ=
-er", str);
-         i =3D 0;
-@@ -170,7 +170,7 @@
- 
-     char *endptr;
-     =
-long long i =3D strtoll(str, &endptr, 10);
--    if (i < INT_MIN || *endptr =
-!=3D '\0' || i > INT_MAX)
-+    if (i < INT_MIN || endptr =3D=3D str || *end=
-ptr !=3D '\0' || i > INT_MAX)
-     {
-         msg(msglevel, "%s: Cannot par=
-se '%s' as integer", name, str);
-         return false;
-diff --git a/tests/=
-unit_tests/openvpn/test_misc=2Ec b/tests/unit_tests/openvpn/test_misc=2Ec
-i=
-ndex aea40f0=2E=2E854362a 100644
---- a/tests/unit_tests/openvpn/test_misc=
+diff --git a/src/openvpn/manage=2Ec b/src/open=
+vpn/manage=2Ec
+index 36c2172=2E=2E135aab6 100644
+--- a/src/openvpn/manage=
 =2Ec
-+++ b/tests/unit_tests/openvpn/test_misc=2Ec
-@@ -337,6 +337,9 @@
-     =
-assert_false(valid_integer("-2147483653", true));
-     assert_false(valid_i=
-nteger("-2147483653", false));
- 
-+    /* an empty string is not a number */=
-
-+    assert_false(valid_integer("", true));
-+    assert_false(valid_intege=
-r("", false));
- 
-     msglvl_t msglevel =3D D_LOW;
-     msglvl_t saved_log_=
-level =3D mock_get_debug_level();
-@@ -416,6 +419,27 @@
-     assert_int_equa=
-l(atoi_warn("77foo", msglevel), 0);
-     assert_string_equal(mock_msg_buf, =
-"Cannot parse argument '77foo' as integer");
- 
-+    /* an empty string is n=
-ot a number */
-+    CLEAR(mock_msg_buf);
-+    assert_int_equal(positive_ato=
-i("", msglevel), 0);
-+    assert_string_equal(mock_msg_buf, "Cannot parse a=
-rgument '' as non-negative integer");
-+
-+    CLEAR(mock_msg_buf);
-+    asse=
-rt_int_equal(atoi_warn("", msglevel), 0);
-+    assert_string_equal(mock_msg=
-_buf, "Cannot parse argument '' as integer");
-+
-+    CLEAR(mock_msg_buf);
-+=
-    parameter64 =3D -42;
-+    assert_false(positive_atoll("", &parameter64,=
- "test", msglevel));
-+    assert_string_equal(mock_msg_buf, "test: Cannot p=
-arse '' as non-negative integer");
-+    assert_int_equal(parameter64, -42);=
-
-+
-+    CLEAR(mock_msg_buf);
-+    parameter =3D -42;
-+    assert_false(atoi=
-_constrained("", &parameter, "test", 0, INT_MAX, msglevel));
-+    assert_st=
-ring_equal(mock_msg_buf, "test: Cannot parse '' as integer");
-+    assert_i=
-nt_equal(parameter, -42);
-+
-     /* special tests for _constrained */
-     =
-CLEAR(mock_msg_buf);
-     parameter =3D -42;
-@@ -450,6 +474,10 @@
-     asse=
-rt_string_equal(mock_msg_buf, "test: Cannot parse 'foo77' as integer");
- 
++++ b/src/openvpn/manage=2Ec
+@@ -31,6 +31,7 @@
+ #include "error=2Eh"
  =
-    CLEAR(mock_msg_buf);
-+    assert_false(boolean_flag("", "test", msgleve=
-l));
-+    assert_string_equal(mock_msg_buf, "test: Cannot parse '' as integ=
-er");
-+
-+    CLEAR(mock_msg_buf);
-     assert_false(boolean_flag("-77", "te=
-st", msglevel));
-     assert_string_equal(mock_msg_buf, "test: Must be an i=
-nteger between 0 and 1, not -77");
- 
+#include "fdmisc=2Eh"
+ #include "options=2Eh"
++#include "options_util=2Eh"
+=
+ #include "base64=2Eh"
+ #include "sig=2Eh"
+ #include "event=2Eh"
+@@ -1231,8=
+ +1232,10 @@
+ static bool
+ parse_cid(const char *str, unsigned long *cid)
+ =
+{
+-    if (sscanf(str, "%lu", cid) =3D=3D 1)
++    int64_t value;
++    if (p=
+ositive_atoll(str, &value, "CID", D_MANAGEMENT) && (uint64_t)value <=3D ULO=
+NG_MAX)
+     {
++        *cid =3D (unsigned long)value;
+         return true=
+;
+     }
+     else
+@@ -1245,8 +1248,10 @@
+ static bool
+ parse_uint(const ch=
+ar *str, const char *what, unsigned int *uint)
+ {
+-    if (sscanf(str, "%u"=
+, uint) =3D=3D 1)
++    int64_t value;
++    if (positive_atoll(str, &value, =
+what, D_MANAGEMENT) && value <=3D UINT_MAX)
+     {
++        *uint =3D (unsi=
+gned int)value;
+         return true;
+     }
+     else
 
 -- 
-To view, visit https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2485?usp=3Demail
-To unsubscribe, or for help writi=
-ng mail filters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
-=
+To view, visit =
+https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2486?usp=3Demail
+To unsubscribe,=
+ or for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/set=
+tings?usp=3Demail
 
 Gerrit-MessageType: newchange
 Gerrit-Project: openvpn
-Gerrit-Branch: maste=
-r
-Gerrit-Change-Id: I2d514f3078278eb224e3ba7cef1889ddc5b837ab
-Gerrit-Change=
--Number: 2485
+Ge=
+rrit-Branch: master
+Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a99758=
+36e2
+Gerrit-Change-Number: 2486
 Gerrit-PatchSet: 1
-Gerrit-Owner: Camilo Andr=C3=A9s Mendoza P=
-ava <camilomendoza=2Edev@outlook=2Ecom>
-Gerrit-Reviewer: Arne Schwabe <arne=
--openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esou=
-rceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>=
+Gerrit-Owner: Camilo And=
+r=C3=A9s Mendoza Pava <camilomendoza=2Edev@outlook=2Ecom>
+Gerrit-Reviewer: =
+Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn=
+-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-open=
+vpn@rfc2549=2Eorg>
 
-
---UaWKcjcXu70=
+--qKtO5bTMOg8=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -426,176 +324,103 @@ rently required from: Arne Schwabe=2E </p>
 <p>Camilo Andr=C3=A9s Mendoza Pa=
 va would like Arne Schwabe to <strong>review</strong> this change=2E
 </p><p=
-><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2485?usp=3Demail">Vi=
+><a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2486?usp=3Demail">Vi=
 ew Change</a></p><pre class=3D"blocks" style=3D"font-family: monospace,mono=
-space; white-space: pre-wrap;">options_util: do not accept an empty string =
-as integer<br><br>strtoll() returns 0 and leaves the end pointer at the sta=
-rt of the<br>string when there is nothing to convert=2E To detect trailing =
-characters<br>the integer helpers check that the end pointer is at a &#39;\=
-0&#39;, which is<br>also true for an empty string=2E So &#39;verb &quot;&qu=
-ot;&#39; or &#39;route-delay &quot;&quot;&#39; were<br>read as 0 without an=
-y message, and valid_integer(&quot;&quot;) returned true=2E<br><br>Refuse i=
-t with the message that is already used for other input that<br>cannot be p=
-arsed=2E<br><br>A configuration file with such an empty number does not sta=
-rt any<br>more=2E If the server pushes it, the client logs the error and st=
-ays<br>connected=2E &#39;auth-gen-token 0 &quot;&quot; external-auth&#39; i=
-s refused as well,<br>the empty renewal time was handled like a missing one=
-=2E<br><br>Tested by starting a client with correct, empty and malformed nu=
-mbers in<br>several options: 5 of 9 checks failed before, none with the cha=
-nge=2E The<br>unit test covers each helper=2E<br><br>Assisted-by: Claude Co=
-de:claude-opus-5-6<br>Change-Id: I2d514f3078278eb224e3ba7cef1889ddc5b837ab<=
-br>Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendoza=2Edev@o=
-utlook=2Ecom&gt;<br>Co-Authored-By: Claude Opus 5=2E6 &lt;noreply@anthropic=
-=2Ecom&gt;<br>Claude-Session: https://claude=2Eai/code/session_0194Lx4Qj2w4=
-EgeFxwakRVsr<br>---<br>M src/openvpn/options_util=2Ec<br>M tests/unit_tests=
-/openvpn/test_misc=2Ec<br>2 files changed, 33 insertions(+), 5 deletions(-)=
-<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospa=
-ce; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
-nvpn refs/changes/85/2485/1</pre><pre style=3D"font-family: monospace,monos=
-pace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/options_util=
-=2Ec b/src/openvpn/options_util=2Ec</span><br><span>index fbf2bed=2E=2Eeb1e=
-864 100644</span><br><span>--- a/src/openvpn/options_util=2Ec</span><br><sp=
-an>+++ b/src/openvpn/options_util=2Ec</span><br><span>@@ -107,7 +107,7 @@</=
-span><br><span>     char *endptr;</span><br><span>     long long i =3D strt=
-oll(str, &amp;endptr, 10);</span><br><span> </span><br><span style=3D"color=
-: hsl(0, 100%, 40%);">-    if (i &lt; INT_MIN || (positive &amp;&amp; i &lt=
-; 0) || *endptr !=3D &#39;\0&#39; || i &gt; INT_MAX)</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    if (i &lt; INT_MIN || (positive &amp;=
-&amp; i &lt; 0) || endptr =3D=3D str || *endptr !=3D &#39;\0&#39; || i &gt;=
- INT_MAX)</span><br><span>     {</span><br><span>         return false;</sp=
-an><br><span>     }</span><br><span>@@ -123,7 +123,7 @@</span><br><span>   =
-  char *endptr;</span><br><span>     long long i =3D strtoll(str, &amp;endp=
-tr, 10);</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%=
-);">-    if (i &lt; 0 || *endptr !=3D &#39;\0&#39; || i &gt; INT_MAX)</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (i &lt; 0 || endpt=
-r =3D=3D str || *endptr !=3D &#39;\0&#39; || i &gt; INT_MAX)</span><br><spa=
-n>     {</span><br><span>         msg(msglevel, &quot;Cannot parse argument=
- &#39;%s&#39; as non-negative integer&quot;, str);</span><br><span>        =
- i =3D 0;</span><br><span>@@ -138,7 +138,7 @@</span><br><span>     char *en=
-dptr;</span><br><span>     long long ll =3D strtoll(str, &amp;endptr, 10);<=
-/span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
-if (ll &lt; 0 || *endptr !=3D &#39;\0&#39;)</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    if (ll &lt; 0 || endptr =3D=3D str || *endptr !=
-=3D &#39;\0&#39;)</span><br><span>     {</span><br><span>         msg(msgle=
-vel, &quot;%s: Cannot parse &#39;%s&#39; as non-negative integer&quot;, nam=
-e, str);</span><br><span>         return false;</span><br><span>@@ -154,7 +=
-154,7 @@</span><br><span>     char *endptr;</span><br><span>     long long =
-i =3D strtoll(str, &amp;endptr, 10);</span><br><span> </span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-    if (i &lt; INT_MIN || *endptr !=3D &#3=
-9;\0&#39; || i &gt; INT_MAX)</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+    if (i &lt; INT_MIN || endptr =3D=3D str || *endptr !=3D &#39;\=
-0&#39; || i &gt; INT_MAX)</span><br><span>     {</span><br><span>         m=
-sg(msglevel, &quot;Cannot parse argument &#39;%s&#39; as integer&quot;, str=
-);</span><br><span>         i =3D 0;</span><br><span>@@ -170,7 +170,7 @@</s=
-pan><br><span> </span><br><span>     char *endptr;</span><br><span>     lon=
-g long i =3D strtoll(str, &amp;endptr, 10);</span><br><span style=3D"color:=
- hsl(0, 100%, 40%);">-    if (i &lt; INT_MIN || *endptr !=3D &#39;\0&#39; |=
-| i &gt; INT_MAX)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-  if (i &lt; INT_MIN || endptr =3D=3D str || *endptr !=3D &#39;\0&#39; || i=
- &gt; INT_MAX)</span><br><span>     {</span><br><span>         msg(msglevel=
-, &quot;%s: Cannot parse &#39;%s&#39; as integer&quot;, name, str);</span><=
-br><span>         return false;</span><br><span>diff --git a/tests/unit_tes=
-ts/openvpn/test_misc=2Ec b/tests/unit_tests/openvpn/test_misc=2Ec</span><br=
-><span>index aea40f0=2E=2E854362a 100644</span><br><span>--- a/tests/unit_t=
-ests/openvpn/test_misc=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/t=
-est_misc=2Ec</span><br><span>@@ -337,6 +337,9 @@</span><br><span>     asser=
-t_false(valid_integer(&quot;-2147483653&quot;, true));</span><br><span>    =
- assert_false(valid_integer(&quot;-2147483653&quot;, false));</span><br><sp=
-an> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* an empty=
- string is not a number */</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    assert_false(valid_integer(&quot;&quot;, true));</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    assert_false(valid_integer(&quo=
-t;&quot;, false));</span><br><span> </span><br><span>     msglvl_t msglevel=
- =3D D_LOW;</span><br><span>     msglvl_t saved_log_level =3D mock_get_debu=
-g_level();</span><br><span>@@ -416,6 +419,27 @@</span><br><span>     assert=
-_int_equal(atoi_warn(&quot;77foo&quot;, msglevel), 0);</span><br><span>    =
- assert_string_equal(mock_msg_buf, &quot;Cannot parse argument &#39;77foo&#=
-39; as integer&quot;);</span><br><span> </span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+    /* an empty string is not a number */</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    CLEAR(mock_msg_buf);</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(positi=
-ve_atoi(&quot;&quot;, msglevel), 0);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    assert_string_equal(mock_msg_buf, &quot;Cannot parse a=
-rgument &#39;&#39; as non-negative integer&quot;);</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    CLEAR(mock_msg_buf);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    assert_int_equal(atoi_warn(&quot;&quot;, msglevel), 0)=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_string_=
-equal(mock_msg_buf, &quot;Cannot parse argument &#39;&#39; as integer&quot;=
-);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    CLEAR(mock_msg_buf);</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    parameter64 =3D -42;</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_false(positive_=
-atoll(&quot;&quot;, &amp;parameter64, &quot;test&quot;, msglevel));</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_string_equal(moc=
-k_msg_buf, &quot;test: Cannot parse &#39;&#39; as non-negative integer&quot=
-;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_e=
-qual(parameter64, -42);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    CLEAR(mock_=
-msg_buf);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    parame=
-ter =3D -42;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    ass=
-ert_false(atoi_constrained(&quot;&quot;, &amp;parameter, &quot;test&quot;, =
-0, INT_MAX, msglevel));</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    assert_string_equal(mock_msg_buf, &quot;test: Cannot parse &#39;&#3=
-9; as integer&quot;);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    assert_int_equal(parameter, -42);</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span>     /* special tests for _constrained=
- */</span><br><span>     CLEAR(mock_msg_buf);</span><br><span>     paramete=
-r =3D -42;</span><br><span>@@ -450,6 +474,10 @@</span><br><span>     assert=
-_string_equal(mock_msg_buf, &quot;test: Cannot parse &#39;foo77&#39; as int=
-eger&quot;);</span><br><span> </span><br><span>     CLEAR(mock_msg_buf);</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_false(boole=
-an_flag(&quot;&quot;, &quot;test&quot;, msglevel));</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    assert_string_equal(mock_msg_buf, &qu=
-ot;test: Cannot parse &#39;&#39; as integer&quot;);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    CLEAR(mock_msg_buf);</span><br><span>     assert_false(b=
-oolean_flag(&quot;-77&quot;, &quot;test&quot;, msglevel));</span><br><span>=
-     assert_string_equal(mock_msg_buf, &quot;test: Must be an integer betwe=
-en 0 and 1, not -77&quot;);</span><br></pre><p>To view, visit <a href=3D"ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2485?usp=3Demail">change 2485</a>=
-=2E To unsubscribe, or for help writing mail filters, visit <a href=3D"http=
-s://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div it=
-emscope itemtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itempr=
-op=3D"action" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D=
-"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2485?usp=3Demail"/=
-><meta itemprop=3D"name" content=3D"View Change"/></div></div>
+space; white-space: pre-wrap;">manage: only accept complete numbers as CID,=
+ KID and TIMEOUT<br><br>The management commands that act on a client (clien=
+t-auth,<br>client-auth-nt, client-deny, client-kill, client-pending-auth,<b=
+r>client-acc-msg and push-update-cid) read the client ID, the key ID and<br=
+>the timeout with sscanf()=2E It stops at the first character that does<br>=
+not fit and does not report numbers that are too large=2E &quot;client-kill=
+<br>12abc&quot; was applied to client 12 and, with glibc on 64 bit, the key=
+ ID<br>4294967296 was used as 0=2E<br><br>Use positive_atoll() and check th=
+at the result fits into the type=2E The<br>answer on the management interfa=
+ce is the one that was already sent<br>for other input that cannot be parse=
+d, e=2Eg=2E &quot;ERROR: cannot parse CID&quot;=2E<br>Negative numbers, whi=
+ch sscanf() converted to large positive ones, get<br>this answer too=2E<br>=
+<br>As before, if client-auth or client-acc-msg is refused, the lines<br>af=
+ter it are read as commands=2E<br><br>Tested with a server and real clients=
+: 10 of 16 checks failed before,<br>because the command with a malformed nu=
+mber was carried out, and none<br>with the change=2E<br><br>Assisted-by: Cl=
+aude Code:claude-opus-5-6<br>Change-Id: I790bfacc1e25133a3979d08e620176a997=
+5836e2<br>Signed-off-by: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendoza=
+=2Edev@outlook=2Ecom&gt;<br>Co-Authored-By: Claude Opus 5=2E6 &lt;noreply@a=
+nthropic=2Ecom&gt;<br>Claude-Session: https://claude=2Eai/code/session_0194=
+Lx4Qj2w4EgeFxwakRVsr<br>---<br>M src/openvpn/manage=2Ec<br>1 file changed, =
+7 insertions(+), 2 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D=
+"font-family: monospace,monospace; white-space: pre-wrap;">git pull ssh://g=
+errit=2Eopenvpn=2Enet:29418/openvpn refs/changes/86/2486/1</pre><pre style=
+=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>diff --=
+git a/src/openvpn/manage=2Ec b/src/openvpn/manage=2Ec</span><br><span>index=
+ 36c2172=2E=2E135aab6 100644</span><br><span>--- a/src/openvpn/manage=2Ec</=
+span><br><span>+++ b/src/openvpn/manage=2Ec</span><br><span>@@ -31,6 +31,7 =
+@@</span><br><span> #include &quot;error=2Eh&quot;</span><br><span> #includ=
+e &quot;fdmisc=2Eh&quot;</span><br><span> #include &quot;options=2Eh&quot;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+#include &quot;optio=
+ns_util=2Eh&quot;</span><br><span> #include &quot;base64=2Eh&quot;</span><b=
+r><span> #include &quot;sig=2Eh&quot;</span><br><span> #include &quot;event=
+=2Eh&quot;</span><br><span>@@ -1231,8 +1232,10 @@</span><br><span> static b=
+ool</span><br><span> parse_cid(const char *str, unsigned long *cid)</span><=
+br><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    if (ss=
+canf(str, &quot;%lu&quot;, cid) =3D=3D 1)</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    int64_t value;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    if (positive_atoll(str, &amp;value, &quot;CID&quot=
+;, D_MANAGEMENT) &amp;&amp; (uint64_t)value &lt;=3D ULONG_MAX)</span><br><s=
+pan>     {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        *=
+cid =3D (unsigned long)value;</span><br><span>         return true;</span><=
+br><span>     }</span><br><span>     else</span><br><span>@@ -1245,8 +1248,=
+10 @@</span><br><span> static bool</span><br><span> parse_uint(const char *=
+str, const char *what, unsigned int *uint)</span><br><span> {</span><br><sp=
+an style=3D"color: hsl(0, 100%, 40%);">-    if (sscanf(str, &quot;%u&quot;,=
+ uint) =3D=3D 1)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ int64_t value;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+if (positive_atoll(str, &amp;value, what, D_MANAGEMENT) &amp;&amp; value &l=
+t;=3D UINT_MAX)</span><br><span>     {</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+        *uint =3D (unsigned int)value;</span><br><span> =
+        return true;</span><br><span>     }</span><br><span>     else</span=
+><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/op=
+envpn/+/2486?usp=3Demail">change 2486</a>=2E To unsubscribe, or for help wr=
+iting mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/setting=
+s?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=
+=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http://=
+schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eop=
+envpn=2Enet/c/openvpn/+/2486?usp=3Demail"/><meta itemprop=3D"name" content=
+=3D"View Change"/></div></div>
 
-<div style=
-=3D"display:none"> Gerrit-MessageType: newchange </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Project: openvpn </div>
-<div style=3D"display:none"> Gerri=
-t-Branch: master </div>
-<div style=3D"display:none"> Gerrit-Change-Id: I2d5=
-14f3078278eb224e3ba7cef1889ddc5b837ab </div>
-<div style=3D"display:none"> G=
-errit-Change-Number: 2485 </div>
-<div style=3D"display:none"> Gerrit-PatchS=
-et: 1 </div>
-<div style=3D"display:none"> Gerrit-Owner: Camilo Andr=C3=A9s =
-Mendoza Pava &lt;camilomendoza=2Edev@outlook=2Ecom&gt; </div>
-<div style=3D=
-"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eor=
-g&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;open=
-vpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none">=
- Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-
+<div style=3D"display:none"> Gerrit-Message=
+Type: newchange </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn=
+ </div>
+<div style=3D"display:none"> Gerrit-Branch: master </div>
+<div styl=
+e=3D"display:none"> Gerrit-Change-Id: I790bfacc1e25133a3979d08e620176a99758=
+36e2 </div>
+<div style=3D"display:none"> Gerrit-Change-Number: 2486 </div>
 =
+<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"displa=
+y:none"> Gerrit-Owner: Camilo Andr=C3=A9s Mendoza Pava &lt;camilomendoza=2E=
+dev@outlook=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-Reviewer: =
+Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"displa=
+y:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2En=
+et&gt; </div>
+<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &=
+lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+
 </body></html>
---UaWKcjcXu70=--
+--qKtO5bTMOg8=--
 
 
---===============3226665010765159256==
+--===============1241528087279131531==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============3226665010765159256==
+--===============1241528087279131531==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -606,5 +431,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============3226665010765159256==--
+--===============1241528087279131531==--
 
