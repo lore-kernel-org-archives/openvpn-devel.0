@@ -1,135 +1,135 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3225C606A31F
-	for <openvpn-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC6E606A31F
+	for <openvpn-devel@archiver.kernel.org>; Mon, 28 Dec 2026 23:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=DMmsanAf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=UBU1aBpO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Vsx3oNlp;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=aQ6GqgtJ
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=hzDhne/D;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=OYwJRsS0;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=S6sw5z02;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=CKop2Hl+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:To:Date:Sender:
+	Subject:MIME-Version:Message-ID:References:Date:Sender:To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sdJmyVALS77aLoakQC1hTOxUwBeTYyjoaTAIYpJfT2o=; b=DMmsanAfdZG3/49+qSTG+UHtV2
-	PpPPOorWokHplrYpROGqfGNDz2xGf3fyipvDh44ulggJUv2BzSR6w+RjUhQi0JAQTXa3kw61+Q4HQ
-	grR6uRfI1tw/X/xKYhWZIjrXME0lAlbd0+ZDGa2L4GWquZkxRUnA2rux6CdOECZFMMsU=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=nRBGvrx8bb6NJnPgkg6QgpyS0ypP0R53zvlNnfq7r0M=; b=hzDhne/DxQZjHzpc/gYLBX38nH
+	+mPUgdJYXyqjcxR4gHFslBKB6lXOuPSyAcjTAZP7xbY2JxBkxuLCpHF4lzpBGGYa0NTpGuzZgFhhw
+	TCPmNsydf34lmwXTPQA9dsWLm5hO0W5GW2al98A5+lajdOKhIfO5DkbvazFHv0JZWatM=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xiJv3-000000005cu-33yE;
-	Mon, 28 Dec 2026 23:14:21 +0000
+	id 1xiKQp-00000000490-3DAw;
+	Mon, 28 Dec 2026 23:47:11 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xiJv2-000000005co-0iXJ
+ (envelope-from <gerrit@openvpn.net>) id 1xiKQm-0000000048s-26Eu
  for openvpn-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 23:14:20 +0000
+ Mon, 28 Dec 2026 23:47:08 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
- From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:Date:From
+ :Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Tvh2ASsl+7fgdQZCHvAGkRaKoOrEa9mEJEoEe2BlE2U=; b=UBU1aBpO7OPGrbyVSmBtCI0zGa
- 92R2YH08yZ7tjgFLZdqs5piV2ZG7vFjae50ViSexR4DZV3rupttMLB1RASLcn7r3CqqNV91yyZynl
- V6owFr5lmMBG15ytnSl1fFckQDC7xmOv2CBzSDY82W+FD7n/S8POVN6tB2PdifpbYdws=;
+ bh=hSZZsGRNR7Ltj20Qmlv9yZIH4svw702XVufEVaBIc8k=; b=OYwJRsS0awmuLB014/BTIQh71M
+ J9kp26nKpYLSsYluHF7faY/5fz4d96G+GSNL5kHzXYYQl/uAzMCLu1ryvPW21hzm9H/CwY+HZhWh4
+ PhSeF9gDiYRGhHsb4ZOA35npKcnqINK7mA8LIhfEHL1I92x4erL4ijem+LzxVi7iGxEk=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:From:Sender:Content-ID
+ Subject:References:List-Unsubscribe:List-Id:Cc:Date:From:Sender:To:Content-ID
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Tvh2ASsl+7fgdQZCHvAGkRaKoOrEa9mEJEoEe2BlE2U=; b=Vsx3oNlpA8V+zLyjOdDOJRjfp2
- 2IV732jzY+ZCH2hSUaD/k/YKrYqCaY2c/6sX2dyW+Gr+3FLycwhf3ys7ZUKh1Unl+eQhEsjdbMbfk
- d1aqHt/fd1OAslQEswjhVWpfzsroJlOgqXeu7eLWhOduPfuIhmQA352l7M2JFQXas3xU=;
-Received: from mail-wm1-f50.google.com ([209.85.128.50])
+ bh=hSZZsGRNR7Ltj20Qmlv9yZIH4svw702XVufEVaBIc8k=; b=S6sw5z024FKZz+weVLkCMkM/Jk
+ r5aBRu39VmI048Iqux7MiD8Xo9j8k5O24ygP5bTK/96QS8sMP0oAUxZomGXHjlc0H3cxdK5djeWO2
+ QOsDhZsJfO/wJKUAoMqNw3aaofbw5HP6mkUUjnVLa6zXiexABNGapoEQ78orGwc9apJs=;
+Received: from mail-wr1-f42.google.com ([209.85.221.42])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xiJv0-000000007dG-1INq for openvpn-devel@lists.sourceforge.net;
- Mon, 28 Dec 2026 23:14:20 +0000
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bf3936422aso8564595e9.0
+ id 1xiKQj-000000008D3-1oTy for openvpn-devel@lists.sourceforge.net;
+ Mon, 28 Dec 2026 23:47:08 +0000
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4f156d4b91cso1833525f8f.3
  for <openvpn-devel@lists.sourceforge.net>;
- Mon, 28 Dec 2026 15:14:18 -0800 (PST)
+ Mon, 28 Dec 2026 15:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798499652; x=1799104452; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798501619; x=1799106419; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Tvh2ASsl+7fgdQZCHvAGkRaKoOrEa9mEJEoEe2BlE2U=;
- b=aQ6GqgtJcSBdZRbd3OPtv5+mJhFZBeN71u9tsUWqWmNxZHEqR/DIjGu4XWZN655iHC
- 3ffeuejORIyc52FWmwGzl6FfGCg5J7IKzE1YWXFNDVMaF1JWu1RbRetbunEK6VOrYUQs
- 7EI2cPlOqPD+McwmmP2ZF140dkPEesL1qkh0WIEikuB5MO2xb8ZsMZvjifur6RBlO3le
- i7Byjw9+IvUD+IJ1Pvifyr8KIkvziQ+GZaWhFIQrWpTrq86sthll/a+Csh09r1XMplxc
- w7nMGuH3+feKEaoJvkt7UwaA8qwdzzGQ+K380dHpZ5RxuyOH7l/uglK1OzlyZAMxww4W
- R2aw==
+ :date:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=hSZZsGRNR7Ltj20Qmlv9yZIH4svw702XVufEVaBIc8k=;
+ b=CKop2Hl+Nch36MTkJcJkGJYN8JgTphB2PFCTOO6KRTU7nrVlhYH2CeLpvr4pC2WEAu
+ SvrmDs05vMNnvxHThJMfOqny9rcpeu8vmqGP/gSYgWRV+f8eOYF20ybIRxIWRyMikQPn
+ V2wj/Q+Fo3esoHkXV/a3DghW+9jfjvChj6r95OIqxJAtESIKvvkdp5oewn0qVbZwb9Iv
+ +0rHQlvS6fJ8GJ9LT9A2DNZ61Av02rtNWZDnjHRdGr7k2iCUNtyfA2a5E/CKBv25fEu2
+ SbOUgGIpxlU3V64N4PfYKr1Z8sTiXC2pEjhLjrv90+QEU1rjklrGTk+twa1cUxL0ufjB
+ S8sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798499652; x=1799104452;
+ d=1e100.net; s=20260707; t=1798501619; x=1799106419;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Tvh2ASsl+7fgdQZCHvAGkRaKoOrEa9mEJEoEe2BlE2U=;
- b=wD3uVs5hhgc0DgLDl3HMoGpkeIiLVZddU8uli17Tuxe8IwzKNRzQIOXhHk03uO9vo7
- peT+MzyaT0ZEBrBht+Z0lqsdVRfEfkJFsv/684CEUJcR3rV83M4/WGjlWWf9Hz+Dt3vW
- yJsJgkIhwD8ysx4iQEw0N1aSvN/+eDP63NEOGkezukA5TuGVOrpTq2lV0E3EFg66+Kcn
- qkNyd2l1SqfP6GLk2ialHjg1RAxJbDP4nkdpON95DN427TF0cgasHGfik3ooTUXhA36t
- R6kn8KIIl+cdSnaEWqe1dGZuG3D0X0N9sSEmoHxPS2kxFqcPN6lEB3J5N/Pxv2EsuA36
- nNSw==
-X-Gm-Message-State: AB4q+uFtZvHbUHPMZp6Faa3VSsEmo9vm5SsoGyWd1BqyoU8HmhFpKHbr
- qwQpfQQJfrhsEaCUoYt+HG2fAKc48Y1ojHP6ew/5gy3eD4a4py6IubjxVYB8dyfBOD4xOoHYuKQ
- 6A2hNAFE/Elb4+Mp2NWQSRfun+LJapOwwIIirrArNk26BsnHI+wwzvYinFZWsHd6OJ2v4WLnEPX
- rXEvgUeA==
-X-Gm-Gg: AZFdTZfDu4ShR+Tuq4Kn47pgaZ39eylO5X4YHKD9dmg61OIqrYlseMVGK5SZqEWuExh
- DkwVNaTIiPFl8LQo/0aFDoRvhlpRfx9H6tOmHT4UJiCGG5A0bG/OT0egTNg/aaT2HoksOhOG0YZ
- i6k4vn5+HeuIZdeFeCl7NycoHBXPe5SeeoXOhfJ7J30Jdpub8TTcUU3l6Vg260bC0afgm22LOL+
- XAgNJ9OZYpUN7nEKpXMRBcvICHYY03V+DUmT/eqgdAsCO0+NZiMMz/LRGy7ul2YczHJBNeaSPCU
- U5ioYYD/9ePYh+Y0VIRgrLVmtNvIHPMfHWvBeTD7YCZXBfrPyt0tPRShYBrSrd9jMi0EERzGLKv
- 93U/LZcP7LYNH3u8dahxwo5gUvJbqO8ozRvDqfDznfPYhzC8tL89av63TGvOSnYn8CCcCwMuyXQ
- hdq+7atyJ6MPggKmQDac9yefXNGNHZiPXj5//7mAH3V/tEDXtnR8qpVPmxQJCf7tg5BpScmnUfI
- 2sF1WoXsZipiLOU8Abqy9+y3lsEhaQVEZytgi1wxs1A389GXa493GtvIsr20tFxDKbZ4Z+ITsCs
- KBhl1Ezz8BF+bReLzvAGucIFYrFq0hNJQDjKZaN6A+A+RiF0szUYEk12BkSAz5UVC4rfKN8lBNa
- uO4J98M+oFWBma0tlVf/3W3G7a2SDX2DqYSqufZY4CSCYDCPdj3YQZsrcZhavQBr8C/7qjjxuiP
- Jjwikgjkzo9uCmvzG0XoLBuzsU0tWzwAaUR7ezAw==
-X-Received: by 2002:a05:600c:4f50:b0:4bd:93ff:caad with SMTP id
- 5b1f17b1804b1-4bdcf8f01b0mr315771695e9.33.1798499651500; 
- Mon, 28 Dec 2026 15:14:11 -0800 (PST)
+ bh=hSZZsGRNR7Ltj20Qmlv9yZIH4svw702XVufEVaBIc8k=;
+ b=U6QN4fPvbJGy1huX9VE6Sq7RMFucnzNj4khZ17qPjQu2n6yFAjTNJjnEpvNF+1dk8/
+ AgS0JxnKWIjS9k8wdAmH5qeSxjmJLD9TgVqz5iW6d5XO1XnDzGHwGGyHXUdZ/Ito0TeC
+ H7EPIwa7SKms/31SU4g3XGYogAUtYsTxK45TRoPbD99iBgEgcD2wxh28BEDuRUdSthq7
+ HynZTQcNcMizjPkTbaHIXL7eDyW95hSvE9HwaZUXMQn5vIWfUqqJtE2x4jbLIE2FhAZX
+ 1ohcHblnWY0R2Hlo6picEjpIyqhP6rmKpCLBgHvzk3xTRmLy1POBddQbWEaynib7QOwC
+ ww3g==
+X-Gm-Message-State: AB4q+uHvaA9+ndxuytIMiNamGSEQ8ItUchDFc/2rt/ih4Wzovi/TeK71
+ KvuXDANXV7DAp6JJ8h7z+l5WomD8IgWoE4Me3whlaVuWUgGgyMBzKpZfA7vedWlTjW7dQCHCjIC
+ j9AwuSxhesvBqw25LYIbJHtleMOJ5eo19qc6ZBZFX09WlzQGuqMaih8QvpgOrljuEMZz8pC1jEz
+ HSZe0iFw==
+X-Gm-Gg: AZFdTZcWy/p37vImYodfA+1QtGlJU1iNIYa2ekF9hBY3iWjv0XS/x1G2Fc0kFC/Uh23
+ dGs38sceMYXjn2Lm2q+SS6skW+AnSEQCLYfBevVb9jS4b4BAonEBILoF9k1f7zcxWY349fOMeRt
+ 9tHiDWjpsM3HFbTWkn2qvyWLoCe/p1r7qA2OTPxHTtsdB5HwkSi/yUUxZeBEDJyHj7PXN+b+2Y4
+ 7Iiq2vTzk3QsoE1SQrWp8QcP3W1eN2Q4ocFFr13uo7rEAt/zYJYist46NqT9ANRuKpg4QeVoZVn
+ YwcK/9uOpi3tmjub/ezen4Tih359/xof+HGi4a4TXvVukTqDiaNh0RWsiIfXW9swx/L8OiUrwHj
+ oO99xfbJpIYBpuZBbT5riXsCqlLRF1frgq2e4hxDmSi3ukGYJckyM5GSW8WdrEIdH2lB2kdi6GN
+ 6VKe2o7qdUgP+xCgcinHAl8X57kNxM6BtEOPK8B8GYfP3GO6qxTgSGykQE+PVQu7cXrTmRCz5YG
+ 9OHXXzPqhE89cYlz0shSkj+k/03p181LVqbLO6kt42p8PQ+g20h/z3aR4q70sDFqZs0fy2cdP9R
+ HHcPWA9QyqmVIafde0jIqHoqjocqZB4dUK3QbQ8oa/XFBqaf9eRHr0fbLirRjqEL9fuZmySkzmR
+ +jC0qonJsi4o+mKi40OuniouDpt+J5WXE6KtqvOwQhzJsU3/1PlfriBz3W72tt+FHvp31cnz446
+ r6S5W7gZkeVvOkgdT9ggSw1dX4VAhypoQiInb0AQ==
+X-Received: by 2002:a05:6000:4517:b0:4f1:4dcb:d8be with SMTP id
+ ffacd0b85a97d-4f14dcbda91mr15928141f8f.38.1798501618659; 
+ Mon, 28 Dec 2026 15:46:58 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5f32ab1sm855367955e9.3.2026.12.28.15.14.11
+ ffacd0b85a97d-4f14e68a5c3sm31021220f8f.3.2026.12.28.15.46.58
+ for <openvpn-devel@lists.sourceforge.net>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 15:14:11 -0800 (PST)
-X-Google-Original-From: "Hansaem Wi (Code Review)"
+ Mon, 28 Dec 2026 15:46:58 -0800 (PST)
+X-Google-Original-From: "Arne Schwabe (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Mon, 28 Dec 2026 23:14:10 +0000
-To: Arne Schwabe <arne-openvpn@rfc2549.org>
+Date: Mon, 28 Dec 2026 23:46:58 +0000
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: Ie146a4a8ffd34d0c5c1441a120d126e2dd45a75f
-X-Gerrit-Change-Number: 2500
+X-Gerrit-Change-Id: Ica34d9d921360af8ea7c20c299d68aab455e0d04
+X-Gerrit-Change-Number: 2501
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2500?usp=email>
-X-Gerrit-Commit: e4c485c1f2ee27f911f82533310071928c9da054
-References: <gerrit.1798499649000.Ie146a4a8ffd34d0c5c1441a120d126e2dd45a75f@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4NDk5NjQ5MDAwLkllMTQ2YTRhOGZmZDM0ZDBjNWMxNDQxYTEyMGQxMjZlMmRkNDVhNzVmQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <6e42771c21da6c61cbf10b164688960f11bf7cf4-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2501?usp=email>
+X-Gerrit-Commit: ecf6d4b739bca907e9d7d5eeda292eea35308b6c
+References: <gerrit.1798501616000.Ica34d9d921360af8ea7c20c299d68aab455e0d04@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4NTAxNjE2MDAwLkljYTM0ZDlkOTIxMzYwYWY4ZWE3YzIwYzI5OWQ2OGFhYjQ1NWUwZDA0QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <12fd032b207eb45a16ceda079923d9302cb1a662-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xiJv0-000000007dG-1INq
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: tests: cover the
- base64 error paths the suite never reached
+X-Spam-Score: 1.0 (+)
+X-Headers-End: 1xiKQj-000000008D3-1oTy
+Subject: [Openvpn-devel] [M] Change in openvpn[master]: Align --tls-groups
+ behaviour of other TLS backends with OpenSSL 3.5.0
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -139,743 +139,637 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Hansaem Wi \(Code Review\) via Openvpn-devel"
+From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: hansaemw@gmail.com, arne-openvpn@rfc2549.org,
- openvpn-devel@lists.sourceforge.net
-Cc: "Hansaem Wi \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
+Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============7840241496624868584=="
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============0444245488204770594=="
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,MISSING_HEADERS,
 	SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7840241496624868584==
+--===============0444245488204770594==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="Xw26CnHcgqI="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="lluPbSmdr8U="; charset=UTF-8
 
---Xw26CnHcgqI=
+--lluPbSmdr8U=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe=2E
-
-Hello Arne Schwabe,
-=
-
-I'd like you to do a code review=2E
-Please visit
-
-    https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2500?usp=3Demail
-
-to review the following change=2E
-=
+Arne Schwabe has uploaded this change for review=2E ( https://gerrit=2Eopen=
+vpn=2Enet/c/openvpn/+/2501?usp=3Demail )
 
 
-Change subject: tests: cover the base64 error paths the suite never reach=
-ed
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+Change subject: Align --tls-grou=
+ps behaviour of other TLS backends with OpenSSL 3=2E5=2E0
+=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-tests: cov=
-er the base64 error paths the suite never reached
+Align --tls-groups behaviour=
+ of other TLS backends with OpenSSL 3=2E5=2E0
 
-The unit test suite deco=
-des base64 constantly - auth tokens, tls-crypt-v2
-metadata, management inte=
-rface payloads - but a branch coverage run over the
-whole suite shows that =
-not one of the error paths in base64=2Ec has ever been
-taken=2E  Every reje=
-ction is evaluated, hundreds or thousands of times, and
-never fires:
+This now errors out on all T=
+LS backends when an unknown group
+is specified=2E Also add support for ? to=
+ allow ignoring these as with
+OpenSSL 3=2E5=2E0=2E Also ignore * as keyshar=
+e indicate for improved
+compatibility=2E
 
-  bas=
-e64=2Ec:53   negative input length in openvpn_base64_encode()
-             =
-   (46 evaluations, 0 rejections)
-  base64=2Ec:58   encoded form would not =
-fit into the int return value
-                (46 evaluations, 0 rejections=
-)
-  base64=2Ec:123  a group that ends before its fourth character
-         =
-       (1207 evaluations, 0 rejections)
-  base64=2Ec:134  a payload charact=
-er after the padding has started
-                (4822 evaluations, 0 rejec=
-tions)
-  base64=2Ec:141  a character outside the alphabet
-                (=
-4822 evaluations, 0 rejections)
-  base64=2Ec:148  more padding than a group=
- can carry
-                (1207 evaluations, 0 rejections)
-  base64=2Ec:17=
-5  token_decode() reported an error
-                (1207 evaluations, 0 re=
-jections)
-  base64=2Ec:179  output buffer full before the first byte of a g=
-roup
-  base64=2Ec:186  output buffer full before the second byte
-  base64=
-=2Ec:194  output buffer full before the third byte
-                (1207, 1=
-207 and 1201 evaluations, 0 rejections)
-
-The three output buffer guards are=
- the ones that matter most: they are all
-that stands between a caller's fix=
-ed size buffer and a longer base64 string,
-and verify_auth_token() hands th=
-e decoder a password that came off the wire=2E
-
-Two further branch outcomes=
- had never been taken=2E  Both conditions are
-evaluated 916 times, but only=
- ever one way, because no input the suite
-encodes has a length that leaves =
-a remainder of one: the second '=3D' of a
-group was never written (base64=
-=2Ec:92) and the loop never ran out of input
-after its first byte (base64=
-=2Ec:73)=2E
-
-Add tests for all of them, in the test driver that already bui=
-lds base64=2Ec=2E
-No production code is changed=2E
-
-  test_auth_token=2Ec  =
-base64_test_encode_rejects
-                     base64_test_encode_padding
-=
-                     base64_test_decode_rejects_malformed
-                 =
-    base64_test_decode_rejects_short_output
-
-The output buffer tests fill t=
-he buffer with a filler byte and check, after
-each rejection, that every by=
-te the decoder was not allowed to reach still
-holds it - a guard that retur=
-ns -1 after writing past the end would be no
-guard at all=2E
-
-Each test was=
- checked against a deliberately broken build=2E  Removing one
-rejection sta=
-tement at a time makes exactly one of the new tests fail for
-eight of the t=
-en=2E  The remaining two are backed by the check that follows
-them, so remo=
-ving either on its own cannot be observed from outside:
-openvpn_base64_enco=
-de() with a negative length is caught by the INT_MAX check
-even without the=
- first one, and with both removed the length reaches malloc()
-as a request =
-for 0x5555555555555558 bytes; a group that ends early is caught
-by the alph=
-abet lookup even without its own check=2E  The new tests still pin
-the docu=
-mented return value for both=2E
-
-One limitation is worth noting rather than=
- fixing here: the check at
-base64=2Ec:58 compares a size_t against INT_MAX =
-after computing
-"(size_t)size * 4 / 3", so where size_t is no wider than in=
-t that
-multiplication wraps first and the check cannot fire=2E  The test th=
-erefore
-only asserts it on targets where size_t is wider=2E
-
-Branch coverag=
-e of base64=2Ec rises from 70=2E31 to 96=2E88 per cent and line
-coverage fr=
-om 72=2E59 to 97=2E78 per cent; the two branches still uncovered are
-the ma=
-lloc() failure and the "!token[0]" sub-condition, which the loop
-condition =
-in openvpn_base64_decode() makes unreachable=2E  make check stays at
-17/17 =
-passing with no new compiler or clang-format diagnostics=2E
-
-This change wa=
-s prepared with AI assistance: I directed Claude Code to measure
-the branch=
- coverage of the existing suite, to write the tests and to check
-them again=
-st mutated builds, and it ran all the builds and tests reported
-above=2E
-
-C=
-hange-Id: Ie146a4a8ffd34d0c5c1441a120d126e2dd45a75f
-Signed-off-by: Hansaem =
-Wi <hansaemw@gmail=2Ecom>
-Assisted-by: Claude Code:claude-opus-5
+Change-Id: Ica34d9d921360af8ea7c2=
+0c299d68aab455e0d04
 ---
-M test=
-s/unit_tests/openvpn/test_auth_token=2Ec
-1 file changed, 127 insertions(+),=
- 0 deletions(-)
+M Changes=2Emd
+M doc/man-sections/tls-options=2Erst=
+
+M src/openvpn/ssl_mbedtls=2Ec
+M src/openvpn/ssl_openssl=2Ec
+M tests/unit_t=
+ests/openvpn/test_ssl=2Ec
+5 files changed, 110 insertions(+), 18 deletions(=
+-)
 
 
 
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn re=
-fs/changes/00/2500/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/01=
+/2501/1
 
-diff --git a/tests/unit_tests/openvpn/test_auth_token=
-=2Ec b/tests/unit_tests/openvpn/test_auth_token=2Ec
-index 3a3bfb4=2E=2E5d45=
-5d9 100644
---- a/tests/unit_tests/openvpn/test_auth_token=2Ec
-+++ b/tests/u=
-nit_tests/openvpn/test_auth_token=2Ec
-@@ -472,6 +472,129 @@
-     assert_fal=
-se(verify_auth_token(&ctx->up, &ctx->multi, ctx->session));
+diff --git a/Changes=2Emd b/Changes=2Emd
+index a2f2a69=2E=2E091ea1=
+e1 100644
+--- a/Changes=2Emd
++++ b/Changes=2Emd
+@@ -57,6 +57,14 @@
+   comma=
+nd sources `dns_vars_file`, you can remove that, the variable is no
+   long=
+er set=2E
+ 
++* **`tls-groups` errors out with unknown groups on all TLS bac=
+kends**
++     
++  Previously only on OpenSSL 3=2E0+, unknown groups caused =
+OpenVPN to 
++  error out=2E Now all TLS backend will use that behaviour=2E =
+Additionally,
++  indicating an optional group by prefixing it with ? is now=
+ also allowed
++  on other TLS backends and * to indicate a keyshare is igno=
+red to improve
++  compatibility=2E
++
+ ## Maintainer-visible changes
+ 
+ - Th=
+e configure-time option `--enable-debug` is no longer  available
+diff --git=
+ a/doc/man-sections/tls-options=2Erst b/doc/man-sections/tls-options=2Erst
+=
+index 3aa710c=2E=2E6a31667 100644
+--- a/doc/man-sections/tls-options=2Erst
+=
++++ b/doc/man-sections/tls-options=2Erst
+@@ -387,21 +387,30 @@
+     Set the=
+ allowed elliptic curves/groups for the TLS session=2E
+     These groups ar=
+e allowed to be used in signatures and key exchange=2E
+ 
++    The default l=
+ist of TLS libraries that is used when the option is unset
++    typically h=
+as at least one hybrid PQ key-exchange
++    like X25519MLKEM768 and multipl=
+e classical groups enabled like
++    X25519, P-256, X448 and P-384=2E
++
+   =
+  mbedTLS currently allows all known curves per default=2E
+ 
+-    OpenSSL 1=
+=2E1+ restricts the list per default to
+-    ::
+-
+-      "X25519:secp256r1:=
+X448:secp521r1:secp384r1"=2E
+-
+-    If you use certificates that use non-st=
+andard curves, you
+-    might need to add them here=2E If you do not force =
+the ecdh curve
++    If you use certificates that use non-standard curves wi=
+th TLS 1=2E2, you
++    might need to add these curves here=2E If you do not=
+ force the ecdh curve
+     by using ``--ecdh-curve``, the groups for ecdh w=
+ill also be picked
+     from this list=2E
+ 
+     OpenVPN maps the curve nam=
+e ``secp256r1`` to ``prime256v1`` to allow
+     specifying the same tls-gro=
+ups option for mbedTLS and OpenSSL=2E
+ 
++    When compiled with OpenSSL 3=
+=2E0+ as TLS backend, the syntax described
++    in the OpenSSL SSL_set1_gro=
+ups_list(3) manual page is used for this
++    option=2E
++
++    On other TLS=
+ libraries the syntax follows the OpenSSL 3=2E0+ syntax
++    and only accep=
+ts a list of : separated groups=2E The character ? to
++    indicate optiona=
+l groups is supported as well=2E The * character to
++    indicate a keyshar=
+e is ignored and the use of / and - is unsupported=2E
++
+     Warning: this =
+option not only affects elliptic curve certificates
+     but also the key e=
+xchange in TLS 1=2E3 and using this option improperly
+     will disable TLS=
+ 1=2E3=2E
+diff --git a/src/openvpn/ssl_mbedtls=2Ec b/src/openvpn/ssl_mbedtl=
+s=2Ec
+index b679fb7=2E=2E7627a11 100644
+--- a/src/openvpn/ssl_mbedtls=2Ec
++=
+++ b/src/openvpn/ssl_mbedtls=2Ec
+@@ -344,10 +344,35 @@
+     const char *tok=
+en;
+     while ((token =3D strsep(&tmp_groups, ":")))
+     {
+-        const=
+ mbedtls_ecp_curve_info *ci =3D mbedtls_ecp_curve_info_from_name(token);
+- =
+       if (!ci)
++        bool optional =3D false;
++        const char *grou=
+p =3D token;
++
++        if (group[0] =3D=3D '*')
+         {
+-            ms=
+g(M_WARN, "Warning unknown curve/group specified: %s", token);
++           =
+ /* ignore keyshare indicator when first character */
++            group++;=
+
++        }
++
++        if (group[0] =3D=3D '?')
++        {
++            opt=
+ional =3D true;
++            group++;
++        }
++
++        if (group[0] =
+=3D=3D '*')
++        {
++            /* ignore keyshare indicator also in th=
+e case of ?* */
++            group++;
++        }
++
++        const mbedtls_e=
+cp_curve_info *ci =3D mbedtls_ecp_curve_info_from_name(group);
++        if =
+(!ci && optional)
++        {
++            msg(M_WARN, "Warning: ignoring un=
+known optional curve/group: %s", token);
++        }
++        else if (!ci &=
+& !optional)
++        {
++            msg(M_FATAL, "Error: unknown curve/gro=
+up specified: %s", token);
+         }
+         else
+         {
+diff --git a=
+/src/openvpn/ssl_openssl=2Ec b/src/openvpn/ssl_openssl=2Ec
+index 41ec9c3=2E=
+=2E471a493 100644
+--- a/src/openvpn/ssl_openssl=2Ec
++++ b/src/openvpn/ssl_o=
+penssl=2Ec
+@@ -543,15 +543,41 @@
+     const char *token;
+     while ((token=
+ =3D strsep(&tmp_groups, ":")))
+     {
+-        if (streq(token, "secp256r1=
+"))
+-        {
+-            token =3D "prime256v1";
+-        }
+-        int=
+ nid =3D OBJ_sn2nid(token);
++        const char *group =3D token;
++        =
+bool optional =3D false;
+ 
+-        if (nid =3D=3D 0)
++        if (group[0]=
+ =3D=3D '*')
+         {
+-            msg(M_WARN, "Warning unknown curve/gro=
+up specified: %s", token);
++            /* ignore keyshare indicator when f=
+irst character */
++            group++;
++        }
++
++        if (group[0] =
+=3D=3D '?')
++        {
++            optional =3D true;
++            group++=
+;
++        }
++
++        if (group[0] =3D=3D '*')
++        {
++            /*=
+ ignore keyshare indicator also in the case of ?* */
++            group++;
+=
++        }
++
++        if (streq(group, "secp256r1"))
++        {
++          =
+  group =3D "prime256v1";
++        }
++
++        int nid =3D OBJ_sn2nid(grou=
+p);
++
++        if (nid =3D=3D 0 && optional)
++        {
++            msg(M_=
+WARN, "Warning: Ignoring optional unknown curve/group: %s", token);
++      =
+  }
++        else if (nid =3D=3D 0 && !optional)
++        {
++            ms=
+g(M_FATAL, "Error: unknown curve/group specified: %s", token);
+         }
+ =
+        else
+         {
+diff --git a/tests/unit_tests/openvpn/test_ssl=2Ec =
+b/tests/unit_tests/openvpn/test_ssl=2Ec
+index 9a28a9d=2E=2Eb081847 100644
+-=
+-- a/tests/unit_tests/openvpn/test_ssl=2Ec
++++ b/tests/unit_tests/openvpn/t=
+est_ssl=2Ec
+@@ -1145,6 +1145,29 @@
+     gc_free(&gc);
  }
  
 +
-+/*
-+ * =
-The tests below exercise the error paths of base64=2Ec=2E  verify_auth_toke=
-n()
-+ * hands the password the client sent straight to openvpn_base64_decod=
-e(), so
-+ * the auth token is the consumer of that decoder which is fed fro=
-m the wire,
-+ * and this test driver already builds base64=2Ec=2E
-+ */
-+
-+s=
-tatic void
-+base64_test_encode_rejects(void **state)
-+{
-+    char *out =3D =
-NULL;
-+
-+    /* A negative length is refused before anything is allocated *=
-/
-+    assert_int_equal(openvpn_base64_encode("x", -1, &out), -1);
-+    ass=
-ert_null(out);
-+
-+    /* An input whose encoded form would not fit into the=
- int return value is
-+     * refused as well=2E  That check compares a size=
-_t against INT_MAX, so it
-+     * can only be reached where size_t is wider=
- than int: on an ILP32 target
-+     * "(size_t)size * 4" wraps before the c=
-omparison is made=2E */
-+    if (sizeof(size_t) > sizeof(int))
-+    {
-+    =
-    assert_int_equal(openvpn_base64_encode("x", INT_MAX, &out), -1);
-+     =
-   assert_null(out);
-+    }
-+}
-+
 +static void
-+base64_test_decode_rejects_m=
-alformed(void **state)
-+{
-+    uint8_t buf[16];
-+    const int buf_len =3D =
-(int)sizeof(buf);
-+
-+    /* A group that ends before its fourth character *=
-/
-+    assert_int_equal(openvpn_base64_decode("A", buf, buf_len), -1);
-+   =
- assert_int_equal(openvpn_base64_decode("AB", buf, buf_len), -1);
-+    asse=
-rt_int_equal(openvpn_base64_decode("ABC", buf, buf_len), -1);
-+
-+    /* A p=
-ayload character after the padding has started */
-+    assert_int_equal(ope=
-nvpn_base64_decode("A=3DA=3D", buf, buf_len), -1);
-+
-+    /* A character ou=
-tside the alphabet=2E  The loop condition only looks at the
-+     * first c=
-haracter of each group, so the other three are caught by the
-+     * lookup=
- in pos() instead=2E */
-+    assert_int_equal(openvpn_base64_decode("A!BC",=
- buf, buf_len), -1);
-+    assert_int_equal(openvpn_base64_decode("AB!C", bu=
-f, buf_len), -1);
-+    assert_int_equal(openvpn_base64_decode("ABC!", buf, =
-buf_len), -1);
-+
-+    /* More padding than a group can carry */
-+    assert=
-_int_equal(openvpn_base64_decode("A=3D=3D=3D", buf, buf_len), -1);
-+    ass=
-ert_int_equal(openvpn_base64_decode("=3D=3D=3D=3D", buf, buf_len), -1);
-+
 +=
-    /* The two well formed amounts of padding are accepted and shorten the
+test_set_tls_groups(void **state)
++{
++    struct tls_root_ctx ctx;
++
++    t=
+ls_ctx_new(&ctx);
++
++    /* An invalid group should be ignored */
++    tls_=
+ctx_set_tls_groups(&ctx, "secp384r1:?nonvalid");
++
++    /* These variants s=
+hould also work */
++    tls_ctx_set_tls_groups(&ctx, "*secp384r1:X25519");
 =
-+     * group, so the rejections above are not rejecting every '=3D' */
-+  =
-  assert_int_equal(openvpn_base64_decode("AAAA", buf, buf_len), 3);
-+    as=
-sert_int_equal(openvpn_base64_decode("AAA=3D", buf, buf_len), 2);
-+    asse=
-rt_int_equal(openvpn_base64_decode("AA=3D=3D", buf, buf_len), 1);
++
++    tls_ctx_set_tls_groups(&ctx, "?secp521r1");
++
++    /* This should ca=
+use a M_FATAL error message */
++    expect_assert_failure(tls_ctx_set_tls_g=
+roups(&ctx, "secp384r1:nonvalid"));
++
++    tls_ctx_free(&ctx);
 +}
 +
-+sta=
-tic void
-+base64_test_decode_rejects_short_output(void **state)
-+{
-+    uin=
-t8_t buf[4];
-+
-+    /* "AAAA" decodes to three bytes and each of the three =
-writes is guarded
-+     * on its own, so a shortage of one, two and three b=
-ytes stops at a
-+     * different guard=2E  Every byte the decoder must not=
- reach is checked to
-+     * still hold the filler afterwards: a guard that=
- returns -1 after writing
-+     * past the end would be no guard at all=2E =
-*/
-+    for (int size =3D 0; size < 3; size++)
-+    {
-+        memset(buf, =
-0xa5, sizeof(buf));
-+
-+        assert_int_equal(openvpn_base64_decode("AAAA=
-", buf, size), -1);
-+
-+        for (int i =3D size; i < (int)sizeof(buf); i=
-++)
-+        {
-+            assert_int_equal(buf[i], 0xa5);
-+        }
-+   =
- }
-+
-+    /* Three bytes are enough for one group but not for two */
-+    m=
-emset(buf, 0xa5, sizeof(buf));
-+    assert_int_equal(openvpn_base64_decode(=
-"AAAA", buf, 3), 3);
-+    assert_int_equal(buf[3], 0xa5);
-+    assert_int_e=
-qual(openvpn_base64_decode("AAAAAAAA", buf, 3), -1);
-+    assert_int_equal(=
-buf[3], 0xa5);
-+
-+    /* A negative size switches the bounds check off, whi=
-ch is what
-+     * parse_auth_challenge() relies on after sizing the buffer=
- itself */
-+    assert_int_equal(openvpn_base64_decode("AAAA", buf, -1), 3)=
-;
-+}
-+
-+static void
-+base64_test_encode_padding(void **state)
-+{
-+    stati=
-c const char data[] =3D { 'a', 'b', 'c' };
-+    static const char *const ex=
-pected[] =3D { "", "YQ=3D=3D", "YWI=3D", "YWJj" };
-+
-+    /* Every length t=
-he suite encodes leaves a remainder of zero or two when
-+     * divided by =
-three, so the branch that writes the second '=3D' of a group
-+     * had ne=
-ver been taken=2E  Walk all three remainders and decode each result
-+     *=
- back into the input=2E */
-+    for (int size =3D 0; size <=3D 3; size++)
-+=
-    {
-+        char *out =3D NULL;
-+        assert_int_equal(openvpn_base64=
-_encode(data, size, &out),
-+                         (int)strlen(expected[s=
-ize]));
-+        assert_non_null(out);
-+        assert_string_equal(out, ex=
-pected[size]);
-+
-+        uint8_t back[4];
-+        memset(back, 0, sizeof(=
-back));
-+        assert_int_equal(openvpn_base64_decode(out, back, (int)siz=
-eof(back)), size);
-+        if (size > 0)
-+        {
-+            assert_me=
-mory_equal(back, data, (size_t)size);
-+        }
-+        free(out);
-+    }=
-
-+}
 +
  int
+=
  main(void)
  {
-@@ -487,6 +610,10 @@
-         cmocka_unit_test_se=
-tup_teardown(auth_token_test_timeout, setup, teardown),
-         cmocka_uni=
-t_test_setup_teardown(auth_token_test_session_mismatch, setup, teardown),
- =
-        cmocka_unit_test(auth_token_test_is_auth_token),
-+        cmocka_un=
-it_test(base64_test_encode_rejects),
-+        cmocka_unit_test(base64_test_=
-encode_padding),
-+        cmocka_unit_test(base64_test_decode_rejects_malfo=
-rmed),
-+        cmocka_unit_test(base64_test_decode_rejects_short_output),
-=
+@@ -1178,7 +1201,8 @@
+         cmocka_unit_test(test_parse_a=
+cc_parameters),
+         cmocka_unit_test(test_acc_common_protocols),
+     =
+    cmocka_unit_test(test_acc_send_message),
+-        cmocka_unit_test(test=
+_list_intersection)
++        cmocka_unit_test(test_list_intersection),
++   =
+     cmocka_unit_test(test_set_tls_groups)
      };
  
-     return cmocka_run_group_tests_name("auth-token tests", tests=
-, NULL, NULL);
+ #if defined(ENABLE_CR=
+YPTO_OPENSSL)
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn=
-/+/2500?usp=3Demail
-To unsubscribe, or for help writing mail filters, visit=
- https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
++/2501?usp=3Demail
+To unsubscribe, or for help writing mail filters, visit =
+https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: n=
-ewchange
+Gerrit-MessageType: ne=
+wchange
 Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: Ie=
-146a4a8ffd34d0c5c1441a120d126e2dd45a75f
-Gerrit-Change-Number: 2500
-Gerrit-P=
-atchSet: 1
-Gerrit-Owner: Hansaem Wi <hansaemw@gmail=2Ecom>
-Gerrit-Reviewer:=
- Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvp=
-n-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-ope=
-nvpn@rfc2549=2Eorg>
+Gerrit-Change-Id: Ica=
+34d9d921360af8ea7c20c299d68aab455e0d04
+Gerrit-Change-Number: 2501
+Gerrit-Pa=
+tchSet: 1
+Gerrit-Owner: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC=
+: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
 
---Xw26CnHcgqI=
+--lluPbSmdr8U=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe=2E </p>
-<p>Hansaem Wi would like Arne Sc=
-hwabe to <strong>review</strong> this change=2E
-</p><p><a href=3D"https://g=
-errit=2Eopenvpn=2Enet/c/openvpn/+/2500?usp=3Demail">View Change</a></p><pre=
- class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: p=
-re-wrap;">tests: cover the base64 error paths the suite never reached<br><b=
-r>The unit test suite decodes base64 constantly - auth tokens, tls-crypt-v2=
-<br>metadata, management interface payloads - but a branch coverage run ove=
-r the<br>whole suite shows that not one of the error paths in base64=2Ec ha=
-s ever been<br>taken=2E  Every rejection is evaluated, hundreds or thousand=
-s of times, and<br>never fires:<br><br>  base64=2Ec:53   negative input len=
-gth in openvpn_base64_encode()<br>                (46 evaluations, 0 reject=
-ions)<br>  base64=2Ec:58   encoded form would not fit into the int return v=
-alue<br>                (46 evaluations, 0 rejections)<br>  base64=2Ec:123 =
- a group that ends before its fourth character<br>                (1207 eva=
-luations, 0 rejections)<br>  base64=2Ec:134  a payload character after the =
-padding has started<br>                (4822 evaluations, 0 rejections)<br>=
-  base64=2Ec:141  a character outside the alphabet<br>                (4822=
- evaluations, 0 rejections)<br>  base64=2Ec:148  more padding than a group =
-can carry<br>                (1207 evaluations, 0 rejections)<br>  base64=
-=2Ec:175  token_decode() reported an error<br>                (1207 evaluat=
-ions, 0 rejections)<br>  base64=2Ec:179  output buffer full before the firs=
-t byte of a group<br>  base64=2Ec:186  output buffer full before the second=
- byte<br>  base64=2Ec:194  output buffer full before the third byte<br>    =
-            (1207, 1207 and 1201 evaluations, 0 rejections)<br><br>The thre=
-e output buffer guards are the ones that matter most: they are all<br>that =
-stands between a caller&#39;s fixed size buffer and a longer base64 string,=
-<br>and verify_auth_token() hands the decoder a password that came off the =
-wire=2E<br><br>Two further branch outcomes had never been taken=2E  Both co=
-nditions are<br>evaluated 916 times, but only ever one way, because no inpu=
-t the suite<br>encodes has a length that leaves a remainder of one: the sec=
-ond &#39;=3D&#39; of a<br>group was never written (base64=2Ec:92) and the l=
-oop never ran out of input<br>after its first byte (base64=2Ec:73)=2E<br><b=
-r>Add tests for all of them, in the test driver that already builds base64=
-=2Ec=2E<br>No production code is changed=2E<br><br>  test_auth_token=2Ec  b=
-ase64_test_encode_rejects<br>                     base64_test_encode_paddin=
-g<br>                     base64_test_decode_rejects_malformed<br>         =
-            base64_test_decode_rejects_short_output<br><br>The output buffe=
-r tests fill the buffer with a filler byte and check, after<br>each rejecti=
-on, that every byte the decoder was not allowed to reach still<br>holds it =
-- a guard that returns -1 after writing past the end would be no<br>guard a=
-t all=2E<br><br>Each test was checked against a deliberately broken build=
-=2E  Removing one<br>rejection statement at a time makes exactly one of the=
- new tests fail for<br>eight of the ten=2E  The remaining two are backed by=
- the check that follows<br>them, so removing either on its own cannot be ob=
-served from outside:<br>openvpn_base64_encode() with a negative length is c=
-aught by the INT_MAX check<br>even without the first one, and with both rem=
-oved the length reaches malloc()<br>as a request for 0x5555555555555558 byt=
-es; a group that ends early is caught<br>by the alphabet lookup even withou=
-t its own check=2E  The new tests still pin<br>the documented return value =
-for both=2E<br><br>One limitation is worth noting rather than fixing here: =
-the check at<br>base64=2Ec:58 compares a size_t against INT_MAX after compu=
-ting<br>&quot;(size_t)size * 4 / 3&quot;, so where size_t is no wider than =
-int that<br>multiplication wraps first and the check cannot fire=2E  The te=
-st therefore<br>only asserts it on targets where size_t is wider=2E<br><br>=
-Branch coverage of base64=2Ec rises from 70=2E31 to 96=2E88 per cent and li=
-ne<br>coverage from 72=2E59 to 97=2E78 per cent; the two branches still unc=
-overed are<br>the malloc() failure and the &quot;!token[0]&quot; sub-condit=
-ion, which the loop<br>condition in openvpn_base64_decode() makes unreachab=
-le=2E  make check stays at<br>17/17 passing with no new compiler or clang-f=
-ormat diagnostics=2E<br><br>This change was prepared with AI assistance: I =
-directed Claude Code to measure<br>the branch coverage of the existing suit=
-e, to write the tests and to check<br>them against mutated builds, and it r=
-an all the builds and tests reported<br>above=2E<br><br>Change-Id: Ie146a4a=
-8ffd34d0c5c1441a120d126e2dd45a75f<br>Signed-off-by: Hansaem Wi &lt;hansaemw=
-@gmail=2Ecom&gt;<br>Assisted-by: Claude Code:claude-opus-5<br>---<br>M test=
-s/unit_tests/openvpn/test_auth_token=2Ec<br>1 file changed, 127 insertions(=
-+), 0 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family:=
- monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenv=
-pn=2Enet:29418/openvpn refs/changes/00/2500/1</pre><pre style=3D"font-famil=
-y: monospace,monospace; white-space: pre-wrap;"><span>diff --git a/tests/un=
-it_tests/openvpn/test_auth_token=2Ec b/tests/unit_tests/openvpn/test_auth_t=
-oken=2Ec</span><br><span>index 3a3bfb4=2E=2E5d455d9 100644</span><br><span>=
---- a/tests/unit_tests/openvpn/test_auth_token=2Ec</span><br><span>+++ b/te=
-sts/unit_tests/openvpn/test_auth_token=2Ec</span><br><span>@@ -472,6 +472,1=
-29 @@</span><br><span>     assert_false(verify_auth_token(&amp;ctx-&gt;up, =
-&amp;ctx-&gt;multi, ctx-&gt;session));</span><br><span> }</span><br><span> =
+<!DOCTYPE html><html><head><style></style></head><body><p>Arne Schwabe has =
+uploaded this change for <strong>review</strong>=2E</p><p><a href=3D"https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?usp=3Demail">View Change</a></p><=
+pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-space=
+: pre-wrap;">Align --tls-groups behaviour of other TLS backends with OpenSS=
+L 3=2E5=2E0<br><br>This now errors out on all TLS backends when an unknown =
+group<br>is specified=2E Also add support for ? to allow ignoring these as =
+with<br>OpenSSL 3=2E5=2E0=2E Also ignore * as keyshare indicate for improve=
+d<br>compatibility=2E<br><br>Change-Id: Ica34d9d921360af8ea7c20c299d68aab45=
+5e0d04<br>---<br>M Changes=2Emd<br>M doc/man-sections/tls-options=2Erst<br>=
+M src/openvpn/ssl_mbedtls=2Ec<br>M src/openvpn/ssl_openssl=2Ec<br>M tests/u=
+nit_tests/openvpn/test_ssl=2Ec<br>5 files changed, 110 insertions(+), 18 de=
+letions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospa=
+ce,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet=
+:29418/openvpn refs/changes/01/2501/1</pre><pre style=3D"font-family: monos=
+pace,monospace; white-space: pre-wrap;"><span>diff --git a/Changes=2Emd b/C=
+hanges=2Emd</span><br><span>index a2f2a69=2E=2E091ea1e1 100644</span><br><s=
+pan>--- a/Changes=2Emd</span><br><span>+++ b/Changes=2Emd</span><br><span>@=
+@ -57,6 +57,14 @@</span><br><span>   command sources `dns_vars_file`, you c=
+an remove that, the variable is no</span><br><span>   longer set=2E</span><=
+br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+* **`tls-=
+groups` errors out with unknown groups on all TLS backends**</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+     </span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+  Previously only on OpenSSL 3=2E0+, unknown gro=
+ups caused OpenVPN to </span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+  error out=2E Now all TLS backend will use that behaviour=2E Additional=
+ly,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  indicating an =
+optional group by prefixing it with ? is now also allowed</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+  on other TLS backends and * to indi=
+cate a keyshare is ignored to improve</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+  compatibility=2E</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+</span><br><span> ## Maintainer-visible changes</span><br>=
+<span> </span><br><span> - The configure-time option `--enable-debug` is no=
+ longer  available</span><br><span>diff --git a/doc/man-sections/tls-option=
+s=2Erst b/doc/man-sections/tls-options=2Erst</span><br><span>index 3aa710c=
+=2E=2E6a31667 100644</span><br><span>--- a/doc/man-sections/tls-options=2Er=
+st</span><br><span>+++ b/doc/man-sections/tls-options=2Erst</span><br><span=
+>@@ -387,21 +387,30 @@</span><br><span>     Set the allowed elliptic curves=
+/groups for the TLS session=2E</span><br><span>     These groups are allowe=
+d to be used in signatures and key exchange=2E</span><br><span> </span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    The default list of TLS li=
+braries that is used when the option is unset</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+    typically has at least one hybrid PQ key-exch=
+ange</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    like X25519=
+MLKEM768 and multiple classical groups enabled like</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    X25519, P-256, X448 and P-384=2E</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span>     mb=
+edTLS currently allows all known curves per default=2E</span><br><span> </s=
+pan><br><span style=3D"color: hsl(0, 100%, 40%);">-    OpenSSL 1=2E1+ restr=
+icts the list per default to</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-    ::</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-      &quot;X25519:secp256r1:=
+X448:secp521r1:secp384r1&quot;=2E</span><br><span style=3D"color: hsl(0, 10=
+0%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    If yo=
+u use certificates that use non-standard curves, you</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-    might need to add them here=2E If you d=
+o not force the ecdh curve</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    If you use certificates that use non-standard curves with TLS 1=
+=2E2, you</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    might =
+need to add these curves here=2E If you do not force the ecdh curve</span><=
+br><span>     by using ``--ecdh-curve``, the groups for ecdh will also be p=
+icked</span><br><span>     from this list=2E</span><br><span> </span><br><s=
+pan>     OpenVPN maps the curve name ``secp256r1`` to ``prime256v1`` to all=
+ow</span><br><span>     specifying the same tls-groups option for mbedTLS a=
+nd OpenSSL=2E</span><br><span> </span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    When compiled with OpenSSL 3=2E0+ as TLS backend, the synta=
+x described</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    in t=
+he OpenSSL SSL_set1_groups_list(3) manual page is used for this</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+    option=2E</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    On other TLS libraries the syntax follows the OpenSS=
+L 3=2E0+ syntax</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+and only accepts a list of : separated groups=2E The character ? to</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    indicate optional group=
+s is supported as well=2E The * character to</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+    indicate a keyshare is ignored and the use of =
+/ and - is unsupported=2E</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+</span><br><span>     Warning: this option not only affects elliptic =
+curve certificates</span><br><span>     but also the key exchange in TLS 1=
+=2E3 and using this option improperly</span><br><span>     will disable TLS=
+ 1=2E3=2E</span><br><span>diff --git a/src/openvpn/ssl_mbedtls=2Ec b/src/op=
+envpn/ssl_mbedtls=2Ec</span><br><span>index b679fb7=2E=2E7627a11 100644</sp=
+an><br><span>--- a/src/openvpn/ssl_mbedtls=2Ec</span><br><span>+++ b/src/op=
+envpn/ssl_mbedtls=2Ec</span><br><span>@@ -344,10 +344,35 @@</span><br><span=
+>     const char *token;</span><br><span>     while ((token =3D strsep(&amp=
+;tmp_groups, &quot;:&quot;)))</span><br><span>     {</span><br><span style=
+=3D"color: hsl(0, 100%, 40%);">-        const mbedtls_ecp_curve_info *ci =
+=3D mbedtls_ecp_curve_info_from_name(token);</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-        if (!ci)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        bool optional =3D false;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        const char *group =3D token;</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        if (group[0] =3D=3D &#39;*&#39;)<=
+/span><br><span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%=
+);">-            msg(M_WARN, &quot;Warning unknown curve/group specified: %=
+s&quot;, token);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+         /* ignore keyshare indicator when first character */</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        if (group[0] =3D=3D &#39;?&#39;)</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+            optional =3D true;</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+        if (group[0] =3D=3D &#39;*&#39;)</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+            /* ignore keyshare indicator also in the ca=
+se of ?* */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+    group++;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
+ }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+        const mbedtls_ecp_curve_info=
+ *ci =3D mbedtls_ecp_curve_info_from_name(group);</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        if (!ci &amp;&amp; optional)</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+            msg(M_WARN, &quot;Warning:=
+ ignoring unknown optional curve/group: %s&quot;, token);</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+        else if (!ci &amp;&amp; !optional)</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+            msg(M_FATAL, &quot;Err=
+or: unknown curve/group specified: %s&quot;, token);</span><br><span>      =
+   }</span><br><span>         else</span><br><span>         {</span><br><sp=
+an>diff --git a/src/openvpn/ssl_openssl=2Ec b/src/openvpn/ssl_openssl=2Ec</=
+span><br><span>index 41ec9c3=2E=2E471a493 100644</span><br><span>--- a/src/=
+openvpn/ssl_openssl=2Ec</span><br><span>+++ b/src/openvpn/ssl_openssl=2Ec</=
+span><br><span>@@ -543,15 +543,41 @@</span><br><span>     const char *token=
+;</span><br><span>     while ((token =3D strsep(&amp;tmp_groups, &quot;:&qu=
+ot;)))</span><br><span>     {</span><br><span style=3D"color: hsl(0, 100%, =
+40%);">-        if (streq(token, &quot;secp256r1&quot;))</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-        {</span><br><span style=3D"color=
+: hsl(0, 100%, 40%);">-            token =3D &quot;prime256v1&quot;;</span>=
+<br><span style=3D"color: hsl(0, 100%, 40%);">-        }</span><br><span st=
+yle=3D"color: hsl(0, 100%, 40%);">-        int nid =3D OBJ_sn2nid(token);</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        const char *g=
+roup =3D token;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    bool optional =3D false;</span><br><span> </span><br><span style=3D"col=
+or: hsl(0, 100%, 40%);">-        if (nid =3D=3D 0)</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+        if (group[0] =3D=3D &#39;*&#39;)</sp=
+an><br><span>         {</span><br><span style=3D"color: hsl(0, 100%, 40%);"=
+>-            msg(M_WARN, &quot;Warning unknown curve/group specified: %s&q=
+uot;, token);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+      =
+      /* ignore keyshare indicator when first character */</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+        if (group[0] =3D=3D &#39;?&#39;)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color:=
+ hsl(120, 100%, 40%);">+            optional =3D true;</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+        if (group[0] =3D=3D &#39;*&#39;)</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+            /* ignore keyshare indicator also in the case=
+ of ?* */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
+  group++;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }=
 </span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+/*</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+ * The tests below exercise the error paths of base64=
-=2Ec=2E  verify_auth_token()</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+ * hands the password the client sent straight to openvpn_base64_d=
-ecode(), so</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * the a=
-uth token is the consumer of that decoder which is fed from the wire,</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+ * and this test driver a=
-lready builds base64=2Ec=2E</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+base64_test_encode_rejects(void **s=
-tate)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    char *out =3D NULL;</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    /* A negative length is refused before anyt=
-hing is allocated */</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    assert_int_equal(openvpn_base64_encode(&quot;x&quot;, -1, &amp;out), -=
-1);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_null(=
-out);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+    /* An input whose encoded for=
-m would not fit into the int return value is</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+     * refused as well=2E  That check compares a s=
-ize_t against INT_MAX, so it</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+     * can only be reached where size_t is wider than int: on an I=
-LP32 target</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * &=
-quot;(size_t)size * 4&quot; wraps before the comparison is made=2E */</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (sizeof(size_t) &g=
-t; sizeof(int))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        assert_int=
-_equal(openvpn_base64_encode(&quot;x&quot;, INT_MAX, &amp;out), -1);</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+        assert_null(out);<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+static void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+base=
-64_test_decode_rejects_malformed(void **state)</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+    uint8_t buf[16];</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    const int buf_len =3D (int)sizeof(buf);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    /* A group that ends before its fourth character */</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(ope=
-nvpn_base64_decode(&quot;A&quot;, buf, buf_len), -1);</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decod=
-e(&quot;AB&quot;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;ABC&quot=
-;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* A payload=
- character after the padding has started */</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;A=
-=3DA=3D&quot;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-/* A character outside the alphabet=2E  The loop condition only looks at th=
-e</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * first chara=
-cter of each group, so the other three are caught by the</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+     * lookup in pos() instead=2E */</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(=
-openvpn_base64_decode(&quot;A!BC&quot;, buf, buf_len), -1);</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64=
-_decode(&quot;AB!C&quot;, buf, buf_len), -1);</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;=
-ABC!&quot;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* =
-More padding than a group can carry */</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;A=3D=3D=
-=3D&quot;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;=3D=3D=3D=3D&qu=
-ot;, buf, buf_len), -1);</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* The two=
- well formed amounts of padding are accepted and shorten the</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+     * group, so the rejections ab=
-ove are not rejecting every &#39;=3D&#39; */</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;A=
-AAA&quot;, buf, buf_len), 3);</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    assert_int_equal(openvpn_base64_decode(&quot;AAA=3D&quot;, bu=
-f, buf_len), 2);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
- assert_int_equal(openvpn_base64_decode(&quot;AA=3D=3D&quot;, buf, buf_len)=
-, 1);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+static void</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+base64_test_decode_rejects_short_output(void **state)</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    uint8_t buf[4];</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+    /* &quot;AAAA&quot; decodes to three bytes and each of t=
-he three writes is guarded</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+     * on its own, so a shortage of one, two and three bytes stops a=
-t a</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * different=
- guard=2E  Every byte the decoder must not reach is checked to</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+     * still hold the filler aft=
-erwards: a guard that returns -1 after writing</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+     * past the end would be no guard at all=2E =
-*/</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    for (int size=
- =3D 0; size &lt; 3; size++)</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-   memset(buf, 0xa5, sizeof(buf));</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-    assert_int_equal(openvpn_base64_decode(&quot;AAAA&quot;, buf, size), -1=
-);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+        for (int i =3D size; i &lt; =
-(int)sizeof(buf); i++)</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
-     assert_int_equal(buf[i], 0xa5);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    /* Three bytes are eno=
-ugh for one group but not for two */</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    memset(buf, 0xa5, sizeof(buf));</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decod=
-e(&quot;AAAA&quot;, buf, 3), 3);</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    assert_int_equal(buf[3], 0xa5);</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_decode(&qu=
-ot;AAAAAAAA&quot;, buf, 3), -1);</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    assert_int_equal(buf[3], 0xa5);</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    /* A negative size switches the bounds check off, which is wh=
-at</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * parse_auth=
-_challenge() relies on after sizing the buffer itself */</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(openvpn_base64_de=
-code(&quot;AAAA&quot;, buf, -1), 3);</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+base64_test_encode_padding(v=
-oid **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+    static const char dat=
-a[] =3D { &#39;a&#39;, &#39;b&#39;, &#39;c&#39; };</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+    static const char *const expected[] =3D =
-{ &quot;&quot;, &quot;YQ=3D=3D&quot;, &quot;YWI=3D&quot;, &quot;YWJj&quot; =
-};</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    /* Every length the suite encode=
-s leaves a remainder of zero or two when</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+     * divided by three, so the branch that writes the=
- second &#39;=3D&#39; of a group</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+     * had never been taken=2E  Walk all three remainders and =
-decode each result</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-    * back into the input=2E */</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    for (int size =3D 0; size &lt;=3D 3; size++)</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        char *out =3D NULL;</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+        assert_int_equal(openvpn_base64_=
-encode(data, size, &amp;out),</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+                         (int)strlen(expected[size]));</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+        assert_non_null(out);<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        assert_strin=
-g_equal(out, expected[size]);</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        u=
-int8_t back[4];</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-    memset(back, 0, sizeof(back));</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+        assert_int_equal(openvpn_base64_decode(out, back, (i=
-nt)sizeof(back)), size);</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+        if (size &gt; 0)</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-            assert_memory_equal(back, data, (size_t)size);</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+        free(out);</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span> int</span><br><span> main(void)</span><br><span> {</span><br>=
-<span>@@ -487,6 +610,10 @@</span><br><span>         cmocka_unit_test_setup_=
-teardown(auth_token_test_timeout, setup, teardown),</span><br><span>       =
-  cmocka_unit_test_setup_teardown(auth_token_test_session_mismatch, setup, =
-teardown),</span><br><span>         cmocka_unit_test(auth_token_test_is_aut=
-h_token),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cm=
-ocka_unit_test(base64_test_encode_rejects),</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+        cmocka_unit_test(base64_test_encode_padding=
-),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_un=
-it_test(base64_test_decode_rejects_malformed),</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        cmocka_unit_test(base64_test_decode_reje=
-cts_short_output),</span><br><span>     };</span><br><span> </span><br><spa=
-n>     return cmocka_run_group_tests_name(&quot;auth-token tests&quot;, tes=
-ts, NULL, NULL);</span><br></pre><p>To view, visit <a href=3D"https://gerri=
-t=2Eopenvpn=2Enet/c/openvpn/+/2500?usp=3Demail">change 2500</a>=2E To unsub=
-scribe, or for help writing mail filters, visit <a href=3D"https://gerrit=
-=2Eopenvpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope it=
-emtype=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"acti=
-on" itemtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=
-=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2500?usp=3Demail"/><meta ite=
-mprop=3D"name" content=3D"View Change"/></div></div>
+yle=3D"color: hsl(120, 100%, 40%);">+        if (streq(group, &quot;secp256=
+r1&quot;))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            group =
+=3D &quot;prime256v1&quot;;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        int nid =3D O=
+BJ_sn2nid(group);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (nid =3D=
+=3D 0 &amp;&amp; optional)</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+         msg(M_WARN, &quot;Warning: Ignoring optional unknown curve/group: =
+%s&quot;, token);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        else=
+ if (nid =3D=3D 0 &amp;&amp; !optional)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+            msg(M_FATAL, &quot;Error: unknown curve/group specifi=
+ed: %s&quot;, token);</span><br><span>         }</span><br><span>         e=
+lse</span><br><span>         {</span><br><span>diff --git a/tests/unit_test=
+s/openvpn/test_ssl=2Ec b/tests/unit_tests/openvpn/test_ssl=2Ec</span><br><s=
+pan>index 9a28a9d=2E=2Eb081847 100644</span><br><span>--- a/tests/unit_test=
+s/openvpn/test_ssl=2Ec</span><br><span>+++ b/tests/unit_tests/openvpn/test_=
+ssl=2Ec</span><br><span>@@ -1145,6 +1145,29 @@</span><br><span>     gc_free=
+(&amp;gc);</span><br><span> }</span><br><span> </span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+static void</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++test_set_tls_groups(void **state)</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ struct tls_root_ctx ctx;</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_n=
+ew(&amp;ctx);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* An invalid group s=
+hould be ignored */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+    tls_ctx_set_tls_groups(&amp;ctx, &quot;secp384r1:?nonvalid&quot;);</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    /* These variants should also work */=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_set_tls=
+_groups(&amp;ctx, &quot;*secp384r1:X25519&quot;);</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    tls_ctx_set_tls_groups(&amp;ctx, &quot;?secp521r1&quot;);</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    /* This should cause a M_FATAL error =
+message */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    expec=
+t_assert_failure(tls_ctx_set_tls_groups(&amp;ctx, &quot;secp384r1:nonvalid&=
+quot;));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_free(&amp;ctx);</s=
+pan><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+</span><br><span> int</span><br><span> main(void)</span><br=
+><span> {</span><br><span>@@ -1178,7 +1201,8 @@</span><br><span>         cm=
+ocka_unit_test(test_parse_acc_parameters),</span><br><span>         cmocka_=
+unit_test(test_acc_common_protocols),</span><br><span>         cmocka_unit_=
+test(test_acc_send_message),</span><br><span style=3D"color: hsl(0, 100%, 4=
+0%);">-        cmocka_unit_test(test_list_intersection)</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_test(test_list_inte=
+rsection),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        c=
+mocka_unit_test(test_set_tls_groups)</span><br><span>     };</span><br><spa=
+n> </span><br><span> #if defined(ENABLE_CRYPTO_OPENSSL)</span><br></pre><p>=
+To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?u=
+sp=3Demail">change 2501</a>=2E To unsubscribe, or for help writing mail fil=
+ters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail"=
+>settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMes=
+sage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/Vi=
+ewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/o=
+penvpn/+/2501?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Change"=
+/></div></div>
 
-<div style=3D"display=
-:none"> Gerrit-MessageType: newchange </div>
-<div style=3D"display:none"> G=
-errit-Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: m=
-aster </div>
-<div style=3D"display:none"> Gerrit-Change-Id: Ie146a4a8ffd34d=
-0c5c1441a120d126e2dd45a75f </div>
-<div style=3D"display:none"> Gerrit-Chang=
-e-Number: 2500 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 1 </div=
->
-<div style=3D"display:none"> Gerrit-Owner: Hansaem Wi &lt;hansaemw@gmail=
-=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwab=
-e &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Ge=
-rrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </di=
-v>
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-ope=
-nvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newchange =
+</div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div sty=
+le=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:non=
+e"> Gerrit-Change-Id: Ica34d9d921360af8ea7c20c299d68aab455e0d04 </div>
+<div=
+ style=3D"display:none"> Gerrit-Change-Number: 2501 </div>
+<div style=3D"di=
+splay:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerrit-=
+Owner: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D=
+"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourcefo=
+rge=2Enet&gt; </div>
 
 </body></html>
---Xw26CnHcgqI=--
+--lluPbSmdr8U=--
 
 
---===============7840241496624868584==
+--===============0444245488204770594==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============7840241496624868584==
+--===============0444245488204770594==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -886,5 +780,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============7840241496624868584==--
+--===============0444245488204770594==--
 
