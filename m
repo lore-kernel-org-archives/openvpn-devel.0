@@ -1,136 +1,137 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C147606A31F
-	for <openvpn-devel@archiver.kernel.org>; Tue, 29 Dec 2026 16:09:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21540606A31F
+	for <openvpn-devel@archiver.kernel.org>; Tue, 29 Dec 2026 20:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ln/4V1b+;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QUFTaYB3;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=Rh1MKIhI;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=HZHIqPh+
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=ILf18VMr;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=G9QiZmF3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=lra1N765;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2H7ukuw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:Date:Sender:To:
+	d=lists.sourceforge.net; s=beta; h=Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Content-Type:To:Message-ID:Date
+	:MIME-Version:References:In-Reply-To:From:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AWE2rRr4PO5sGOclxEYB0c6qYmRF6sBtB1Z2nqCl4ZM=; b=ln/4V1b+WaIuf2aPFAKOrwYWMi
-	ni0UBjo6v0JaV+10rO4a8vg9zu4dNbgIT4UHalJ/3a7S7GEJk6c07Vw4F/zIiaAV6Ch8HnLvcKjkY
-	0/arK2RCO8cNqT9mJoJ0cgbqdXZ6pv/MA1jLah2XlAYIKdYuPiqFQfRYWrFTsp+x6LxA=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=4kjuepoTaCqip+BBGpEjPTPZjb6lwXXtw+yfhkumbHc=; b=ILf18VMr+/k5sYz0z1pUivpKPJ
+	0FVuMOvu6FTWD7bjfJHvyiw3+Gx+XMwzvn4UO+syQXPbhDMUGJCTahoTFOUwLhPR93tW6gHF4X+ee
+	d1G1aNz4lJBKtnuqCLHQ47rhMBf7tN5OHtmkQMI38zZEt8dbomc7rZ4WPsv4nmMtNAlw=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xiZkx-000000000j9-2PKX;
-	Tue, 29 Dec 2026 16:08:59 +0000
+	id 1xieGY-000000002iz-0Mjs;
+	Tue, 29 Dec 2026 20:57:54 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xiZkw-000000000j2-1cla
+ (envelope-from <robsonapwork@gmail.com>) id 1xieGJ-000000002hQ-40Rq
  for openvpn-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 16:08:58 +0000
+ Tue, 29 Dec 2026 20:57:39 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:Date:From:Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
- List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=M4d1gvBkADBjFye3MS+0PVk2Tx2yqR4diD3WMq0as0Y=; b=QUFTaYB3aI+HQxawthLnhNH6ZU
- ZP8jmmZH1S4GnCBGxaVscWYnYVeUpdnrAwMbEl8kNg4gBvnImdmhqrdpLrZWASb0vP7g4AkV2+m9g
- lqFepAO98Or87xDshOFm+zqeQeUZlk4NNcmqfKIUFgPWX9jKSvWP9TWHfBMYXfcwi/II=;
+ d=sourceforge.net; s=x; h=Content-Type:Cc:To:Subject:Message-ID:Date:
+ MIME-Version:References:In-Reply-To:From:Sender:Reply-To:
+ Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+ List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+ List-Owner:List-Archive; bh=PyLCX7tMsLtlb+DDqXpsWraK++Due19wRR3nsCJyN48=; b=G
+ 9QiZmF3lz8ocBSQBcVcTmPe7VtG/IjlMbFrU+NREcQv64Zvx89gxkjbGZDCZf3+jRngcSP5gOsaAB
+ 75NRB9IBwy3gbEPs1Q7rl80CsskG9RlOleN7L1PiEm7F3EbuMJAVu6zbFB0hYfZPWh4nbLNsKERVt
+ AAsgKwemYip3DtAE=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:Date:From:Sender:
- To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Type:Cc:To:Subject:Message-ID:Date:MIME-Version:References:
+ In-Reply-To:From:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=M4d1gvBkADBjFye3MS+0PVk2Tx2yqR4diD3WMq0as0Y=; b=Rh1MKIhIr9CWsDXgSFz8k437vV
- KTEzNHzFUO111y/ZafFgIV9q9gNrml+w5n9AhRna6QdqYzLun9Mwcp1GDBvUsKX/I7U7EOK0HMjZE
- cKwRJr/AEMOZ75stS6XZd4okyDjJbJ/Gecd+UiBgFHsSOinfU2p661K0BQHHunNxidjc=;
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
+ bh=PyLCX7tMsLtlb+DDqXpsWraK++Due19wRR3nsCJyN48=; b=lra1N765e8COHPTjZnVTignHy+
+ b/LcMtm/pLhJMAz59x02rkpIrfUAnrfwQfuxz24wRPHXqQlbfTUoJAdEfkApDF6z7iQ17sr0FmRBc
+ WuIHvpPZdbxhu5wbcExfvRvOScY2I9fQ4v6ndFwJIPW4csq/YJoTMWhjltwjUt1wiFOM=;
+Received: from mail-ed1-f50.google.com ([209.85.208.50])
  by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xiZku-000000007h1-1TCk for openvpn-devel@lists.sourceforge.net;
- Tue, 29 Dec 2026 16:08:58 +0000
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bdd1aca78bso41504085e9.3
+ id 1xieGE-0000000066p-1Tfg for openvpn-devel@lists.sourceforge.net;
+ Tue, 29 Dec 2026 20:57:36 +0000
+Received: by mail-ed1-f50.google.com with SMTP id
+ 4fb4d7f45d1cf-6b87a1a2babso8903971a12.0
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 29 Dec 2026 08:08:56 -0800 (PST)
+ Tue, 29 Dec 2026 12:57:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798577848; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Pqs0wnqH0UEKcTLRGYwSyZLHuvXwxdOmH1svtfQt7zH56I4cSuE+1d6sx/yDEA3eeS
+ kyapbKcmUv+aqLM74wkDxI3KfcvfRyYbqYy159NeGAKhbxlPGMsZtS5tnpiVxwLHheut
+ MqUD7HyKnUv8HyelpmiXfGfck0EPE7DMkEJ3pkIoKJt8jZY0MuSkgOAzZzuh68Kchjmm
+ jRFnKxa+Ul5RHWXyqJskBB7z7bibyiaAGBeU/tgYLTyiQvyx9WHyWTgd53kimOvhyquw
+ pB0p83aguiUjXs73UtN6uzOcbu92pxvnNdhZj8vOdCwPmwQ4gHwCwzzbMz4jmb06WTOo
+ kTmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+ :from:dkim-signature;
+ bh=PyLCX7tMsLtlb+DDqXpsWraK++Due19wRR3nsCJyN48=;
+ fh=D3P/fcWLoOzIdcuAVEkvDmBWvYXtPIckBT7hBp7YjQg=;
+ b=EyGUHGQufxvElwIOq8LbW1qyIfUCPXCWpdEryFEF6i720PiKfw7GPLsb1YATocg/80
+ I9mOx5UNnAfW4PIBiWqz+TyFt51zukEQHMNTmEOoq9t2qwTSgmq0K4fBvDYa1dvxhtbC
+ Xu8AN794G4gTRu7JglwcCwltukoycBfbstnOBdL9BvrWZKShgyAnbHR5J+KWbpKXepEq
+ 5CoSK9KWv751KHNlynjHGxayQ1MGxHQ3qdvxKtV/sijj+ipZdA3+k0QG05z1spSrOo5M
+ zdGdfF2oaUYpTwn+sSA46Alc6dFJGdQcSEUmrWPliSsb274GGP6sEqQHxCbY+xPh5KFC
+ r+yg==; darn=lists.sourceforge.net
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798560530; x=1799165330; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=M4d1gvBkADBjFye3MS+0PVk2Tx2yqR4diD3WMq0as0Y=;
- b=HZHIqPh+x4PoOZkyAIm+tm1AuVelYMwLaYHyDYJdhgYfCPfg9LMsF0xs7/yIbkNThb
- bXKKOl86F0koHSoYTb8ak8ABI+3Q7EFmPrjEAiXhTjYMRenTVvqpnnxjkxIK5ilSoih8
- FYEslBLKAsCDvp+bZKAQASE4PxvgPULwXpCCvCvLlFNKEjU9PniaeVm/kpR7lpqyV9qm
- 0q79pYmrnkXpUMIloWvTRRp+bIV5th6+H7jzO3VdeciD2zZdXv/oYJ6EJJwpR01Z6jeI
- VuVKrNShCQ2CnvdtypLW16qowjJZJe64gnqXwnZ6X5dM2H3Gt3iTSxZ8PdvKMcWYVBEj
- hZug==
+ d=gmail.com; s=20260707; t=1798577848; x=1799182648; darn=lists.sourceforge.net;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=PyLCX7tMsLtlb+DDqXpsWraK++Due19wRR3nsCJyN48=;
+ b=L2H7ukuwBpWNVZuPvtv/pgV0A9ZHeCxmW01hgk1NVyfP65stcauVlC860FagWFOZID
+ +Lh+imqTfP/QWN+CS0D5xFtmQ9QmhxM9PieS/oIwWhNR7OwsLfHbM5XPU0iqLBwFu6tq
+ z7aZrZOzUkhXNrfIhrilFg2uSKzEd3iaFfgS5c3/GGb11MHPylJQOolJhaHmcMNoz2cK
+ IvtgFN4HgITBNctlhUq5QD26MBy0XnJdy0ZJiKW2aitUTuFKGvUBiZuZDrd0CdwJx7M/
+ Fcc7ZwWId/8wGnGjNhN7a5/VTyHAsgsu3am9u+2IBnMtK2/Fr3/hnR0EJc1TlJ2GBe3Z
+ Q25g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798560530; x=1799165330;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:date:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=M4d1gvBkADBjFye3MS+0PVk2Tx2yqR4diD3WMq0as0Y=;
- b=WSAIvUB3/PmRWJFc7xYjVexfliL53L3bARy731DHd3Ss3ALscnURbCEU9JeXXiGECu
- Uwrdy1X2qyYezN9Xtmwry9noh4XCU6uKt8pgAFYkuSxTzAxDdGjpI4wvc6v1TNq8LCH+
- dKmAFGWmVuc0/5tfADpwUo1FWnFIDkFgcMQ5Wn4lCduX9H8QrsKpu96Nly3iHi8zLtQn
- rYNU3PLNdIVjm/7WJMzk7TjSpPpWwncAJuxh+BDm+B5P4Nid73P2V2yRYcrs96uNCD9A
- dHsZPISZTCGykZ+4CP0PT+TkE3P+kzx9owTsfzDpGa2yU4QSx8xVOrAQqyxVVyh1cY9L
- UT9A==
-X-Gm-Message-State: AB4q+uErptvpXqDZrk1oXCOj/V1sEDuAMnyyhQQ5z3hMta1VFgxaT+qV
- pSnMQaIpjEi1+DYjAWgph6r5C0z12FJvidd0FrLWBB6nE0V2GW9ZeeUAnsbRXbUG3v0skhW6BEK
- d54i+JJOpLkoJuFrpkjHR9W8wY0F+3CYEbBN27s4bcjq9TVYjRl+kODKSSoqsqH7NaLbUnxAr/8
- s7sTbg1w==
-X-Gm-Gg: AZFdTZecWUnFSYJBMXUAiZoJ3q4NQnbi3gPUiOYYD1ma4PvbTIgQU2eS6WlXtdvQbfa
- +ztEeFsP3F/jjP17xS5S4cBiTD8AZphoPkroZBC9z5VPWZdTo1uSwsf3fz85z8EIqqYa6YyZFVQ
- coNezRtZlXi1fDikva7u4HnIc1keHUrhpdRbQ1T+n9SyYsqpJUjOh5B4vXajP+vDltWrCu6gfKs
- 2ZeP1o14EKUH79F8wjVZPPU9nSftC54zuGC3OVFREVS94RvZlI6XbxW35E/wD99cCjGPDl6OpXQ
- rj4TjeiPHiZDFlyOa2uJ+ddp9DCkqigkBA4QGR1gfBK2qAGXlVutMk6a1xs8CISx8D7Klkob9zB
- lricE4f+mNJY4JVyBiGZBZTUmOapiKPe/dONNswbJEZazJDQY2NUVRalO3YFXCLHfPU6u0+EBkS
- 01LVnhPLLaSWD4hbx5zDqyULWeavhAkTNtQkLVGkqb9iC9lYmWvunuqk9Gch+WufHF2wrPz64a5
- GorBw8xfvOwwiLqDnXaepmYxLUYiLUl6wViJIPJXgvH4seFqWqE+VelPiA043XExgFhOqKsU591
- n/wkEZeK2mj/KK2DzQrhteEAzT3KI9xmqw+sVy41iph9N12q4DGK7MRDeAjl9v9DwtLuRCeh6or
- 7pk/b7N4rxlKvikUwXV42Y6rtsGovttnbz15k0OQkVDNXX97LWUYtG58yzArFXzg0B6K0jwGxNV
- /eZ9HUU12CQAO4PtbLv6opy/FXE9RfkKGhdaInWw==
-X-Received: by 2002:a05:600c:4688:b0:4bd:b787:3d6c with SMTP id
- 5b1f17b1804b1-4bdcf8c0d86mr395411535e9.12.1798560529509; 
- Tue, 29 Dec 2026 08:08:49 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb102afe0sm672266455e9.6.2026.12.29.08.08.49
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 08:08:49 -0800 (PST)
-X-Google-Original-From: "Arne Schwabe (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Tue, 29 Dec 2026 16:08:48 +0000
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newpatchset
-X-Gerrit-PatchSet: 3
-X-Gerrit-Change-Id: Ica34d9d921360af8ea7c20c299d68aab455e0d04
-X-Gerrit-Change-Number: 2501
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2501?usp=email>
-X-Gerrit-Commit: 1111d8555ef5d4e608f105ed6a61d0f9c5e987a4
-In-Reply-To: <gerrit.1798501616000.Ica34d9d921360af8ea7c20c299d68aab455e0d04@gerrit.openvpn.net>
-References: <gerrit.1798501616000.Ica34d9d921360af8ea7c20c299d68aab455e0d04@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4NTAxNjE2MDAwLkljYTM0ZDlkOTIxMzYwYWY4ZWE3YzIwYzI5OWQ2OGFhYjQ1NWUwZDA0QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <16e1e85cf538e22ce9c564d165becc8570d9d6d3-EmailReplacePatchSet-HTML@gerrit.openvpn.net>
+ d=1e100.net; s=20260707; t=1798577848; x=1799182648;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PyLCX7tMsLtlb+DDqXpsWraK++Due19wRR3nsCJyN48=;
+ b=yP42ERLBDXxj+E4oMX2pV3KO1IygXLMxuKCO8mHLmoUjm5MBvy/BrIA6awWEeHNeZW
+ 7I2+2MVdgsv2uULV521jWx7WX3oj6DKsLLbmNo2cDfdN6TUEdYFo7KZ/X4GC07F8utD4
+ TI7ovb8J4D65QFOTlyTUBsiY1J5ahXC9m8e+jE+hlm7E1Wm47Fq3pjVceWj1Jj7s0EEo
+ yqi8Sg/adDmUBhre2r5igzM2ob3CDnyVAwUc2N838RPkomE0hXR3K6QUv4WLTtud48Un
+ bs04BAb24Bet00X1+hkpvdXmWhDpcwiE2zBCzIB+jRqdhFdd1sX2Wk8yNHW0K6qybBT2
+ 4riQ==
+X-Gm-Message-State: AB4q+uH4/Jkf/7FdODyiV3+oYezsVRta5twaKZbTnIZR0q5Y7D/faIMH
+ SMqh3QPQlr5s+lD3S7vQMNWWv41D2+MBXPCLoTxdZLMtYECuorBYvVlkpNuJ77PnuREqRTxF2EI
+ C8ib4otVWnb75yOgajPFhpiAp5dCs+xZUkw==
+X-Gm-Gg: AZFdTZdpa4svz447Btk81uJgWbUsy10g8qSWSrfHvvYlgFgialfdwd/8pmTB6m1epBf
+ pV0SupZ3C30uZORGjlSgBJwGY71DzkLk9I7zOKXSiuGtklKzBImJbVMXt+fuzZvb1EiYGEG5U62
+ euzXOmoV/MFfnbIjmbUuGY45HVy777G1aoni++k9XfDuT4L9gJc3LSY8XLXAW6TsNF3oLnmidEm
+ 61taXTIkAj3Nk7qdthuPbpN5a9TPCy9AWAq7hqaulmMq1UiI6+bDx3sjICpWu/wSMum9rHwY6Z9
+ P8OoGHOvsJnxhmwtVwdlwrSuGNxnVPIqhTLflQuVpABmazLFyC/UHaa4cK+EtSYQVGPpZvoxJkY
+ Jytm7cwULPZqumLlHz0ugw2zDET33JxWEoc3rRgvYwjhwcMib7ZbGdraXAQ==
+X-Received: by 2002:a17:907:86a0:b0:c56:cc8e:ea4a with SMTP id
+ a640c23a62f3a-c59ea7be764mr1487740166b.8.1798577847572; Tue, 29 Dec 2026
+ 12:57:27 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 14:57:26 -0600
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 20:57:26 +0000
+From: Robson Pereira <robsonapwork@gmail.com>
+In-Reply-To: <CAKcchauOj13YQLA2TGGKkcg-WY7=corb3W7Emy7JPAGZ_-xEjw@mail.gmail.com>
+References: <CAKcchauOj13YQLA2TGGKkcg-WY7=corb3W7Emy7JPAGZ_-xEjw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: 1.0 (+)
-X-Headers-End: 1xiZku-000000007h1-1TCk
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: Align --tls-groups
- behaviour of other TLS backends with OpenSSL 3.5.0
+Date: Tue, 29 Dec 2026 14:57:26 -0600
+X-Gm-Features: Aa3M54qA_-sAjZm_52eOBsB8fBJxD9o_8F3qLtPc8h9TML0fc3hTtNdmg10AHHA
+Message-ID: <CAKcchatX7T-Kb95cweZ+0_JcGJaEesBo=rpnH44DjxXvEXr5RA@mail.gmail.com>
+To: frank@lichtenheld.com
+Content-Type: multipart/mixed; boundary="000000000000b4d7430663cc09fe"
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xieGE-0000000066p-1Tfg
+Subject: Re: [Openvpn-devel] [PATCH] options: remove every pulled
+ dhcp-option from the script env
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -140,682 +141,385 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net,
- gert@greenie.muc.de
-Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============6654241663030920203=="
-X-Spam-Status: No, score=-8.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,MISSING_HEADERS,
-	SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT
-	autolearn=ham autolearn_force=no version=4.0.1
+Cc: openvpn-devel@lists.sourceforge.net
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6654241663030920203==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="ie/l4ZnJlsw="; charset=UTF-8
+--000000000000b4d7430663cc09fe
+Content-Type: multipart/alternative; boundary="000000000000b4d7420663cc09fc"
 
---ie/l4ZnJlsw=
-Content-Type: text/plain; charset=UTF-8
+--000000000000b4d7420663cc09fc
+Content-Type: text/plain; charset="UTF-8"
+
+Hi Frank,
+
+Gerrit 2438 still has the first version, without the unit test you
+asked for. Attached is v3: the same code as v2, rebased on current
+master (6124831), because v2 no longer applies with plain git apply
+after 5a746331. Same Change-Id. Could you upload it as patch set 2 when
+you have a moment?
+
+Retested on 6124831 with an ASan+UBSan build and --enable-werror (as
+before, Claude ran the tests): no warnings, clang-format clean, make
+check passes including the new test_delete_all_dhcp_fo (t_net.sh fails
+with and without the patch, as the test box has no dummy interface),
+and the server/client test still leaves only the new values after an
+update or removal, with no leak reports.
+
+FYI, GitHub PR #1224 from Dec 28 changes the same loop.
+
+Robson
+
+On Mon, Dec 21, 2026 09:05 AM, Robson Pereira <robsonapwork@gmail.com>
+wrote:
+
+> Hi Frank,
+>
+> You asked on 2438 for a unit test. v2 with one is attached, with the
+> same Change-Id.
+>
+> To make delete_all_dhcp_fo() callable from a test, I moved it unchanged
+> from options.c to options_util.c, next to the other PUSH_UPDATE helpers,
+> and declared it in options_util.h. The new test in test_misc builds an
+> env set with runs of adjacent dhcp-options, one of them at the head of
+> the list, plus entries that must stay: a foreign_option that is not a
+> dhcp-option, and a normal variable whose value looks like one. It checks
+> what is left and foreign_option_index. It runs once with an env set that
+> owns its entries, like https://www.google.com/url?q=
+> http://c2.es&source=gmail&ust=1797948199950000&sa=E, and once with a
+> gc_arena. For that,
+> test_misc now also links env_set.c, run_command.c and
+> mock_win32_execve.c, as the user_pass test does.
+>
+> I checked that the test catches both problems: with the old loop it
+> fails because an old entry is left behind, and with the new loop but
+> without the frees, LeakSanitizer reports the leak. With the fix it
+> passes under ASan. make check passes except t_net.sh (no dummy interface
+> here), cmake/ctest passes, and the server and client test from v1 still
+> shows only the new values after an update or removal.
+>
+> Regards,
+> Robson
+>
+> On Tue, Dec 15, 2026 03:53 PM, Frank Lichtenheld <frank@lichtenheld.com>
+> wrote:
+>
+>> On Mon, Dec 14, 2026 at 10:19:30AM -0600, Robson Pereira wrote:
+>> > Hi,
+>> >
+>> > This fixes GitHub #1174. When a PUSH_UPDATE replaces or removes
+>> > --dhcp-option, delete_all_dhcp_fo() skips every second foreign_option_*
+>> > in a row. The --up script that runs after the update then still gets
+>> > some of the old values: an old WINS server next to the new one, or
+>> > still there after "-dhcp-option". The removed items were also never
+>> > freed.
+>>
+>> Put into Gerrit as https://gerrit.openvpn.net/c/openvpn/+/2438
+>>
+>> Regards,
+>> --
+>>   Frank Lichtenheld
+>>
+>
+
+--000000000000b4d7420663cc09fc
+Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Arne Schwabe, Gert Doering=2E
+<html><body><div dir=3D"auto">Hi Frank,<br><br>Gerrit 2438 still has the fi=
+rst version, without the unit test you<br>asked for. Attached is v3: the sa=
+me code as v2, rebased on current<br>master (6124831), because v2 no longer=
+ applies with plain git apply<br>after 5a746331. Same Change-Id. Could you =
+upload it as patch set 2 when<br>you have a moment?<br><br>Retested on 6124=
+831 with an ASan+UBSan build and --enable-werror (as<br>before, Claude ran =
+the tests): no warnings, clang-format clean, make<br>check passes including=
+ the new test_delete_all_dhcp_fo (t_net.sh fails<br>with and without the pa=
+tch, as the test box has no dummy interface),<br>and the server/client test=
+ still leaves only the new values after an<br>update or removal, with no le=
+ak reports.<br><br>FYI, GitHub PR #1224 from Dec 28 changes the same loop.<=
+br><br>Robson<br></div></body></html><br><div class=3D"gmail_extra"><div>On=
+ Mon, Dec 21, 2026 09:05 AM, Robson Pereira &lt;<a href=3D"mailto:robsonapw=
+ork@gmail.com">robsonapwork@gmail.com</a>&gt; wrote:<br><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex"><div><div dir=3D"auto">Hi Frank,<br><br>You asked on 2438 for=
+ a unit test. v2 with one is attached, with the<br>same Change-Id.<br><br>T=
+o make delete_all_dhcp_fo() callable from a test, I moved it unchanged<br>f=
+rom options.c to options_util.c, next to the other PUSH_UPDATE helpers,<br>=
+and declared it in options_util.h. The new test in test_misc builds an<br>e=
+nv set with runs of adjacent dhcp-options, one of them at the head of<br>th=
+e list, plus entries that must stay: a foreign_option that is not a<br>dhcp=
+-option, and a normal variable whose value looks like one. It checks<br>wha=
+t is left and foreign_option_index. It runs once with an env set that<br>ow=
+ns its entries, like <a href=3D"https://www.google.com/url?q=3Dhttp://c2.es=
+&amp;source=3Dgmail&amp;ust=3D1797948199950000&amp;sa=3DE" target=3D"_blank=
+">https://www.google.com/url?q=3D<wbr>http://c2.es&amp;source=3Dgmail&amp;u=
+st=3D<wbr>1797948199950000&amp;sa=3DE</a>, and once with a gc_arena. For th=
+at,<br>test_misc now also links env_set.c, run_command.c and<br>mock_win32_=
+execve.c, as the user_pass test does.<br><br>I checked that the test catche=
+s both problems: with the old loop it<br>fails because an old entry is left=
+ behind, and with the new loop but<br>without the frees, LeakSanitizer repo=
+rts the leak. With the fix it<br>passes under ASan. make check passes excep=
+t t_net.sh (no dummy interface<br>here), cmake/ctest passes, and the server=
+ and client test from v1 still<br>shows only the new values after an update=
+ or removal.<br><br>Regards,<br>Robson</div></div><br><div class=3D"gmail_e=
+xtra"><div>On Tue, Dec 15, 2026 03:53 PM, Frank Lichtenheld &lt;<a href=3D"=
+mailto:frank@lichtenheld.com" target=3D"_blank">frank@lichtenheld.com</a>&g=
+t; wrote:<br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex">On Mon, Dec 14, 2026 at 10:19:3=
+0AM -0600, Robson Pereira wrote:<br>
+&gt; Hi,<br>
+&gt; <br>
+&gt; This fixes GitHub #1174. When a PUSH_UPDATE replaces or removes<br>
+&gt; --dhcp-option, delete_all_dhcp_fo() skips every second foreign_option_=
+*<br>
+&gt; in a row. The --up script that runs after the update then still gets<b=
+r>
+&gt; some of the old values: an old WINS server next to the new one, or<br>
+&gt; still there after &quot;-dhcp-option&quot;. The removed items were als=
+o never<br>
+&gt; freed.<br>
+<br>
+Put into Gerrit as <a href=3D"https://gerrit.openvpn.net/c/openvpn/+/2438" =
+rel=3D"noreferrer" target=3D"_blank">https://gerrit.openvpn.net/c/o<wbr>pen=
+vpn/+/2438</a><br>
+<br>
+Regards,<br>
+-- <br>
+=C2=A0 Frank Lichtenheld<br>
+</blockquote></div></div></blockquote></div></div>
 
-Hello =
-Gert Doering, 
+--000000000000b4d7420663cc09fc--
+--000000000000b4d7430663cc09fe
+Content-Type: text/x-patch; charset="UTF-8"; 
+	name="v3-0001-options-remove-every-pulled-dhcp-option-from-the-.patch"
+Content-Disposition: attachment; 
+	filename="v3-0001-options-remove-every-pulled-dhcp-option-from-the-.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: da48c86855c4f453_0.1
 
-I'd like you to reexamine a change=2E Please visit
-
-    htt=
-ps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?usp=3Demail
-
-to look at the ne=
-w patch set (#3)=2E
-
-
-Change subject: Align --tls-groups behaviour of other=
- TLS backends with OpenSSL 3=2E5=2E0
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E
-
-Align --tls-groups behaviour of other TLS backend=
-s with OpenSSL 3=2E5=2E0
-
-This now errors out on all TLS backends when an u=
-nknown group
-is specified=2E Also add support for ? to allow ignoring these=
- as with
-OpenSSL 3=2E5=2E0=2E Also ignore * as keyshare indicate for improv=
-ed
-compatibility=2E
-
-Change-Id: Ica34d9d921360af8ea7c20c299d68aab455e0d04
--=
---
-M Changes=2Emd
-M doc/man-sections/tls-options=2Erst
-M src/openvpn/ssl_mb=
-edtls=2Ec
-M src/openvpn/ssl_openssl=2Ec
-M tests/unit_tests/openvpn/test_ssl=
-=2Ec
-5 files changed, 115 insertions(+), 18 deletions(-)
-
-
-  git pull ssh:/=
-/gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/01/2501/3
-
-diff --git a/=
-Changes=2Emd b/Changes=2Emd
-index a2f2a69=2E=2E091ea1e1 100644
---- a/Change=
-s=2Emd
-+++ b/Changes=2Emd
-@@ -57,6 +57,14 @@
-   command sources `dns_vars_f=
-ile`, you can remove that, the variable is no
-   longer set=2E
- 
-+* **`tls-=
-groups` errors out with unknown groups on all TLS backends**
-+     
-+  Prev=
-iously only on OpenSSL 3=2E0+, unknown groups caused OpenVPN to 
-+  error o=
-ut=2E Now all TLS backend will use that behaviour=2E Additionally,
-+  indic=
-ating an optional group by prefixing it with ? is now also allowed
-+  on ot=
-her TLS backends and * to indicate a keyshare is ignored to improve
-+  comp=
-atibility=2E
-+
- ## Maintainer-visible changes
- 
- - The configure-time optio=
-n `--enable-debug` is no longer  available
-diff --git a/doc/man-sections/tl=
-s-options=2Erst b/doc/man-sections/tls-options=2Erst
-index 3aa710c=2E=2Ecfa=
-2eb4 100644
---- a/doc/man-sections/tls-options=2Erst
-+++ b/doc/man-sections=
-/tls-options=2Erst
-@@ -387,21 +387,31 @@
-     Set the allowed elliptic curv=
-es/groups for the TLS session=2E
-     These groups are allowed to be used i=
-n signatures and key exchange=2E
- 
-+    The default list of TLS libraries t=
-hat is used when the option is unset
-+    typically has at least one hybrid=
- PQ key-exchange
-+    like X25519MLKEM768 and multiple classical groups ena=
-bled like
-+    X25519, P-256, X448 and P-384=2E
-+
-     mbedTLS currently al=
-lows all known curves per default=2E
- 
--    OpenSSL 1=2E1+ restricts the li=
-st per default to
--    ::
--
--      "X25519:secp256r1:X448:secp521r1:secp384=
-r1"=2E
--
--    If you use certificates that use non-standard curves, you
--  =
-  might need to add them here=2E If you do not force the ecdh curve
-+    If=
- you use certificates that use non-standard curves with TLS 1=2E2, you
-+   =
- might need to add these curves here=2E If you do not force the ecdh curve
-=
-     by using ``--ecdh-curve``, the groups for ecdh will also be picked
-   =
-  from this list=2E
- 
-     OpenVPN maps the curve name ``secp256r1`` to ``p=
-rime256v1`` to allow
-     specifying the same tls-groups option for mbedTLS=
- and OpenSSL=2E
- 
-+    When compiled with OpenSSL 3=2E0+ as TLS backend, th=
-e syntax described
-+    in the OpenSSL SSL_set1_groups_list(3) manual page =
-is used for this
-+    option=2E
-+
-+    On other TLS libraries the syntax fo=
-llows the OpenSSL 3=2E5+ syntax
-+    and only accepts a list of : separated=
- groups=2E The character ? to
-+    indicate optional groups is supported as=
- well=2E The * character to
-+    indicate a keyshare is ignored and the use=
- of / and - is unsupported=2E
-+    OpenSSL supports the ? prefix since 3=2E=
-4 and the * prefix since 3=2E5=2E
-+
-     Warning: this option not only affe=
-cts elliptic curve certificates
-     but also the key exchange in TLS 1=2E3=
- and using this option improperly
-     will disable TLS 1=2E3=2E
-diff --git=
- a/src/openvpn/ssl_mbedtls=2Ec b/src/openvpn/ssl_mbedtls=2Ec
-index b679fb7=
-=2E=2E7627a11 100644
---- a/src/openvpn/ssl_mbedtls=2Ec
-+++ b/src/openvpn/ss=
-l_mbedtls=2Ec
-@@ -344,10 +344,35 @@
-     const char *token;
-     while ((to=
-ken =3D strsep(&tmp_groups, ":")))
-     {
--        const mbedtls_ecp_curve_=
-info *ci =3D mbedtls_ecp_curve_info_from_name(token);
--        if (!ci)
-+  =
-      bool optional =3D false;
-+        const char *group =3D token;
-+
-+   =
-     if (group[0] =3D=3D '*')
-         {
--            msg(M_WARN, "Warning =
-unknown curve/group specified: %s", token);
-+            /* ignore keyshare=
- indicator when first character */
-+            group++;
-+        }
-+
-+    =
-    if (group[0] =3D=3D '?')
-+        {
-+            optional =3D true;
-+  =
-          group++;
-+        }
-+
-+        if (group[0] =3D=3D '*')
-+        =
-{
-+            /* ignore keyshare indicator also in the case of ?* */
-+    =
-        group++;
-+        }
-+
-+        const mbedtls_ecp_curve_info *ci =3D=
- mbedtls_ecp_curve_info_from_name(group);
-+        if (!ci && optional)
-+  =
-      {
-+            msg(M_WARN, "Warning: ignoring unknown optional curve/=
-group: %s", token);
-+        }
-+        else if (!ci && !optional)
-+       =
- {
-+            msg(M_FATAL, "Error: unknown curve/group specified: %s", to=
-ken);
-         }
-         else
-         {
-diff --git a/src/openvpn/ssl_open=
-ssl=2Ec b/src/openvpn/ssl_openssl=2Ec
-index 41ec9c3=2E=2E471a493 100644
----=
- a/src/openvpn/ssl_openssl=2Ec
-+++ b/src/openvpn/ssl_openssl=2Ec
-@@ -543,15=
- +543,41 @@
-     const char *token;
-     while ((token =3D strsep(&tmp_grou=
-ps, ":")))
-     {
--        if (streq(token, "secp256r1"))
--        {
--     =
-       token =3D "prime256v1";
--        }
--        int nid =3D OBJ_sn2nid(t=
-oken);
-+        const char *group =3D token;
-+        bool optional =3D fal=
-se;
- 
--        if (nid =3D=3D 0)
-+        if (group[0] =3D=3D '*')
-        =
- {
--            msg(M_WARN, "Warning unknown curve/group specified: %s", to=
-ken);
-+            /* ignore keyshare indicator when first character */
-+  =
-          group++;
-+        }
-+
-+        if (group[0] =3D=3D '?')
-+        =
-{
-+            optional =3D true;
-+            group++;
-+        }
-+
-+     =
-   if (group[0] =3D=3D '*')
-+        {
-+            /* ignore keyshare indi=
-cator also in the case of ?* */
-+            group++;
-+        }
-+
-+       =
- if (streq(group, "secp256r1"))
-+        {
-+            group =3D "prime256=
-v1";
-+        }
-+
-+        int nid =3D OBJ_sn2nid(group);
-+
-+        if (ni=
-d =3D=3D 0 && optional)
-+        {
-+            msg(M_WARN, "Warning: Ignor=
-ing optional unknown curve/group: %s", token);
-+        }
-+        else if =
-(nid =3D=3D 0 && !optional)
-+        {
-+            msg(M_FATAL, "Error: un=
-known curve/group specified: %s", token);
-         }
-         else
-        =
- {
-diff --git a/tests/unit_tests/openvpn/test_ssl=2Ec b/tests/unit_tests/op=
-envpn/test_ssl=2Ec
-index 9a28a9d=2E=2E327e002 100644
---- a/tests/unit_tests=
-/openvpn/test_ssl=2Ec
-+++ b/tests/unit_tests/openvpn/test_ssl=2Ec
-@@ -1145,=
-6 +1145,33 @@
-     gc_free(&gc);
- }
- 
-+
-+static void
-+test_set_tls_groups(v=
-oid **state)
-+{
-+    struct tls_root_ctx ctx =3D { 0 };
-+
-+    tls_ctx_new(=
-&ctx);
-+
-+    /* An invalid group should be ignored, OpenSSL needs 3=2E4=2E=
-0+ to understand ? */
-+#if !(defined(OPENSSL_VERSION) && OPENSSL_VERSION_NU=
-MBER < 0x30400000L && OPENSSL_VERSION_NUMBER >=3D 0x30000000L)
-+    tls_ctx=
-_set_tls_groups(&ctx, "secp384r1:?nonvalid");
-+    tls_ctx_set_tls_groups(&=
-ctx, "?secp521r1");
-+#endif
-+
-+    /* These variants should also work, Open=
-SSL needs 3=2E5=2E0+ to understand * */
-+#if !(defined(OPENSSL_VERSION) && =
-OPENSSL_VERSION_NUMBER < 0x30500000L && OPENSSL_VERSION_NUMBER >=3D 0x30000=
-000L)
-+    tls_ctx_set_tls_groups(&ctx, "*secp384r1:X25519");
-+#endif
-+    =
-tls_ctx_set_tls_groups(&ctx, "secp521r1");
-+
-+    /* This should cause a M_=
-FATAL error message */
-+    expect_assert_failure(tls_ctx_set_tls_groups(&c=
-tx, "secp384r1:nonvalid"));
-+
-+    tls_ctx_free(&ctx);
-+}
-+
-+
- int
- main(vo=
-id)
- {
-@@ -1178,7 +1205,8 @@
-         cmocka_unit_test(test_parse_acc_param=
-eters),
-         cmocka_unit_test(test_acc_common_protocols),
-         cmoc=
-ka_unit_test(test_acc_send_message),
--        cmocka_unit_test(test_list_in=
-tersection)
-+        cmocka_unit_test(test_list_intersection),
-+        cmo=
-cka_unit_test(test_set_tls_groups)
-     };
- 
- #if defined(ENABLE_CRYPTO_OPE=
-NSSL)
-
--- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?u=
-sp=3Demail
-To unsubscribe, or for help writing mail filters, visit https://=
-gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
-
-Gerrit-MessageType: newpatchse=
-t
-Gerrit-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Change-Id: Ica34d9d9=
-21360af8ea7c20c299d68aab455e0d04
-Gerrit-Change-Number: 2501
-Gerrit-PatchSet=
-: 3
-Gerrit-Owner: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-Reviewer=
-: Gert Doering <gert@greenie=2Emuc=2Ede>
-Gerrit-CC: openvpn-devel <openvpn-=
-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openv=
-pn@rfc2549=2Eorg>
-Gerrit-Attention: Gert Doering <gert@greenie=2Emuc=2Ede>
-
---ie/l4ZnJlsw=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Arne Schwabe, Gert Doering=2E </p>
-<p>Arne Schwabe <s=
-trong>uploaded patch set #3</strong> to this change=2E</p><p><a href=3D"htt=
-ps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?usp=3Demail">View Change</a></=
-p><pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-sp=
-ace: pre-wrap;">Align --tls-groups behaviour of other TLS backends with Ope=
-nSSL 3=2E5=2E0<br><br>This now errors out on all TLS backends when an unkno=
-wn group<br>is specified=2E Also add support for ? to allow ignoring these =
-as with<br>OpenSSL 3=2E5=2E0=2E Also ignore * as keyshare indicate for impr=
-oved<br>compatibility=2E<br><br>Change-Id: Ica34d9d921360af8ea7c20c299d68aa=
-b455e0d04<br>---<br>M Changes=2Emd<br>M doc/man-sections/tls-options=2Erst<=
-br>M src/openvpn/ssl_mbedtls=2Ec<br>M src/openvpn/ssl_openssl=2Ec<br>M test=
-s/unit_tests/openvpn/test_ssl=2Ec<br>5 files changed, 115 insertions(+), 18=
- deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: mono=
-space,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2E=
-net:29418/openvpn refs/changes/01/2501/3</pre><pre style=3D"font-family: mo=
-nospace,monospace; white-space: pre-wrap;"><span>diff --git a/Changes=2Emd =
-b/Changes=2Emd</span><br><span>index a2f2a69=2E=2E091ea1e1 100644</span><br=
-><span>--- a/Changes=2Emd</span><br><span>+++ b/Changes=2Emd</span><br><spa=
-n>@@ -57,6 +57,14 @@</span><br><span>   command sources `dns_vars_file`, yo=
-u can remove that, the variable is no</span><br><span>   longer set=2E</spa=
-n><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+* **`t=
-ls-groups` errors out with unknown groups on all TLS backends**</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+     </span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+  Previously only on OpenSSL 3=2E0+, unknown =
-groups caused OpenVPN to </span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+  error out=2E Now all TLS backend will use that behaviour=2E Additio=
-nally,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  indicating =
-an optional group by prefixing it with ? is now also allowed</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+  on other TLS backends and * to i=
-ndicate a keyshare is ignored to improve</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+  compatibility=2E</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span> ## Maintainer-visible changes</span><=
-br><span> </span><br><span> - The configure-time option `--enable-debug` is=
- no longer  available</span><br><span>diff --git a/doc/man-sections/tls-opt=
-ions=2Erst b/doc/man-sections/tls-options=2Erst</span><br><span>index 3aa71=
-0c=2E=2Ecfa2eb4 100644</span><br><span>--- a/doc/man-sections/tls-options=
-=2Erst</span><br><span>+++ b/doc/man-sections/tls-options=2Erst</span><br><=
-span>@@ -387,21 +387,31 @@</span><br><span>     Set the allowed elliptic cu=
-rves/groups for the TLS session=2E</span><br><span>     These groups are al=
-lowed to be used in signatures and key exchange=2E</span><br><span> </span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    The default list of TL=
-S libraries that is used when the option is unset</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+    typically has at least one hybrid PQ key-=
-exchange</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    like X2=
-5519MLKEM768 and multiple classical groups enabled like</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+    X25519, P-256, X448 and P-384=2E</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span>     =
-mbedTLS currently allows all known curves per default=2E</span><br><span> <=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    OpenSSL 1=2E1+ res=
-tricts the list per default to</span><br><span style=3D"color: hsl(0, 100%,=
- 40%);">-    ::</span><br><span style=3D"color: hsl(0, 100%, 40%);">-</span=
-><br><span style=3D"color: hsl(0, 100%, 40%);">-      &quot;X25519:secp256r=
-1:X448:secp521r1:secp384r1&quot;=2E</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    If =
-you use certificates that use non-standard curves, you</span><br><span styl=
-e=3D"color: hsl(0, 100%, 40%);">-    might need to add them here=2E If you =
-do not force the ecdh curve</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+    If you use certificates that use non-standard curves with TLS 1=
-=2E2, you</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    might =
-need to add these curves here=2E If you do not force the ecdh curve</span><=
-br><span>     by using ``--ecdh-curve``, the groups for ecdh will also be p=
-icked</span><br><span>     from this list=2E</span><br><span> </span><br><s=
-pan>     OpenVPN maps the curve name ``secp256r1`` to ``prime256v1`` to all=
-ow</span><br><span>     specifying the same tls-groups option for mbedTLS a=
-nd OpenSSL=2E</span><br><span> </span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+    When compiled with OpenSSL 3=2E0+ as TLS backend, the synta=
-x described</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    in t=
-he OpenSSL SSL_set1_groups_list(3) manual page is used for this</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+    option=2E</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    On other TLS libraries the syntax follows the OpenSS=
-L 3=2E5+ syntax</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-and only accepts a list of : separated groups=2E The character ? to</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    indicate optional group=
-s is supported as well=2E The * character to</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    indicate a keyshare is ignored and the use of =
-/ and - is unsupported=2E</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    OpenSSL supports the ? prefix since 3=2E4 and the * prefix since =
-3=2E5=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br>=
-<span>     Warning: this option not only affects elliptic curve certificate=
-s</span><br><span>     but also the key exchange in TLS 1=2E3 and using thi=
-s option improperly</span><br><span>     will disable TLS 1=2E3=2E</span><b=
-r><span>diff --git a/src/openvpn/ssl_mbedtls=2Ec b/src/openvpn/ssl_mbedtls=
-=2Ec</span><br><span>index b679fb7=2E=2E7627a11 100644</span><br><span>--- =
-a/src/openvpn/ssl_mbedtls=2Ec</span><br><span>+++ b/src/openvpn/ssl_mbedtls=
-=2Ec</span><br><span>@@ -344,10 +344,35 @@</span><br><span>     const char =
-*token;</span><br><span>     while ((token =3D strsep(&amp;tmp_groups, &quo=
-t;:&quot;)))</span><br><span>     {</span><br><span style=3D"color: hsl(0, =
-100%, 40%);">-        const mbedtls_ecp_curve_info *ci =3D mbedtls_ecp_curv=
-e_info_from_name(token);</span><br><span style=3D"color: hsl(0, 100%, 40%);=
-">-        if (!ci)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-        bool optional =3D false;</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+        const char *group =3D token;</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+        if (group[0] =3D=3D &#39;*&#39;)</span><br><span>       =
-  {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-            msg(M_=
-WARN, &quot;Warning unknown curve/group specified: %s&quot;, token);</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+            /* ignore keys=
-hare indicator when first character */</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+            group++;</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        i=
-f (group[0] =3D=3D &#39;?&#39;)</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+            optional =3D true;</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+            group++;</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (gro=
-up[0] =3D=3D &#39;*&#39;)</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-        /* ignore keyshare indicator also in the case of ?* */</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+        const mbedtls_ecp_curve_info *ci =3D mbedtls_ecp_cur=
-ve_info_from_name(group);</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        if (!ci &amp;&amp; optional)</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+            msg(M_WARN, &quot;Warning: ignoring unknown option=
-al curve/group: %s&quot;, token);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+        else if (!ci &amp;&amp; !optional)</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+            msg(M_FATAL, &quot;Error: unknown curve/group =
-specified: %s&quot;, token);</span><br><span>         }</span><br><span>   =
-      else</span><br><span>         {</span><br><span>diff --git a/src/open=
-vpn/ssl_openssl=2Ec b/src/openvpn/ssl_openssl=2Ec</span><br><span>index 41e=
-c9c3=2E=2E471a493 100644</span><br><span>--- a/src/openvpn/ssl_openssl=2Ec<=
-/span><br><span>+++ b/src/openvpn/ssl_openssl=2Ec</span><br><span>@@ -543,1=
-5 +543,41 @@</span><br><span>     const char *token;</span><br><span>     w=
-hile ((token =3D strsep(&amp;tmp_groups, &quot;:&quot;)))</span><br><span> =
-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        if (stre=
-q(token, &quot;secp256r1&quot;))</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-        {</span><br><span style=3D"color: hsl(0, 100%, 40%);">- =
-           token =3D &quot;prime256v1&quot;;</span><br><span style=3D"color=
-: hsl(0, 100%, 40%);">-        }</span><br><span style=3D"color: hsl(0, 100=
-%, 40%);">-        int nid =3D OBJ_sn2nid(token);</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+        const char *group =3D token;</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+        bool optional =3D fa=
-lse;</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--        if (nid =3D=3D 0)</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+        if (group[0] =3D=3D &#39;*&#39;)</span><br><span>         {<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-            msg(M_WARN=
-, &quot;Warning unknown curve/group specified: %s&quot;, token);</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+            /* ignore keyshare=
- indicator when first character */</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+            group++;</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (g=
-roup[0] =3D=3D &#39;?&#39;)</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-          optional =3D true;</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+            group++;</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if (group[0=
-] =3D=3D &#39;*&#39;)</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
-    /* ignore keyshare indicator also in the case of ?* */</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+            group++;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+        if (streq(group, &quot;secp256r1&quot;))</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+            group =3D &quot;prime256v1&quot;;=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        int nid =3D OBJ_sn2nid(group);</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+        if (nid =3D=3D 0 &amp;&amp; optional)</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        {</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+            msg(M_WARN, &quot;Wa=
-rning: Ignoring optional unknown curve/group: %s&quot;, token);</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+        else if (nid =3D=3D 0 &amp;&amp; =
-!optional)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        {=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            msg(M_F=
-ATAL, &quot;Error: unknown curve/group specified: %s&quot;, token);</span><=
-br><span>         }</span><br><span>         else</span><br><span>         =
-{</span><br><span>diff --git a/tests/unit_tests/openvpn/test_ssl=2Ec b/test=
-s/unit_tests/openvpn/test_ssl=2Ec</span><br><span>index 9a28a9d=2E=2E327e00=
-2 100644</span><br><span>--- a/tests/unit_tests/openvpn/test_ssl=2Ec</span>=
-<br><span>+++ b/tests/unit_tests/openvpn/test_ssl=2Ec</span><br><span>@@ -1=
-145,6 +1145,33 @@</span><br><span>     gc_free(&amp;gc);</span><br><span> }=
-</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+test_set_tls_groups(void **s=
-tate)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    struct tls_root_ctx ctx =3D =
-{ 0 };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_new(&amp;ctx);</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+    /* An invalid group should be ignored, O=
-penSSL needs 3=2E4=2E0+ to understand ? */</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+#if !(defined(OPENSSL_VERSION) &amp;&amp; OPENSSL_VE=
-RSION_NUMBER &lt; 0x30400000L &amp;&amp; OPENSSL_VERSION_NUMBER &gt;=3D 0x3=
-0000000L)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    tls_ct=
-x_set_tls_groups(&amp;ctx, &quot;secp384r1:?nonvalid&quot;);</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_set_tls_groups(&amp;ct=
-x, &quot;?secp521r1&quot;);</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
-n><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* These variants sh=
-ould also work, OpenSSL needs 3=2E5=2E0+ to understand * */</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+#if !(defined(OPENSSL_VERSION) &amp=
-;&amp; OPENSSL_VERSION_NUMBER &lt; 0x30500000L &amp;&amp; OPENSSL_VERSION_N=
-UMBER &gt;=3D 0x30000000L)</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+    tls_ctx_set_tls_groups(&amp;ctx, &quot;*secp384r1:X25519&quot;);=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    tls_ctx_set_tls_groups(&amp;=
-ctx, &quot;secp521r1&quot;);</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /* Thi=
-s should cause a M_FATAL error message */</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+    expect_assert_failure(tls_ctx_set_tls_groups(&amp=
-;ctx, &quot;secp384r1:nonvalid&quot;));</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+    tls_ctx_free(&amp;ctx);</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> int</span>=
-<br><span> main(void)</span><br><span> {</span><br><span>@@ -1178,7 +1205,8=
- @@</span><br><span>         cmocka_unit_test(test_parse_acc_parameters),</=
-span><br><span>         cmocka_unit_test(test_acc_common_protocols),</span>=
-<br><span>         cmocka_unit_test(test_acc_send_message),</span><br><span=
- style=3D"color: hsl(0, 100%, 40%);">-        cmocka_unit_test(test_list_in=
-tersection)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
-cmocka_unit_test(test_list_intersection),</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+        cmocka_unit_test(test_set_tls_groups)</span><=
-br><span>     };</span><br><span> </span><br><span> #if defined(ENABLE_CRYP=
-TO_OPENSSL)</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2501?usp=3Demail">change 2501</a>=2E To unsubscrib=
-e, or for help writing mail filters, visit <a href=3D"https://gerrit=2Eopen=
-vpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=
-=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" it=
-emtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2501?usp=3Demail"/><meta itemprop=
-=3D"name" content=3D"View Change"/></div></div>
-
-<div style=3D"display:none=
-"> Gerrit-MessageType: newpatchset </div>
-<div style=3D"display:none"> Gerr=
-it-Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: mast=
-er </div>
-<div style=3D"display:none"> Gerrit-Change-Id: Ica34d9d921360af8e=
-a7c20c299d68aab455e0d04 </div>
-<div style=3D"display:none"> Gerrit-Change-N=
-umber: 2501 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 3 </div>
-<=
-div style=3D"display:none"> Gerrit-Owner: Arne Schwabe &lt;arne-openvpn@rfc=
-2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Gert Do=
-ering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
-<div style=3D"display:none"> G=
-errit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </d=
-iv>
-<div style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-op=
-envpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-Attentio=
-n: Gert Doering &lt;gert@greenie=2Emuc=2Ede&gt; </div>
-
-</body></html>
---ie/l4ZnJlsw=--
-
-
---===============6654241663030920203==
+RnJvbSAwNGZlYjA3ZDEzNzhjZjAzOWVkNDAyODgwNThlNmIzODBiYzMyZjcwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2Jzb24gUGVyZWlyYSA8cm9ic29uYXB3b3JrQGdtYWlsLmNv
+bT4KRGF0ZTogTW9uLCAxNCBEZWMgMjAyNiAxNTozNjowMCArMDAwMApTdWJqZWN0OiBbUEFUQ0gg
+djNdIG9wdGlvbnM6IHJlbW92ZSBldmVyeSBwdWxsZWQgZGhjcC1vcHRpb24gZnJvbSB0aGUgc2Ny
+aXB0CiBlbnYKCmRlbGV0ZV9hbGxfZGhjcF9mbygpIG1vdmVkICJwcmV2IiB0byB0aGUgY3VycmVu
+dCBpdGVtIGV2ZW4gYWZ0ZXIgaXQKaGFkIHVubGlua2VkIHRoYXQgaXRlbS4gV2hlbiB0d28gZm9y
+ZWlnbl9vcHRpb25fKiBlbnRyaWVzIHdpdGggYQpkaGNwLW9wdGlvbiBzYXQgbmV4dCB0byBlYWNo
+IG90aGVyIGluIHRoZSBlbnYgbGlzdCwgdGhlIHNlY29uZCBvbmUgd2FzCiJ1bmxpbmtlZCIgZnJv
+bSB0aGUgYWxyZWFkeSByZW1vdmVkIGZpcnN0IG9uZSwgc28gaXQgc3RheWVkIGluIHRoZQpsaXN0
+IHdoaWxlIGZvcmVpZ25fb3B0aW9uX2luZGV4IHdhcyBzdGlsbCBkZWNyZW1lbnRlZCBmb3IgaXQu
+CgpUaGlzIHJ1bnMgd2hlbiBhIFBVU0hfVVBEQVRFIHJlcGxhY2VzIG9yIHJlbW92ZXMgLS1kaGNw
+LW9wdGlvbi4gVGhlCi0tdXAgc2NyaXB0IHRoYXQgcnVucyBhZnRlciB0aGUgdXBkYXRlIHRoZW4g
+c3RpbGwgc2VlcyBzb21lIG9mIHRoZSBvbGQKdmFsdWVzLCBhbmQgbmV3IGVudHJpZXMgcmV1c2Ug
+dGhlIGxvdyBudW1iZXJzLCBzbyBvbGQgYW5kIG5ldyB2YWx1ZXMKZ2V0IG1peGVkLiBXaXRoCgog
+IHB1c2ggImRoY3Atb3B0aW9uIFdJTlMgMTAuMTc0LjAuNTMiCiAgcHVzaCAiZGhjcC1vcHRpb24g
+V0lOUyAxMC4xNzQuMC41NCIKICBwdXNoICJkaGNwLW9wdGlvbiBOVFAgMTAuMTc0LjAuNTUiCgph
+IGxhdGVyIFBVU0hfVVBEQVRFIG9mICJkaGNwLW9wdGlvbiBXSU5TIDEwLjE3NC4wLjk5IiBtYWRl
+IHRoZSBjbGllbnQKcGFzcyAiZm9yZWlnbl9vcHRpb25fMT1kaGNwLW9wdGlvbiBXSU5TIDEwLjE3
+NC4wLjk5IiBhbmQKImZvcmVpZ25fb3B0aW9uXzI9ZGhjcC1vcHRpb24gV0lOUyAxMC4xNzQuMC41
+NCIgdG8gLS11cC4gQWZ0ZXIgYQoiLWRoY3Atb3B0aW9uIiB1cGRhdGUsIGZvcmVpZ25fb3B0aW9u
+XzIgd2l0aCB0aGUgb2xkIFdJTlMgc2VydmVyIHdhcwpzdGlsbCBwYXNzZWQuCgpXYWxrIHRoZSBs
+aXN0IHdpdGggYSBwb2ludGVyIHRvIHRoZSBsaW5rIGluc3RlYWQsIGFuZCBvbmx5IGFkdmFuY2Ug
+aXQKcGFzdCBpdGVtcyB0aGF0IGFyZSBrZXB0LiBBbHNvIGZyZWUgdGhlIHJlbW92ZWQgaXRlbXMg
+d2hlbiB0aGUgZW52IHNldApvd25zIHRoZW0gKGdjID09IE5VTEwsIGFzIGZvciBjLT5jMi5lcyks
+IGxpa2UgZW52X3NldF9kZWwoKSBkb2VzOyB0aGV5CnVzZWQgdG8gYmUgbGVha2VkIG9uIGV2ZXJ5
+IHVwZGF0ZS4KCk1vdmUgdGhlIGZ1bmN0aW9uIHRvIG9wdGlvbnNfdXRpbC5jIHNvIHRoYXQgYSB1
+bml0IHRlc3QgaW4gdGVzdF9taXNjCmNhbiBjYWxsIGl0LiBUaGUgdGVzdCByZW1vdmVzIHJ1bnMg
+b2YgYWRqYWNlbnQgZGhjcC1vcHRpb25zLCBpbmNsdWRpbmcKb25lIGF0IHRoZSBoZWFkIG9mIHRo
+ZSBsaXN0LCBrZWVwcyBldmVyeXRoaW5nIGVsc2UsIGFuZCBydW5zIHdpdGggYW4KZW52IHNldCB0
+aGF0IG93bnMgaXRzIGVudHJpZXMgYW5kIHdpdGggb25lIHRoYXQgdXNlcyBhIGdjX2FyZW5hLiBX
+aXRoCnRoZSBvbGQgbG9vcCBpdCBmYWlsczsgd2l0aG91dCB0aGUgZnJlZXMsIExlYWtTYW5pdGl6
+ZXIgcmVwb3J0cyB0aGUKbGVhay4KCkFsc28gdGVzdGVkIHdpdGggYSBzZXJ2ZXIgYW5kIGNsaWVu
+dCBvbiAxMjcuMC4wLjEgYW5kIGFuIC0tdXAgc2NyaXB0CnRoYXQgbG9ncyBmb3JlaWduX29wdGlv
+bl8qOiBhZnRlciB0aGUgdXBkYXRlIG9ubHkgdGhlIG5ldyB2YWx1ZXMgYXJlCmxlZnQsIGZvciB1
+cGRhdGUgYW5kIGZvciByZW1vdmFsLCBhbmQgYW4gQVNhbiBidWlsZCByZXBvcnRzIG5vIGxlYWtz
+LgoKR2l0SHViOiBjbG9zZXMgT3BlblZQTi9vcGVudnBuIzExNzQKQXNzaXN0ZWQtYnk6IENsYXVk
+ZSBDb2RlOmNsYXVkZS1vcHVzLTUtNQpDaGFuZ2UtSWQ6IEkxNjZmN2E5N2YyMWI3ZTYyNjU5NTdj
+ZTAzYmZjNzhiNmZhNGU1MWUzClNpZ25lZC1vZmYtYnk6IFJvYnNvbiBQZXJlaXJhIDxyb2Jzb25h
+cHdvcmtAZ21haWwuY29tPgotLS0KIENNYWtlTGlzdHMudHh0ICAgICAgICAgICAgICAgICAgICAg
+ICB8ICAzICsKIHNyYy9vcGVudnBuL29wdGlvbnMuYyAgICAgICAgICAgICAgICB8IDM1ICstLS0t
+LS0tLS0tCiBzcmMvb3BlbnZwbi9vcHRpb25zX3V0aWwuYyAgICAgICAgICAgfCAzOSArKysrKysr
+KysrKysKIHNyYy9vcGVudnBuL29wdGlvbnNfdXRpbC5oICAgICAgICAgICB8IDE2ICsrKysrCiB0
+ZXN0cy91bml0X3Rlc3RzL29wZW52cG4vTWFrZWZpbGUuYW0gfCAgMyArCiB0ZXN0cy91bml0X3Rl
+c3RzL29wZW52cG4vdGVzdF9taXNjLmMgfCA5MSArKysrKysrKysrKysrKysrKysrKysrKysrKyst
+CiA2IGZpbGVzIGNoYW5nZWQsIDE1MiBpbnNlcnRpb25zKCspLCAzNSBkZWxldGlvbnMoLSkKCmRp
+ZmYgLS1naXQgYS9DTWFrZUxpc3RzLnR4dCBiL0NNYWtlTGlzdHMudHh0CmluZGV4IDk3YWE4MWIy
+Li4wN2QwZjBiMSAxMDA2NDQKLS0tIGEvQ01ha2VMaXN0cy50eHQKKysrIGIvQ01ha2VMaXN0cy50
+eHQKQEAgLTg3NSwxMSArODc1LDE0IEBAIGlmIChCVUlMRF9URVNUSU5HKQogCiAgICAgdGFyZ2V0
+X3NvdXJjZXModGVzdF9taXNjIFBSSVZBVEUKICAgICAgICAgdGVzdHMvdW5pdF90ZXN0cy9vcGVu
+dnBuL21vY2tfZ2V0X3JhbmRvbS5jCisgICAgICAgIHRlc3RzL3VuaXRfdGVzdHMvb3BlbnZwbi9t
+b2NrX3dpbjMyX2V4ZWN2ZS5jCiAgICAgICAgIHRlc3RzL3VuaXRfdGVzdHMvb3BlbnZwbi90ZXN0
+X3NjaGVkdWxlLmMKKyAgICAgICAgc3JjL29wZW52cG4vZW52X3NldC5jCiAgICAgICAgIHNyYy9v
+cGVudnBuL29wdGlvbnNfdXRpbC5jCiAgICAgICAgIHNyYy9vcGVudnBuL290aW1lLmMKICAgICAg
+ICAgc3JjL29wZW52cG4vc3NsX3V0aWwuYwogICAgICAgICBzcmMvb3BlbnZwbi9saXN0LmMKKyAg
+ICAgICAgc3JjL29wZW52cG4vcnVuX2NvbW1hbmQuYwogICAgICAgICBzcmMvb3BlbnZwbi9zZXNz
+aW9uX2lkLmMKICAgICAgICAgc3JjL29wZW52cG4vc2NoZWR1bGUuYwogICAgICAgICBzcmMvb3Bl
+bnZwbi9zaXBoYXNoLmgKZGlmZiAtLWdpdCBhL3NyYy9vcGVudnBuL29wdGlvbnMuYyBiL3NyYy9v
+cGVudnBuL29wdGlvbnMuYwppbmRleCA2OGQ4MDYyOC4uMmRmMDA4MWMgMTAwNjQ0Ci0tLSBhL3Ny
+Yy9vcGVudnBuL29wdGlvbnMuYworKysgYi9zcmMvb3BlbnZwbi9vcHRpb25zLmMKQEAgLTEwMTIs
+MzkgKzEwMTIsNiBAQCBzZXRlbnZfZm9yZWlnbl9vcHRpb24oc3RydWN0IG9wdGlvbnMgKm8sIGNv
+bnN0IGNoYXIgKm9wdGlvbiwgY29uc3QgY2hhciAqdmFsdWUsCiAgICAgZ2NfZnJlZSgmZ2MpOwog
+fQogCi0jaWYgIWRlZmluZWQoVEFSR0VUX0FORFJPSUQpCi1zdGF0aWMgdm9pZAotZGVsZXRlX2Fs
+bF9kaGNwX2ZvKHN0cnVjdCBvcHRpb25zICpvLCBzdHJ1Y3QgZW52X2l0ZW0gKipsaXN0KQotewot
+ICAgIHN0cnVjdCBlbnZfaXRlbSAqY3VycmVudCwgKnByZXY7Ci0KLSAgICBBU1NFUlQobGlzdCk7
+Ci0KLSAgICBmb3IgKGN1cnJlbnQgPSAqbGlzdCwgcHJldiA9IE5VTEw7IGN1cnJlbnQgIT0gTlVM
+TDsgY3VycmVudCA9IGN1cnJlbnQtPm5leHQpCi0gICAgewotICAgICAgICBpZiAoIXN0cm5jbXAo
+Y3VycmVudC0+c3RyaW5nLCAiZm9yZWlnbl9vcHRpb25fIiwgc2l6ZW9mKCJmb3JlaWduX29wdGlv
+bl8iKSAtIDEpKQotICAgICAgICB7Ci0gICAgICAgICAgICBjb25zdCBjaGFyICp0bXBfdmFsdWUg
+PSBzdHJjaHIoY3VycmVudC0+c3RyaW5nLCAnPScpOwotICAgICAgICAgICAgaWYgKHRtcF92YWx1
+ZSAmJiArK3RtcF92YWx1ZSkKLSAgICAgICAgICAgIHsKLSAgICAgICAgICAgICAgICBpZiAoIXN0
+cm5jbXAodG1wX3ZhbHVlLCAiZGhjcC1vcHRpb24gIiwgc2l6ZW9mKCJkaGNwLW9wdGlvbiAiKSAt
+IDEpKQotICAgICAgICAgICAgICAgIHsKLSAgICAgICAgICAgICAgICAgICAgaWYgKHByZXYpCi0g
+ICAgICAgICAgICAgICAgICAgIHsKLSAgICAgICAgICAgICAgICAgICAgICAgIHByZXYtPm5leHQg
+PSBjdXJyZW50LT5uZXh0OwotICAgICAgICAgICAgICAgICAgICB9Ci0gICAgICAgICAgICAgICAg
+ICAgIGVsc2UKLSAgICAgICAgICAgICAgICAgICAgewotICAgICAgICAgICAgICAgICAgICAgICAg
+Kmxpc3QgPSBjdXJyZW50LT5uZXh0OwotICAgICAgICAgICAgICAgICAgICB9Ci0gICAgICAgICAg
+ICAgICAgICAgIG8tPmZvcmVpZ25fb3B0aW9uX2luZGV4LS07Ci0gICAgICAgICAgICAgICAgfQot
+ICAgICAgICAgICAgfQotICAgICAgICB9Ci0gICAgICAgIHByZXYgPSBjdXJyZW50OwotICAgIH0K
+LX0KLSNlbmRpZiAvKiBpZiAhZGVmaW5lZChUQVJHRVRfQU5EUk9JRCkgKi8KIAogI2VuZGlmIC8q
+IGlmbmRlZiBfV0lOMzIgKi8KIApAQCAtMzY1Miw3ICszNjE5LDcgQEAgcmVzZXRfZGhjcF9vcHRp
+b25zKHN0cnVjdCBvcHRpb25zICpvcHRpb25zLCBzdHJ1Y3QgZW52X3NldCAqZXMpCiAgICAgby0+
+aHR0cF9wcm94eSA9IE5VTEw7CiAjZW5kaWYKICNlbHNlICAvKiBpZiBkZWZpbmVkKF9XSU4zMikg
+fHwgZGVmaW5lZChUQVJHRVRfQU5EUk9JRCkgKi8KLSAgICBkZWxldGVfYWxsX2RoY3BfZm8ob3B0
+aW9ucywgJmVzLT5saXN0KTsKKyAgICBkZWxldGVfYWxsX2RoY3BfZm8ob3B0aW9ucywgZXMpOwog
+I2VuZGlmIC8qIGlmIGRlZmluZWQoX1dJTjMyKSB8fCBkZWZpbmVkKFRBUkdFVF9BTkRST0lEKSAq
+LwogfQogCmRpZmYgLS1naXQgYS9zcmMvb3BlbnZwbi9vcHRpb25zX3V0aWwuYyBiL3NyYy9vcGVu
+dnBuL29wdGlvbnNfdXRpbC5jCmluZGV4IGZiZjJiZWQxLi4wNGE4NjI3MiAxMDA2NDQKLS0tIGEv
+c3JjL29wZW52cG4vb3B0aW9uc191dGlsLmMKKysrIGIvc3JjL29wZW52cG4vb3B0aW9uc191dGls
+LmMKQEAgLTMwNCwzICszMDQsNDIgQEAgYXBwbHlfcHVsbF9maWx0ZXIoY29uc3Qgc3RydWN0IG9w
+dGlvbnMgKm8sIGNoYXIgKmxpbmUpCiAgICAgfQogICAgIHJldHVybiB0cnVlOwogfQorCisjaWYg
+IWRlZmluZWQoX1dJTjMyKSAmJiAhZGVmaW5lZChUQVJHRVRfQU5EUk9JRCkKK3ZvaWQKK2RlbGV0
+ZV9hbGxfZGhjcF9mbyhzdHJ1Y3Qgb3B0aW9ucyAqbywgc3RydWN0IGVudl9zZXQgKmVzKQorewor
+ICAgIEFTU0VSVChlcyk7CisKKyAgICBzdHJ1Y3QgZW52X2l0ZW0gKipsaW5rID0gJmVzLT5saXN0
+OworCisgICAgd2hpbGUgKCpsaW5rKQorICAgIHsKKyAgICAgICAgc3RydWN0IGVudl9pdGVtICpj
+dXJyZW50ID0gKmxpbms7CisgICAgICAgIGNvbnN0IGNoYXIgKnZhbHVlID0gTlVMTDsKKworICAg
+ICAgICBpZiAoIXN0cm5jbXAoY3VycmVudC0+c3RyaW5nLCAiZm9yZWlnbl9vcHRpb25fIiwgc2l6
+ZW9mKCJmb3JlaWduX29wdGlvbl8iKSAtIDEpKQorICAgICAgICB7CisgICAgICAgICAgICB2YWx1
+ZSA9IHN0cmNocihjdXJyZW50LT5zdHJpbmcsICc9Jyk7CisgICAgICAgIH0KKworICAgICAgICBp
+ZiAodmFsdWUgJiYgIXN0cm5jbXAodmFsdWUgKyAxLCAiZGhjcC1vcHRpb24gIiwgc2l6ZW9mKCJk
+aGNwLW9wdGlvbiAiKSAtIDEpKQorICAgICAgICB7CisgICAgICAgICAgICAvKiBVbmxpbmsgdGhl
+IGl0ZW0gYW5kIGtlZXAgbGluayBwb2ludGluZyBhdCB0aGUgbGl2ZQorICAgICAgICAgICAgICog
+cHJlZGVjZXNzb3IsIHNvIHRoZSBuZXh0IGl0ZW0gaXMgY2hlY2tlZCBhcyB3ZWxsLiAqLworICAg
+ICAgICAgICAgKmxpbmsgPSBjdXJyZW50LT5uZXh0OworICAgICAgICAgICAgby0+Zm9yZWlnbl9v
+cHRpb25faW5kZXgtLTsKKyAgICAgICAgICAgIGlmICghZXMtPmdjKQorICAgICAgICAgICAgewor
+ICAgICAgICAgICAgICAgIHNlY3VyZV9tZW16ZXJvKGN1cnJlbnQtPnN0cmluZywgc3RybGVuKGN1
+cnJlbnQtPnN0cmluZykpOworICAgICAgICAgICAgICAgIGZyZWUoY3VycmVudC0+c3RyaW5nKTsK
+KyAgICAgICAgICAgICAgICBmcmVlKGN1cnJlbnQpOworICAgICAgICAgICAgfQorICAgICAgICB9
+CisgICAgICAgIGVsc2UKKyAgICAgICAgeworICAgICAgICAgICAgbGluayA9ICZjdXJyZW50LT5u
+ZXh0OworICAgICAgICB9CisgICAgfQorfQorI2VuZGlmIC8qIGlmICFkZWZpbmVkKF9XSU4zMikg
+JiYgIWRlZmluZWQoVEFSR0VUX0FORFJPSUQpICovCmRpZmYgLS1naXQgYS9zcmMvb3BlbnZwbi9v
+cHRpb25zX3V0aWwuaCBiL3NyYy9vcGVudnBuL29wdGlvbnNfdXRpbC5oCmluZGV4IGU5YzAzN2Q1
+Li41ZDFmMzg0NSAxMDA2NDQKLS0tIGEvc3JjL29wZW52cG4vb3B0aW9uc191dGlsLmgKKysrIGIv
+c3JjL29wZW52cG4vb3B0aW9uc191dGlsLmgKQEAgLTExNCw0ICsxMTQsMjAgQEAgYm9vbCBhcHBs
+eV9wdWxsX2ZpbHRlcihjb25zdCBzdHJ1Y3Qgb3B0aW9ucyAqbywgY2hhciAqbGluZSk7CiAgKi8K
+IGJvb2wgY2hlY2tfcHVzaF91cGRhdGVfb3B0aW9uX2ZsYWdzKGNoYXIgKmxpbmUsIHNpemVfdCAq
+aSwgdWludDY0X3QgKmZsYWdzKTsKIAorI2lmICFkZWZpbmVkKF9XSU4zMikgJiYgIWRlZmluZWQo
+VEFSR0VUX0FORFJPSUQpCisvKioKKyAqIFJlbW92ZSBldmVyeSBwdWxsZWQgLS1kaGNwLW9wdGlv
+biBmcm9tIHRoZSBzY3JpcHQgZW52aXJvbm1lbnQsIHdoZW4gYQorICogUFVTSF9VUERBVEUgcmVw
+bGFjZXMgb3IgcmVtb3ZlcyAtLWRoY3Atb3B0aW9uLgorICoKKyAqIERlbGV0ZXMgYWxsIFxjIGZv
+cmVpZ25fb3B0aW9uX04gZW50cmllcyBvZiBccCBlcyB3aG9zZSB2YWx1ZSBzdGFydHMKKyAqIHdp
+dGggImRoY3Atb3B0aW9uICIgYW5kIGRlY3JlbWVudHMgXGMgby0+Zm9yZWlnbl9vcHRpb25faW5k
+ZXggb25jZSBmb3IKKyAqIGVhY2ggb2YgdGhlbS4gIFJlbW92ZWQgZW50cmllcyBhcmUgZnJlZWQg
+aWYgXHAgZXMgb3ducyB0aGVtCisgKiAoXGMgZXMtPmdjIGlzIE5VTEwpLgorICoKKyAqIEBwYXJh
+bSBvICAgdGhlIG9wdGlvbnMgd2hvc2UgZm9yZWlnbl9vcHRpb25faW5kZXggaXMgYWRqdXN0ZWQK
+KyAqIEBwYXJhbSBlcyAgdGhlIGVudmlyb25tZW50IHNldCB0byBjbGVhbiB1cAorICovCit2b2lk
+IGRlbGV0ZV9hbGxfZGhjcF9mbyhzdHJ1Y3Qgb3B0aW9ucyAqbywgc3RydWN0IGVudl9zZXQgKmVz
+KTsKKyNlbmRpZgorCiAjZW5kaWYgLyogaWZuZGVmIE9QVElPTlNfVVRJTF9IXyAqLwpkaWZmIC0t
+Z2l0IGEvdGVzdHMvdW5pdF90ZXN0cy9vcGVudnBuL01ha2VmaWxlLmFtIGIvdGVzdHMvdW5pdF90
+ZXN0cy9vcGVudnBuL01ha2VmaWxlLmFtCmluZGV4IGRlNDk4ZDI2Li45YWViZWIzMiAxMDA2NDQK
+LS0tIGEvdGVzdHMvdW5pdF90ZXN0cy9vcGVudnBuL01ha2VmaWxlLmFtCisrKyBiL3Rlc3RzL3Vu
+aXRfdGVzdHMvb3BlbnZwbi9NYWtlZmlsZS5hbQpAQCAtNDA4LDE0ICs0MDgsMTcgQEAgbWlzY190
+ZXN0ZHJpdmVyX1NPVVJDRVMgPSB0ZXN0X21pc2MuYyBcCiAJdGVzdF9zY2hlZHVsZS5jIHRlc3Rf
+c2NoZWR1bGUuaCBcCiAJbW9ja19tc2cuYyB0ZXN0X2NvbW1vbi5oICBcCiAJbW9ja19nZXRfcmFu
+ZG9tLmMgXAorCW1vY2tfd2luMzJfZXhlY3ZlLmMgXAogCSQodG9wX3NyY2Rpcikvc3JjL2NvbXBh
+dC9jb21wYXQtc3RybGNweS5jIFwKIAkkKHRvcF9zcmNkaXIpL3NyYy9vcGVudnBuL2J1ZmZlci5j
+IFwKKwkkKHRvcF9zcmNkaXIpL3NyYy9vcGVudnBuL2Vudl9zZXQuYyBcCiAJJCh0b3Bfc3JjZGly
+KS9zcmMvb3BlbnZwbi9vcHRpb25zX3V0aWwuYyBcCiAJJCh0b3Bfc3JjZGlyKS9zcmMvb3BlbnZw
+bi9zc2xfdXRpbC5jIFwKIAkkKHRvcF9zcmNkaXIpL3NyYy9vcGVudnBuL3dpbjMyLXV0aWwuYyBc
+CiAJJCh0b3Bfc3JjZGlyKS9zcmMvb3BlbnZwbi9wbGF0Zm9ybS5jIFwKIAkkKHRvcF9zcmNkaXIp
+L3NyYy9vcGVudnBuL2xpc3QuYyBcCiAJJCh0b3Bfc3JjZGlyKS9zcmMvb3BlbnZwbi9vdGltZS5j
+IFwKKwkkKHRvcF9zcmNkaXIpL3NyYy9vcGVudnBuL3J1bl9jb21tYW5kLmMgXAogCSQodG9wX3Ny
+Y2Rpcikvc3JjL29wZW52cG4vc2NoZWR1bGUuYyBcCiAJJCh0b3Bfc3JjZGlyKS9zcmMvb3BlbnZw
+bi9zaXBoYXNoLmMgXAogCSQodG9wX3NyY2Rpcikvc3JjL29wZW52cG4vc2lwaGFzaF9yZWZlcmVu
+Y2UuYyBcCmRpZmYgLS1naXQgYS90ZXN0cy91bml0X3Rlc3RzL29wZW52cG4vdGVzdF9taXNjLmMg
+Yi90ZXN0cy91bml0X3Rlc3RzL29wZW52cG4vdGVzdF9taXNjLmMKaW5kZXggYWVhNDBmMGUuLjA2
+NDJkMTFiIDEwMDY0NAotLS0gYS90ZXN0cy91bml0X3Rlc3RzL29wZW52cG4vdGVzdF9taXNjLmMK
+KysrIGIvdGVzdHMvdW5pdF90ZXN0cy9vcGVudnBuL3Rlc3RfbWlzYy5jCkBAIC00NSw2ICs0NSw3
+IEBACiAjaW5jbHVkZSAid2luMzItdXRpbC5oIgogI2VuZGlmCiAjaW5jbHVkZSAidGVzdF9zY2hl
+ZHVsZS5oIgorI2luY2x1ZGUgImVudl9zZXQuaCIKIAogc3RhdGljIHZvaWQKIHRlc3RfY29tcGF0
+X2x6b19zdHJpbmcodm9pZCAqKnN0YXRlKQpAQCAtNTUwLDYgKzU1MSw5MSBAQCB0ZXN0X3NpZF9o
+YXNoX2xpc3Qodm9pZCAqKnN0YXRlKQogICAgIGdjX2ZyZWUoJmdjKTsKIH0KIAorI2lmICFkZWZp
+bmVkKF9XSU4zMikgJiYgIWRlZmluZWQoVEFSR0VUX0FORFJPSUQpCisvKiBDb3VudCB0aGUgZW50
+cmllcyBvZiBlcywgYW5kIHRob3NlIHRoYXQgYXJlIHB1bGxlZCBkaGNwLW9wdGlvbnMgKi8KK3N0
+YXRpYyB2b2lkCitjb3VudF9lbnYoY29uc3Qgc3RydWN0IGVudl9zZXQgKmVzLCBpbnQgKnRvdGFs
+LCBpbnQgKmRoY3ApCit7CisgICAgKnRvdGFsID0gMDsKKyAgICAqZGhjcCA9IDA7CisgICAgZm9y
+IChjb25zdCBzdHJ1Y3QgZW52X2l0ZW0gKmUgPSBlcy0+bGlzdDsgZTsgZSA9IGUtPm5leHQpCisg
+ICAgeworICAgICAgICAoKnRvdGFsKSsrOworICAgICAgICBpZiAoc3Ryc3RyKGUtPnN0cmluZywg
+Ij1kaGNwLW9wdGlvbiAiKSkKKyAgICAgICAgeworICAgICAgICAgICAgKCpkaGNwKSsrOworICAg
+ICAgICB9CisgICAgfQorfQorCitzdGF0aWMgdm9pZAorY2hlY2tfZGVsZXRlX2FsbF9kaGNwX2Zv
+KHN0cnVjdCBlbnZfc2V0ICplcykKK3sKKyAgICBzdHJ1Y3Qgb3B0aW9ucyBvOworICAgIENMRUFS
+KG8pOworCisgICAgLyogZW52X3NldF9hZGQoKSBwcmVwZW5kcywgc28gdGhlIGxpc3QgaG9sZHMg
+dGhlc2UgaW4gcmV2ZXJzZSBvcmRlcjoKKyAgICAgKiBydW5zIG9mIGFkamFjZW50IGRoY3Atb3B0
+aW9ucywgb25lIGF0IHRoZSBoZWFkIGFuZCBvbmUgYXQgdGhlIGVuZCAqLworICAgIHNldGVudl9z
+dHIoZXMsICJmb3JlaWduX29wdGlvbl8xIiwgImRoY3Atb3B0aW9uIFdJTlMgMTAuMTc0LjAuNTMi
+KTsKKyAgICBzZXRlbnZfc3RyKGVzLCAiZGV2IiwgInR1bjAiKTsKKyAgICBzZXRlbnZfc3RyKGVz
+LCAiZm9yZWlnbl9vcHRpb25fMiIsICJkaGNwLW9wdGlvbiBXSU5TIDEwLjE3NC4wLjU0Iik7Cisg
+ICAgc2V0ZW52X3N0cihlcywgImZvcmVpZ25fb3B0aW9uXzMiLCAiZGhjcC1vcHRpb24gTlRQIDEw
+LjE3NC4wLjU1Iik7CisgICAgc2V0ZW52X3N0cihlcywgImZvcmVpZ25fb3B0aW9uXzQiLCAiZGhj
+cC1vcHRpb24gTkJERCAxMC4xNzQuMC41NiIpOworICAgIC8qIG5vdCBhIHB1bGxlZCBkaGNwLW9w
+dGlvbiwgbXVzdCBiZSBrZXB0ICovCisgICAgc2V0ZW52X3N0cihlcywgImZvcmVpZ25fb3B0aW9u
+XzUiLCAiZGhjcC1vcHRpb25YIDEwLjE3NC4wLjU3Iik7CisgICAgc2V0ZW52X3N0cihlcywgImNv
+bW1lbnQiLCAiZGhjcC1vcHRpb24gV0lOUyAxMC4xNzQuMC41OCIpOworICAgIHNldGVudl9zdHIo
+ZXMsICJmb3JlaWduX29wdGlvbl82IiwgImRoY3Atb3B0aW9uIERPTUFJTiBleGFtcGxlLm9yZyIp
+OworICAgIG8uZm9yZWlnbl9vcHRpb25faW5kZXggPSA2OworCisgICAgaW50IHRvdGFsLCBkaGNw
+OworICAgIGNvdW50X2VudihlcywgJnRvdGFsLCAmZGhjcCk7CisgICAgYXNzZXJ0X2ludF9lcXVh
+bCh0b3RhbCwgOCk7CisgICAgYXNzZXJ0X2ludF9lcXVhbChkaGNwLCA2KTsKKworICAgIGRlbGV0
+ZV9hbGxfZGhjcF9mbygmbywgZXMpOworCisgICAgY291bnRfZW52KGVzLCAmdG90YWwsICZkaGNw
+KTsKKyAgICBhc3NlcnRfaW50X2VxdWFsKHRvdGFsLCAzKTsKKyAgICBhc3NlcnRfaW50X2VxdWFs
+KGRoY3AsIDEpOyAvKiB0aGUgImNvbW1lbnQiIGVudHJ5ICovCisgICAgYXNzZXJ0X2ludF9lcXVh
+bChvLmZvcmVpZ25fb3B0aW9uX2luZGV4LCAxKTsKKyAgICBhc3NlcnRfc3RyaW5nX2VxdWFsKGVu
+dl9zZXRfZ2V0KGVzLCAiZGV2IiksICJkZXY9dHVuMCIpOworICAgIGFzc2VydF9zdHJpbmdfZXF1
+YWwoZW52X3NldF9nZXQoZXMsICJmb3JlaWduX29wdGlvbl81IiksCisgICAgICAgICAgICAgICAg
+ICAgICAgICAiZm9yZWlnbl9vcHRpb25fNT1kaGNwLW9wdGlvblggMTAuMTc0LjAuNTciKTsKKyAg
+ICBhc3NlcnRfc3RyaW5nX2VxdWFsKGVudl9zZXRfZ2V0KGVzLCAiY29tbWVudCIpLCAiY29tbWVu
+dD1kaGNwLW9wdGlvbiBXSU5TIDEwLjE3NC4wLjU4Iik7CisgICAgZm9yIChpbnQgaSA9IDE7IGkg
+PD0gNjsgaSsrKQorICAgIHsKKyAgICAgICAgY2hhciBuYW1lWzMyXTsKKyAgICAgICAgc25wcmlu
+dGYobmFtZSwgc2l6ZW9mKG5hbWUpLCAiZm9yZWlnbl9vcHRpb25fJWQiLCBpKTsKKyAgICAgICAg
+aWYgKGkgIT0gNSkKKyAgICAgICAgeworICAgICAgICAgICAgYXNzZXJ0X251bGwoZW52X3NldF9n
+ZXQoZXMsIG5hbWUpKTsKKyAgICAgICAgfQorICAgIH0KKworICAgIC8qIG5vdGhpbmcgbGVmdCB0
+byByZW1vdmUgKi8KKyAgICBkZWxldGVfYWxsX2RoY3BfZm8oJm8sIGVzKTsKKyAgICBjb3VudF9l
+bnYoZXMsICZ0b3RhbCwgJmRoY3ApOworICAgIGFzc2VydF9pbnRfZXF1YWwodG90YWwsIDMpOwor
+ICAgIGFzc2VydF9pbnRfZXF1YWwoby5mb3JlaWduX29wdGlvbl9pbmRleCwgMSk7Cit9CisKK3N0
+YXRpYyB2b2lkCit0ZXN0X2RlbGV0ZV9hbGxfZGhjcF9mbyh2b2lkICoqc3RhdGUpCit7CisgICAg
+LyogdGhlIGVudiBzZXQgb3ducyBpdHMgZW50cmllcywgYXMgYy0+YzIuZXMgZG9lczsgdGhlIHJl
+bW92ZWQgb25lcworICAgICAqIG11c3QgYmUgZnJlZWQsIHdoaWNoIEFTYW4gYnVpbGRzIGNoZWNr
+IGZvciAqLworICAgIHN0cnVjdCBlbnZfc2V0ICplcyA9IGVudl9zZXRfY3JlYXRlKE5VTEwpOwor
+ICAgIGNoZWNrX2RlbGV0ZV9hbGxfZGhjcF9mbyhlcyk7CisgICAgZW52X3NldF9kZXN0cm95KGVz
+KTsKKworICAgIC8qIHRoZSBlbnRyaWVzIGJlbG9uZyB0byBhIGdjX2FyZW5hICovCisgICAgc3Ry
+dWN0IGdjX2FyZW5hIGdjID0gZ2NfbmV3KCk7CisgICAgZXMgPSBlbnZfc2V0X2NyZWF0ZSgmZ2Mp
+OworICAgIGNoZWNrX2RlbGV0ZV9hbGxfZGhjcF9mbyhlcyk7CisgICAgZ2NfZnJlZSgmZ2MpOwor
+fQorI2VuZGlmIC8qIGlmICFkZWZpbmVkKF9XSU4zMikgJiYgIWRlZmluZWQoVEFSR0VUX0FORFJP
+SUQpICovCisKIGNvbnN0IHN0cnVjdCBDTVVuaXRUZXN0IG1pc2NfdGVzdHNbXSA9IHsKICNpZmRl
+ZiBfV0lOMzIKICAgICBjbW9ja2FfdW5pdF90ZXN0KHRlc3Rfd2luX3BhdGhfaW5fZGlyKSwKQEAg
+LTU2MSw3ICs2NDcsMTAgQEAgY29uc3Qgc3RydWN0IENNVW5pdFRlc3QgbWlzY190ZXN0c1tdID0g
+ewogICAgIGNtb2NrYV91bml0X3Rlc3QodGVzdF9saXN0KSwKICAgICBjbW9ja2FfdW5pdF90ZXN0
+KHRlc3RfYXRvaV92YXJpYW50cyksCiAgICAgY21vY2thX3VuaXRfdGVzdChzY2hlZHVsZV90ZXN0
+KSwKLSAgICBjbW9ja2FfdW5pdF90ZXN0KHRlc3Rfc2lkX2hhc2hfbGlzdCkKKyAgICBjbW9ja2Ff
+dW5pdF90ZXN0KHRlc3Rfc2lkX2hhc2hfbGlzdCksCisjaWYgIWRlZmluZWQoX1dJTjMyKSAmJiAh
+ZGVmaW5lZChUQVJHRVRfQU5EUk9JRCkKKyAgICBjbW9ja2FfdW5pdF90ZXN0KHRlc3RfZGVsZXRl
+X2FsbF9kaGNwX2ZvKSwKKyNlbmRpZgogfTsKIAogaW50Ci0tIAoyLjQzLjAKCg==
+--000000000000b4d7430663cc09fe
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============6654241663030920203==
+--000000000000b4d7430663cc09fe
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -826,5 +530,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============6654241663030920203==--
+--000000000000b4d7430663cc09fe--
 
