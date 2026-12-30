@@ -1,138 +1,132 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CF8606A31F
-	for <openvpn-devel@archiver.kernel.org>; Wed, 30 Dec 2026 00:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B64E606A31F
+	for <openvpn-devel@archiver.kernel.org>; Wed, 30 Dec 2026 02:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=PBxzR+lX;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=PMTj3/yf;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=TIMCU+SL;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=ZdPcwsyT
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=TsEWaTvT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=MqE9QbZT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=L1HyW0pt;
+	dkim=neutral header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtcLVTi7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3C0yk5kbufDE8NRYi6NlspjH3ANln05gKC/dNUi144E=; b=PBxzR+lX5M2hfKQBGxE48k6Wj/
-	56WG7IDXSh5NlEvadqorEd2i0Tn/Bft/jHp4m7XqkBjr7BI8IJKP5E0g0weUnnxAQ1K9/Yj40STys
-	Ypq59qNbGnMyHydWYOlav4E3SX022CphVjqin5VdCs05soW8iPNZTD6JadWh3J4rZIAg=;
-Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
-	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	d=lists.sourceforge.net; s=beta; h=List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Content-Type:To:Message-ID:Date
+	:From:MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Unsubscribe-Post:List-Owner;
+	bh=ZTy423jjE65WSG4snY5kuvwx2IU78xWPZUFWit+zwZk=; b=TsEWaTvTD77bDIRBXElIjwAr5U
+	QzuxCeXnApN3rh6kKDrWoK3lNew0BYOsUIhzVgduapQLhrAYm2RGZfymwnpcb6MZ0+9egeGYQW/gx
+	OSURD5zzX+OXLw05Tn0hPug3nmaBkCkto0n2mFK8YG9huYf545tr5914o8S5EsFE9JKo=;
+Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
+	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xihU1-000000001jJ-1cCi;
-	Wed, 30 Dec 2026 00:24:01 +0000
+	id 1xij5k-000000005pq-3QJc;
+	Wed, 30 Dec 2026 02:07:04 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xihU0-000000001j3-3lUk
+ (envelope-from <robsonapwork@gmail.com>) id 1xij5i-000000005pi-3yNv
  for openvpn-devel@lists.sourceforge.net;
- Wed, 30 Dec 2026 00:24:00 +0000
+ Wed, 30 Dec 2026 02:07:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
- Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
- :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
+ d=sourceforge.net; s=x; h=Content-Type:To:Subject:Message-ID:Date:From:
+ MIME-Version:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=4RpeJ3CWCFKMBcpMtH3o8wioYgZBmaEoB3Ilww9dNtk=; b=PMTj3/yftQoZPoRifQYVw5JVxz
- nsSh1mFzQVQdKLJvEkNDyUcTICIzlk28uF2YrJa4Mza02BWXACUtzufiQmzGVV7eU9oS+TpNv6EvC
- sZigBrHyw1pfEjZ52d0BO5Tojvd2VojH+sy3P6l7svvSok7bKYRyvz/NM2Izzuw6w7ug=;
+ bh=lPYMbdod/jZNcr7vmWq0Q9R205jltkFvp4jIRw2rpxk=; b=MqE9QbZTi1l3YDinxCX2dGTPLI
+ LF7YyFWCaHc2IW19UEfW2JdAiyI+RiXe0Kt1vx6fqgQ+GCeuO8NFRedtgEEnmcj6SAVCYrUKTaxbT
+ 9zN41qtDJNmx5V3Lx2WV6uxBKWP1sPtXuleo3rFGRuEM55oKMaMUmYYG8D+QJpjUSvNM=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
- h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
- Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
+ h=Content-Type:To:Subject:Message-ID:Date:From:MIME-Version:Sender:Reply-To
+ :Cc:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+ Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+ References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=4RpeJ3CWCFKMBcpMtH3o8wioYgZBmaEoB3Ilww9dNtk=; b=TIMCU+SL7SGFX7I5dNKZTARkaG
- pyTUBqcYBfyNOWgtFtY6+0qSxkSmtSDtSfk5DxcrvuUek13al9vNnXd6y/eiTNWR/mSBDhn5c3+V1
- MGiLL6SFaX3orFZxT9YhDm/x9D/Ov3JzRAL2HMlBMNggPyTGDXJ54zKNpnndAd6/rESE=;
-Received: from mail-wm1-f41.google.com ([209.85.128.41])
+ bh=lPYMbdod/jZNcr7vmWq0Q9R205jltkFvp4jIRw2rpxk=; b=L1HyW0ptp4jzjIOGQGqqT8hvcV
+ uMJXgq3TpeDq0QcvGYdlir24/jYhd5Iji3Rp1l8eFnbrHKGwVTZtE1t9BoJGM3UsHlJSvKKofCzb9
+ 5OEKED0ARlM2A3m4mwnVMBYm+vBE8C+8q+WN4+LlIKxzoz9uwkPzBOb1+4u6oPTWl3hE=;
+Received: from mail-ed1-f51.google.com ([209.85.208.51])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xihU0-000000001Y0-0EXC for openvpn-devel@lists.sourceforge.net;
- Wed, 30 Dec 2026 00:24:00 +0000
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so60959985e9.2
+ id 1xij5i-0000000030K-0NJh for openvpn-devel@lists.sourceforge.net;
+ Wed, 30 Dec 2026 02:07:02 +0000
+Received: by mail-ed1-f51.google.com with SMTP id
+ 4fb4d7f45d1cf-6b86bbce3d1so7403373a12.0
  for <openvpn-devel@lists.sourceforge.net>;
- Tue, 29 Dec 2026 16:23:59 -0800 (PST)
+ Tue, 29 Dec 2026 18:07:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798596415; cv=none;
+ d=google.com; s=arc-20260327;
+ b=entIRMMokbPJPEZFYp8bwe6mLtIpGrhtcyJYoUC28GJb366XV7zIX8mae8D1lJtEqs
+ wazkWKzA1+Z68mHuCx1o8+KNRWBgnOHaxrEeSgur8CBpEzsJyG3DCmrBruy6HUUlXgja
+ KFafEVZFVg8fDFFjB0IazYQz037/ghYE2vLzBOAkWgQWTHV977pCJzwrTTa/Mf3rXd7c
+ Ga0qA/tbk0AsPdhGvzKOOb3kGyySY4Juk0D7uMNqsd/XwlBh90j6Nqhnt5aPNCZR5Xnu
+ 5XrnfkCiqUCYDoIkNjYk5VvhLavVTqVLJ4vj2Yb1SqoBaivkkNLHfp4Js0Dkyc3BEvs1
+ POiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=lPYMbdod/jZNcr7vmWq0Q9R205jltkFvp4jIRw2rpxk=;
+ fh=4NbAC/LsuMLI0S0hprUlLSLCiHwg6SCAifhH718Jh0Q=;
+ b=R94HNk7bxJY5Z13ywSo876Kpl7QLMAoyhBqLQcuk+0N9CNeK8mCP/csOg34vRs1+uA
+ lndt7WCAl+gMp7cU75kZXg/uaUUsXeGvFoSVD3FCnGOQT4/QTmnom9ZSFgFF4FT13iZB
+ KSQiJAqDqZaCA7vGyDl01iUlo7LUA9dFXgt+SfMoASYuZkm6J+lTHHEq9R/HEageqQZp
+ pfgokGBcOaSlTV/ec9PJAHrtVWKD/p1qKOHbqEHaTRCHiFscI/28pTx8Nr1HWZ77hnMm
+ WjBnKhb9KzZPTe1rwfLsOb2Vj5iT7GJrqe0zPj9ilBmy/HmzbXiEL6Feuw7FRqsGMUUI
+ I8zg==; darn=lists.sourceforge.net
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798590233; x=1799195033; darn=lists.sourceforge.net;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=4RpeJ3CWCFKMBcpMtH3o8wioYgZBmaEoB3Ilww9dNtk=;
- b=ZdPcwsyTPSgZwtGQVGGpDnzah4teneaqvwL0PiiW43OFTcQxxYh+f/bYPh3wj8IlTf
- 7vmUkmgzT5Wc7luc7yetbJ4IJD5v1+MmqsQe+odGYx0lwzYIn5MBlup0FIEvfERKa9FD
- 4UQKUEBHu40WGmugLAfnJZJnJrOwQbMGk4F1mxkh8ucbjaxURILbV2PVYmAR7eFwFSBO
- ek+nCpeH2kJqa3OXyBsajelW58XD2V9yztwUSMqED5BLGSKc1NBr4yVlGj2HV9SHIM7q
- 8n48jSZi3Q+ivnDdRP4TjaPlKjl/O5YxvtS7HvlvRZs/WKvlBkKNDhZyL91l+KyGy7rB
- uLrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798590233; x=1799195033;
- h=content-type:user-agent:content-disposition
- :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:in-reply-to:list-unsubscribe:list-id
- :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
+ d=gmail.com; s=20260707; t=1798596415; x=1799201215; darn=lists.sourceforge.net;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=4RpeJ3CWCFKMBcpMtH3o8wioYgZBmaEoB3Ilww9dNtk=;
- b=ltam3cgWP7mfvVX+ngTM0xE5ztBDHQZ8/9Kva6n++690gMB0YzwM8nHUbI/3EeEtAI
- NzMkw7RlFXV6ap/fEO+LTLnN1G7uqr+XYozVPFDOQA+bIvXMPSj92TuFRTY4/oP88Nkc
- drOmcjRu4zCrc3paYmab7GXDRfUoJLl+/XLaRJOkqv/5I+HRf17glw2Uhn+D5hyeq3RD
- 14LtMoOPnU43s1ZVc+xCmNbdQNDioNE0qbEIN3D4/ZNSACkJ246nwFrzQKL+mFWLRo1b
- Mo59fZcWnm4GWFikK80H9kfkEq9roFODT+cxw9TQWonQFhqCzctr3soHExyz5+WIvGcI
- 4UCQ==
-X-Gm-Message-State: AB4q+uEE5IAnFXng43VhCaF/BNX8/bYJuVvPnQ3FpggtETsvCHECfNvc
- jUp1/8ZJQp9NL3USwYrcX8XqOWqVOU0ZLC1wJQVjq4FPiHuY4oU/6lKKiDqwH/zmFVmy1Qp9Re2
- gBzZkhvMBd9DWDclCNnAOp0GpENP5Ja1bvXh5Ctpz0r2sJLbSPTLdaJhfrUCvqfOfk0liPMVaCP
- 0O1X4XRA==
-X-Gm-Gg: AZFdTZfN+Z9N+FBaB0OinmkUTEATm3ga4zXgJqDe4QWTDfWrOvnPOcho3eAUWOVJVuR
- q1loEbEAQnB+9pEd0aenJNC9ku/SmMMVpFlqirnCBd7OcN717iVYqG6LM0uaX+AOslEHnVAAkLF
- uxUboGMz8u5IMPQ4MaWQ0xR07C7lXXDUc9+yTQV/T9hqQhJtt7uFsELDOF/f2Vuxbt/5P3ZWQPb
- Z7lo5faXQrriasm2zu9aZF7kZ7owtfF4DFf22nggWoWkNL/XVjLpNUkBIbbgkUpPq+dW/aqkkYM
- AmuTYz+RNQvqrB3IOW+VmHR8r/nQOAGuZH1QiNuVxPWxohwEtF9wzT/Dupt5rZ794glYCiF5HBt
- CNlAFR+9xoJsFxoi/IAl1wIYoiwWiZ9qd8PCEE+BwJp5AlVLY/wIyI68jqu7r0DkVA2nRUF5qeY
- 7RpnkqyFcWH9iSAsV5qZf0e938KA4tirKqN/FtHDkOljdt8P7eriPbHtp3FdsF3Gk/kAkC0U/Xw
- qPRUV0a9Rg5nvlHNRaxXUdvNfls15x1g/tL2+TIB91K89fph2c6saZOecDdMw1tt/MlmMVtPI/f
- yNoYnBjRH5THgkzCp20Lq066BTEfG8mAAm4tScmKEM2cBhN7VMG6eWHVW0bg76nSfncGX71xwBs
- iAUt09i2ppLafZKsjnDYQ+SW/0h+lqYbV42Iv1eLuhjzE309dXrU7KHdcxgoUXt0KA6ceUsWFG9
- mog866m4u7NbHfPMzDfqby8zh38g8qlsofXHfw0Q==
-X-Received: by 2002:a05:600c:354a:b0:4bf:3357:2f1b with SMTP id
- 5b1f17b1804b1-4bf335732f7mr158310525e9.22.1798590233368; 
- Tue, 29 Dec 2026 16:23:53 -0800 (PST)
-Received: from ip-10-18-1-162.eu-central-1.compute.internal
- (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad9a82sm546886325e9.3.2026.12.29.16.23.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 16:23:53 -0800 (PST)
-X-Google-Original-From: "Arne Schwabe (Code Review)"
- <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 30 Dec 2026 00:23:52 +0000
-To: Samuel Tanase <tanase.samuel.00@gmail.com>
-Auto-Submitted: auto-generated
-X-Gerrit-MessageType: comment
-X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I3d91074a1f6ce03d6081020f441a785ca2fab3c9
-X-Gerrit-Change-Number: 2506
-X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2506?usp=email>
-X-Gerrit-Commit: 5ddba55f786b226a356e1be1b7b9b1781f224912
-X-Gerrit-Comment-Date: Wed, 30 Dec 2026 00:23:52 +0000
-In-Reply-To: <gerrit.1798583978000.I3d91074a1f6ce03d6081020f441a785ca2fab3c9@gerrit.openvpn.net>
-References: <gerrit.1798583978000.I3d91074a1f6ce03d6081020f441a785ca2fab3c9@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4NTgzOTc4MDAwLkkzZDkxMDc0YTFmNmNlMDNkNjA4MTAyMGY0NDFhNzg1Y2EyZmFiM2M5QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <a2dcc694b9daa5989ebce36030cdc2c0e3a7bdde-EmailReviewComments-HTML@gerrit.openvpn.net>
+ bh=lPYMbdod/jZNcr7vmWq0Q9R205jltkFvp4jIRw2rpxk=;
+ b=NtcLVTi7gu7Sc41OuBt4VfSCjcPreG3GRcQPbM6vOyQymZxajmy+ocVLnEWvWeb4xT
+ oqnePX2tk226dY2XNEiHdy71OfbXHcGYO95keOEUADo6zDbt0LsAknJcq0M6piA5ZBbl
+ 3QiFEWosZ8yxAOGAMdWtlPpPAN/Yh90OaRME8KxYTRtSTqBr42fqUiX+kfP+VWv8XYBY
+ PGbWf5xJQHgidYlRfOyExMrF3ie3vmlZI9qFUcNmRscDCyLHs6Qit2UU8sWjRjSO9eaC
+ bsQtVNWlhq0X4csYOLpDDFNRT4uER16SnRV0ok8vt6ENGjQTVy/LvBKa0EIJqaJhs2iK
+ YIhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798596415; x=1799201215;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lPYMbdod/jZNcr7vmWq0Q9R205jltkFvp4jIRw2rpxk=;
+ b=bvkpw65QvOPGdbmrmlf3UxTqowWTAOgPxLehk7X8c5WDlQH1YLCecXPfgojebK2GZ5
+ WbpTfcz1SBmuvcBFN5liJz1Q8CKgyP732yfQJlSxe/EV5Cfu3wT8L60hduKmdrm8smNf
+ WEJaPExS0xr6F0eOkvg5NE/CI5hemqfHT/rujOec/UdSQrVHygguflsJ+tfak47kGPC1
+ e/qTLJjCHzkBXP0J9fsgZAAlS2iKUvn8X3l0X8euN4VHUrXcf5G7RpmwwgdqU45t/7Wj
+ 08J+ScXQpe9WQdPPJWcMAsry3Z2yZJg3Hb9XYvqlSF2Ucqj6EqeP1Igc7bN0FFlObrK7
+ lCcA==
+X-Gm-Message-State: AB4q+uEuRrBTgnoXYPKXUUPYLczDreUQ1Hg9peiiLLOVVug3AB4I6jMe
+ uQgWVdVg2pbRCHz40UwXWg43jGARhE1zIvOeTYjtJ5gtOxFgX/dPafwuYwYv+aqxUp+82XT3k0P
+ wXjDTOuqTdNE3eLQ5IP5AbUv0smQnleQ+jg==
+X-Gm-Gg: AZFdTZdIh4mT/RoZO3/rjcBu2TmZ2tpFmfqkYu/hVj9KFWirp3Jl9n9a99lWj7kqr4T
+ YEUoHhNDb0vQ/iCRKApkjcH4q2DPquZNTiuFq2aSPEqQToxNaqMsUyVkSLMVulFffb7htVxQa9W
+ z0wTGVXg9M65Zc0ktVM2oP7aE01fq5v5ZyUHHDeJydokrrf/V9HvCHoM6SeyLHzhvYAKcKcj2hj
+ 9SHZ85JkhRRaeq9wgB7sHsHXNd6vQQU0o6AB3hcooSYuuQqu+vWWTRMUVIaBerQ/13Dy0oEb5wC
+ lkFHP6tD+rGeytgpQhJYDJ0hYs8vXCHulHW1JsKlXOMHcbpmnL6/+zpgvqeRSJTlby2alL9a9QT
+ bXehM2S3IEeJWfj+yDcaIrfZOo0SgYP2Vh69qhF63RbUnLyb2hTj12p/OTLmm5DdK1EFQAURzn5
+ NSx48=
+X-Received: by 2002:a17:907:86a5:b0:c56:c70a:7fcc with SMTP id
+ a640c23a62f3a-c59ea801397mr1444552966b.15.1798596415318; Tue, 29 Dec 2026
+ 18:06:55 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 20:06:53 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Gerrit/3.14.5
-X-Spam-Score: 0.1 (/)
-X-Headers-End: 1xihU0-000000001Y0-0EXC
-Subject: [Openvpn-devel] [M] Change in openvpn[master]: ssl_openssl: Accept
- certificate lists of up to 256 KiB
+From: Robson Pereira <robsonapwork@gmail.com>
+Date: Tue, 29 Dec 2026 20:06:53 -0600
+X-Gm-Features: Aa3M54rDR_MYe8i9F8srli2YOXKEFHrvLtHDq7wt3YyrbzHwyaNUwUTZmw132os
+Message-ID: <CAKcchavRiqi8ufRBJpP1rkKqz=k_pMqQ8Dfa2spFXXHHH+fN3g@mail.gmail.com>
+To: openvpn-devel@lists.sourceforge.net
+Content-Type: multipart/mixed; boundary="0000000000006e25170663d05caa"
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xij5i-0000000030K-0NJh
+Subject: [Openvpn-devel] [PATCH release/2.7,
+ release/2.6] ssl: fix renegotiation after a reconnect from the same
+ address
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -142,150 +136,287 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Arne Schwabe \(Code Review\) via Openvpn-devel"
- <openvpn-devel@lists.sourceforge.net>
-Reply-To: arne-openvpn@rfc2549.org, tanase.samuel.00@gmail.com,
- openvpn-devel@lists.sourceforge.net
-Cc: "Arne Schwabe \(Code Review\)" <gerrit@openvpn.net>,
- openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============2681911664220932616=="
-X-Spam-Status: No, score=-2.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2681911664220932616==
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="WUy+j+8L8qg="; charset=UTF-8
+--0000000000006e25170663d05caa
+Content-Type: multipart/alternative; boundary="0000000000006e25150663d05ca8"
 
---WUy+j+8L8qg=
-Content-Type: text/plain; charset=UTF-8
+--0000000000006e25150663d05ca8
+Content-Type: text/plain; charset="UTF-8"
+
+Hi,
+
+here is a small patch for the stable branches, as suggested in GitHub #1184:
+a client that reconnects from the same IP and port does not get a dynamic
+tls-crypt key on the server, so every renegotiation after that fails.
+
+It is for release/2.7 and release/2.6 only, because the session id lookup in
+master already fixes it there. The server now generates the key for the
+first session of such a client, just before the data channel keys, if that
+client announced support for it.
+
+2.6 also needs a backport of 7825a8c5 first (patch 1/2, unchanged from
+master). Without it, a failed key export on this path makes the server free
+the tls-crypt key that all clients share, and it crashes when that failure
+is
+forced.
+
+Both branches were tested with tls-crypt, tls-auth, tls-crypt-v2 and no
+control channel key, with either side renegotiating, with DCO, and with
+mbed TLS 3.6. With tls-crypt about 45% of the pings were lost before and at
+most one after. On 2.6, a 2.6.0 client, which doesn't know dynamic
+tls-crypt, can still reconnect after a newer one and renegotiate.
+
+The patches are attached (git format-patch) so my mail client can't mangle
+them. Claude wrote and tested them, as the Assisted-by lines say; I
+haven't reviewed the code myself.
+
+Robson
+
+--0000000000006e25150663d05ca8
+Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Attention is currently required from: Samuel Tanase=2E
+<html><body><div dir=3D"auto">Hi,<br><br>here is a small patch for the stab=
+le branches, as suggested in GitHub #1184:<br>a client that reconnects from=
+ the same IP and port does not get a dynamic<br>tls-crypt key on the server=
+, so every renegotiation after that fails.<br><br>It is for release/2.7 and=
+ release/2.6 only, because the session id lookup in<br>master already fixes=
+ it there. The server now generates the key for the<br>first session of suc=
+h a client, just before the data channel keys, if that<br>client announced =
+support for it.<br><br>2.6 also needs a backport of 7825a8c5 first (patch 1=
+/2, unchanged from<br>master). Without it, a failed key export on this path=
+ makes the server free<br>the tls-crypt key that all clients share, and it =
+crashes when that failure is<br>forced.<br><br>Both branches were tested wi=
+th tls-crypt, tls-auth, tls-crypt-v2 and no<br>control channel key, with ei=
+ther side renegotiating, with DCO, and with<br>mbed TLS 3.6. With tls-crypt=
+ about 45% of the pings were lost before and at<br>most one after. On 2.6, =
+a 2.6.0 client, which doesn&#39;t know dynamic<br>tls-crypt, can still reco=
+nnect after a newer one and renegotiate.<br><br>The patches are attached (g=
+it format-patch) so my mail client can&#39;t mangle<br>them. Claude wrote a=
+nd tested them, as the Assisted-by lines say; I<br>haven&#39;t reviewed the=
+ code myself.<br><br>Robson</div></body></html>
 
-Arne Schwabe has po=
-sted comments on this change by Samuel Tanase=2E ( https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2506?usp=3Demail )
+--0000000000006e25150663d05ca8--
+--0000000000006e25170663d05caa
+Content-Type: text/x-patch; charset="UTF-8"; name="v2.7-0001-ssl-fix-renegotiation.patch"
+Content-Disposition: attachment; 
+	filename="v2.7-0001-ssl-fix-renegotiation.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 413f0bf5f6efdd97_0.1
 
-Change subject: ssl_openssl: Accept =
-certificate lists of up to 256 KiB
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E
+RnJvbSAzM2U1N2Q3ZjdmZGMzNTM5ZmM2ZWVmYTljNGM2M2IyNGI4MGM0ZmRmIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2Jzb24gUGVyZWlyYSA8cm9ic29uYXB3b3JrQGdtYWlsLmNv
+bT4KRGF0ZTogVHVlLCAyOSBEZWMgMjAyNiAxOTozNDo0MCArMDAwMApTdWJqZWN0OiBbUEFUQ0gg
+cmVsZWFzZS8yLjddIHNzbDogZml4IHJlbmVnb3RpYXRpb24gYWZ0ZXIgYSByZWNvbm5lY3QgZnJv
+bSB0aGUKIHNhbWUgYWRkcmVzcwoKV2hlbiBhIGNsaWVudCByZWNvbm5lY3RzIGZyb20gdGhlIHNh
+bWUgSVAgYW5kIHBvcnQgd2hpbGUgdGhlIHNlcnZlcgpzdGlsbCBoYXMgaXRzIG9sZCBzZXNzaW9u
+LCB0aGUgc2VydmVyIGtlZXBzIHRoZSBtdWx0aSBpbnN0YW5jZS4gVGhlIG5ldwpzZXNzaW9uIHRo
+ZW4gZ2V0cyBpdHMgZGF0YSBjaGFubmVsIGtleXMgc3RyYWlnaHQgZnJvbQp0bHNfbXVsdGlfcHJv
+Y2VzcygpIGFuZCBuZXZlciBnb2VzIHRocm91Z2gKdGxzX3Nlc3Npb25fdXBkYXRlX2NyeXB0b19w
+YXJhbXMoKSwgd2hpY2ggaXMgd2hlcmUgdGhlIGR5bmFtaWMgdGxzLWNyeXB0CmtleSBpcyBnZW5l
+cmF0ZWQuIFRoZSBzZXJ2ZXIgc3RpbGwgcHVzaGVzIGR5bi10bHMtY3J5cHQsIHNvIHRoZSBjbGll
+bnQKZG9lcyBnZW5lcmF0ZSB0aGUga2V5IGFuZCBldmVyeSBsYXRlciByZW5lZ290aWF0aW9uIGZh
+aWxzIHdpdGggInRscy1jcnlwdAp1bndyYXAgZXJyb3I6IHBhY2tldCBhdXRoZW50aWNhdGlvbiBm
+YWlsZWQiLgoKR2VuZXJhdGUgdGhlIGtleSBpbiB0bHNfbXVsdGlfcHJvY2VzcygpIHRvbyB3aGVu
+IHRoZSBzZXNzaW9uIGlzIHRoZQpmaXJzdCBvbmUgb2YgYSByZWNvbm5lY3RlZCBjbGllbnQuIFRo
+ZSBwcm90b2NvbCBmbGFncyBhcmUgbGVmdCBvdmVyIGZyb20KdGhlIHByZXZpb3VzIHNlc3Npb24s
+IHNvIGFsc28gY2hlY2sgdGhhdCB0aGUgY2xpZW50IGFubm91bmNlZCBkeW5hbWljCnRscy1jcnlw
+dCB0aGlzIHRpbWUuIFdpdGhvdXQgdGhhdCBjaGVjaywgYSBjbGllbnQgb2xkZXIgdGhhbiAyLjYu
+MQp0aGF0IHJlY29ubmVjdHMgYWZ0ZXIgYSBuZXdlciBvbmUgd291bGQgc3RvcCBiZWluZyBhYmxl
+IHRvIHJlbmVnb3RpYXRlLgoKVGhpcyBpcyBvbmx5IGZvciB0aGUgcmVsZWFzZSBicmFuY2hlcy4g
+SW4gbWFzdGVyLCBjb21taXQgNjZmOGNkYjlmZDBiCigiQWRkIGxvb2t1cCBvZiBtdWx0aSBzZXNz
+aW9uIGJ5IHNlc3Npb24gaWQiKSBhbHJlYWR5IGdpdmVzIHN1Y2ggYSBjbGllbnQKYSBuZXcgaW5z
+dGFuY2UuCgpUZXN0ZWQgYnkga2lsbGluZyBhIGNsaWVudCBhbmQgc3RhcnRpbmcgaXQgYWdhaW4g
+b24gdGhlIHNhbWUgcG9ydCwgd2l0aCBhCnJlbmVnb3RpYXRpb24gZXZlcnkgOCBzZWNvbmRzLiBX
+aXRob3V0IHRoaXMgcGF0Y2ggNDUlIG9mIHRoZSBwaW5ncwp0aHJvdWdoIHRoZSB0dW5uZWwgd2Vy
+ZSBsb3N0IHdpdGggdGxzLWNyeXB0LCB3aXRoIGl0IG5vbmUsIHdoaWNoZXZlciBzaWRlCnN0YXJ0
+ZWQgdGhlIHJlbmVnb3RpYXRpb24uIHRscy1hdXRoLCB0bHMtY3J5cHQtdjIsIG5vIGNvbnRyb2wg
+Y2hhbm5lbCBrZXkKYW5kIERDTyBhbHNvIHdvcmsgd2l0aCB0aGUgcGF0Y2guCgpHaXRIdWI6IE9w
+ZW5WUE4vb3BlbnZwbiMxMTg0CkFzc2lzdGVkLWJ5OiBDbGF1ZGUgQ29kZTpjbGF1ZGUtb3B1cy01
+LTYKU2lnbmVkLW9mZi1ieTogUm9ic29uIFBlcmVpcmEgPHJvYnNvbmFwd29ya0BnbWFpbC5jb20+
+Ci0tLQogc3JjL29wZW52cG4vc3NsLmMgfCAzMSArKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KystCiAxIGZpbGUgY2hhbmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQoKZGlm
+ZiAtLWdpdCBhL3NyYy9vcGVudnBuL3NzbC5jIGIvc3JjL29wZW52cG4vc3NsLmMKaW5kZXggNTRk
+ZWYxMTUuLmE1YTAxNmQwIDEwMDY0NAotLS0gYS9zcmMvb3BlbnZwbi9zc2wuYworKysgYi9zcmMv
+b3BlbnZwbi9zc2wuYwpAQCAtMzIwMSw2ICszMjAxLDMxIEBAIHRsc19wcm9jZXNzKHN0cnVjdCB0
+bHNfbXVsdGkgKm11bHRpLCBzdHJ1Y3QgdGxzX3Nlc3Npb24gKnNlc3Npb24sIHN0cnVjdCBidWZm
+ZXIKICAgICByZXR1cm4gZmFsc2U7CiB9CiAKKy8qKgorICogR2VuZXJhdGUgdGhlIGR5bmFtaWMg
+dGxzLWNyeXB0IGtleSBmb3IgYSBjbGllbnQgdGhhdCByZWNvbm5lY3RlZCB0byBhbgorICogZXhp
+c3RpbmcgbXVsdGkgaW5zdGFuY2UuCisgKgorICogU3VjaCBhIGNsaWVudCBpcyBub3Qgc2V0IHVw
+IGFnYWluLCBzbyBpdHMgbmV3IHNlc3Npb24gZG9lcyBub3QgZ28gdGhyb3VnaAorICogdGxzX3Nl
+c3Npb25fdXBkYXRlX2NyeXB0b19wYXJhbXMoKSwgd2hpY2ggZ2VuZXJhdGVzIHRoaXMga2V5IGZv
+ciBhIG5ldworICogaW5zdGFuY2UuIFRoZSBwcm90b2NvbCBmbGFncyBhcmUgYWxzbyB0aG9zZSBv
+ZiB0aGUgcHJldmlvdXMgc2Vzc2lvbi4gQ2hlY2sKKyAqIHdoYXQgdGhlIHBlZXIgYW5ub3VuY2Vk
+IHRoaXMgdGltZSwgYXMgaXQgbWlnaHQgYmUgYSBkaWZmZXJlbnQgdmVyc2lvbiB0aGF0CisgKiBk
+b2VzIG5vdCBzdXBwb3J0IGR5bmFtaWMgdGxzLWNyeXB0LgorICoKKyAqIEByZXR1cm4gZmFsc2Ug
+aWYgdGhlIGtleSBpcyBuZWVkZWQgYnV0IGNvdWxkIG5vdCBiZSBnZW5lcmF0ZWQKKyAqLworc3Rh
+dGljIGJvb2wKK3Rsc19zZXNzaW9uX2dlbmVyYXRlX3JlY29ubmVjdF90bHNfY3J5cHRfa2V5KGNv
+bnN0IHN0cnVjdCB0bHNfbXVsdGkgKm11bHRpLAorICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgc3RydWN0IHRsc19zZXNzaW9uICpzZXNzaW9uKQoreworICAgIGlm
+IChzZXNzaW9uLT5rZXlbS1NfUFJJTUFSWV0ua2V5X2lkICE9IDAKKyAgICAgICAgfHwgIShzZXNz
+aW9uLT5vcHQtPmNyeXB0b19mbGFncyAmIENPX1VTRV9EWU5BTUlDX1RMU19DUllQVCkKKyAgICAg
+ICAgfHwgIShleHRyYWN0X2l2X3Byb3RvKG11bHRpLT5wZWVyX2luZm8pICYgSVZfUFJPVE9fRFlO
+X1RMU19DUllQVCkpCisgICAgeworICAgICAgICByZXR1cm4gdHJ1ZTsKKyAgICB9CisgICAgcmV0
+dXJuIHRsc19zZXNzaW9uX2dlbmVyYXRlX2R5bmFtaWNfdGxzX2NyeXB0X2tleShzZXNzaW9uKTsK
+K30KKwogLyoKICAqIENhbGxlZCBieSB0aGUgdG9wLWxldmVsIGV2ZW50IGxvb3AuCiAgKgpAQCAt
+MzMxOSw3ICszMzQ0LDExIEBAIHRsc19tdWx0aV9wcm9jZXNzKHN0cnVjdCB0bHNfbXVsdGkgKm11
+bHRpLCBzdHJ1Y3QgYnVmZmVyICp0b19saW5rLAogICAgICAgICAgICAgLyogU2Vzc2lvbiBpcyBu
+b3cgZnVsbHkgYXV0aGVudGljYXRlZC4KICAgICAgICAgICAgICAqIHRsc19zZXNzaW9uX2dlbmVy
+YXRlX2RhdGFfY2hhbm5lbF9rZXlzIHdpbGwgbW92ZSBrcy0+c3RhdGUKICAgICAgICAgICAgICAq
+IGZyb20gU19BQ1RJVkUgdG8gU19HRU5FUkFURURfS0VZUyAqLwotICAgICAgICAgICAgZW51bSBr
+ZXlfZ2VuX3N0YXR1cyBzdGF0dXMgPSB0bHNfc2Vzc2lvbl9nZW5lcmF0ZV9kYXRhX2NoYW5uZWxf
+a2V5cyhtdWx0aSwgc2Vzc2lvbik7CisgICAgICAgICAgICBlbnVtIGtleV9nZW5fc3RhdHVzIHN0
+YXR1cyA9IEtFWV9HRU5fRkFJTEVEOworICAgICAgICAgICAgaWYgKHRsc19zZXNzaW9uX2dlbmVy
+YXRlX3JlY29ubmVjdF90bHNfY3J5cHRfa2V5KG11bHRpLCBzZXNzaW9uKSkKKyAgICAgICAgICAg
+IHsKKyAgICAgICAgICAgICAgICBzdGF0dXMgPSB0bHNfc2Vzc2lvbl9nZW5lcmF0ZV9kYXRhX2No
+YW5uZWxfa2V5cyhtdWx0aSwgc2Vzc2lvbik7CisgICAgICAgICAgICB9CiAgICAgICAgICAgICBp
+ZiAoc3RhdHVzICE9IEtFWV9HRU5fT0spCiAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAg
+bXNnKERfVExTX0VSUk9SUywgIlRMUyBFcnJvcjogZ2VuZXJhdGVfa2V5X2V4cGFuc2lvbiBmYWls
+ZWQiKTsKLS0gCjIuNDMuMAoK
+--0000000000006e25170663d05caa
+Content-Type: text/x-patch; charset="UTF-8"; name="v2.6-0001-backport-key-wrap-fix.patch"
+Content-Disposition: attachment; 
+	filename="v2.6-0001-backport-key-wrap-fix.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 413f0bf5f6efdd97_0.2
 
+RnJvbSBjMWIwMjg4MWY3NmNmYTYxNjI4MmVmMWVkMjRiZmQyMDgzZWY0MDYwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBBcm5lIFNjaHdhYmUgPGFybmVAcmZjMjU0OS5vcmc+CkRhdGU6
+IFRodSwgMjcgTWFyIDIwMjUgMTY6MzY6MDAgKzAxMDAKU3ViamVjdDogW1BBVENIIHJlbGVhc2Uv
+Mi42IDEvMl0gRG8gbm90IGxlYXZlIGhhbGYtaW5pdGlhbGlzZWQga2V5IHdyYXAgc3RydWN0CiB3
+aGVuIGR5bmFtaWMgdGxzLWNyeXB0IGZhaWxzCgpJbiBjYXNlIHdoZW4ga2V5X3N0YXRlX2V4cG9y
+dF9rZXlpbmdfbWF0ZXJpYWwgZmFpbHMgd2UgbGVmdCBhCmhhbGYtaW5pdGlhbGlzZWQgdGxzX3dy
+YXBfcmVuZWcgIHN0cnVjdHVyZSBpbiB0aGUgdGxzX3Nlc3Npb24uCkxhdGVyIGNhbGxzIHRvIHRy
+eSB0byBmcmVlIHRoaXMgc3RydWN0dXJlIGNhdXNlcyBmcmVlaW5nIG9mCmludmFsaWQgbWVtb3J5
+IGxvY2F0aW9ucy4KClRvIHRlc3Q6IG1ha2Uga2V5X3N0YXRlX2V4cG9ydF9rZXlpbmdfbWF0ZXJp
+YWwgcmV0dXJuIGZhbHNlIGV2ZW4gdGhvdWdoCiAgICAgICAgIEhBVkVfRVhQT1JUX0tFWUlOR19N
+QVRFUklBTCBpcyBkZWZpbmVkIGFuZCBjb25uZWN0IHRvIGEgc2VydmVyCiAgICAgICAgIHN1cHBv
+cnRpbmcgZHluYW1pYyB0bHMtY3J5cHQgKDIuNi4wKykKCkNoYW5nZS1JZDogSTU0MDczZjhiNjM4
+OTRhNjI2OTlmNmVjZGM5MGE3N2Y5ZjEzMTIwNWIKU2lnbmVkLW9mZi1ieTogQXJuZSBTY2h3YWJl
+IDxhcm5lQHJmYzI1NDkub3JnPgpBY2tlZC1ieTogTWF4RiA8bWF4QG1heC1maWxsaW5nZXIubmV0
+PgpNZXNzYWdlLUlkOiA8MjAyNTAzMjcxNTM2MDYuMTUyODItMS1nZXJ0QGdyZWVuaWUubXVjLmRl
+PgpVUkw6IGh0dHBzOi8vd3d3Lm1haWwtYXJjaGl2ZS5jb20vb3BlbnZwbi1kZXZlbEBsaXN0cy5z
+b3VyY2Vmb3JnZS5uZXQvbXNnMzEyNjcuaHRtbApTaWduZWQtb2ZmLWJ5OiBHZXJ0IERvZXJpbmcg
+PGdlcnRAZ3JlZW5pZS5tdWMuZGU+CihjaGVycnkgcGlja2VkIGZyb20gY29tbWl0IDc4MjVhOGM1
+ODZhOGJlYmEyMDkzNzBmMTU5NGNkMDk4N2I2NTNhYjcpClNpZ25lZC1vZmYtYnk6IFJvYnNvbiBQ
+ZXJlaXJhIDxyb2Jzb25hcHdvcmtAZ21haWwuY29tPgotLS0KIHNyYy9vcGVudnBuL3Rsc19jcnlw
+dC5jIHwgMTkgKysrKysrKysrLS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDkgaW5zZXJ0aW9u
+cygrKSwgMTAgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvc3JjL29wZW52cG4vdGxzX2NyeXB0
+LmMgYi9zcmMvb3BlbnZwbi90bHNfY3J5cHQuYwppbmRleCAzM2I5OGVlMi4uODY5OTBhMjYgMTAw
+NjQ0Ci0tLSBhL3NyYy9vcGVudnBuL3Rsc19jcnlwdC5jCisrKyBiL3NyYy9vcGVudnBuL3Rsc19j
+cnlwdC5jCkBAIC05OSw2ICs5OSwxNSBAQCBib29sCiB0bHNfc2Vzc2lvbl9nZW5lcmF0ZV9keW5h
+bWljX3Rsc19jcnlwdF9rZXkoc3RydWN0IHRsc19tdWx0aSAqbXVsdGksCiAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3RydWN0IHRsc19zZXNzaW9uICpzZXNzaW9u
+KQogeworICAgIHN0cnVjdCBrZXkyIHJlbmdva2V5czsKKyAgICBpZiAoIWtleV9zdGF0ZV9leHBv
+cnRfa2V5aW5nX21hdGVyaWFsKHNlc3Npb24sIEVYUE9SVF9EWU5BTUlDX1RMU19DUllQVF9MQUJF
+TCwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0cmxlbihFWFBP
+UlRfRFlOQU1JQ19UTFNfQ1JZUFRfTEFCRUwpLAorICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgcmVuZ29rZXlzLmtleXMsIHNpemVvZihyZW5nb2tleXMua2V5cykpKQor
+ICAgIHsKKyAgICAgICAgcmV0dXJuIGZhbHNlOworICAgIH0KKyAgICByZW5nb2tleXMubiA9IDI7
+CisKICAgICBzZXNzaW9uLT50bHNfd3JhcF9yZW5lZy5vcHQgPSBzZXNzaW9uLT50bHNfd3JhcC5v
+cHQ7CiAgICAgc2Vzc2lvbi0+dGxzX3dyYXBfcmVuZWcubW9kZSA9IFRMU19XUkFQX0NSWVBUOwog
+ICAgIHNlc3Npb24tPnRsc193cmFwX3JlbmVnLmNsZWFudXBfa2V5X2N0eCA9IHRydWU7CkBAIC0x
+MTAsMTYgKzExOSw2IEBAIHRsc19zZXNzaW9uX2dlbmVyYXRlX2R5bmFtaWNfdGxzX2NyeXB0X2tl
+eShzdHJ1Y3QgdGxzX211bHRpICptdWx0aSwKICAgICAgICAgICAgICAgICAgICBzZXNzaW9uLT5v
+cHQtPnJlcGxheV90aW1lLAogICAgICAgICAgICAgICAgICAgICJUTFNfV1JBUF9SRU5FRyIsIHNl
+c3Npb24tPmtleV9pZCk7CiAKLQotICAgIHN0cnVjdCBrZXkyIHJlbmdva2V5czsKLSAgICBpZiAo
+IWtleV9zdGF0ZV9leHBvcnRfa2V5aW5nX21hdGVyaWFsKHNlc3Npb24sIEVYUE9SVF9EWU5BTUlD
+X1RMU19DUllQVF9MQUJFTCwKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIHN0cmxlbihFWFBPUlRfRFlOQU1JQ19UTFNfQ1JZUFRfTEFCRUwpLAotICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVuZ29rZXlzLmtleXMsIHNpemVvZihyZW5n
+b2tleXMua2V5cykpKQotICAgIHsKLSAgICAgICAgcmV0dXJuIGZhbHNlOwotICAgIH0KLSAgICBy
+ZW5nb2tleXMubiA9IDI7Ci0KICAgICBpZiAoc2Vzc2lvbi0+dGxzX3dyYXAubW9kZSA9PSBUTFNf
+V1JBUF9DUllQVAogICAgICAgICB8fCBzZXNzaW9uLT50bHNfd3JhcC5tb2RlID09IFRMU19XUkFQ
+X0FVVEgpCiAgICAgewotLSAKMi40My4wCgo=
+--0000000000006e25170663d05caa
+Content-Type: text/x-patch; charset="UTF-8"; name="v2.6-0002-ssl-fix-renegotiation.patch"
+Content-Disposition: attachment; 
+	filename="v2.6-0002-ssl-fix-renegotiation.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 413f0bf5f6efdd97_0.3
 
-Patch Set 1:
-
-(1 comment)
-
-Patchset:
-
-PS1: 
-I think=
- it would be good if this patch could be based on https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2466 that also implements a handshake in memory to not d=
-uplicate the code=2E
-
-
-
--- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c=
-/openvpn/+/2506?usp=3Demail
-To unsubscribe, or for help writing mail filter=
-s, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
-
-Gerrit-Messag=
-eType: comment
-Gerrit-Project: openvpn
-Gerrit-Branch: master
-Gerrit-Change-=
-Id: I3d91074a1f6ce03d6081020f441a785ca2fab3c9
-Gerrit-Change-Number: 2506
-Ge=
-rrit-PatchSet: 1
-Gerrit-Owner: Samuel Tanase <tanase=2Esamuel=2E00@gmail=2E=
-com>
-Gerrit-Reviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: =
-openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: S=
-amuel Tanase <tanase=2Esamuel=2E00@gmail=2Ecom>
-Gerrit-Comment-Date: Wed, 3=
-0 Dec 2026 00:23:52 +0000
-Gerrit-HasComments: Yes
-Gerrit-Has-Labels: No
-
---WUy+j+8L8qg=
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html><html><head><style></style></head><body><p> Attention is cur=
-rently required from: Samuel Tanase=2E </p>
-<p>Arne Schwabe has posted comm=
-ents on this change by Samuel Tanase=2E</p><p><a href=3D"https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2506?usp=3Demail">View Change</a></p><p>1 comment:=
-</p><ul style=3D"list-style: none; padding: 0;"><li style=3D"margin: 0; pad=
-ding: 0;"><p>Patchset:</p><ul style=3D"list-style: none; padding: 0;"><li s=
-tyle=3D"margin: 0; padding: 0 0 0 16px;"><p style=3D"margin-bottom: 4px;"><=
-a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2506?tab=3Dcomments&am=
-p;usp=3Demail">Patch Set #1:</a> </p><p class=3D"blocks" style=3D"white-spa=
-ce: pre-wrap; word-wrap: break-word;">I think it would be good if this patc=
-h could be based on https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2466 that al=
-so implements a handshake in memory to not duplicate the code=2E</p></li></=
-ul></li></ul><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/=
-openvpn/+/2506?usp=3Demail">change 2506</a>=2E To unsubscribe, or for help =
-writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/setti=
-ngs?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"http://schem=
-a=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=3D"http:/=
-/schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2506?usp=3Demail"/><meta itemprop=3D"name" content=
-=3D"View Change"/></div></div>
-
-<div style=3D"display:none"> Gerrit-Message=
-Type: comment </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn <=
-/div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=
-=3D"display:none"> Gerrit-Change-Id: I3d91074a1f6ce03d6081020f441a785ca2fab=
-3c9 </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 2506 </div>
-<=
-div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display=
-:none"> Gerrit-Owner: Samuel Tanase &lt;tanase=2Esamuel=2E00@gmail=2Ecom&gt=
-; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;arn=
-e-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-CC: =
-openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<div s=
-tyle=3D"display:none"> Gerrit-Attention: Samuel Tanase &lt;tanase=2Esamuel=
-=2E00@gmail=2Ecom&gt; </div>
-<div style=3D"display:none"> Gerrit-Comment-Da=
-te: Wed, 30 Dec 2026 00:23:52 +0000 </div>
-<div style=3D"display:none"> Ger=
-rit-HasComments: Yes </div>
-<div style=3D"display:none"> Gerrit-Has-Labels:=
- No </div>
-
-</body></html>
---WUy+j+8L8qg=--
-
-
---===============2681911664220932616==
+RnJvbSAzNWFlN2RiYTU1NWE4YmI3ZGY0NzFiZDkzODlkZDAzZTZhZmU3NmQwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBSb2Jzb24gUGVyZWlyYSA8cm9ic29uYXB3b3JrQGdtYWlsLmNv
+bT4KRGF0ZTogVHVlLCAyOSBEZWMgMjAyNiAxOTozNDo0MCArMDAwMApTdWJqZWN0OiBbUEFUQ0gg
+cmVsZWFzZS8yLjYgMi8yXSBzc2w6IGZpeCByZW5lZ290aWF0aW9uIGFmdGVyIGEgcmVjb25uZWN0
+IGZyb20KIHRoZSBzYW1lIGFkZHJlc3MKCldoZW4gYSBjbGllbnQgcmVjb25uZWN0cyBmcm9tIHRo
+ZSBzYW1lIElQIGFuZCBwb3J0IHdoaWxlIHRoZSBzZXJ2ZXIKc3RpbGwgaGFzIGl0cyBvbGQgc2Vz
+c2lvbiwgdGhlIHNlcnZlciBrZWVwcyB0aGUgbXVsdGkgaW5zdGFuY2UuIFRoZSBuZXcKc2Vzc2lv
+biB0aGVuIGdldHMgaXRzIGRhdGEgY2hhbm5lbCBrZXlzIHN0cmFpZ2h0IGZyb20KdGxzX211bHRp
+X3Byb2Nlc3MoKSBhbmQgbmV2ZXIgZ29lcyB0aHJvdWdoCnRsc19zZXNzaW9uX3VwZGF0ZV9jcnlw
+dG9fcGFyYW1zKCksIHdoaWNoIGlzIHdoZXJlIHRoZSBkeW5hbWljIHRscy1jcnlwdAprZXkgaXMg
+Z2VuZXJhdGVkLiBUaGUgc2VydmVyIHN0aWxsIHB1c2hlcyBkeW4tdGxzLWNyeXB0LCBzbyB0aGUg
+Y2xpZW50CmRvZXMgZ2VuZXJhdGUgdGhlIGtleSBhbmQgZXZlcnkgbGF0ZXIgcmVuZWdvdGlhdGlv
+biBmYWlscyB3aXRoICJ0bHMtY3J5cHQKdW53cmFwIGVycm9yOiBwYWNrZXQgYXV0aGVudGljYXRp
+b24gZmFpbGVkIi4KCkdlbmVyYXRlIHRoZSBrZXkgaW4gdGxzX211bHRpX3Byb2Nlc3MoKSB0b28g
+d2hlbiB0aGUgc2Vzc2lvbiBpcyB0aGUKZmlyc3Qgb25lIG9mIGEgcmVjb25uZWN0ZWQgY2xpZW50
+LiBUaGUgcHJvdG9jb2wgZmxhZ3MgYXJlIGxlZnQgb3ZlciBmcm9tCnRoZSBwcmV2aW91cyBzZXNz
+aW9uLCBzbyBhbHNvIGNoZWNrIHRoYXQgdGhlIGNsaWVudCBhbm5vdW5jZWQgZHluYW1pYwp0bHMt
+Y3J5cHQgdGhpcyB0aW1lLiBXaXRob3V0IHRoYXQgY2hlY2ssIGEgY2xpZW50IG9sZGVyIHRoYW4g
+Mi42LjEKdGhhdCByZWNvbm5lY3RzIGFmdGVyIGEgbmV3ZXIgb25lIHdvdWxkIHN0b3AgYmVpbmcg
+YWJsZSB0byByZW5lZ290aWF0ZS4KClRoaXMgaXMgb25seSBmb3IgdGhlIHJlbGVhc2UgYnJhbmNo
+ZXMuIEluIG1hc3RlciwgY29tbWl0IDY2ZjhjZGI5ZmQwYgooIkFkZCBsb29rdXAgb2YgbXVsdGkg
+c2Vzc2lvbiBieSBzZXNzaW9uIGlkIikgYWxyZWFkeSBnaXZlcyBzdWNoIGEgY2xpZW50CmEgbmV3
+IGluc3RhbmNlLgoKVGVzdGVkIGJ5IGtpbGxpbmcgYSBjbGllbnQgYW5kIHN0YXJ0aW5nIGl0IGFn
+YWluIG9uIHRoZSBzYW1lIHBvcnQsIHdpdGggYQpyZW5lZ290aWF0aW9uIGV2ZXJ5IDggc2Vjb25k
+cy4gV2l0aG91dCB0aGlzIHBhdGNoIDQ1JSBvZiB0aGUgcGluZ3MKdGhyb3VnaCB0aGUgdHVubmVs
+IHdlcmUgbG9zdCB3aXRoIHRscy1jcnlwdCwgd2l0aCBpdCBub25lLCB3aGljaGV2ZXIgc2lkZQpz
+dGFydGVkIHRoZSByZW5lZ290aWF0aW9uLiB0bHMtYXV0aCwgdGxzLWNyeXB0LXYyLCBubyBjb250
+cm9sIGNoYW5uZWwga2V5CmFuZCBEQ08gYWxzbyB3b3JrIHdpdGggdGhlIHBhdGNoLgoKR2l0SHVi
+OiBPcGVuVlBOL29wZW52cG4jMTE4NApBc3Npc3RlZC1ieTogQ2xhdWRlIENvZGU6Y2xhdWRlLW9w
+dXMtNS02ClNpZ25lZC1vZmYtYnk6IFJvYnNvbiBQZXJlaXJhIDxyb2Jzb25hcHdvcmtAZ21haWwu
+Y29tPgotLS0KIHNyYy9vcGVudnBuL3NzbC5jIHwgMjkgKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAyOCBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpk
+aWZmIC0tZ2l0IGEvc3JjL29wZW52cG4vc3NsLmMgYi9zcmMvb3BlbnZwbi9zc2wuYwppbmRleCA1
+NDAyNDYzNy4uMWIzNzBiOWMgMTAwNjQ0Ci0tLSBhL3NyYy9vcGVudnBuL3NzbC5jCisrKyBiL3Ny
+Yy9vcGVudnBuL3NzbC5jCkBAIC0zMzM3LDYgKzMzMzcsMzIgQEAgdXNlZDoKICAgICB0b19saW5r
+LT5kYXRhID0gMDsKICAgICAvKiBmb3IgZGVidWdnaW5nLCB5b3UgY2FuIGFkZCBhbiBBU1NFUlQo
+MCk7IGhlcmUgdG8gdHJpZ2dlciBhbiBhYm9ydCAqLwogfQorCisvKioKKyAqIEdlbmVyYXRlIHRo
+ZSBkeW5hbWljIHRscy1jcnlwdCBrZXkgZm9yIGEgY2xpZW50IHRoYXQgcmVjb25uZWN0ZWQgdG8g
+YW4KKyAqIGV4aXN0aW5nIG11bHRpIGluc3RhbmNlLgorICoKKyAqIFN1Y2ggYSBjbGllbnQgaXMg
+bm90IHNldCB1cCBhZ2Fpbiwgc28gaXRzIG5ldyBzZXNzaW9uIGRvZXMgbm90IGdvIHRocm91Z2gK
+KyAqIHRsc19zZXNzaW9uX3VwZGF0ZV9jcnlwdG9fcGFyYW1zKCksIHdoaWNoIGdlbmVyYXRlcyB0
+aGlzIGtleSBmb3IgYSBuZXcKKyAqIGluc3RhbmNlLiBUaGUgcHJvdG9jb2wgZmxhZ3MgYXJlIGFs
+c28gdGhvc2Ugb2YgdGhlIHByZXZpb3VzIHNlc3Npb24uIENoZWNrCisgKiB3aGF0IHRoZSBwZWVy
+IGFubm91bmNlZCB0aGlzIHRpbWUsIGFzIGl0IG1pZ2h0IGJlIGEgZGlmZmVyZW50IHZlcnNpb24g
+dGhhdAorICogZG9lcyBub3Qgc3VwcG9ydCBkeW5hbWljIHRscy1jcnlwdC4KKyAqCisgKiBAcmV0
+dXJuIGZhbHNlIGlmIHRoZSBrZXkgaXMgbmVlZGVkIGJ1dCBjb3VsZCBub3QgYmUgZ2VuZXJhdGVk
+CisgKi8KK3N0YXRpYyBib29sCit0bHNfc2Vzc2lvbl9nZW5lcmF0ZV9yZWNvbm5lY3RfdGxzX2Ny
+eXB0X2tleShzdHJ1Y3QgdGxzX211bHRpICptdWx0aSwKKyAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIHN0cnVjdCB0bHNfc2Vzc2lvbiAqc2Vzc2lvbikKK3sKKyAg
+ICBpZiAoc2Vzc2lvbi0+a2V5W0tTX1BSSU1BUlldLmtleV9pZCAhPSAwCisgICAgICAgIHx8ICEo
+c2Vzc2lvbi0+b3B0LT5jcnlwdG9fZmxhZ3MgJiBDT19VU0VfRFlOQU1JQ19UTFNfQ1JZUFQpCisg
+ICAgICAgIHx8ICEoZXh0cmFjdF9pdl9wcm90byhtdWx0aS0+cGVlcl9pbmZvKSAmIElWX1BST1RP
+X0RZTl9UTFNfQ1JZUFQpKQorICAgIHsKKyAgICAgICAgcmV0dXJuIHRydWU7CisgICAgfQorICAg
+IHJldHVybiB0bHNfc2Vzc2lvbl9nZW5lcmF0ZV9keW5hbWljX3Rsc19jcnlwdF9rZXkobXVsdGks
+IHNlc3Npb24pOworfQorCiAvKgogICogQ2FsbGVkIGJ5IHRoZSB0b3AtbGV2ZWwgZXZlbnQgbG9v
+cC4KICAqCkBAIC0zNDYxLDcgKzM0ODcsOCBAQCB0bHNfbXVsdGlfcHJvY2VzcyhzdHJ1Y3QgdGxz
+X211bHRpICptdWx0aSwKICAgICAgICAgICAgIC8qIFNlc3Npb24gaXMgbm93IGZ1bGx5IGF1dGhl
+bnRpY2F0ZWQuCiAgICAgICAgICAgICAqIHRsc19zZXNzaW9uX2dlbmVyYXRlX2RhdGFfY2hhbm5l
+bF9rZXlzIHdpbGwgbW92ZSBrcy0+c3RhdGUKICAgICAgICAgICAgICogZnJvbSBTX0FDVElWRSB0
+byBTX0dFTkVSQVRFRF9LRVlTICovCi0gICAgICAgICAgICBpZiAoIXRsc19zZXNzaW9uX2dlbmVy
+YXRlX2RhdGFfY2hhbm5lbF9rZXlzKG11bHRpLCBzZXNzaW9uKSkKKyAgICAgICAgICAgIGlmICgh
+dGxzX3Nlc3Npb25fZ2VuZXJhdGVfcmVjb25uZWN0X3Rsc19jcnlwdF9rZXkobXVsdGksIHNlc3Np
+b24pCisgICAgICAgICAgICAgICAgfHwgIXRsc19zZXNzaW9uX2dlbmVyYXRlX2RhdGFfY2hhbm5l
+bF9rZXlzKG11bHRpLCBzZXNzaW9uKSkKICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICBt
+c2coRF9UTFNfRVJST1JTLCAiVExTIEVycm9yOiBnZW5lcmF0ZV9rZXlfZXhwYW5zaW9uIGZhaWxl
+ZCIpOwogICAgICAgICAgICAgICAgIGtzLT5hdXRoZW50aWNhdGVkID0gS1NfQVVUSF9GQUxTRTsK
+LS0gCjIuNDMuMAoK
+--0000000000006e25170663d05caa
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============2681911664220932616==
+--0000000000006e25170663d05caa
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -296,5 +427,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============2681911664220932616==--
+--0000000000006e25170663d05caa--
 
