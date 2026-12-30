@@ -1,135 +1,137 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C077D606A683
-	for <openvpn-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188E7606A31F
+	for <openvpn-devel@archiver.kernel.org>; Wed, 30 Dec 2026 18:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=mxYJP9yn;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=RVNAb70r;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=X/masp3u;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=N3JwkG0I
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=fbbGg20K;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=TJ2JMv+L;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=fjEzCTjb;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=VAxhR9pa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Subject:MIME-Version:Message-ID:References:Date:Sender:To:
+	Subject:MIME-Version:Message-ID:References:In-Reply-To:To:Date:Sender:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D9glxvhdMEynSPMN1a9Sk6/MUMxX96axnq8NuWsODW4=; b=mxYJP9yn3P9SjagZMwZ6IzQkOx
-	rmQRhYXNWJMmCZB4Eia+rAuoPksZQXq/7Pc2Cl7Foh0N9FTlA6ppQILQHcqrh/CeoAiEUFopXI22q
-	PhbfIeHtWFCn7J2bx2JyJW64WEz3rYetW9Y1YUfAdC5cDym0mTj8EvuZmXCcQ3IAaZhc=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=U5R0DRjl5hPX7rxPU7x5xj6/TSLOS1tjL8cCstq8cGM=; b=fbbGg20KCQcvnbkLoFYFl6jHvl
+	sHfoJIM+Bxf1p+HXfv3zz/0Exi68lyDg0bfxK8i8A/6hxT/niMi8muuDVKdbT4rmCron23gyAxH48
+	6cSQifCzHVuNlOSlqulrBypy4Uw6u8dNNAfE7V8cBkLVN2fF8W11znviH+FZ5DV0NK5c=;
+Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
+	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xiy3Y-000000007DM-3AJt;
-	Wed, 30 Dec 2026 18:05:48 +0000
+	id 1xiy4D-000000007uF-2fwF;
+	Wed, 30 Dec 2026 18:06:29 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xiy3X-000000007DF-0diQ
+ (envelope-from <gerrit@openvpn.net>) id 1xiy4B-000000007u7-2fl8
  for openvpn-devel@lists.sourceforge.net;
- Wed, 30 Dec 2026 18:05:47 +0000
+ Wed, 30 Dec 2026 18:06:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
- :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:Date:From
- :Sender:To:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
+ :Message-ID:Reply-To:Subject:References:In-Reply-To:List-Unsubscribe:List-Id:
+ Cc:To:Date:From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From
+ :Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Xov2q6NNem94cUUHli495ztwtwiCV9Zzwnwr621QVaM=; b=RVNAb70rFJGByI32ZhFZfccajH
- dN7vNqCCi5XTtypvrruNdX0S12ZRZWIeIWANAWGZR/+vO+nc27jkiN6UZn/FezOOUKFpn8E6ppk53
- bOCTkFxJDH2NgNj/6np21ruJRqou5sF6ZzSWULid7Sx24t3EJA1SQN0cZLgbWTxuiOb8=;
+ bh=3Facfqulhyz5a46AXVKQErRm0D64yj/YbH4HEbX+/Pw=; b=TJ2JMv+L6diiOIWqvTKlb3pgWd
+ n3dRGtvU0MXjKiZ/MmdzSi5My8LryktzOnaJr5zU93+BNKIRaZuV6aud6ENPP+a8DKbmYFRmw41E8
+ Ggkfgu6ZDOPtbTOeX+NutWmggboJDJrnxWZSfQxu5Hy42ziSLMtJAIRkGUlqN2pdPC4o=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
- Subject:References:List-Unsubscribe:List-Id:Cc:Date:From:Sender:To:Content-ID
- :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
- Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
+ Subject:References:In-Reply-To:List-Unsubscribe:List-Id:Cc:To:Date:From:
+ Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=Xov2q6NNem94cUUHli495ztwtwiCV9Zzwnwr621QVaM=; b=X/masp3uBjoDe+mD2Yl9tDUNW+
- OjxloqDUdOVrUZUPPVJcgT69+XKDioEaEE6Byelb6uk/jtK1yqDvCzqh7f1FTiRknbZwCGDpoxtav
- RdKmQiQs3SX4Lw8/kzniMoE5iF63zwo4dPRWsovwZR5gYQNEhsLKBQBm1HwkxQ+sd2Tw=;
-Received: from mail-wm1-f47.google.com ([209.85.128.47])
- by sfi-mx-2.v28.lw.sourceforge.com with esmtps
+ bh=3Facfqulhyz5a46AXVKQErRm0D64yj/YbH4HEbX+/Pw=; b=fjEzCTjbRTbobca++3W8Jh4LyD
+ Ruec/lKH3Z5yYtXF7i0m5iZ/S13xEbrZpNFGkiu0MB+7g7NjoQGjR7kXFjkYJSC/Y+4wk9MdzY739
+ xZfhbW2t9mFPOxj8ReSyLlNkN5FH7g+MWcVRbjDFpsyMjYMT33nDKwc64ahRdxoq3aRs=;
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
+ by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xiy3W-000000000o5-0iPZ for openvpn-devel@lists.sourceforge.net;
- Wed, 30 Dec 2026 18:05:47 +0000
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so67221865e9.2
+ id 1xiy4A-000000007Jh-32ei for openvpn-devel@lists.sourceforge.net;
+ Wed, 30 Dec 2026 18:06:27 +0000
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bdb24bdafbso52756495e9.0
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 30 Dec 2026 10:05:46 -0800 (PST)
+ Wed, 30 Dec 2026 10:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798653939; x=1799258739; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798653980; x=1799258780; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :date:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Xov2q6NNem94cUUHli495ztwtwiCV9Zzwnwr621QVaM=;
- b=N3JwkG0ITlMkfowaLwAEM6ALuRZ9fwc4VN/rIva5qAYrc6tciaELf4qGcery/q/6Tj
- F4FyMlXV/86J3P3C3xxsFq91GDauk9Llmj8LdOT+Y2FaUKen+RaJx9SnBBk+PTFOdUNR
- ZgCj/W1z4Ro/bcEaA7111f1vruiNA5NGP+cz9RGEKfdA/cMk3ilOQufMzpaoqfBInOjS
- nvQ5sor8lIbI0HMrgO+rcMP0H6Psohi0iX8y78wG91ypwJnwUzBt5IUd8KTHh+fYCR9b
- YlYsPbFWzSeK2q8+D3Q7pQuvPXkpwuttOwzxk29LmhFBvDrEnwhmU7g/Bk1o6A9abzj5
- syGw==
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=3Facfqulhyz5a46AXVKQErRm0D64yj/YbH4HEbX+/Pw=;
+ b=VAxhR9paiU5R91Ku52SzVtrV3D1rnocFVhX1aykljVOOwlCEHKefaL8V/MVfMqnsK/
+ uyHc3BvKJlqCqFQmKI+bshWMotdGq3wBsrjcwuHaghHJQlh3LSogouo6qfnOJq4rT2jt
+ yZGl8o4/lBsD3YnrHlsVYnCf8dngzBtrjhze2F6v5SqcKEQGsDNw8m5W9MPoBrJA9/un
+ eNMVd9ix4AILSnhm7l0MJho2fXasmIsi5IlBeG3P858EPhFpfD4cnJFsJ8AwddohlWJm
+ XDnfjQC3orf0j1G2wYAnYGWP1ihFrAi3FhyFvu3EW1hJSGqVSs4i9qA7YFHfme8/RhKT
+ TlIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798653939; x=1799258739;
+ d=1e100.net; s=20260707; t=1798653980; x=1799258780;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
- :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
- :date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Xov2q6NNem94cUUHli495ztwtwiCV9Zzwnwr621QVaM=;
- b=WOahdgqXwetAeIDkqTHxGDSiq2pAwfKNFPQQBV0ZA6Aa4sWkgH3VbOsS7Hlj6t3hEb
- P3JItlKHs5fULb96p7GPwnlxXYIeUIJrTVt0p0BNAnFhqYNnWOsu0qMeQM2RdxH+UeUo
- 61yHqPAxcQbMmzAhy96qaHCiAMocP3iCkOBMO8urSopiImGXSAcw7tvfdrYuuq6d8r3x
- ATxUwu4I4ESdMhuoI9abR5JuJxd7ys7LWGmsHrvmG0EHcbbgvuNFfKrlOnRxDQKei/j6
- quoUh+FhFHYqkQdwzCbyMIYRAq0OMI/WrtQKt7b+uV+EcE0r0k8YEFGkHzkyip2AiOxq
- CwQQ==
-X-Gm-Message-State: AB4q+uE9wopmmTTIUImUY+1IVcR1dgPjrz6C37MyZXSdpRBKCOQn/Usb
- LwLPyWIt9RqRjCfZV4MQtTvHPlnlp+7MDHrEbQBt4aGISxdk/TLHnwse9HeBOFwue7OF+J1SDcA
- 5Y1eNpTkEeMuQ/FJvcSSfbaEgji2umKGFRhOod8wSujnsGVXNDiySydqm8ssvGWPzGx7hGHwoLN
- 0skhx7bg==
-X-Gm-Gg: AZFdTZfXhEeu/q/4cXpi4y9QmFhwyRt6vTWdceg4E0WkStlxzKjQdfhOStC6GvQBrdb
- 06OTTCMLocrvvBxXtkCOX1yQHxvKsV/uiWqAktEaS5kxF5ogh7kSR8o+GoWR7IEcKS/0+xgbbix
- bm6SXORaLxMVlCNJO07cFwZ9Ydz/hCVLr9m3zhBSorKy0cQGU/ik+NLqjYqFh0FakiO2Yngbn3R
- wxMUudsGamaIyyWoGwBwYURmvHGYoMvXPYT490RK0nS9HPuPdu7J+CT2ZxK9s3nnppFd0BbJoq7
- cYkEBkOPkYeV3Z13dtv4l55Fvj+2agdKt3X+o8GVKpJam0z+oPUMzGbMjyAn5hh7yaj9QrmylGK
- ViTkJ96eS+QlPzLS1ykaTHeLlMemJIIqBTHNXhPgZW6Htx/kp5wsfRSIhgUhwyRU8UGDzgU8dYk
- iq99I+LSZecggKzZfXPqaIoHvcWDVw9BzeTP/RKUfOwKssnUSw9p+eNQgFd95cDFaV9cS/nQjng
- u18VEJchncXjME5KKEQXlGyerwP3Q0mNA/OszA4IeXNs5fEN4nPKNwSoZMYmOrAzxilBs5cJbJo
- FV7oUy+eQPYdcpbTRs/zX+kT99eX+RkkWgLZrDuXp1ibR2T5SSrWB6U4p3L2UXASWxtJFrcNQoJ
- 50xB5wzeU27uW3jNQHrfV+smXmYm/prqv/BRxaa8E6FW6Fw5O0mCtTSE4M83IAZuNslWs+8QHK4
- jJUrkdEB4vWaSSqmHli0HyNm/ZROxMG8fjTOr6OaWQwrRqh4sqveAe5r2z3jo=
-X-Received: by 2002:a05:600c:34cc:b0:4bd:bed9:22bf with SMTP id
- 5b1f17b1804b1-4bdcf8c0d29mr409144525e9.16.1798653939233; 
- Wed, 30 Dec 2026 10:05:39 -0800 (PST)
+ :thread-index:references:in-reply-to:list-unsubscribe:list-id
+ :auto-submitted:cc:to:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=3Facfqulhyz5a46AXVKQErRm0D64yj/YbH4HEbX+/Pw=;
+ b=DzebvMz8M0zjaoXjngYsmhq+zIWl4u7BOGTIDdf9IsNtXCCOhKmqY8XHZFHe+K57cz
+ TzM8E8u7I8jD8bn2xu1kWOhr62200sedWxZWptocoHlTFGOB46UyAbrErbmZ6i4kNn3k
+ Mg23w1CDWnvieAxztGvTUpxYrHNwxcz/XnFRdlkotFxycf1WTBLKZYhF7voXOgp2MnhN
+ flEBOhjc3h4DP8bNDZYN4qqQrQ5NYQHmmZxxAmeulbtVhlOpkek2ACcucMJpxPmb/pRH
+ AxTbt0rAF4xgbpvWW2d2d6fi1Ahc4fJxs76Pt5Tldrpygh7tYh/Y0vAS03nTGNNru9ph
+ 7wlg==
+X-Gm-Message-State: AB4q+uFEQXXSNEAG4yenQbeFZVHbHCiFlzjC7w3TvcSkBepZzxDxnH3m
+ uDpRlfWj1WunyQKljI787q23vC8zBNv1AEuIHxbJf0404QhPyniZ+QJG1X9eJgm5hdVfGGupmH5
+ VsufVHoLs+l+uFNmgfrVfX11gX8LztH+bSjh8KuS2zyVGrdEBtsk6FER2uwEmvo89keG/2Wn80a
+ Jrn9zhtg==
+X-Gm-Gg: AZFdTZdAfwfhe/CMOuQcU0enc5nn+xxnw8dwTQia/v8hi3dj2Bd86is8+3yfEpztXGo
+ wRze032Du66Jm95ChRMKwPZd5UEqRug1yqAaKMO4ovtOQ0amsO51j+uHasvweLxQsqeXoaWHUSi
+ pTgZBEBFuC0rtYHV9kr1sJy9BLpSgIFOF9xhQRh9xgLrilqjj/4W1X7K+SxR/JJBzEzyFcwtuBE
+ CzeAWD9jX4lr4TY43vGwnwN+jh7o9pxPNwokao8VsN2EfbZHueL5Ehcpv2RoldOnehw3bcU26/5
+ zG0TpmQ51f8MpRRa1ugq5byqcFq0HvQf/bwzMmizeiA/STfGHGAU3z7SPNGhHn8cOVZfijCFOjS
+ Bo9jZlSMqeJiKVUQWFGRMo+rFTvInqxTtZBOLI4qURsnEPkyeKTRcGEkBO2yTibhRQLAlmk9jqm
+ SY7/wGx/mKJdo+xzG46B/Gqji6Qhu1NZkLmIFhFNw7ng4el5/7hlISLbcmBr2F/PfJVl4ozV15h
+ 9HSiu7oUeNRwW9bSwL3uaouELY0nuD9U0heKzWDmYxjeWrTidb3J7Db/4RLkS9cAIQ9zgXMBAej
+ BnIjsdxN79tOU+lD8DEqpP//VIef/8C0EfJeFyfB3/v6kWMbv7OMohzzH+qKB/DCcepjAyk5EWQ
+ jMMpVOpH43yh4xqu+StxNOMPZm29EfYeVJo6Cg2Xy7Ng7krBzyOST+SGVnVoaHExDwXCztISKQX
+ BdMbVl/VKmSb3oteMoiekxkMDLmn5xhARvHxiAt1esvLuT9MUwZ1SGXcDPVr8=
+X-Received: by 2002:a05:600c:1384:b0:4bd:d632:4302 with SMTP id
+ 5b1f17b1804b1-4bdd6324795mr404893955e9.14.1798653980000; 
+ Wed, 30 Dec 2026 10:06:20 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5598671sm887472205e9.9.2026.12.30.10.05.38
- for <openvpn-devel@lists.sourceforge.net>
+ 5b1f17b1804b1-4bdae2f96d9sm1120785075e9.8.2026.12.30.10.06.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 10:05:38 -0800 (PST)
-X-Google-Original-From: "Ralf Lici (Code Review)"
+ Wed, 30 Dec 2026 10:06:19 -0800 (PST)
+X-Google-Original-From: "buildbot (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Wed, 30 Dec 2026 18:05:38 +0000
+Date: Wed, 30 Dec 2026 18:06:19 +0000
+To: Ralf Lici <ralf@mandelbit.com>
 Auto-Submitted: auto-generated
-X-Gerrit-MessageType: newchange
+X-Gerrit-MessageType: combinedCheckStateUpdate
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I0fcbcf594ca13cdbc9150d1f63b534660353e5ca
-X-Gerrit-Change-Number: 2515
+X-Gerrit-Change-Id: I5c229bcce9e40ee0cabbd39cacf21865cc6a6087
+X-Gerrit-Change-Number: 2514
 X-Gerrit-Project: openvpn-rfc
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn-rfc/+/2515?usp=email>
-X-Gerrit-Commit: 3280ba9cda8050bee01169cfb5046e8e1e9507e9
-References: <gerrit.1798653934000.I0fcbcf594ca13cdbc9150d1f63b534660353e5ca@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4NjUzOTM0MDAwLkkwZmNiY2Y1OTRjYTEzY2RiYzkxNTBkMWY2M2I1MzQ2NjAzNTNlNWNhQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <5bb82b9dd89ee3e9f3b8398a52c5ae568eb3456f-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn-rfc/+/2514?usp=email>
+X-Gerrit-Commit: a6ad7ad8a08194dd17c3350da2c572b045f5b5a2
+In-Reply-To: <gerrit.1798653934000.I5c229bcce9e40ee0cabbd39cacf21865cc6a6087@gerrit.openvpn.net>
+References: <gerrit.1798653934000.I5c229bcce9e40ee0cabbd39cacf21865cc6a6087@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4NjUzOTM0MDAwLkk1YzIyOWJjY2U5ZTQwZWUwY2FiYmQzOWNhY2YyMTg2NWNjNmE2MDg3QGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <adf03f1e3f7d0f8398999fb1cd3ae93e5ac025e4-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
-X-Spam-Score: 1.0 (+)
-X-Headers-End: 1xiy3W-000000000o5-0iPZ
-Subject: [Openvpn-devel] [S] Change in openvpn-rfc[master]: epoch: aggregate
- verification failures across active and future keys
+X-Spam-Score: -0.2 (/)
+X-Headers-End: 1xiy4A-000000007Jh-32ei
+Subject: [Openvpn-devel] [S] Change in openvpn-rfc[master]: epoch:
+ strengthen recommendation to follow remote sending epoch
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -139,338 +141,113 @@ List-Post: <mailto:openvpn-devel@lists.sourceforge.net>
 List-Help: <mailto:openvpn-devel-request@lists.sourceforge.net?subject=help>
 List-Subscribe: <https://lists.sourceforge.net/lists/listinfo/openvpn-devel>, 
  <mailto:openvpn-devel-request@lists.sourceforge.net?subject=subscribe>
-From: "Ralf Lici \(Code Review\) via Openvpn-devel"
+From: "buildbot \(Code Review\) via Openvpn-devel"
  <openvpn-devel@lists.sourceforge.net>
-Reply-To: ralf@mandelbit.com, openvpn-devel@lists.sourceforge.net
-Cc: "Ralf Lici \(Code Review\)" <gerrit@openvpn.net>,
+Reply-To: yura.darnobyt@openvpn.net, openvpn-devel@lists.sourceforge.net,
+ ralf@mandelbit.com
+Cc: "buildbot \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============8377079553139976039=="
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/mixed; boundary="===============8832538852808391506=="
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,
-	SPF_HELO_PASS,SPF_PASS,T_KAM_HTML_FONT_INVALID,WEIRD_PORT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,WEIRD_PORT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+Message-ID: <20261230180619.MBDhQqBXAT-Nu-xReHEn6-47bvV4udEQw-Rdl2LCMds@z>
 
---===============8377079553139976039==
+--===============8832538852808391506==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="/lUadR5vqKA="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="Hw+Z1+CAsSE="; charset=UTF-8
 
---/lUadR5vqKA=
+--Hw+Z1+CAsSE=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-Ralf Lici has uploaded this change for review=2E ( https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn-rfc/+/2515?usp=3Demail )
+The combined check state has been updated to SUCCESSFUL for patch set 1 of =
+this change ( https://gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2514?usp=3Dema=
+il )=2E
 
+All checks:
+Successful: ubuntu-2604-openvpn-rfc
 
-Change subject: epoch: aggregat=
-e verification failures across active and future keys
-=2E=2E=2E=2E=2E=2E=2E=
+Change subject: e=
+poch: strengthen recommendation to follow remote sending epoch
+=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
-
-epoch: aggregate verification fail=
-ures across active and future keys
-
-Because an epoch receiver attempts auth=
-entication against pre-derived
-future receive keys K_i+1 through K_i+j, an =
-attacker who knows (or
-guesses) the peer-id and key-id can target a future =
-epoch with forged
-packets before the remote peer ever switches to it=2E If =
-that future key
-reaches the 2^36 decryption verification failure hard limit=
- before
-promotion, legitimate traffic will stall once the remote peer advan=
-ces
-to it=2E
-
-Recommend tracking combined verification failures across the =
-current and
-future receive keys (excluding the retiring key) and nudging th=
-e remote
-peer forward one epoch at a time (sending epoch i+1) whenever the
-=
-aggregate exceeds a soft threshold (for example 2^35), repeating after
-each=
- receive promotion until the failing keys rotate out=2E Note full
-data-chan=
-nel renegotiation as the fallback if any active or future key
-still exceeds=
- the hard limit=2E
-
-Change-Id: I0fcbcf594ca13cdbc9150d1f63b534660353e5ca
-Si=
-gned-off-by: Ralf Lici <ralf@mandelbit=2Ecom>
----
-M openvpn-wire-protocol=
-=2Exml
-1 file changed, 35 insertions(+), 0 deletions(-)
-
-
-
-  git pull ssh:/=
-/gerrit=2Eopenvpn=2Enet:29418/openvpn-rfc refs/changes/15/2515/1
-
-diff --gi=
-t a/openvpn-wire-protocol=2Exml b/openvpn-wire-protocol=2Exml
-index 7762c9e=
-=2E=2E874397b 100644
---- a/openvpn-wire-protocol=2Exml
-+++ b/openvpn-wire-p=
-rotocol=2Exml
-@@ -2044,6 +2044,41 @@
-           sender and complete loss of=
- the connectivity for that connection=2E  Implementations can opt to also k=
-eep multiple
-           previous epoch keys if they don't want to make this=
- trade-off=2E
-         </t>
-+        <t>
-+          Holding pre-derived fut=
-ure receive keys also interacts with the per-key decryption verification
-+ =
-         failure limit of 2^36 described in the AEAD cipher usage limits se=
-ction above=2E Because the receiver
-+          attempts to authenticate pac=
-kets carrying any epoch in its future window K_i+1 through K_i+j, an
-+     =
-     attacker who knows or guesses the peer-id and key-id can flood a futur=
-e epoch K_i+k with forged packets
-+          before the remote peer ever st=
-arts using it=2E Reaching 2^36 failed verifications requires
-+          sub=
-stantial bandwidth and is unlikely in practice, but if a future key hits th=
-e hard limit
-+          while still in the future window, the receiver will=
- refuse to decrypt legitimate packets once
-+          the remote peer advan=
-ces to that epoch, preventing promotion to K_i+k and stalling incoming
-+   =
-       traffic=2E
-+        </t>
-+        <t>
-+          To prevent any key =
-in the active receive window from silently reaching the hard failure limit,=
- an
-+          implementation SHOULD track the combined verification failur=
-es across the current receive key K_i and
-+          all future receive key=
-s K_i+1 through K_i+j, excluding the retiring key K_i-1 (which is never pro=
-moted
-+          and only enforces its own per-key hard limit)=2E Because t=
-his aggregate count is always at least as
-+          large as any individua=
-l key's failure count, triggering rotation when it exceeds a soft threshold=
- at
-+          or below half of the hard limit (for example, 2^35) ensures =
-that no single key in the window reaches
-+          the hard limit unnotice=
-d=2E When the aggregate exceeds the soft threshold, the receiver SHOULD nud=
-ge the
-+          remote peer forward by advancing its own sending epoch to=
-wards i+1 (if its sending epoch is not
-+          already higher), as descr=
-ibed above=2E Capping the target at i+1 prevents repeated failures from
-+  =
-        advancing the sending epoch multiple times before the remote peer r=
-esponds=2E After each
-+          receive-epoch promotion moves older keys o=
-ut of the active window and removes their failures
-+          from the aggr=
-egate, the receiver re-evaluates the sum across the updated window and repe=
-ats the
-+          i+1 nudge until the failing keys have rotated out and th=
-e aggregate no longer exceeds the
-+          threshold=2E
-+        </t>
-+  =
-      <t>
-+          Because rotating the remote peer relies on the peer fo=
-llowing higher received epochs and on outbound
-+          packets or keepal=
-ives carrying the new epoch, an individual current or future receive key ma=
-y still
-+          reach the hard failure limit in degenerate cases, such a=
-s when the remote peer ignores higher received
-+          epochs or no reve=
-rse traffic is sent in time=2E If any current or future receive key exceeds=
- its hard
-+          verification failure limit, the receiver SHOULD initia=
-te a full data-channel key renegotiation to
-+          restore connectivity=
-=2E
-+        </t>
-       </section>
-     <section title=3D"Data channel key=
- rotation">
-       <t>
-
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c=
-/openvpn-rfc/+/2515?usp=3Demail
-To unsubscribe, or for help writing mail fi=
-lters, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https:/=
+/gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2514?usp=3Demail
+To unsubscribe, or=
+ for help writing mail filters, visit https://gerrit=2Eopenvpn=2Enet/settin=
+gs?usp=3Demail
 
-Gerrit-Me=
-ssageType: newchange
-Gerrit-Project: openvpn-rfc
+Gerrit-MessageType: combinedCheckStateUpdate
+Gerrit-Project=
+: openvpn-rfc
 Gerrit-Branch: master
-Gerr=
-it-Change-Id: I0fcbcf594ca13cdbc9150d1f63b534660353e5ca
-Gerrit-Change-Numbe=
-r: 2515
+Gerrit-Change-Id: I5c229bcce9e40ee0cabb=
+d39cacf21865cc6a6087
+Gerrit-Change-Number: 2514
 Gerrit-PatchSet: 1
-Gerrit-Owner: Ralf Lici <ralf@mandelbit=2Ecom>
-G=
-errit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-O=
+wner: Ralf Lici <ralf@mandelbit=2Ecom>
+Gerrit-CC: openvpn-devel <openvpn-de=
+vel@lists=2Esourceforge=2Enet>
 
---/lUadR5vqKA=
+--Hw+Z1+CAsSE=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html><html><head><style></style></head><body><p>Ralf Lici has upl=
-oaded this change for <strong>review</strong>=2E</p><p><a href=3D"https://g=
-errit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2515?usp=3Demail">View Change</a></p>=
-<pre class=3D"blocks" style=3D"font-family: monospace,monospace; white-spac=
-e: pre-wrap;">epoch: aggregate verification failures across active and futu=
-re keys<br><br>Because an epoch receiver attempts authentication against pr=
-e-derived<br>future receive keys K_i+1 through K_i+j, an attacker who knows=
- (or<br>guesses) the peer-id and key-id can target a future epoch with forg=
-ed<br>packets before the remote peer ever switches to it=2E If that future =
-key<br>reaches the 2^36 decryption verification failure hard limit before<b=
-r>promotion, legitimate traffic will stall once the remote peer advances<br=
->to it=2E<br><br>Recommend tracking combined verification failures across t=
-he current and<br>future receive keys (excluding the retiring key) and nudg=
-ing the remote<br>peer forward one epoch at a time (sending epoch i+1) when=
-ever the<br>aggregate exceeds a soft threshold (for example 2^35), repeatin=
-g after<br>each receive promotion until the failing keys rotate out=2E Note=
- full<br>data-channel renegotiation as the fallback if any active or future=
- key<br>still exceeds the hard limit=2E<br><br>Change-Id: I0fcbcf594ca13cdb=
-c9150d1f63b534660353e5ca<br>Signed-off-by: Ralf Lici &lt;ralf@mandelbit=2Ec=
-om&gt;<br>---<br>M openvpn-wire-protocol=2Exml<br>1 file changed, 35 insert=
-ions(+), 0 deletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-fa=
-mily: monospace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2E=
-openvpn=2Enet:29418/openvpn-rfc refs/changes/15/2515/1</pre><pre style=3D"f=
-ont-family: monospace,monospace; white-space: pre-wrap;"><span>diff --git a=
-/openvpn-wire-protocol=2Exml b/openvpn-wire-protocol=2Exml</span><br><span>=
-index 7762c9e=2E=2E874397b 100644</span><br><span>--- a/openvpn-wire-protoc=
-ol=2Exml</span><br><span>+++ b/openvpn-wire-protocol=2Exml</span><br><span>=
-@@ -2044,6 +2044,41 @@</span><br><span>           sender and complete loss =
-of the connectivity for that connection=2E  Implementations can opt to also=
- keep multiple</span><br><span>           previous epoch keys if they don&#=
-39;t want to make this trade-off=2E</span><br><span>         &lt;/t&gt;</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+        &lt;t&gt;</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+          Holding pre-der=
-ived future receive keys also interacts with the per-key decryption verific=
-ation</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          fail=
-ure limit of 2^36 described in the AEAD cipher usage limits section above=
-=2E Because the receiver</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+          attempts to authenticate packets carrying any epoch in its f=
-uture window K_i+1 through K_i+j, an</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+          attacker who knows or guesses the peer-id and ke=
-y-id can flood a future epoch K_i+k with forged packets</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+          before the remote peer ever s=
-tarts using it=2E Reaching 2^36 failed verifications requires</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+          substantial bandwidth a=
-nd is unlikely in practice, but if a future key hits the hard limit</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+          while still in th=
-e future window, the receiver will refuse to decrypt legitimate packets onc=
-e</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          the remo=
-te peer advances to that epoch, preventing promotion to K_i+k and stalling =
-incoming</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          t=
-raffic=2E</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        &l=
-t;/t&gt;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        &lt=
-;t&gt;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          To =
-prevent any key in the active receive window from silently reaching the har=
-d failure limit, an</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-          implementation SHOULD track the combined verification failures ac=
-ross the current receive key K_i and</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+          all future receive keys K_i+1 through K_i+j, exc=
-luding the retiring key K_i-1 (which is never promoted</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+          and only enforces its own per-=
-key hard limit)=2E Because this aggregate count is always at least as</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+          large as any in=
-dividual key&#39;s failure count, triggering rotation when it exceeds a sof=
-t threshold at</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-     or below half of the hard limit (for example, 2^35) ensures that no si=
-ngle key in the window reaches</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+          the hard limit unnoticed=2E When the aggregate exceeds=
- the soft threshold, the receiver SHOULD nudge the</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+          remote peer forward by advancing i=
-ts own sending epoch towards i+1 (if its sending epoch is not</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+          already higher), as des=
-cribed above=2E Capping the target at i+1 prevents repeated failures from</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+          advancing t=
-he sending epoch multiple times before the remote peer responds=2E After ea=
-ch</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          receive=
--epoch promotion moves older keys out of the active window and removes thei=
-r failures</span><br><span style=3D"color: hsl(120, 100%, 40%);">+         =
- from the aggregate, the receiver re-evaluates the sum across the updated w=
-indow and repeats the</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+          i+1 nudge until the failing keys have rotated out and the aggre=
-gate no longer exceeds the</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+          threshold=2E</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        &lt;/t&gt;</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+        &lt;t&gt;</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+          Because rotating the remote peer relies on the peer follow=
-ing higher received epochs and on outbound</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+          packets or keepalives carrying the new epo=
-ch, an individual current or future receive key may still</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+          reach the hard failure limi=
-t in degenerate cases, such as when the remote peer ignores higher received=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          epochs or=
- no reverse traffic is sent in time=2E If any current or future receive key=
- exceeds its hard</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
-        verification failure limit, the receiver SHOULD initiate a full dat=
-a-channel key renegotiation to</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+          restore connectivity=2E</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+        &lt;/t&gt;</span><br><span>       &lt;/sec=
-tion&gt;</span><br><span>     &lt;section title=3D&quot;Data channel key ro=
-tation&quot;&gt;</span><br><span>       &lt;t&gt;</span><br></pre><p>To vie=
-w, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2515?usp=
-=3Demail">change 2515</a>=2E To unsubscribe, or for help writing mail filte=
-rs, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail">s=
-ettings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailMessa=
-ge"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/View=
-Action"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c/ope=
-nvpn-rfc/+/2515?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Chang=
-e"/></div></div>
+<!DOCTYPE html><html><head><style></style></head><body><p>The combined chec=
+k state has been updated to <strong>SUCCESSFUL</strong> for patch set 1 of =
+this <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2514?usp=3De=
+mail">change</a>=2E</p><p><u><strong>All checks:</strong></u><br><strong>Su=
+ccessful:</strong> <a href=3D"http://buildbot=2Ecommunity=2Eaws=2Eopenvpn=
+=2Ein:8010/#/builders/684/builds/4">ubuntu-2604-openvpn-rfc</a><br></p><p><=
+a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2514?usp=3Demail">=
+View Change</a></p><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
+net/c/openvpn-rfc/+/2514?usp=3Demail">change 2514</a>=2E To unsubscribe, or=
+ for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=
+=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"=
+http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemty=
+pe=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn-rfc/+/2514?usp=3Demail"/><meta itemprop=
+=3D"name" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerrit-MessageType: newchang=
-e </div>
-<div style=3D"display:none"> Gerrit-Project: openvpn-rfc </div>
-<d=
-iv style=3D"display:none"> Gerrit-Branch: master </div>
-<div style=3D"displ=
-ay:none"> Gerrit-Change-Id: I0fcbcf594ca13cdbc9150d1f63b534660353e5ca </div=
->
-<div style=3D"display:none"> Gerrit-Change-Number: 2515 </div>
-<div style=
-=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=3D"display:none"> G=
-errit-Owner: Ralf Lici &lt;ralf@mandelbit=2Ecom&gt; </div>
-<div style=3D"di=
-splay:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=
-=2Enet&gt; </div>
+<div style=3D"display:none=
+"> Gerrit-MessageType: combinedCheckStateUpdate </div>
+<div style=3D"displa=
+y:none"> Gerrit-Project: openvpn-rfc </div>
+<div style=3D"display:none"> Ge=
+rrit-Branch: master </div>
+<div style=3D"display:none"> Gerrit-Change-Id: I=
+5c229bcce9e40ee0cabbd39cacf21865cc6a6087 </div>
+<div style=3D"display:none"=
+> Gerrit-Change-Number: 2514 </div>
+<div style=3D"display:none"> Gerrit-Pat=
+chSet: 1 </div>
+<div style=3D"display:none"> Gerrit-Owner: Ralf Lici &lt;ra=
+lf@mandelbit=2Ecom&gt; </div>
+<div style=3D"display:none"> Gerrit-CC: openv=
+pn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
 
-</body></html>
---/lUadR5vqKA=--
+</body></h=
+tml>
+--Hw+Z1+CAsSE=--
 
 
---===============8377079553139976039==
+--===============8832538852808391506==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============8377079553139976039==
+--===============8832538852808391506==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -481,5 +258,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============8377079553139976039==--
+--===============8832538852808391506==--
 
