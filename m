@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8F0606A31F
-	for <openvpn-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743F2606A31F
+	for <openvpn-devel@archiver.kernel.org>; Thu, 31 Dec 2026 07:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=Rw/b5Egf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=QzG8uxLY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=dSelcqjx;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=ENrAsbHw
+	dkim=pass (1024-bit key) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=cAAlN/X7;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=lTP5cfiX;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=eCU1W1KZ;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=C5arPdgi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4slyLccDeZDTGUIqBhQh63I/0QTS90lgrESD35rBNhc=; b=Rw/b5EgfPRZA2AxDSKAXl2j5SP
-	iO8DsuedBkq9CyJ7PgYArLDAGARkVemTe+rmeA0G7e3PDCfkjBE+RDcjt/PK71o0YuA9YeJ7E8qdm
-	R033ZV0bWd6nPJr+y4J33dMoVBjQf0I+GhkFg9NhKRzmKPpPWUyKb4SuR4VL5wTjG3ZE=;
-Received: from [127.0.0.1] (helo=sfs-ml-3.v29.lw.sourceforge.com)
-	by sfs-ml-3.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=501no8S8fDVhpJxeAlHp1Pb3ZvQpPEtbXs0NUMumj64=; b=cAAlN/X7Tt38waivSBEOFhXH1g
+	318ZgrL4H+oKRA4Mxm3e6F6pWTg1JzcZjtRpxAGFuFmgMPGPkrvsESKTOf7C7T/8qCPIDmeNlHuUY
+	//0NrQ5XyqWPC+zlhdhOtQMzacN8LbGI1DlIwKKXqXydwt33ydfEip4mw0EAFAGp02is=;
+Received: from [127.0.0.1] (helo=sfs-ml-4.v29.lw.sourceforge.com)
+	by sfs-ml-4.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xjAQd-000000007gL-2qyb;
-	Thu, 31 Dec 2026 07:18:27 +0000
+	id 1xjAQh-000000006jv-0zby;
+	Thu, 31 Dec 2026 07:18:31 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-3.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-4.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xjAQZ-000000007gD-3H1D
+ (envelope-from <gerrit@openvpn.net>) id 1xjAQa-000000006jm-1q3Z
  for openvpn-devel@lists.sourceforge.net;
- Thu, 31 Dec 2026 07:18:23 +0000
+ Thu, 31 Dec 2026 07:18:24 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=FHnaJgc8Ch3dnyRhn3O6WFj8mFNL7VHgQFlX2H0nw0E=; b=QzG8uxLYm1C4xvU4kgiWBhVaSD
- I7KyyBYl3hMQyCxRJweBUFY3Ees1z2xVS/1IiVTdpNoHwIXVaR3Z9i74x4rF2vBnPY1CU1pLkoRFZ
- L6Wpl8ew1AJN2GewTXLWN/Qo8FeR3Eoklqu3wV37D2A0OzYJw50eQ6di/TIxenavdK74=;
+ bh=YK19sjZE1B/fZqSX4d0pA4Pb155+oOQC823+uwQzw8g=; b=lTP5cfiXYseoo1L4oJ3MwDxMHu
+ Gp6cLTkGODFZpdvUXecDxSPnpEDH0C//Cwz4zPH3KtdfUaLhibQ6SQaEbvuIQLLrJEqJTDZV1BnNP
+ YNy4bORae78RojPDIvCNMXMYzLD6v38uHOWGSiVjZA6YO+yWWu+oWErKcqort5tAW92M=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=FHnaJgc8Ch3dnyRhn3O6WFj8mFNL7VHgQFlX2H0nw0E=; b=dSelcqjxz8ju8bp+YE1nH3hcUe
- NA4F0b4ttYye1h112sZ4SbWUGllR7EKlbCHLj2v4cSRnQ+oDj/+wr/d//PZOV1D4X2dz6D3UCOQfr
- NTyA++Jem4aaxCbbfZEr1IJba/ovRePsu7FTlgePhT8SqHIV4hOhd/c3JB52CF4Sa7mU=;
-Received: from mail-wm1-f41.google.com ([209.85.128.41])
- by sfi-mx-1.v28.lw.sourceforge.com with esmtps
+ bh=YK19sjZE1B/fZqSX4d0pA4Pb155+oOQC823+uwQzw8g=; b=eCU1W1KZRae+o+UX/PZx7unHEn
+ qOFhGROwFQCW6NsXZVOHsYOPuOnr5rA00FfsqkWP6GMoqg2SULMnExwij2pJG8PdwG7snJ4KIZ18s
+ zFrfLzWM+0q+VBl6AnGJyoHVZcAcdhVyDwUJ0/pLnZrUU406BaeGf1CvK/DLN1fBKb2E=;
+Received: from mail-wr1-f50.google.com ([209.85.221.50])
+ by sfi-mx-2.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xjAQX-000000002zl-3nUd for openvpn-devel@lists.sourceforge.net;
- Thu, 31 Dec 2026 07:18:23 +0000
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bf3936422aso26941925e9.0
+ id 1xjAQZ-0000000060z-1Uf4 for openvpn-devel@lists.sourceforge.net;
+ Thu, 31 Dec 2026 07:18:24 +0000
+Received: by mail-wr1-f50.google.com with SMTP id
+ ffacd0b85a97d-4efce145bdbso4633765f8f.0
  for <openvpn-devel@lists.sourceforge.net>;
- Wed, 30 Dec 2026 23:18:21 -0800 (PST)
+ Wed, 30 Dec 2026 23:18:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798701495; x=1799306295; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798701497; x=1799306297; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=FHnaJgc8Ch3dnyRhn3O6WFj8mFNL7VHgQFlX2H0nw0E=;
- b=ENrAsbHw91tXmG66atA9r8oOfpNEBFSFVDxsgd5WtbQ0uLteEAsaK4HM2OwJPAlEsr
- W/0qes66LkAc8lzDrQDx9TxVq1IIVpVGPSH6WPU3Tbr8hemIIsFes55pWNy2Ebdfy+Ai
- iNC7GMBl121pbbrfo8x+kuIXMLlFxxPLpxsfIr6M5kBOwMs64W/5mbWlpXRnVPzp5FH1
- UdMQYF92RdSgChOvQdgJyHR/mfdGDokD6bs8RFG3SB9hjws/FvEWCcZzU7kPkeeLkjOT
- mxHTF7yaLv2KgOzOFrMEvVhwEx/2+M/H769CJBYRQ65xojHoySoFreBjQ4GquuSP+A5n
- kcRQ==
+ :content-type; bh=YK19sjZE1B/fZqSX4d0pA4Pb155+oOQC823+uwQzw8g=;
+ b=C5arPdgiFkmiVn9aFIK1Y9RPuzTkfPMxqAc3nLDNVmmR+t6cvoh6iZiADdMwW26ezl
+ BJfFiRJw1VXmBuXAtH7cl0BBhrSmg8Smk+qGfxIkf39hzPcoo3FIiJtrPZkO6uFEfmH4
+ v+5YIFeWJ1XP/YtgG5bcvqF4OjMRdiDj6RdbsOHXOdfE8LLhS3Saa/eUvTVgi7bH1WF5
+ PIHfOqURYEMUprDgXGh2P6Ayq8zIUAhSwH5ZKLG3LLNHBtmmyWEAB04oiqYOIdjY3j26
+ RoxfIKrMEMg+hEbRnaffu2RvzRrqZaeYG6UTJSx8iIqYh+TYMTb8KXL5x1tMXPF0Ravc
+ 7dTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798701495; x=1799306295;
+ d=1e100.net; s=20260707; t=1798701497; x=1799306297;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FHnaJgc8Ch3dnyRhn3O6WFj8mFNL7VHgQFlX2H0nw0E=;
- b=gPzpUyfwjroVNwymB9GaRC5exEILVYOjd6SW9eGw5/KFVRb4++BjXKcsG+0okH0eVE
- my2QhXDtGACclExdaqvpsK1OmaA7EbdjJBBw02SGe98jsibWaHJi0xTJ+mJrJqUqbOUS
- DxLJlDjfEfXOh4vsxrzN43ztknFwRQ1Lj8J+YluSVUI8HlIuZ7quEc5SN0J+TA8ZFpEU
- 7lTjhmAJeNVODxhXt430PFCOO9DB/FurNyIbotzmAT4gH4Vh8lekY/UWu9cM3yVcSUaC
- TgqFdORJyCYZ7bGKupbaYZhTU3PsTDr5kB166pv/CkhpBYmhCpAT26+K1MIBClEWM+X2
- P5Rw==
-X-Gm-Message-State: AB4q+uHbhJaC2odtVETITgpp61Ore1TgL9z5ZKusbxeIZyNu8/N5rP5O
- sHfdaFweTLqZsNVtW/bo8DZkO9BTsMB+PcrJrcsiBl1VYCbutKk6HBDZD8JH+6f76ji9jqXWO3m
- pfraKpTYCoWWp6a2AIEthr50pkCiPJN5igoEgHmelVT3BiX8waiRtCLxyuxpsDeNbICABXLU32O
- tQq4u02w==
-X-Gm-Gg: AZFdTZfBKRM0OYck+ltEtRnYcDwHwUmajWZ5gIWvXp2XdP2zKA8bTqdHBgn9I4Wpkpz
- tpYdNYgqJEdh713uTbGpOJjYLREM1rem/sEaBule1AdWDIn63rHbiQUnPo+FJulIflkQ55MvsLL
- WrEIlTP5Bc5YqB0oAPV9oL8FseJvET63VW1RtK02HJlrkBBycK8axOvFij2LlYTlQ1scU6C7r9T
- vUydHtPwA6UAT57MTfKNwzBeZG5TWdUQCgxJLX8n7HaqScvEidoGfJ1Ovil15bagtJR1WFu+cb8
- zkNAhEyuu2cmSWfBDhhm5plwmaspC0hbKYcALhQQMbLsWjpgrThPaXToNDrXLD9ae4bH2C3l4Gm
- HHVWVIzeeso0BrXEqgZCISD+HDaKImqvUrGRIT+fbJ1f7HvYvYBGPPp0vjr1U+YTGELt1j1z6rp
- ZtebtLo8ItYt0nnht2a78EChu8O6O/xdfVlZdD0i1PMrNMfeA8+BlJFoTxHVh0TmxzMkIhUDO7Q
- djuhSk1LMMWa1wvQS/XkyzZa35Pqk+a8Ym3OJ4jTxgDJLis+7YvSeYBPb42esltepoxKZl8oe12
- /9Qpc/fJayRD1VsvEgP2Fq/+q5GQC8o++p2C8i1+05CacTjUJzLGMZviBRoAlF4p2FJSYG8q2VV
- eko7Qel9KhNSsVvp8NIrd8tnonYDj25C29PIJSy/SZiCAK2rfd3zn5N+lt+sDoTlCtIo640ZFM/
- JNLqqXP1Gv66/gTU+lHcUArLRRUZnFQz2qqzhBuBw=
-X-Received: by 2002:a05:600c:c4ac:b0:4bd:97b3:51e6 with SMTP id
- 5b1f17b1804b1-4bdcf8f8c55mr460184345e9.35.1798701494802; 
- Wed, 30 Dec 2026 23:18:14 -0800 (PST)
+ bh=YK19sjZE1B/fZqSX4d0pA4Pb155+oOQC823+uwQzw8g=;
+ b=W8bJlJZTen8ZSJ97Vlnj/PJEKhGcWrOtYo8x39ivySVCHPqKdMWVU3vblEAyeJYzMJ
+ otfiX4Zvg4JXQVltRHR1SBIZLAt+2cLR89I46CTM1/CjRvCG49+MWlclnm/oz+IshcZ3
+ 08XAjiiUc9blfskaMlXiJwS72mgTDmS+5nQIFrPbMXoTx6kDJouYCywQLSilJWeEnMR6
+ iE/AjjCRO+RAPSgSL6OYxS/UFuTMxRhCbJPxStptebtOOpVO0F4AQQZOiISaAo1yiLr9
+ p+iIQMuaj9uqnmom+sXjoRdBinCtr56fyPjl1V99+hUx+GvWWL/jc8Gp4jw2M3pXA0An
+ m4GQ==
+X-Gm-Message-State: AB4q+uFigH2nC4ehposO1R0673/yJQrPnbamfRI35aGI8oVAxduwxxEu
+ ROu8Zv0dAEYPY24C8qUZTUdDimiy121UdupiHfmlXf3QGD2I7fgIfV/CgQCoOm6k2yB6JsDxsPr
+ wJsR87mAT5ssVo+VfiKe9YBlayqUcPe5iyXmAjpvvnyv1wjKH74rGFC6MIrnsg2zrrHP+
+X-Gm-Gg: AZFdTZfKLxKkitd1APYnxUsvBfl3SBNwQmOMuLEOCU8McfD/BO11j4Vt0H5apVJSKhz
+ GveVSQTiahJQF5obUpfmfP03ZbVNVhpL9Xvhh6DpWv2Dk08Jz0UJ80Rku7yTnB8Ty+SD3PIodMS
+ 6R3DpXGIlD5NNFNmaOmAMlv4QTC56BL+Iaml2TKT7zXgYQr3K6h3kXCtvicJ5GbxDl8hj0mDg+A
+ DaSH+TO7XIOJOJWnhr9kc97CD1JKO0StcEBczYPOZEbDOF9wQuPNHEoT0XWFZPRTR8sdGPqeUZs
+ z94r0ImXZsr7qJyVmtu37gQgxJzwz8/1jCV6Kfe0A10viDUG6SU70K2CfJR70P/tKCPt3PQTrgL
+ IwiN4RHJSX9jc/Fb2XVAjgWOykFZQtWql7zmb06ns7Bn0x9EVtGzUZA+g6qGq4/kh+9u9IJgd4l
+ xVqL3BG+JhlEnyI0LW8dnCAjBEhzkmxV9RfsJihPvpJOz5rLxKuRbMwGBUlmbnpNe8gjZCVqFMf
+ zx8KnYb9mh2e0pmXmcKaADVlk/mUrE5L9JzqgG+1oKaYnDtpFuiDoCh+LKSsRFmO2jGMjZddiYn
+ XhIcAsBRWb0bT25aWxiTyqteAXk7oD8isO2Y3vg+alBnz/L2MrB/WrVIESXON5Kgv+EPoRQ/cVs
+ n79u4Grp/HTIBggOZaNTEgzxfjVQbLPimEwm4sGBtV602D28bkC5YdM3B7Yg7bAMvnOrOqfDtkg
+ jEiaB9ggwJINN9VrzYP4Z6izCz2bRcyCVCoFvsLw==
+X-Received: by 2002:a05:6000:2dc2:b0:4f1:5e0a:7c6a with SMTP id
+ ffacd0b85a97d-4f15e0a7f40mr29078314f8f.54.1798701496604; 
+ Wed, 30 Dec 2026 23:18:16 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f6307sm993357725e9.13.2026.12.30.23.18.14
+ ffacd0b85a97d-4f135d086desm53910630f8f.32.2026.12.30.23.18.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 23:18:14 -0800 (PST)
+ Wed, 30 Dec 2026 23:18:16 -0800 (PST)
 X-Google-Original-From: "Jiaxuan Guo (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Thu, 31 Dec 2026 07:18:14 +0000
+Date: Thu, 31 Dec 2026 07:18:15 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I4453d8cd4228e3e7e6bd34e072acf3504705e14a
-X-Gerrit-Change-Number: 2518
+X-Gerrit-Change-Id: I0d0bb4cc8b01537ff47a561d152a2878c1e344ce
+X-Gerrit-Change-Number: 2519
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2518?usp=email>
-X-Gerrit-Commit: 7b2f0573a35785aadf61c4dd36c0bf7c20f0d50d
-References: <gerrit.1798701492000.I4453d8cd4228e3e7e6bd34e072acf3504705e14a@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4NzAxNDkyMDAwLkk0NDUzZDhjZDQyMjhlM2U3ZTZiZDM0ZTA3MmFjZjM1MDQ3MDVlMTRhQGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <feb0147567d0fcc31e5dbd954a77f38c69d10c4a-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2519?usp=email>
+X-Gerrit-Commit: c48eed38cb67c1549dd43f81479c0feffd39d138
+References: <gerrit.1798701495000.I0d0bb4cc8b01537ff47a561d152a2878c1e344ce@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4NzAxNDk1MDAwLkkwZDBiYjRjYzhiMDE1MzdmZjQ3YTU2MWQxNTJhMjg3OGMxZTM0NGNlQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <bb3eb3a85123b12e9a646b6bc7242ab1f0580a30-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xjAQX-000000002zl-3nUd
-Subject: [Openvpn-devel] [XS] Change in openvpn[master]: p2p: make the data
- channel key only after the handshake
+X-Headers-End: 1xjAQZ-0000000060z-1Uf4
+Subject: [Openvpn-devel] [S] Change in openvpn[master]: dco: keep stale data
+ packets out of the UDP receive buffer
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -144,7 +143,7 @@ From: "Jiaxuan Guo \(Code Review\) via Openvpn-devel"
 Reply-To: arne-openvpn@rfc2549.org, openvpn-devel@lists.sourceforge.net
 Cc: "Jiaxuan Guo \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============1891341813906362324=="
+Content-Type: multipart/mixed; boundary="===============7846051817462134758=="
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -153,12 +152,12 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1891341813906362324==
+--===============7846051817462134758==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="kQYE2vymP00="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="NeweiBoyXLY="; charset=UTF-8
 
---kQYE2vymP00=
+--NeweiBoyXLY=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -171,138 +170,206 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2518?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2519?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: p2p: make the data channel key only after the handshake
-=
+Change subject: dco: keep stale data packets out of the UDP receive buffe=
+r
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
-=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
+=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-p2p: make the=
- data channel key only after the handshake
+dco: keep =
+stale data packets out of the UDP receive buffer
 
-When a peer reconnects in p2p m=
-ode without --pull, the TLS server trusts
-the new session at S_SENT_KEY, wh=
-ile it still waits for the last ACK=2E
-multi_state becomes CAS_RECONNECT_PE=
-NDING, and wait_for_connect starts
-with 1 second=2E This timer counts whole=
- seconds, so it can run out before
-the ACK is there=2E check_connection_est=
-ablished() then calls do_up(), which
-makes the data channel key=2E session_=
-move_active() never runs for this key,
-and ks->established stays 0=2E
+With DCO, the kernel take=
+s data packets off a UDP socket once a peer has
+been added to it, which is =
+after the handshake=2E Until then they are queued
+for this process, which h=
+as no key for them=2E If OpenVPN is restarted while
+its peer goes on sendin=
+g under the old key, these packets can fill the
+receive buffer, and handsha=
+ke packets are dropped too=2E
 
-To s=
-hould_trigger_renegotiation() such a key is as old as the epoch, so
-tls_pro=
-cess() starts a soft reset at once=2E The peer drops the first request
-if i=
-ts own key is still at S_ACTIVE, because the key IDs differ=2E It rejects
-t=
-he retransmissions as premature, because its auth_deferred_expire is not
-ov=
-er=2E The renegotiation fails after --hand-window, and the session with the=
+Attach a socket filter that drops P_DATA_V1 =
+and P_DATA_V2 to UDP sockets
+that are made with DCO enabled=2E The receive =
+hook of the ovpn module runs
+before the socket filter, so data packets that=
+ the module takes never reach
+the filter=2E If the filter cannot be attache=
+d, log a warning and go on
+without it=2E Linux only=2E
 
-good key moves to TM_LAME_DUCK=2E
-
-With DCO the next session then cannot s=
-end=2E Its new peer in the kernel has
-no keys, but dco_keys_installed still=
- counts the old one, so the new key
-goes to the secondary slot=2E tls_selec=
-t_encryption_key() prefers the old key
-until the new one's auth_deferred_ex=
-pire is over, so the slots are not
-swapped before that=2E
-
-Let the timer go=
- on until the primary key is S_ACTIVE=2E If it runs out
-before that, it che=
-cks again at the next second=2E A first connection reaches
-CAS_WAITING_OPTI=
-ONS_IMPORT through session_move_active() and is not
-affected, nor are --mod=
-e server and --pull=2E
-
-GitHub: closes OpenVPN/openvpn#1227
-Change-Id: I445=
-3d8cd4228e3e7e6bd34e072acf3504705e14a
-Signed-off-by: Jiaxuan Guo <guojx1998=
-@gmail=2Ecom>
+GitHub: closes Open=
+VPN/openvpn#1228
+Change-Id: I0d0bb4cc8b01537ff47a561d152a2878c1e344ce
+Signe=
+d-off-by: Jiaxuan Guo <guojx1998@gmail=2Ecom>
 ---
-M src/openvpn/forward=2Ec
-1 file changed, 7 insertions(+)=
-, 1 deletion(-)
-
-
-
-  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn re=
-fs/changes/18/2518/1
-
-diff --git a/src/openvpn/forward=2Ec b/src/openvpn/fo=
-rward=2Ec
-index d375807=2E=2Ee7af74c7 100644
---- a/src/openvpn/forward=2Ec
+M src/openvpn/socket=2Ec
 =
-+++ b/src/openvpn/forward=2Ec
-@@ -348,7 +348,13 @@
- static void
- check_conn=
-ection_established(struct context *c)
+M src/openvpn/socket=2Eh
+2 files changed, 44 insertions(+), 0 deletions(-)
+=
+
+
+
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/19/25=
+19/1
+
+diff --git a/src/openvpn/socket=2Ec b/src/openvpn/socket=2Ec
+index d5=
+b8be6=2E=2E74d0448 100644
+--- a/src/openvpn/socket=2Ec
++++ b/src/openvpn/so=
+cket=2Ec
+@@ -39,6 +39,11 @@
+ #include "openvpn=2Eh"
+ #include "forward=2Eh"=
+
+ #include "resolve=2Eh"
++#include "ssl_pkt=2Eh"
++
++#if defined(TARGET_LINU=
+X)
++#include <linux/filter=2Eh>
++#endif
+ 
+ #include "memdbg=2Eh"
+ 
+@@ -205,=
+6 +210,35 @@
+     return sd;
+ }
+ 
++/*
++ * With DCO, the kernel takes data p=
+ackets off a socket once a peer has been
++ * added to it, which is after th=
+e handshake=2E Until then they would only fill
++ * the receive buffer, and =
+handshake packets would be dropped too=2E Drop them
++ * here: this process =
+has no key for them, and the ovpn module sees a packet
++ * before this filt=
+er does=2E
++ */
++static void
++socket_drop_data(socket_descriptor_t sd)
++{
++=
+#if defined(TARGET_LINUX)
++    /* offset 0 is the UDP header, also over IPv=
+6 */
++    struct sock_filter code[] =3D {
++        BPF_STMT(BPF_LD | BPF_B =
+| BPF_ABS, 8),
++        BPF_STMT(BPF_ALU | BPF_RSH | BPF_K, P_OPCODE_SHIFT)=
+,
++        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, P_DATA_V2, 1, 0),
++        B=
+PF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, P_DATA_V1, 0, 1),
++        BPF_STMT(BPF_=
+RET | BPF_K, 0),
++        BPF_STMT(BPF_RET | BPF_K, 0xffffffff),
++    };
++ =
+   const struct sock_fprog prog =3D { =2Elen =3D SIZE(code), =2Efilter =3D =
+code };
++
++    if (setsockopt(sd, SOL_SOCKET, SO_ATTACH_FILTER, &prog, size=
+of(prog)) !=3D 0)
++    {
++        msg(M_WARN | M_ERRNO, "NOTE: setsockopt S=
+O_ATTACH_FILTER failed");
++    }
++#endif
++}
++
+ static socket_descriptor_t
+ =
+create_socket_udp(struct addrinfo *addrinfo, const unsigned int flags, bool=
+ optional)
  {
--    if (connection_established(c)=
-)
-+    /* When a peer reconnects in p2p mode without --pull, the TLS server=
- gets
-+     * here while it may still wait for the last ACK of the handshak=
-e=2E A key
-+     * made now would never get its 'established' time and woul=
-d be
-+     * renegotiated at once=2E Wait for S_ACTIVE=2E */
-+    if (conne=
-ction_established(c)
-+        && (!c->c2=2Etls_multi || c->options=2Emode !=
-=3D MODE_POINT_TO_POINT || c->options=2Epull
-+            || get_primary_ke=
-y(c->c2=2Etls_multi)->state >=3D S_ACTIVE))
-     {
-         /* if --pull wa=
-s specified, send a push request to server */
-         if (c->c2=2Etls_mult=
-i && c->options=2Epull)
+@@ -253,6 +287,11 @@
+     }
+ #endif /* if ENABLE_IP_PKTINFO *=
+/
+ 
++    if (flags & SF_DROP_DATA)
++    {
++        socket_drop_data(sd); /*=
+ before bind(), so that no data packet gets in */
++    }
++
+     /* set sock=
+et file descriptor to not pass across execs, so that
+      * scripts don't =
+have access to it */
+     set_cloexec(sd);
+@@ -1081,6 +1120,10 @@
+     sock=
+->socket_buffer_sizes=2Esndbuf =3D o->sndbuf;
+ 
+     sock->sockflags =3D o-=
+>sockflags;
++    if (dco_enabled(o))
++    {
++        sock->sockflags |=3D S=
+F_DROP_DATA;
++    }
+ 
+ #if PORT_SHARE
+     if (o->port_share_host && o->por=
+t_share_port)
+diff --git a/src/openvpn/socket=2Eh b/src/openvpn/socket=2Eh
+=
+index 678af79=2E=2E785471a 100644
+--- a/src/openvpn/socket=2Eh
++++ b/src/op=
+envpn/socket=2Eh
+@@ -204,6 +204,7 @@
+ #define SF_DCO_WIN           (1 << 5)=
+
+ #define SF_PREPEND_SA        (1 << 6)
+ #define SF_PKTINFO_COPY_IIF  (1 <<=
+ 7)
++#define SF_DROP_DATA         (1 << 8) /* DCO: leave data packets to th=
+e kernel */
+     unsigned int sockflags;
+     int mark;
+     const char *bi=
+nd_dev;
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/=
-c/openvpn/+/2518?usp=3Demail
-To unsubscribe, or for help writing mail filte=
-rs, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2519=
+?usp=3Demail
+To unsubscribe, or for help writing mail filters, visit https:=
+//gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-Messa=
-geType: newchange
+Gerrit-MessageType: newchang=
+e
 Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Chan=
-ge-Id: I4453d8cd4228e3e7e6bd34e072acf3504705e14a
-Gerrit-Change-Number: 2518=
-
-Gerrit-PatchSet: 1
+Gerrit-Change-Id: I0d0bb4cc=
+8b01537ff47a561d152a2878c1e344ce
+Gerrit-Change-Number: 2519
+Gerrit-PatchSet=
+: 1
 Gerrit-Owner: Jiaxuan Guo
-Gerrit-Reviewer: Arne Schwabe=
- <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn-devel@lists=
-=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=
-=2Eorg>
+Gerrit-Reviewer: Arne Schwabe <arne-openvpn@r=
+fc2549=2Eorg>
+Gerrit-CC: openvpn-devel <openvpn-devel@lists=2Esourceforge=
+=2Enet>
+Gerrit-Attention: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
 
---kQYE2vymP00=
+--NeweiBoyXLY=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -311,100 +378,147 @@ rently required from: Arne Schwabe=2E </p>
 <p>Jiaxuan Guo would like Arne S=
 chwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"https://=
-gerrit=2Eopenvpn=2Enet/c/openvpn/+/2518?usp=3Demail">View Change</a></p><pr=
+gerrit=2Eopenvpn=2Enet/c/openvpn/+/2519?usp=3Demail">View Change</a></p><pr=
 e class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: =
-pre-wrap;">p2p: make the data channel key only after the handshake<br><br>W=
-hen a peer reconnects in p2p mode without --pull, the TLS server trusts<br>=
-the new session at S_SENT_KEY, while it still waits for the last ACK=2E<br>=
-multi_state becomes CAS_RECONNECT_PENDING, and wait_for_connect starts<br>w=
-ith 1 second=2E This timer counts whole seconds, so it can run out before<b=
-r>the ACK is there=2E check_connection_established() then calls do_up(), wh=
-ich<br>makes the data channel key=2E session_move_active() never runs for t=
-his key,<br>and ks-&gt;established stays 0=2E<br><br>To should_trigger_rene=
-gotiation() such a key is as old as the epoch, so<br>tls_process() starts a=
- soft reset at once=2E The peer drops the first request<br>if its own key i=
-s still at S_ACTIVE, because the key IDs differ=2E It rejects<br>the retran=
-smissions as premature, because its auth_deferred_expire is not<br>over=2E =
-The renegotiation fails after --hand-window, and the session with the<br>go=
-od key moves to TM_LAME_DUCK=2E<br><br>With DCO the next session then canno=
-t send=2E Its new peer in the kernel has<br>no keys, but dco_keys_installed=
- still counts the old one, so the new key<br>goes to the secondary slot=2E =
-tls_select_encryption_key() prefers the old key<br>until the new one&#39;s =
-auth_deferred_expire is over, so the slots are not<br>swapped before that=
-=2E<br><br>Let the timer go on until the primary key is S_ACTIVE=2E If it r=
-uns out<br>before that, it checks again at the next second=2E A first conne=
-ction reaches<br>CAS_WAITING_OPTIONS_IMPORT through session_move_active() a=
-nd is not<br>affected, nor are --mode server and --pull=2E<br><br>GitHub: c=
-loses OpenVPN/openvpn#1227<br>Change-Id: I4453d8cd4228e3e7e6bd34e072acf3504=
-705e14a<br>Signed-off-by: Jiaxuan Guo &lt;guojx1998@gmail=2Ecom&gt;<br>---<=
-br>M src/openvpn/forward=2Ec<br>1 file changed, 7 insertions(+), 1 deletion=
-(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monospace,mono=
-space; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/=
-openvpn refs/changes/18/2518/1</pre><pre style=3D"font-family: monospace,mo=
-nospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/forward=2Ec=
- b/src/openvpn/forward=2Ec</span><br><span>index d375807=2E=2Ee7af74c7 1006=
-44</span><br><span>--- a/src/openvpn/forward=2Ec</span><br><span>+++ b/src/=
-openvpn/forward=2Ec</span><br><span>@@ -348,7 +348,13 @@</span><br><span> s=
-tatic void</span><br><span> check_connection_established(struct context *c)=
-</span><br><span> {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-  =
-  if (connection_established(c))</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    /* When a peer reconnects in p2p mode without --pull, the =
-TLS server gets</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
- * here while it may still wait for the last ACK of the handshake=2E A key<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+     * made now woul=
-d never get its &#39;established&#39; time and would be</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+     * renegotiated at once=2E Wait for=
- S_ACTIVE=2E */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-if (connection_established(c)</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+        &amp;&amp; (!c-&gt;c2=2Etls_multi || c-&gt;options=2Emode=
- !=3D MODE_POINT_TO_POINT || c-&gt;options=2Epull</span><br><span style=3D"=
-color: hsl(120, 100%, 40%);">+            || get_primary_key(c-&gt;c2=2Etls=
-_multi)-&gt;state &gt;=3D S_ACTIVE))</span><br><span>     {</span><br><span=
->         /* if --pull was specified, send a push request to server */</spa=
-n><br><span>         if (c-&gt;c2=2Etls_multi &amp;&amp; c-&gt;options=2Epu=
-ll)</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=
-=2Enet/c/openvpn/+/2518?usp=3Demail">change 2518</a>=2E To unsubscribe, or =
-for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=2E=
-net/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"htt=
-p://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemtype=
-=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https://=
-gerrit=2Eopenvpn=2Enet/c/openvpn/+/2518?usp=3Demail"/><meta itemprop=3D"nam=
-e" content=3D"View Change"/></div></div>
+pre-wrap;">dco: keep stale data packets out of the UDP receive buffer<br><b=
+r>With DCO, the kernel takes data packets off a UDP socket once a peer has<=
+br>been added to it, which is after the handshake=2E Until then they are qu=
+eued<br>for this process, which has no key for them=2E If OpenVPN is restar=
+ted while<br>its peer goes on sending under the old key, these packets can =
+fill the<br>receive buffer, and handshake packets are dropped too=2E<br><br=
+>Attach a socket filter that drops P_DATA_V1 and P_DATA_V2 to UDP sockets<b=
+r>that are made with DCO enabled=2E The receive hook of the ovpn module run=
+s<br>before the socket filter, so data packets that the module takes never =
+reach<br>the filter=2E If the filter cannot be attached, log a warning and =
+go on<br>without it=2E Linux only=2E<br><br>GitHub: closes OpenVPN/openvpn#=
+1228<br>Change-Id: I0d0bb4cc8b01537ff47a561d152a2878c1e344ce<br>Signed-off-=
+by: Jiaxuan Guo &lt;guojx1998@gmail=2Ecom&gt;<br>---<br>M src/openvpn/socke=
+t=2Ec<br>M src/openvpn/socket=2Eh<br>2 files changed, 44 insertions(+), 0 d=
+eletions(-)<br><br></pre><pre class=3D"blocks" style=3D"font-family: monosp=
+ace,monospace; white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Ene=
+t:29418/openvpn refs/changes/19/2519/1</pre><pre style=3D"font-family: mono=
+space,monospace; white-space: pre-wrap;"><span>diff --git a/src/openvpn/soc=
+ket=2Ec b/src/openvpn/socket=2Ec</span><br><span>index d5b8be6=2E=2E74d0448=
+ 100644</span><br><span>--- a/src/openvpn/socket=2Ec</span><br><span>+++ b/=
+src/openvpn/socket=2Ec</span><br><span>@@ -39,6 +39,11 @@</span><br><span> =
+#include &quot;openvpn=2Eh&quot;</span><br><span> #include &quot;forward=2E=
+h&quot;</span><br><span> #include &quot;resolve=2Eh&quot;</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+#include &quot;ssl_pkt=2Eh&quot;</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+#if defined(TARGET_LINUX)</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+#include &lt;linux/filter=2Eh&gt;</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+#endif</span><br><spa=
+n> </span><br><span> #include &quot;memdbg=2Eh&quot;</span><br><span> </spa=
+n><br><span>@@ -205,6 +210,35 @@</span><br><span>     return sd;</span><br>=
+<span> }</span><br><span> </span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+/*</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ * With DC=
+O, the kernel takes data packets off a socket once a peer has been</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+ * added to it, which is aft=
+er the handshake=2E Until then they would only fill</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+ * the receive buffer, and handshake pack=
+ets would be dropped too=2E Drop them</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+ * here: this process has no key for them, and the ovpn m=
+odule sees a packet</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+ * before this filter does=2E</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+ */</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static=
+ void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+socket_drop_da=
+ta(socket_descriptor_t sd)</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+#if defined=
+(TARGET_LINUX)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    /=
+* offset 0 is the UDP header, also over IPv6 */</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    struct sock_filter code[] =3D {</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+        BPF_STMT(BPF_LD | BPF_B=
+ | BPF_ABS, 8),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+    BPF_STMT(BPF_ALU | BPF_RSH | BPF_K, P_OPCODE_SHIFT),</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        BPF_JUMP(BPF_JMP | BPF_JEQ | B=
+PF_K, P_DATA_V2, 1, 0),</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, P_DATA_V1, 0, 1),</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+        BPF_STMT(BPF_RET | BP=
+F_K, 0),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        BPF=
+_STMT(BPF_RET | BPF_K, 0xffffffff),</span><br><span style=3D"color: hsl(120=
+, 100%, 40%);">+    };</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    const struct sock_fprog prog =3D { =2Elen =3D SIZE(code), =2Efilter =
+=3D code };</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+    if (setsockopt(sd, SOL_=
+SOCKET, SO_ATTACH_FILTER, &amp;prog, sizeof(prog)) !=3D 0)</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+        msg(M_WARN | M_ERRNO, &quot;NOTE: setsocko=
+pt SO_ATTACH_FILTER failed&quot;);</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++#endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> static socke=
+t_descriptor_t</span><br><span> create_socket_udp(struct addrinfo *addrinfo=
+, const unsigned int flags, bool optional)</span><br><span> {</span><br><sp=
+an>@@ -253,6 +287,11 @@</span><br><span>     }</span><br><span> #endif /* i=
+f ENABLE_IP_PKTINFO */</span><br><span> </span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    if (flags &amp; SF_DROP_DATA)</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    {</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+        socket_drop_data(sd); /* before bind(), so tha=
+t no data packet gets in */</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span=
+><br><span>     /* set socket file descriptor to not pass across execs, so =
+that</span><br><span>      * scripts don&#39;t have access to it */</span><=
+br><span>     set_cloexec(sd);</span><br><span>@@ -1081,6 +1120,10 @@</span=
+><br><span>     sock-&gt;socket_buffer_sizes=2Esndbuf =3D o-&gt;sndbuf;</sp=
+an><br><span> </span><br><span>     sock-&gt;sockflags =3D o-&gt;sockflags;=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if (dco_enabled=
+(o))</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+        sock-&gt;sockflags |=
+=3D SF_DROP_DATA;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  }</span><br><span> </span><br><span> #if PORT_SHARE</span><br><span>     =
+if (o-&gt;port_share_host &amp;&amp; o-&gt;port_share_port)</span><br><span=
+>diff --git a/src/openvpn/socket=2Eh b/src/openvpn/socket=2Eh</span><br><sp=
+an>index 678af79=2E=2E785471a 100644</span><br><span>--- a/src/openvpn/sock=
+et=2Eh</span><br><span>+++ b/src/openvpn/socket=2Eh</span><br><span>@@ -204=
+,6 +204,7 @@</span><br><span> #define SF_DCO_WIN           (1 &lt;&lt; 5)</=
+span><br><span> #define SF_PREPEND_SA        (1 &lt;&lt; 6)</span><br><span=
+> #define SF_PKTINFO_COPY_IIF  (1 &lt;&lt; 7)</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+#define SF_DROP_DATA         (1 &lt;&lt; 8) /* DC=
+O: leave data packets to the kernel */</span><br><span>     unsigned int so=
+ckflags;</span><br><span>     int mark;</span><br><span>     const char *bi=
+nd_dev;</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eopenv=
+pn=2Enet/c/openvpn/+/2519?usp=3Demail">change 2519</a>=2E To unsubscribe, o=
+r for help writing mail filters, visit <a href=3D"https://gerrit=2Eopenvpn=
+=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=3D"=
+http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" itemty=
+pe=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"https:=
+//gerrit=2Eopenvpn=2Enet/c/openvpn/+/2519?usp=3Demail"/><meta itemprop=3D"n=
+ame" content=3D"View Change"/></div></div>
 
-<div style=3D"display:none"> Gerr=
-it-MessageType: newchange </div>
-<div style=3D"display:none"> Gerrit-Projec=
-t: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master </div>=
-
-<div style=3D"display:none"> Gerrit-Change-Id: I4453d8cd4228e3e7e6bd34e072=
-acf3504705e14a </div>
-<div style=3D"display:none"> Gerrit-Change-Number: 25=
-18 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<div style=
-=3D"display:none"> Gerrit-Owner: Jiaxuan Guo </div>
-<div style=3D"display:n=
-one"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </di=
+<div style=3D"display:none"> Ge=
+rrit-MessageType: newchange </div>
+<div style=3D"display:none"> Gerrit-Proj=
+ect: openvpn </div>
+<div style=3D"display:none"> Gerrit-Branch: master </di=
 v>
-<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-devel@=
-lists=2Esourceforge=2Enet&gt; </div>
-<div style=3D"display:none"> Gerrit-At=
-tention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-Change-Id: I0d0bb4cc8b01537ff47a561d=
+152a2878c1e344ce </div>
+<div style=3D"display:none"> Gerrit-Change-Number: =
+2519 </div>
+<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
+<div sty=
+le=3D"display:none"> Gerrit-Owner: Jiaxuan Guo </div>
+<div style=3D"display=
+:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </=
+div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-deve=
+l@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerrit-=
+Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
-</body></h=
-tml>
---kQYE2vymP00=--
+</body><=
+/html>
+--NeweiBoyXLY=--
 
 
---===============1891341813906362324==
+--===============7846051817462134758==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============1891341813906362324==
+--===============7846051817462134758==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -415,5 +529,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============1891341813906362324==--
+--===============7846051817462134758==--
 
