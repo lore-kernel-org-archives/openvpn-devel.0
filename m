@@ -1,13 +1,13 @@
 Received: from lists.sourceforge.net (lists.sourceforge.net [216.105.38.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D9F606A31F
-	for <openvpn-devel@archiver.kernel.org>; Fri,  1 Jan 2027 03:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EA1606A31F
+	for <openvpn-devel@archiver.kernel.org>; Fri,  1 Jan 2027 05:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=R5x/zz52;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=F9V6yn7B;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=md791YbV;
-	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=LWiIcb18
+	dkim=pass (1024-bit key, unprotected) header.d=lists.sourceforge.net header.i=@lists.sourceforge.net header.a=rsa-sha256 header.s=beta header.b=RBbXd699;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sourceforge.net header.i=@sourceforge.net header.a=rsa-sha256 header.s=x header.b=VpUHoOSd;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=sf.net header.i=@sf.net header.a=rsa-sha256 header.s=x header.b=G1iOzDRa;
+	dkim=neutral header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=Yq1RtTI8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.sourceforge.net; s=beta; h=Content-Type:Cc:Reply-To:From:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -15,29 +15,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UAVCG5wIRr/7ZhewTw9ndHF00h/mQfWGWi9VkxK0sgs=; b=R5x/zz52KHKJcvJ2QVXyZUlfth
-	qbCnCezIprDy42uWHMmZs8tQ4dGb76YrP8LgZ3/b27HxO5noocT8hpPe28krlpAtCZttPmI9d63UG
-	qetjIBz4hGSxdQfJxbQR3Z+wwmL4H8cKgjXpQyRxIaYx50f2g7XWiJslAu3q7fDhZgjY=;
-Received: from [127.0.0.1] (helo=sfs-ml-1.v29.lw.sourceforge.com)
-	by sfs-ml-1.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
+	bh=SnEQI/se2eihk8PtlGBVYuNXmuWKnanBlc3Ckw0rob8=; b=RBbXd699sUJObbfB9pksC2rSiD
+	QLK6pv54SD5AN1tgF2jCy58dvpMc+A2nyaxXrG3E+9Y1leB21WTyibqFaOmtDCtX3ePJ+ooiJL6Z2
+	+xQqNi9l6Zb68K5lqjYHwXWDZittdj8PvxAKJXG7Ncd/KWWgc57UJfa4VqkSazri6lwc=;
+Received: from [127.0.0.1] (helo=sfs-ml-2.v29.lw.sourceforge.com)
+	by sfs-ml-2.v29.lw.sourceforge.com with esmtp (Exim 4.100.1)
 	(envelope-from <openvpn-devel-bounces@lists.sourceforge.net>)
-	id 1xjTex-00000000540-2em0;
-	Fri, 01 Jan 2027 03:50:31 +0000
+	id 1xjVRS-000000005DI-3v7f;
+	Fri, 01 Jan 2027 05:44:42 +0000
 Received: from [172.30.29.66] (helo=mx.sourceforge.net)
- by sfs-ml-1.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
+ by sfs-ml-2.v29.lw.sourceforge.com with esmtps (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.100.1)
- (envelope-from <gerrit@openvpn.net>) id 1xjTew-0000000053t-0Mk3
+ (envelope-from <gerrit@openvpn.net>) id 1xjVRQ-000000005Cw-378g
  for openvpn-devel@lists.sourceforge.net;
- Fri, 01 Jan 2027 03:50:30 +0000
+ Fri, 01 Jan 2027 05:44:40 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=sourceforge.net; s=x; h=Content-Type:Content-Transfer-Encoding:MIME-Version
  :Message-ID:Reply-To:Subject:References:List-Unsubscribe:List-Id:Cc:To:Date:
  From:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:
  List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=IzSAKaUBSj74pM9hcLlET9Tiz5lvjjgCFzCCr/sx3c8=; b=F9V6yn7BSI4sMpWL+nKeO40dgB
- SHEovNXBILdMZgv6iV8ndersBYX1TjjQgw9HSQ/DFNLYemAdVeiLkap1Dal5iTdPvkGELDMwXST9Q
- fYs1rOZb8mO+rx8JL2YYxaYL0fg4V+qmFPoXKLloZMxrG4CIrw4KYw4ZF6cAG5NWpZHE=;
+ bh=4qqmJvg5JyQG8Qgr/zS4vJtT0Ik4pc3ojh8mrfoOlEI=; b=VpUHoOSd7ZNfxUUTi7KMIpWkhY
+ 1xRqzpWrD+8P+ezrKf7FxHEuq2jTn4VXUZMtGaEUP0jZE1XiwP9KO2PW1sQRAKl2UCr2AVEaqkHeZ
+ jn+ReP3jpUwMc7LBrFazZf/UATKBd3cqnV1YSvQbAO3F9ktNExmWGgBVjUx/UOsd751g=;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  ;
  h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Reply-To:
@@ -45,91 +45,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sf.net; s=x
  :Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:
  Resent-Cc:Resent-Message-ID:In-Reply-To:List-Help:List-Unsubscribe-Post:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=IzSAKaUBSj74pM9hcLlET9Tiz5lvjjgCFzCCr/sx3c8=; b=md791YbVW04VZdUMQ3c1c047Yk
- a3uEfILH/bRvx8s848/CjcUx04ASczilZdLXwtYYh2kQipqQ/rV9UGGvoJBrno6UQlR8CCNcyXAOF
- wqJKdmLI29lGYRgovyU/cxLE6Ww1ILhfhHY3jHHghY7sFL644W3mmP67MCNNmLwTuc9s=;
-Received: from mail-wr1-f50.google.com ([209.85.221.50])
+ bh=4qqmJvg5JyQG8Qgr/zS4vJtT0Ik4pc3ojh8mrfoOlEI=; b=G1iOzDRaQiiN/B4NQdmfCe8E6g
+ owMrgG5qnTx9y7kKdS/ZeDE7dq3K3KLqnYccoI7x02lADefHqqHTH2qlYKrrgOPaRsYEHlFPc2mfo
+ cw4s3rTyihUO1/OPmCzkmxvbTr/DeWs9e5w8tMZQu4blqukTGjhJJRdBy2XPa0B3a3tM=;
+Received: from mail-wm1-f54.google.com ([209.85.128.54])
  by sfi-mx-1.v28.lw.sourceforge.com with esmtps
  (TLS1.2:ECDHE-RSA-AES128-GCM-SHA256:128) (Exim 4.100.1)
- id 1xjTet-000000001mh-40YB for openvpn-devel@lists.sourceforge.net;
- Fri, 01 Jan 2027 03:50:30 +0000
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4f15bc78cabso3621756f8f.2
+ id 1xjVRN-0000000031d-3jdi for openvpn-devel@lists.sourceforge.net;
+ Fri, 01 Jan 2027 05:44:40 +0000
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bdd1aca78bso55963345e9.3
  for <openvpn-devel@lists.sourceforge.net>;
- Thu, 31 Dec 2026 19:50:27 -0800 (PST)
+ Thu, 31 Dec 2026 21:44:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=openvpn.net; s=google; t=1798775421; x=1799380221; darn=lists.sourceforge.net;
+ d=openvpn.net; s=google; t=1798782271; x=1799387071; darn=lists.sourceforge.net;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=IzSAKaUBSj74pM9hcLlET9Tiz5lvjjgCFzCCr/sx3c8=;
- b=LWiIcb18YA/m/pbQ2iBJM/cYrshXydLf8ddxrnUE+ila3mq5IigGUXTC+VhRCv92jh
- cgLfVFEn1FQQfTrm4em/Mkw33Q3ZNwdZI62O8rd23XMBhYJv/oK1UMAJ6pySdd1/c7Pp
- j83N54+ao+YgCMQgBi9DD9M348kJ297hTD/ACONrTOP82Eyqxs7X3182l32EjO+TYSJv
- Pbaksk3/d1mT6p4RIB0tkUCzZKRggYOztMT+b2ITP5XdQSLyf0LwEXGjaPCzutXfxUE0
- smronVqvvMXmmp6CYDnZbZKbNLKfGPN30wJGUreAF2ZTW85fC+eqkJoPwZ41dr59IuXM
- dDEg==
+ :content-type; bh=4qqmJvg5JyQG8Qgr/zS4vJtT0Ik4pc3ojh8mrfoOlEI=;
+ b=Yq1RtTI8vwWYqhMYjrZer73+TD9djIEe334mGolOmnk7F5WKodlHWBKj9ynsAxwyIu
+ 62lDYLZoU84s70W1hQZJrcmlS2wvEexuC7dDqAAcAfe21wbZ1BY4Vu5rKslqpjf49mao
+ Tyz60uVezBmDJ/emcTng+Kfpa1ucSSPPvdU5q4uulSFDUZGLtyeJLlNSVX86+Ni7/bP3
+ ljWQu6oJVm9dAUD0IVr35jksVRBN9a3vSTkXWQnIetLzl4gtU4N19lcnTJn/Rc8UTIP+
+ cjsc16U6ebuMhYXmelV7V2hKkXa7+BwZGBktPYNlND90u2ziw7qRKvaUteJxmg7CuPHh
+ xUiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798775421; x=1799380221;
+ d=1e100.net; s=20260707; t=1798782271; x=1799387071;
  h=content-type:user-agent:content-disposition
  :content-transfer-encoding:mime-version:message-id:reply-to:subject
  :thread-index:references:list-unsubscribe:list-id:auto-submitted:cc
  :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=IzSAKaUBSj74pM9hcLlET9Tiz5lvjjgCFzCCr/sx3c8=;
- b=UvD18GwuZoHWjhp3NW3/9KokqW4lIn+8hVHqoBsao80XK5++tOt9UHHtc+h1we8NQp
- mJUS0w2jo11h/76LS8/8rMXpd2w9kLFsNEzzDAsa4rbta2bszw1QK8Xm1kIPx10yHUH+
- fgTMl8wzZxFZ1oRYnQjNEZbnc+RO3BUvhFckVH/gqMMCrO7dH1owYOr/6ankwh6uhQXW
- AMGdq/tSK8BJxX9zvdPya2TlFyYiYu7/rBvSi0cXtZBT4hQQtP2AQN+YA4eJAUEZH8gl
- J17/Byd/E+KpdjqfkuoSKpSsIUVH9lrfFqo9yeq/qg4OOWbB0wVo4H1OxAbpEkNHcERQ
- NSqA==
-X-Gm-Message-State: AB4q+uHhF90QnuDdBEvckIfPNXIhTsZdpkowedYbK7kiVXiU7S9ZPzEB
- 23due4HREBzJ0EYN7Uwwr6HvqJkVsqf1Rmt9UZqE8MCBm3icoRZ4/lBu4uNL3FQgfwqdGXYRV46
- kWJ8vi4UhxHYztmrNPcxsiCqJSBL9noaMgX2/gCfab5IjBOhXY9iuaQJF9upk4anAhZEp6A87wj
- jNBmtOBQ==
-X-Gm-Gg: AZFdTZf58hIrnspCsS2RVl8073KRsMZBtbbFKWwdCLYIpzyaNn1Rokag/0N33rFEGz9
- HqepLxplHgrzaLkCA2F4wRNOqlVhQDlQkdWNdvqgM2j/kWuHXhrFy99JT/rDKcjy8iH78E2Dgp3
- EfvoE50zpFBwP4gCCGRb4ABzSK6pcgk3yKumyryDx4FyEjcRWbhW+SqhZ49NvK4f3YdgmOQNpd9
- wyvm1y7/4o24dtcscEgA0h8A/i5hbywKJ6Fv7fdkWQ7N4s8G3sy3+u6tgLTumlOSkIJG8hd//F8
- UNRk/ZwnCco+UrdxwLQR69Z0XwGCF5zKLd/iuM+SbVmmMmak1eVDLz8v7CUUuEAtSWuzqKr5yE0
- FbOc2RBRqmB+QnWdEkYw0ffD5kvgJBslrhep4zd8M8Hb5TiRfGC9IH/WAwCElU9Ey326C3mLKYe
- cPjgANFaAvyTpiStAUhwrWKCjNhd7xdImY3jaGYRR8wUrZbRZwsXM3yWehaRs7caiHpAC5TLqJh
- Z2Mh9h6kJBa/vqdrVlj6tGPa9UBxgK8XnZ/2qUNbM0DzRlY1MAfBRk8coXOsDqSquY3CBjmd1U7
- 1oPezRuZ0MWryKqft9oGrKZkfd2Z9UV3DQbGTxR5Z7Twxko4orgbT7upVU9dbCVy45uYuVWTbsr
- OQr4gy2BUR/me6r96LLtOP2BXhQLZNRavHYXI2H5CFoXGNNSuklipMAH//ws5A77N/H0e2O57f9
- cPUVZr/1WPfKyTfYpbunsO/KyHMN4IlxzlecO+hg==
-X-Received: by 2002:a05:6000:454e:b0:4f1:5911:a30 with SMTP id
- ffacd0b85a97d-4f17854fa13mr8335495f8f.31.1798775421236; 
- Thu, 31 Dec 2026 19:50:21 -0800 (PST)
+ bh=4qqmJvg5JyQG8Qgr/zS4vJtT0Ik4pc3ojh8mrfoOlEI=;
+ b=wUvi0bkYrI/TI9bdRsMSbWvaadGSWE5n74QLL39Lh58e5Qlhvj30jliRXwVChC+y2/
+ shaiCAbriDZJofdAKZG03/AQV3mexeBbpDi0Z38f39rgHFy0qua3BTOhO7dWeXV3lCWc
+ mVkGDgFywUNfJKFpOPw4raBPIodWKxM27tVHnNi55GbqxtgJpmMnORp2qc8uUXG7WHC4
+ HsCYVmpe/0W44eMoUVRUHd9RF+xFC4J7oXDRupm2qqaUtFk1W6Hi+Sw8534ExnHOCkgG
+ qUYf7oVag0kvZQv/CUjhXMokWWj7OyXij6RqVW9ZeCItz2NXpBEib80knNCFf/fBYQmz
+ TlaA==
+X-Gm-Message-State: AB4q+uEN3dJDp/9x75Onme2h/m5lOlDmi5iSHbEGDaKa33fpd8vq5ZLG
+ LoJH3aaIMxYd7YsMlEdrFvKvxcKPar0lwEbdbiyi1UmVmxuJFN3W0DlsEvHllptGIACMdBsCdw1
+ VRqlKQEttO8d7YpZ3kkLk3rmJb+rFQqocMNR7uA/l0Zn6MKubaj7cN1R2A529e3zSZbzewdNsyA
+ ze/5wLww==
+X-Gm-Gg: AZFdTZdRSYZjuc2rmtxwJq4MyPMXuPas6f+2c+Ba3QYuFeUBmajMv53aKlENI/yaoMo
+ bvOJi8q7EywaFHHVL1MaHLgkhdF3WSfr8t4Pq7Hh7FlHmBLp0/Te5dQwBB4Dv6/ofNPuSD/Wlx4
+ 5fQKZt2PI4lKc9PdaLFfjTu0wmzPxxbi705YfuFm6IFMz5q1IsRiFlu44K7PAwaENLL3tgoPI3u
+ K3Zq/ILXO4hANysVwWOB1TCzj5Ed8q5mWuQbfJD3Pi7bQsKoal/E49naH1GIeni/PnLX5LHkfW0
+ Q+Qh7rIUw+FNsdIrdRp6feAzHzjzF22c8/aD1LAD/dLrY8PYZWJi6V2uPVzpRdDHTNZXuyLehLj
+ Z9zsq7KqSVdy7Gnjj+QUVU/ZLt6LzgaCWcAiUuVPlo4diK/KV4AN8H+wZXeQG7T5MNVtfe0k0dk
+ KFZMFAoB1zMV8sCkT+DwErzpK4pnO+jNBJz1f7EwDAD5+BJ5wFjzyqtrb0b9UkBpeXOSir42IIQ
+ aBx7aVQGKuVjegWxbhS2mzXoDV/XfqFsja4bbe61/q+P0t34r5jnrAhqzByEz1rYvptgZAVf6hD
+ hkheBzna8EDoV5Vid8Jtu/aL894qC+Pw29k2R4Lq03QsNvvJgOMO42rQyXGY5ivvIGYdqfw7YVu
+ Jyt/ffX3PG8YIJBuyBca0IASQa5WHqtAYuQ8/lnfh/JmBpKFq9Ot3goCCis6YAIvq6cHtkRfaKr
+ eGVmhldtlDffpFfbklLrac3tMTzqXjsbsyir4G
+X-Received: by 2002:a05:600c:1381:b0:4bf:3b66:7039 with SMTP id
+ 5b1f17b1804b1-4bf3b6671a1mr198093235e9.10.1798782271041; 
+ Thu, 31 Dec 2026 21:44:31 -0800 (PST)
 Received: from ip-10-18-1-162.eu-central-1.compute.internal
  (ec2-18-159-0-78.eu-central-1.compute.amazonaws.com. [18.159.0.78])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1cceeb6sm78442967f8f.49.2026.12.31.19.50.20
+ 5b1f17b1804b1-4bddfe1fc2fsm449116395e9.0.2026.12.31.21.44.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 19:50:20 -0800 (PST)
+ Thu, 31 Dec 2026 21:44:30 -0800 (PST)
 X-Google-Original-From: "Hansaem Wi (Code Review)"
  <gerrit@ip-10-18-1-162.eu-central-1.compute.internal>
-Date: Fri, 1 Jan 2027 03:50:20 +0000
+Date: Fri, 1 Jan 2027 05:44:30 +0000
 To: Arne Schwabe <arne-openvpn@rfc2549.org>
 Auto-Submitted: auto-generated
 X-Gerrit-MessageType: newchange
 X-Gerrit-PatchSet: 1
-X-Gerrit-Change-Id: I5303ae20ba0e36f001baa1e294673856343c9e38
-X-Gerrit-Change-Number: 2521
+X-Gerrit-Change-Id: Idfefcabe657290dfafcaaeda2fe066be48d7d210
+X-Gerrit-Change-Number: 2522
 X-Gerrit-Project: openvpn
-X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2521?usp=email>
-X-Gerrit-Commit: 8087b249ef78bdec58d3f8fc1dafcc8961c084f3
-References: <gerrit.1798775419000.I5303ae20ba0e36f001baa1e294673856343c9e38@gerrit.openvpn.net>
-Thread-Index: PGdlcnJpdC4xNzk4Nzc1NDE5MDAwLkk1MzAzYWUyMGJhMGUzNmYwMDFiYWExZTI5NDY3Mzg1NjM0M2M5ZTM4QGdlcnJpdC5vcGVudnBuLm5ldD4=
-Message-ID: <f190e73a3c2859159e7718086cba99edc4db51ab-HTML@gerrit.openvpn.net>
+X-Gerrit-ChangeURL: <https://gerrit.openvpn.net/c/openvpn/+/2522?usp=email>
+X-Gerrit-Commit: 052d40fe2ffe76af2bfb32cf0fed42b083ab6024
+References: <gerrit.1798782269000.Idfefcabe657290dfafcaaeda2fe066be48d7d210@gerrit.openvpn.net>
+Thread-Index: PGdlcnJpdC4xNzk4NzgyMjY5MDAwLklkZmVmY2FiZTY1NzI5MGRmYWZjYWFlZGEyZmUwNjZiZTQ4ZDdkMjEwQGdlcnJpdC5vcGVudnBuLm5ldD4=
+Message-ID: <0415267a4505f87f2cb29546169d408cff099128-HTML@gerrit.openvpn.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Gerrit/3.14.5
 X-Spam-Score: -0.2 (/)
-X-Headers-End: 1xjTet-000000001mh-40YB
-Subject: [Openvpn-devel] [L] Change in openvpn[master]: PUSH_UPDATE: reset
- option state after each message sequence
+X-Headers-End: 1xjVRN-0000000031d-3jdi
+Subject: [Openvpn-devel] [L] Change in openvpn[master]: multi: keep failed
+ client sessions out of established state
 X-BeenThere: openvpn-devel@lists.sourceforge.net
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -145,7 +145,7 @@ Reply-To: hansaemw@gmail.com, arne-openvpn@rfc2549.org,
  openvpn-devel@lists.sourceforge.net
 Cc: "Hansaem Wi \(Code Review\)" <gerrit@openvpn.net>,
  openvpn-devel <openvpn-devel@lists.sourceforge.net>
-Content-Type: multipart/mixed; boundary="===============4631659419051053723=="
+Content-Type: multipart/mixed; boundary="===============0081364266304437556=="
 X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,MIME_HTML_MOSTLY,
@@ -154,12 +154,12 @@ X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4631659419051053723==
+--===============0081364266304437556==
 Content-Transfer-Encoding: 8bit
 Content-Disposition: inline
-Content-Type: multipart/alternative; boundary="7+JRakQx45U="; charset=UTF-8
+Content-Type: multipart/alternative; boundary="DH2RWmA+Xzs="; charset=UTF-8
 
---7+JRakQx45U=
+--DH2RWmA+Xzs=
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -172,624 +172,625 @@ I'd like you to do a code review=2E
 Please visit
 
     https://gerrit=2Eope=
-nvpn=2Enet/c/openvpn/+/2521?usp=3Demail
+nvpn=2Enet/c/openvpn/+/2522?usp=3Demail
 
 to review the following change=2E
 =
 
 
-Change subject: PUSH_UPDATE: reset option state after each message sequen=
-ce
+Change subject: multi: keep failed client sessions out of established sta=
+te
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=
 =2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E=2E
 
-PUSH_UPDAT=
-E: reset option state after each message sequence
+multi: kee=
+p failed client sessions out of established state
 
-Commit 309c2332c ("PUSH_=
-UPDATE: fix option reset logic in continuation
-messages") made push_option_=
-types_found accumulate across continuation
-messages, but left it set after =
-PUSH_REPLY, completed PUSH_UPDATE, and
-errors=2E As a result, an update who=
-se routes were disabled by
-route-nopull or pull-filter ignore could still c=
-all do_update() using
-option bits from the initial PUSH_REPLY, reopening TU=
-N unnecessarily=2E
-push_continuation could likewise remain 2 so a later sta=
-ndalone update
-was treated as another continuation=2E
+Internal client-connect =
+handlers also set CAS_PENDING_DEFERRED_PARTIAL
+when they return CC_RET_SUCC=
+EEDED=2E A later rejection then ran the
+client-disconnect handlers even whe=
+n no external client-connect plugin
+or script had succeeded=2E multi_connec=
+tion_established() also incremented
+n_clients and emitted >CLIENT:ESTABLISH=
+ED after CAS_FAILED=2E
 
-Reset push_continuat=
-ion before parsing each message=2E Once a message
-sequence ends in PUSH_REP=
-LY, PUSH_UPDATE, or an error, clear both pieces
-of state; retain them only =
-while waiting for a continuation=2E
+Keep the late_setup accounting from 730aacbb5 intac=
+t=2E In the common
+success branch, set did_client_connect only for plugin v=
+1/v2 and script
+handlers, so deferred failure does not mark a session as co=
+nnected=2E
+Clear the flag after early disconnect handling to avoid a second=
+ call
+during teardown=2E Update n_clients and emit ESTABLISHED only when th=
+e
+final state is not CAS_FAILED=2E
 
-The extended push_update_msg test pass=
-es 29/29 on each of 3 runs with
-this change=2E Reverting only push=2Ec prod=
-uces the same 4 failures on each
-of 3 runs=2E make check reports PASS 21, S=
-KIP 3, FAIL 0 before and after
-the change and with --enable-werror=2E clang=
--format reports no changes=2E
+The new t_client_connect_failure=2Esh l=
+oopback test covers immediate
+failure, disable after script success, deferr=
+ed v1/v2 success and
+failure, and management client authentication=2E The o=
+riginal
+implementation fails the test; the patched implementation passes=2E=
+ Nine
+scenarios were also measured three times each with matching results=
+=2E
+make check with --enable-werror reports PASS 22, SKIP 3, FAIL 0, ERROR
+=
+0=2E clang-format reports no changes=2E
 
-Change-Id: I5303ae20ba0e36f001baa1e294673856=
-343c9e38
+Change-Id: Idfefcabe657290dfafcaae=
+da2fe066be48d7d210
 Signed-off-by: Hansaem Wi <hansaemw@gmail=2Ecom>
-Assisted-by: Kimi=
- Code:kimi-k3=2E1-pro
+Assiste=
+d-by: Kimi Code:kimi-k3=2E1-pro
 Assisted-by: Claude Code:claude-opus-5-5
----
-M src/op=
-envpn/push=2Ec
-M tests/unit_tests/openvpn/Makefile=2Eam
-M tests/unit_tests/=
-openvpn/mock_push_dependencies=2Ec
-M tests/unit_tests/openvpn/test_push_upd=
-ate_msg=2Ec
-4 files changed, 240 insertions(+), 26 deletions(-)
+--=
+-
+M src/openvpn/multi=2Ec
+M tests/Makefile=2Eam
+A tests/t_client_connect_ca=
+se=2Esh
+A tests/t_client_connect_failure=2Esh
+4 files changed, 282 insertio=
+ns(+), 10 deletions(-)
 
 
 
-  git pu=
-ll ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/21/2521/1
+  git pull ssh://gerrit=2Eopenvpn=2Enet:29418/ope=
+nvpn refs/changes/22/2522/1
 
-diff =
---git a/src/openvpn/push=2Ec b/src/openvpn/push=2Ec
-index 99cf4e0=2E=2E072a=
-77c 100644
---- a/src/openvpn/push=2Ec
-+++ b/src/openvpn/push=2Ec
-@@ -569,6 =
-+569,7 @@
-     msg(D_PUSH, "PUSH: Received control message: '%s'",
-        =
- sanitize_control_message(CBSTR(buffer), &gc));
- 
-+    c->options=2Epush_co=
-ntinuation =3D 0;
-     int status =3D process_incoming_push_msg(c, buffer, =
-c->options=2Epull, pull_permission_mask(c),
-                               =
-             &option_types_found);
- 
-@@ -623,6 +624,11 @@
- error:
-     regi=
-ster_signal(c->sig, SIGUSR1, "process-push-msg-failed");
- cleanup:
-+    if =
-(status !=3D PUSH_MSG_CONTINUATION)
-+    {
-+        c->options=2Epush_optio=
-n_types_found =3D 0;
-+        c->options=2Epush_continuation =3D 0;
-+    }
+diff --git a/src/openvpn/multi=2Ec b/src/openv=
+pn/multi=2Ec
+index 43916a2=2E=2Ebcc4663 100644
+--- a/src/openvpn/multi=2Ec
 =
-     gc_free(&gc);
- }
++++ b/src/openvpn/multi=2Ec
+@@ -2792,6 +2792,12 @@
+                  * retu=
+rning a result should we go to into deferred state
+                  */
+   =
+              mi->context=2Ec2=2Etls_multi->multi_state =3D CAS_PENDING_DEF=
+ERRED_PARTIAL;
++                if (client_connect_handlers[*cur_handler_in=
+dex] =3D=3D multi_client_connect_call_plugin_v1
++                    || cli=
+ent_connect_handlers[*cur_handler_index] =3D=3D multi_client_connect_call_p=
+lugin_v2
++                    || client_connect_handlers[*cur_handler_index=
+] =3D=3D multi_client_connect_call_script)
++                {
++            =
+        mi->did_client_connect =3D true;
++                }
+               =
+  break;
  
-diff --git a/tests/unit_tests/openvpn/Makefile=2Eam=
- b/tests/unit_tests/openvpn/Makefile=2Eam
-index de498d2=2E=2E12ef3cb 100644=
+             case CC_RET_SKIPPED:
+@@ -2865,25 +2871,28 @@
+     {=
 
---- a/tests/unit_tests/openvpn/Makefile=2Eam
-+++ b/tests/unit_tests/openvp=
-n/Makefile=2Eam
-@@ -424,10 +424,12 @@
- push_update_msg_testdriver_CFLAGS =
-=3D -I$(top_srcdir)/src/openvpn \
- 	-I$(top_srcdir)/src/compat \
- 	-I$(top_=
-srcdir)/tests/unit_tests/openvpn \
-+	-ffunction-sections -fdata-sections \
-=
- 	@TEST_CFLAGS@
- 
- push_update_msg_testdriver_LDFLAGS =3D \
- 	@TEST_LDFLAGS=
-@ \
-+	-Wl,--gc-sections \
- 	-L$(top_srcdir)/src/openvpn
- 
- push_update_msg_=
-testdriver_SOURCES =3D test_push_update_msg=2Ec \
-diff --git a/tests/unit_t=
-ests/openvpn/mock_push_dependencies=2Ec b/tests/unit_tests/openvpn/mock_pus=
-h_dependencies=2Ec
-index f083f89=2E=2E8dcc278 100644
---- a/tests/unit_tests=
-/openvpn/mock_push_dependencies=2Ec
-+++ b/tests/unit_tests/openvpn/mock_pus=
-h_dependencies=2Ec
-@@ -30,6 +30,7 @@
- 
- #include "error=2Eh"
- #include "opt=
-ions=2Eh"
-+#include "openvpn=2Eh"
- 
- void
- throw_signal_soft(const int sign=
-um, const char *signal_text)
-@@ -43,8 +44,11 @@
-     uint64_t flags =3D OPT=
-_P_UP | OPT_P_ROUTE_EXTRAS | OPT_P_SOCKBUF | OPT_P_SOCKFLAGS
-              =
-        | OPT_P_SETENV | OPT_P_SHAPER | OPT_P_TIMER | OPT_P_COMP | OPT_P_PE=
-RSIST
-                      | OPT_P_MESSAGES | OPT_P_EXPLICIT_NOTIFY | OPT_=
-P_ECHO | OPT_P_PULL_MODE
--                     | OPT_P_PEER_ID | OPT_P_NCP =
-| OPT_P_PUSH_MTU | OPT_P_ROUTE | OPT_P_DHCPDNS
--                     | OPT_=
-P_ACC;
-+                     | OPT_P_PEER_ID | OPT_P_NCP | OPT_P_PUSH_MTU |=
- OPT_P_ACC;
-+    if (!c->options=2Eroute_nopull)
-+    {
-+        flags |=3D=
- OPT_P_ROUTE | OPT_P_DHCPDNS;
-+    }
-     return flags;
- }
- 
-diff --git a/t=
-ests/unit_tests/openvpn/test_push_update_msg=2Ec b/tests/unit_tests/openvpn=
-/test_push_update_msg=2Ec
-index 08e007d=2E=2E36823b0 100644
---- a/tests/uni=
-t_tests/openvpn/test_push_update_msg=2Ec
-+++ b/tests/unit_tests/openvpn/tes=
-t_push_update_msg=2Ec
-@@ -11,6 +11,7 @@
- #include "multi=2Eh"
- 
- #include "=
-push_util=2Ec"
-+#include "=2E=2E/=2E=2E/=2E=2E/src/openvpn/push=2Ec"
- 
- /*
-=
-  * Counters to track route accumulation across continuation messages=2E
-@@=
- -63,9 +64,25 @@
-             }
-         }
- 
--        /* Simulate route han=
-dling from update_option() in options=2Ec */
--        if (strncmp(&line[i],=
- "route ", 6) =3D=3D 0)
-+        if (!line[i])
+         /* run the disconnect script if we had a connect script that
+    =
+      * did not fail */
+-        if (mi->context=2Ec2=2Etls_multi->multi_st=
+ate =3D=3D CAS_PENDING_DEFERRED_PARTIAL)
++        if (mi->did_client_connec=
+t)
          {
-+            cont=
-inue;
-+        }
-+        /* Simulate the relevant permission and option ha=
-ndling from options=2Ec=2E */
-+        if (!strncmp(&line[i], "keepalive ",=
- 10))
-+        {
-+            if (permission_mask & OPT_P_TIMER)
-+         =
-   {
-+                *option_types_found |=3D OPT_P_TIMER;
-+            }
-=
-+        }
-+        else if (strncmp(&line[i], "route ", 6) =3D=3D 0)
-+    =
-    {
-+            if (!(permission_mask & OPT_P_ROUTE))
-+            {
-+  =
-              continue;
-+            }
-+            *option_types_found |=
-=3D OPT_P_ROUTE;
-             if (!(options->push_update_options_found & OP=
-T_P_U_ROUTE))
-             {
-                 /* First route in entire PUSH=
-_UPDATE sequence - reset routes once */
-@@ -77,39 +94,132 @@
-         /* Si=
-mulate add_option() push-continuation logic */
-         else if (!strcmp(&l=
-ine[i], "push-continuation 2"))
-         {
-+            *option_types_found=
- |=3D OPT_P_PULL_MODE;
-             options->push_continuation =3D 2;
-     =
-    }
-         else if (!strcmp(&line[i], "push-continuation 1"))
-         =
-{
-+            *option_types_found |=3D OPT_P_PULL_MODE;
-             optio=
-ns->push_continuation =3D 1;
-         }
-     }
-     return true;
- }
- 
--int
-=
--process_incoming_push_msg(struct context *c, const struct buffer *buffer,
-=
--                          bool honor_received_options, uint64_t permission=
-_mask,
--                          uint64_t *option_types_found)
--{
--    str=
-uct buffer buf =3D *buffer;
-+static int do_up_count =3D 0;
-+static int do_u=
-pdate_count =3D 0;
- 
--    if (buf_string_compare_advance(&buf, "PUSH_REQUES=
-T"))
--    {
--        return PUSH_MSG_REQUEST;
--    }
--    else if (honor_re=
-ceived_options && buf_string_compare_advance(&buf, push_reply_cmd))
--    {
-=
--        return PUSH_MSG_REPLY;
--    }
--    else if (honor_received_options=
- && buf_string_compare_advance(&buf, push_update_cmd))
--    {
--        retu=
-rn process_push_update(c, &c->options, permission_mask, option_types_found,=
- &buf, false);
--    }
--    else
--    {
--        return PUSH_MSG_ERROR;
--   =
- }
-+bool
-+schedule_exit(struct context *c)
-+{
-+    return true;
-+}
-+
-+bool
-=
-+send_control_channel_string_dowork(struct tls_session *session, const char=
- *str, msglvl_t msglevel)
-+{
-+    return true;
-+}
-+
-+void
-+reschedule_multi=
-_process(struct context *c)
-+{
-+}
-+
-+int
-+openvpn_base64_encode(const void =
-*data, int size, char **str)
-+{
-+    return 0;
-+}
-+
-+enum tls_auth_status
-+=
-tls_authentication_status(struct tls_multi *multi)
-+{
-+    return TLS_AUTHE=
-NTICATION_FAILED;
-+}
-+
-+const char *
-+print_in_addr_t(in_addr_t addr, unsig=
-ned int flags, struct gc_arena *gc)
-+{
-+    return "";
-+}
-+
-+const char *
-+=
-print_in6_addr(struct in6_addr addr6, unsigned int flags, struct gc_arena *=
-gc)
-+{
-+    return "";
-+}
-+
-+bool
-+tls_peer_supports_ncp(const char *peer_i=
-nfo)
-+{
-+    return false;
-+}
-+
-+const char *
-+sanitize_control_message(con=
-st char *src, struct gc_arena *gc)
-+{
-+    return src;
-+}
-+
-+bool
-+do_up(st=
-ruct context *c, bool pulled_options, uint64_t option_types_found)
-+{
-+    =
-do_up_count++;
-+    return true;
-+}
-+
-+bool
-+do_update(struct context *c, u=
-int64_t option_types_found)
-+{
-+    do_update_count++;
-+    return true;
-+}=
-
-+
-+void
-+register_signal(struct signal_info *si, int sig, const char *text=
-)
-+{
-+}
-+
-+md_ctx_t *
-+md_ctx_new(void)
-+{
-+    return (md_ctx_t *)calloc(1=
-, 1);
-+}
-+
-+void
-+md_ctx_free(md_ctx_t *ctx)
-+{
-+    free(ctx);
-+}
-+
-+void
-=
-+md_ctx_init(md_ctx_t *ctx, const char *mdname)
-+{
-+}
-+
-+void
-+md_ctx_clean=
-up(md_ctx_t *ctx)
-+{
-+}
-+
-+void
-+md_ctx_update(md_ctx_t *ctx, const uint8_t=
- *src, size_t src_len)
-+{
-+}
-+
-+void
-+md_ctx_final(md_ctx_t *ctx, uint8_t *=
-dst)
-+{
-+}
-+
-+static void
-+receive_push_message(struct context *c, const ch=
-ar *msg)
-+{
-+    struct buffer buf =3D alloc_buf(256);
-+    buf_write(&buf,=
- msg, strlen(msg));
-+    incoming_push_message(c, &buf);
-+    free_buf(&buf=
-);
- }
- 
- const char *
-@@ -340,6 +450,88 @@
-     assert_int_equal(route_rese=
-t_count, 1);
- }
- 
-+static void
-+test_incoming_push_update_applies_option(vo=
-id **state)
-+{
-+    struct context *c =3D *state;
-+    do_up_count =3D 0;
-+=
-    do_update_count =3D 0;
-+
-+    receive_push_message(c, "PUSH_REPLY,keepa=
-live 10 60");
-+    receive_push_message(c, "PUSH_UPDATE,route 10=2E99=2E0=
-=2E0 255=2E255=2E0=2E0");
-+
-+    assert_int_equal(do_up_count, 1);
-+    ass=
-ert_int_equal(do_update_count, 1);
-+}
-+
-+static void
-+test_incoming_push_up=
-date_route_nopull_skips_reopen(void **state)
-+{
-+    struct context *c =3D =
-*state;
-+    c->options=2Eroute_nopull =3D true;
-+    do_up_count =3D 0;
-+ =
-   do_update_count =3D 0;
-+
-+    receive_push_message(c, "PUSH_REPLY,keepal=
-ive 10 60");
-+    receive_push_message(c, "PUSH_UPDATE,route 10=2E99=2E0=2E=
-0 255=2E255=2E0=2E0");
-+
-+    assert_int_equal(do_up_count, 1);
-+    assert=
-_int_equal(do_update_count, 0);
-+    assert_int_equal(c->options=2Epush_opt=
-ion_types_found, 0);
-+}
-+
-+static void
-+test_incoming_push_update_pull_filt=
-er_skips_reopen(void **state)
-+{
-+    struct context *c =3D *state;
-+    st=
-ruct pull_filter filter =3D {
-+        =2Etype =3D PUF_TYPE_IGNORE,
-+      =
-  =2Esize =3D 5,
-+        =2Epattern =3D "route",
-+    };
-+    struct pull_=
-filter_list filters =3D {
-+        =2Ehead =3D &filter,
-+        =2Etail =
-=3D &filter,
-+    };
-+    c->options=2Epull_filter_list =3D &filters;
-+    =
-do_up_count =3D 0;
-+    do_update_count =3D 0;
-+
-+    receive_push_message(=
-c, "PUSH_REPLY,keepalive 10 60");
-+    receive_push_message(c, "PUSH_UPDATE=
-,route 10=2E99=2E0=2E0 255=2E255=2E0=2E0");
-+
-+    assert_int_equal(do_up_c=
-ount, 1);
-+    assert_int_equal(do_update_count, 0);
-+    assert_int_equal(=
-c->options=2Epush_option_types_found, 0);
-+}
-+
-+static void
-+test_incoming_=
-push_update_after_error_starts_fresh(void **state)
-+{
-+    struct context *=
-c =3D *state;
-+    do_update_count =3D 0;
-+
-+    receive_push_message(c, "P=
-USH_UPDATE,route 10=2E1=2E0=2E0 255=2E255=2E0=2E0,push-continuation 2");
-+ =
-   receive_push_message(c, "PUSH_UPDATEerr,route 10=2E2=2E0=2E0 255=2E255=
-=2E0=2E0");
-+    receive_push_message(c, "PUSH_UPDATE,route 10=2E3=2E0=2E0 =
-255=2E255=2E0=2E0");
-+
-+    assert_int_equal(do_update_count, 1);
-+    asse=
-rt_int_equal(c->options=2Epush_continuation, 0);
-+}
-+
-+static void
-+test_in=
-coming_push_update_after_continuation_accepts_final(void **state)
-+{
-+    s=
-truct context *c =3D *state;
-+    do_update_count =3D 0;
-+
-+    receive_pus=
-h_message(c, "PUSH_UPDATE,route 10=2E1=2E0=2E0 255=2E255=2E0=2E0,push-conti=
-nuation 2");
-+    receive_push_message(c, "PUSH_UPDATE,route 10=2E3=2E0=2E0=
- 255=2E255=2E0=2E0");
-+
-+    assert_int_equal(do_update_count, 1);
-+    ass=
-ert_int_equal(c->options=2Epush_continuation, 0);
-+}
-+
- #ifdef ENABLE_MANAG=
-EMENT
- char *r0[] =3D {
-     "PUSH_UPDATE,redirect-gateway local,route 192=
-=2E168=2E1=2E0 255=2E255=2E255=2E0",
-@@ -626,6 +818,7 @@
- {
-     struct con=
-text *c =3D calloc(1, sizeof(struct context));
-     c->options=2Epull =3D t=
-rue;
-+    c->options=2Edisable_dco =3D true;
-     c->options=2Eroute_nopull=
- =3D false;
-     *state =3D c;
-     return 0;
-@@ -654,6 +847,15 @@
-        =
- cmocka_unit_test_setup_teardown(test_incoming_push_message_mix2, setup, te=
-ardown),
-         cmocka_unit_test_setup_teardown(test_incoming_push_contin=
-uation_route_accumulation, setup,
-                                         =
-teardown),
-+        cmocka_unit_test_setup_teardown(test_incoming_push_upda=
-te_applies_option, setup, teardown),
-+        cmocka_unit_test_setup_teardo=
-wn(test_incoming_push_update_route_nopull_skips_reopen, setup,
+             multi_client_disconnect_script(mi);
 +           =
-                             teardown),
-+        cmocka_unit_test_setup_tea=
-rdown(test_incoming_push_update_pull_filter_skips_reopen, setup,
-+         =
-                               teardown),
-+        cmocka_unit_test_setup_t=
-eardown(test_incoming_push_update_after_error_starts_fresh, setup,
-+       =
-                                 teardown),
-+        cmocka_unit_test_setup=
-_teardown(test_incoming_push_update_after_continuation_accepts_final,
-+    =
-                                    setup, teardown),
- #ifdef ENABLE_MANAGE=
-MENT
+ mi->did_client_connect =3D false;
+         }
  
-         cmocka_unit_test_setup_teardown(test_send_push_msg0, setup2=
-, teardown2),
+         mi->context=2Ec2=
+=2Etls_multi->multi_state =3D CAS_FAILED;
+     }
+ 
+-    /* increment number=
+ of current authenticated clients */
+-    ++m->n_clients;
+-    --mi->n_clie=
+nts_delta;
++    if (mi->context=2Ec2=2Etls_multi->multi_state !=3D CAS_FAIL=
+ED)
++    {
++        ++m->n_clients;
++        --mi->n_clients_delta;
+ 
+ #ifd=
+ef ENABLE_MANAGEMENT
+-    if (management)
+-    {
+-        management_connec=
+tion_established(management, &mi->context=2Ec2=2Emda_context,
+-            =
+                              mi->context=2Ec2=2Ees);
+-    }
++        if (m=
+anagement)
++        {
++            management_connection_established(manage=
+ment, &mi->context=2Ec2=2Emda_context,
++                                   =
+           mi->context=2Ec2=2Ees);
++        }
+ #endif
++    }
+ }
+ 
+ #ifdef E=
+NABLE_ASYNC_PUSH
+diff --git a/tests/Makefile=2Eam b/tests/Makefile=2Eam
+ind=
+ex 3907965=2E=2Ead254cc 100644
+--- a/tests/Makefile=2Eam
++++ b/tests/Makefi=
+le=2Eam
+@@ -18,7 +18,8 @@
+ SH_LOG_DRIVER =3D $(SHELL) $(top_srcdir)/forked-=
+test-driver
+ 
+ if !WIN32
+-test_scripts =3D t_client=2Esh t_lpback=2Esh t_cl=
+tsrv=2Esh t_server_null=2Esh
++test_scripts =3D t_client=2Esh t_lpback=2Esh =
+t_cltsrv=2Esh t_server_null=2Esh \
++	t_client_connect_failure=2Esh
+ 
+ check=
+_PROGRAMS =3D ntlm_support
+ if HAVE_SITNL
+@@ -32,6 +33,8 @@
+ 
+ dist_noinst_=
+SCRIPTS =3D \
+ 	t_cltsrv=2Esh \
++	t_client_connect_case=2Esh \
++	t_client_c=
+onnect_failure=2Esh \
+ 	t_cltsrv-down=2Esh \
+ 	t_lpback=2Esh \
+ 	t_net=2Esh=
+ \
+diff --git a/tests/t_client_connect_case=2Esh b/tests/t_client_connect_c=
+ase=2Esh
+new file mode 100755
+index 0000000=2E=2E6a8cbbf
+--- /dev/null
++++ =
+b/tests/t_client_connect_case=2Esh
+@@ -0,0 +1,174 @@
++#!/bin/bash
++set -eu
+=
++
++src=3D$1
++scenario=3D$2
++out=3D$3
++run_id=3D$4
++mkdir -p "$out"
++out=3D$=
+(cd "$out" && pwd)
++vpn_port=3D$((25000 + run_id * 2))
++mgmt_port=3D$((vpn_=
+port + 1))
++keys=3D"${SAMPLE_KEYS:-$src/sample/sample-keys}"
++openvpn_bin=
+=3D"${OPENVPN_BIN:-$src/src/openvpn/openvpn}"
++plugin_so=3D"${SAMPLE_CC_PLU=
+GIN:-$src/sample/sample-plugins/client-connect/sample-client-connect=2Eso}"=
+
++keys=3D$(cd "$keys" && pwd)
++openvpn_bin=3D$(cd "$(dirname "$openvpn_bin"=
+)" && pwd)/$(basename "$openvpn_bin")
++plugin_so=3D$(cd "$(dirname "$plugin=
+_so")" && pwd)/$(basename "$plugin_so")
++client_pid=3D
++server_pid=3D
++read=
+er_pid=3D
++
++cleanup() {
++    for pid in "$client_pid" "$server_pid"; do
++ =
+       if [ -n "$pid" ]; then
++            kill "$pid" 2>/dev/null || true
+=
++            wait "$pid" 2>/dev/null || true
++        fi
++    done
++    if =
+[ -n "$reader_pid" ]; then
++        wait "$reader_pid" 2>/dev/null || true
+=
++    fi
++}
++trap cleanup EXIT
++
++server_extra=3D()
++client_extra=3D()
++MGMT=
+_AUTH=3D0
++case "$scenario" in
++    success)
++        connect=3D/bin/true
++=
+        ;;
++    failure)
++        connect=3D/usr/bin/false
++        ;;
++   =
+ disable)
++        connect=3D"$out/connect-disable=2Esh"
++        printf '#=
+!/bin/sh\necho disable > "$1"\nexit 0\n' > "$connect"
++        chmod +x "$c=
+onnect"
++        ;;
++    plugin-v1-success|plugin-v1-fail|plugin-v2-success=
+|plugin-v2-fail)
++        connect=3D/bin/true
++        server_extra=3D(--pl=
+ugin "$plugin_so")
++        if [[ $scenario =3D=3D plugin-v1-* ]]; then
++  =
+          server_extra+=3D(--setenv UV_WANT_CC_ASYNC 1)
++            if [[ =
+$scenario =3D=3D *-fail ]]; then
++                server_extra+=3D(--setenv=
+ UV_WANT_CC_FAIL 1)
++            fi
++        else
++            if [[ $scena=
+rio =3D=3D plugin-v2-fail ]]; then
++                sed '/OPENVPN_PLUGIN_MA=
+SK(OPENVPN_PLUGIN_CLIENT_CONNECT)$/d' \
++                    "${SAMPLE_CC_S=
+OURCE:-$src/sample/sample-plugins/client-connect/sample-client-connect=2Ec}=
+" > "$out/sample-v2-only=2Ec"
++                ${CC:-cc} $(pkg-config --cfl=
+ags openssl) -I"$src" -I"$src/include" -fPIC -shared \
++                   =
+ -o "$out/sample-v2-only=2Eso" "$out/sample-v2-only=2Ec"
++                p=
+lugin_so=3D"$out/sample-v2-only=2Eso"
++                server_extra=3D(--pl=
+ugin "$plugin_so")
++            fi
++            server_extra+=3D(--setenv U=
+V_WANT_CC2_ASYNC 1)
++            if [[ $scenario =3D=3D *-fail ]]; then
++  =
+              server_extra+=3D(--setenv UV_WANT_CC2_FAIL 1)
++            fi=
+
++        fi
++        ;;
++    mgmt-auth-success|mgmt-auth-fail)
++        co=
+nnect=3D/bin/true
++        MGMT_AUTH=3D1
++        server_extra=3D(--managem=
+ent-client-auth --plugin "$plugin_so")
++        if [[ $scenario =3D=3D *-fa=
+il ]]; then
++            server_extra+=3D(--setenv UV_WANT_CC_ASYNC 1 --set=
+env UV_WANT_CC_FAIL 1)
++        fi
++        printf 'foo\nbar\n' > "$out/aut=
+h=2Etxt"
++        client_extra=3D(--auth-user-pass "$out/auth=2Etxt")
++    =
+    ;;
++    *)
++        exit 64
++        ;;
++esac
++export MGMT_AUTH
++
++prin=
+tf '#!/bin/sh\necho "$script_type" >> "%s/disconnect-calls=2Etxt"\n' "$out"=
+ > "$out/disconnect=2Esh"
++chmod +x "$out/disconnect=2Esh"
++
++mgmt_read() {=
+
++    local port=3D$1
++    local output=3D$2
++    local fd line
++    local =
+deadline=3D$((SECONDS + 8))
++    while ((SECONDS < deadline)); do
++        =
+if exec {fd}<>"/dev/tcp/127=2E0=2E0=2E1/$port"; then
++            break
++  =
+      fi
++        sleep 0=2E1
++    done
++    if [[ -z ${fd:-} ]]; then
++   =
+     return 1
++    fi
++    while ((SECONDS < deadline)); do
++        if IFS=
+=3D read -r -t 0=2E5 line <&"$fd"; then
++            printf '%s\n' "$line" =
+>> "$output"
++            if [[ $MGMT_AUTH =3D=3D 1 && ( $line =3D=3D '>CLI=
+ENT:AUTH,'* || $line =3D=3D '>CLIENT:CONNECT,'* ) ]]; then
++               =
+ ids=3D${line#>CLIENT:AUTH,}
++                ids=3D${ids#>CLIENT:CONNECT,}=
+
++                cid=3D${ids%%,*}
++                kid=3D${ids#*,}
++      =
+          kid=3D${kid%%,*}
++                printf 'client-auth-nt %s %s\n'=
+ "$cid" "$kid" >&"$fd"
++            fi
++        fi
++    done
++    exec {fd}=
+<&-
++}
++mgmt_read "$mgmt_port" "$out/management=2Etxt" &
++reader_pid=3D$!
++=
+
++"$openvpn_bin" \
++    --dev null --ifconfig-noexec --server 10=2E99=2E0=
+=2E0 255=2E255=2E255=2E0 \
++    --proto udp --local 127=2E0=2E0=2E1 --lport=
+ "$vpn_port" \
++    --ca "$keys/ca=2Ecrt" --cert "$keys/server=2Ecrt" --key=
+ "$keys/server=2Ekey" \
++    --tls-auth "$keys/ta=2Ekey" 0 --dh none \
++   =
+ --management 127=2E0=2E0=2E1 "$mgmt_port" \
++    --client-connect "$connec=
+t" --client-disconnect "$out/disconnect=2Esh" \
++    --script-security 2 --=
+verb 3 "${server_extra[@]}" > "$out/server=2Elog" 2>&1 &
++server_pid=3D$!
++=
+
++sleep 0=2E5
++"$openvpn_bin" \
++    --client --dev null --ifconfig-noexec =
+--nobind \
++    --remote 127=2E0=2E0=2E1 "$vpn_port" udp \
++    --ca "$keys=
+/ca=2Ecrt" --cert "$keys/client=2Ecrt" --key "$keys/client=2Ekey" \
++    --=
+tls-auth "$keys/ta=2Ekey" 1 --remote-cert-tls server \
++    --connect-retry=
+ 1 1 --connect-retry-max 1 --hand-window 5 \
++    --script-security 2 --ver=
+b 3 "${client_extra[@]}" > "$out/client=2Elog" 2>&1 &
++client_pid=3D$!
++
++s=
+leep 6
++if [ -n "$client_pid" ]; then
++    kill "$client_pid" 2>/dev/null |=
+| true
++    wait "$client_pid" 2>/dev/null || true
++    client_pid=3D
++fi
++=
+if [ -n "$server_pid" ]; then
++    kill "$server_pid" 2>/dev/null || true
++=
+    wait "$server_pid" 2>/dev/null || true
++    server_pid=3D
++fi
++wait "$r=
+eader_pid"
++reader_pid=3D
++
++established=3D$(grep -c '>CLIENT:ESTABLISHED' =
+"$out/management=2Etxt" || true)
++management_disconnect=3D$(grep -c '>CLIEN=
+T:DISCONNECT' "$out/management=2Etxt" || true)
++if [[ -f $out/disconnect-ca=
+lls=2Etxt ]]; then
++    disconnect_script_calls=3D$(wc -l < "$out/disconnec=
+t-calls=2Etxt" | tr -d ' ')
++else
++    disconnect_script_calls=3D0
++fi
++cli=
+ent_completed=3D0
++if grep -q 'Initialization Sequence Completed' "$out/cli=
+ent=2Elog"; then
++    client_completed=3D1
++fi
++server_rejected=3D0
++if gre=
+p -q 'client-connect' "$out/server=2Elog" && grep -Eiq 'Failed running comm=
+and|client-connect=2E*failed|client has been rejected' "$out/server=2Elog";=
+ then
++    server_rejected=3D1
++fi
++printf 'established=3D%s management_dis=
+connect=3D%s disconnect_script_calls=3D%s client_completed=3D%s server_reje=
+cted=3D%s\n' \
++    "$established" "$management_disconnect" "$disconnect_sc=
+ript_calls" "$client_completed" "$server_rejected"
+diff --git a/tests/t_cli=
+ent_connect_failure=2Esh b/tests/t_client_connect_failure=2Esh
+new file mod=
+e 100755
+index 0000000=2E=2E4c77589
+--- /dev/null
++++ b/tests/t_client_conn=
+ect_failure=2Esh
+@@ -0,0 +1,86 @@
++#!/bin/bash
++set -eu
++
++: "${top_srcdir=
+=3D=2E=2E}"
++: "${top_builddir=3D=2E=2E}"
++: "${srcdir=3D=2E}"
++
++work=3Dt_=
+client_connect_failure=2Ed
++rm -rf "$work"
++mkdir "$work"
++trap 'rm -rf "$w=
+ork"' EXIT
++
++make -C "$top_builddir/sample/sample-plugins" client-connect/=
+sample-client-connect=2Eso > "$work/plugin-build=2Elog"
++export OPENVPN_BIN=
+=3D"$top_builddir/src/openvpn/openvpn"
++export SAMPLE_KEYS=3D"$top_srcdir/s=
+ample/sample-keys"
++export SAMPLE_CC_SOURCE=3D"$top_srcdir/sample/sample-pl=
+ugins/client-connect/sample-client-connect=2Ec"
++export SAMPLE_CC_PLUGIN=3D=
+"$top_builddir/sample/sample-plugins/client-connect/sample-client-connect=
+=2Eso"
++case_script=3D"$top_srcdir/tests/t_client_connect_case=2Esh"
++
++fie=
+ld() {
++    printf '%s\n' "$1" | tr ' ' '\n' | sed -n "s/^$2=3D//p"
++}
++
++c=
+heck() {
++    local actual
++    actual=3D$(field "$2" "$1")
++    if [[ $act=
+ual !=3D "$3" ]]; then
++        printf 'FAIL %s: got %s=3D%s, expected %s; =
+%s\n' "$4" "$1" "$actual" "$3" "$2" >&2
++        return 1
++    fi
++}
++
++run=
+_case() {
++    local scenario=3D$1
++    local run_id=3D$2
++    local result=
+
++    result=3D$(bash "$case_script" "$top_builddir" "$scenario" "$work/$sc=
+enario" "$run_id")
++    printf '%s %s\n' "$scenario" "$result"
++}
++
++failur=
+e=3D$(run_case failure 11)
++check established "$failure" 0 immediate-failur=
+e
++check disconnect_script_calls "$failure" 0 immediate-failure
++check clie=
+nt_completed "$failure" 0 immediate-failure
++
++disable=3D$(run_case disable=
+ 12)
++check established "$disable" 0 disable-after-success
++check disconnec=
+t_script_calls "$disable" 1 disable-after-success
++check client_completed "=
+$disable" 0 disable-after-success
++
++success=3D$(run_case success 13)
++chec=
+k established "$success" 1 normal-success
++check disconnect_script_calls "$=
+success" 1 normal-success
++check client_completed "$success" 1 normal-succe=
+ss
++
++v1_success=3D$(run_case plugin-v1-success 14)
++check established "$v1=
+_success" 1 deferred-v1-success
++check disconnect_script_calls "$v1_success=
+" 1 deferred-v1-success
++check client_completed "$v1_success" 1 deferred-v1=
+-success
++
++v1_fail=3D$(run_case plugin-v1-fail 15)
++check established "$v1=
+_fail" 0 deferred-v1-failure
++check disconnect_script_calls "$v1_fail" 0 de=
+ferred-v1-failure
++check client_completed "$v1_fail" 0 deferred-v1-failure
+=
++
++v2_success=3D$(run_case plugin-v2-success 16)
++check established "$v2_su=
+ccess" 1 deferred-v2-success
++check disconnect_script_calls "$v2_success" 1=
+ deferred-v2-success
++check client_completed "$v2_success" 1 deferred-v2-su=
+ccess
++
++v2_fail=3D$(run_case plugin-v2-fail 17)
++check established "$v2_fa=
+il" 0 deferred-v2-failure
++check disconnect_script_calls "$v2_fail" 0 defer=
+red-v2-failure
++check client_completed "$v2_fail" 0 deferred-v2-failure
++
++=
+auth_success=3D$(run_case mgmt-auth-success 18)
++check established "$auth_s=
+uccess" 1 management-auth-success
++check management_disconnect "$auth_succe=
+ss" 1 management-auth-success
++check disconnect_script_calls "$auth_success=
+" 1 management-auth-success
++check client_completed "$auth_success" 1 manag=
+ement-auth-success
++
++auth_fail=3D$(run_case mgmt-auth-fail 19)
++check esta=
+blished "$auth_fail" 0 management-auth-failure
++check management_disconnect=
+ "$auth_fail" 1 management-auth-failure
++check disconnect_script_calls "$au=
+th_fail" 0 management-auth-failure
++check client_completed "$auth_fail" 0 m=
+anagement-auth-failure
 
 -- 
-To view, visit https://gerrit=2Eopenvpn=2Enet/c/openvpn/=
-+/2521?usp=3Demail
-To unsubscribe, or for help writing mail filters, visit =
-https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
+To view, visit https://gerrit=2Eopenvpn=2Enet/c=
+/openvpn/+/2522?usp=3Demail
+To unsubscribe, or for help writing mail filter=
+s, visit https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demail
 
-Gerrit-MessageType: ne=
-wchange
+Gerrit-Messag=
+eType: newchange
 Gerrit-Project: openvpn
 Gerrit-Branch: master
-Gerrit-Change-Id: I53=
-03ae20ba0e36f001baa1e294673856343c9e38
-Gerrit-Change-Number: 2521
-Gerrit-Pa=
-tchSet: 1
+Gerrit-Chang=
+e-Id: Idfefcabe657290dfafcaaeda2fe066be48d7d210
+Gerrit-Change-Number: 2522
+=
+Gerrit-PatchSet: 1
 Gerrit-Owner: Hansaem Wi <hansaemw@gmail=2Ecom>
-Gerrit-Reviewer: =
-Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
-Gerrit-CC: openvpn-devel <openvpn=
--devel@lists=2Esourceforge=2Enet>
-Gerrit-Attention: Arne Schwabe <arne-open=
-vpn@rfc2549=2Eorg>
+Gerrit-R=
+eviewer: Arne Schwabe <arne-openvpn@rfc2549=2Eorg>
+Gerrit-CC: openvpn-devel=
+ <openvpn-devel@lists=2Esourceforge=2Enet>
+Gerrit-Attention: Arne Schwabe <=
+arne-openvpn@rfc2549=2Eorg>
 
---7+JRakQx45U=
+--DH2RWmA+Xzs=
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -798,445 +799,496 @@ rently required from: Arne Schwabe=2E </p>
 <p>Hansaem Wi would like Arne Sc=
 hwabe to <strong>review</strong> this change=2E
 </p><p><a href=3D"https://g=
-errit=2Eopenvpn=2Enet/c/openvpn/+/2521?usp=3Demail">View Change</a></p><pre=
+errit=2Eopenvpn=2Enet/c/openvpn/+/2522?usp=3Demail">View Change</a></p><pre=
  class=3D"blocks" style=3D"font-family: monospace,monospace; white-space: p=
-re-wrap;">PUSH_UPDATE: reset option state after each message sequence<br><b=
-r>Commit 309c2332c (&quot;PUSH_UPDATE: fix option reset logic in continuati=
-on<br>messages&quot;) made push_option_types_found accumulate across contin=
-uation<br>messages, but left it set after PUSH_REPLY, completed PUSH_UPDATE=
-, and<br>errors=2E As a result, an update whose routes were disabled by<br>=
-route-nopull or pull-filter ignore could still call do_update() using<br>op=
-tion bits from the initial PUSH_REPLY, reopening TUN unnecessarily=2E<br>pu=
-sh_continuation could likewise remain 2 so a later standalone update<br>was=
- treated as another continuation=2E<br><br>Reset push_continuation before p=
-arsing each message=2E Once a message<br>sequence ends in PUSH_REPLY, PUSH_=
-UPDATE, or an error, clear both pieces<br>of state; retain them only while =
-waiting for a continuation=2E<br><br>The extended push_update_msg test pass=
-es 29/29 on each of 3 runs with<br>this change=2E Reverting only push=2Ec p=
-roduces the same 4 failures on each<br>of 3 runs=2E make check reports PASS=
- 21, SKIP 3, FAIL 0 before and after<br>the change and with --enable-werror=
-=2E clang-format reports no changes=2E<br><br>Change-Id: I5303ae20ba0e36f00=
-1baa1e294673856343c9e38<br>Signed-off-by: Hansaem Wi &lt;hansaemw@gmail=2Ec=
-om&gt;<br>Assisted-by: Kimi Code:kimi-k3=2E1-pro<br>Assisted-by: Claude Cod=
-e:claude-opus-5-5<br>---<br>M src/openvpn/push=2Ec<br>M tests/unit_tests/op=
-envpn/Makefile=2Eam<br>M tests/unit_tests/openvpn/mock_push_dependencies=2E=
-c<br>M tests/unit_tests/openvpn/test_push_update_msg=2Ec<br>4 files changed=
-, 240 insertions(+), 26 deletions(-)<br><br></pre><pre class=3D"blocks" sty=
-le=3D"font-family: monospace,monospace; white-space: pre-wrap;">git pull ss=
-h://gerrit=2Eopenvpn=2Enet:29418/openvpn refs/changes/21/2521/1</pre><pre s=
-tyle=3D"font-family: monospace,monospace; white-space: pre-wrap;"><span>dif=
-f --git a/src/openvpn/push=2Ec b/src/openvpn/push=2Ec</span><br><span>index=
- 99cf4e0=2E=2E072a77c 100644</span><br><span>--- a/src/openvpn/push=2Ec</sp=
-an><br><span>+++ b/src/openvpn/push=2Ec</span><br><span>@@ -569,6 +569,7 @@=
-</span><br><span>     msg(D_PUSH, &quot;PUSH: Received control message: &#3=
-9;%s&#39;&quot;,</span><br><span>         sanitize_control_message(CBSTR(bu=
-ffer), &amp;gc));</span><br><span> </span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+    c-&gt;options=2Epush_continuation =3D 0;</span><br><spa=
-n>     int status =3D process_incoming_push_msg(c, buffer, c-&gt;options=2E=
-pull, pull_permission_mask(c),</span><br><span>                            =
-                &amp;option_types_found);</span><br><span> </span><br><span=
->@@ -623,6 +624,11 @@</span><br><span> error:</span><br><span>     register=
-_signal(c-&gt;sig, SIGUSR1, &quot;process-push-msg-failed&quot;);</span><br=
-><span> cleanup:</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
- if (status !=3D PUSH_MSG_CONTINUATION)</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        c-&gt;options=2Epush_option_types_found =3D 0;</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+        c-&gt;options=2Epush_conti=
-nuation =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    }=
-</span><br><span>     gc_free(&amp;gc);</span><br><span> }</span><br><span>=
- </span><br><span>diff --git a/tests/unit_tests/openvpn/Makefile=2Eam b/tes=
-ts/unit_tests/openvpn/Makefile=2Eam</span><br><span>index de498d2=2E=2E12ef=
-3cb 100644</span><br><span>--- a/tests/unit_tests/openvpn/Makefile=2Eam</sp=
-an><br><span>+++ b/tests/unit_tests/openvpn/Makefile=2Eam</span><br><span>@=
-@ -424,10 +424,12 @@</span><br><span> push_update_msg_testdriver_CFLAGS =3D=
- -I$(top_srcdir)/src/openvpn \</span><br><span> 	-I$(top_srcdir)/src/compat=
- \</span><br><span> 	-I$(top_srcdir)/tests/unit_tests/openvpn \</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+	-ffunction-sections -fdata-sec=
-tions \</span><br><span> 	@TEST_CFLAGS@</span><br><span> </span><br><span> =
-push_update_msg_testdriver_LDFLAGS =3D \</span><br><span> 	@TEST_LDFLAGS@ \=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+	-Wl,--gc-sections =
-\</span><br><span> 	-L$(top_srcdir)/src/openvpn</span><br><span> </span><br=
-><span> push_update_msg_testdriver_SOURCES =3D test_push_update_msg=2Ec \</=
-span><br><span>diff --git a/tests/unit_tests/openvpn/mock_push_dependencies=
-=2Ec b/tests/unit_tests/openvpn/mock_push_dependencies=2Ec</span><br><span>=
-index f083f89=2E=2E8dcc278 100644</span><br><span>--- a/tests/unit_tests/op=
-envpn/mock_push_dependencies=2Ec</span><br><span>+++ b/tests/unit_tests/ope=
-nvpn/mock_push_dependencies=2Ec</span><br><span>@@ -30,6 +30,7 @@</span><br=
-><span> </span><br><span> #include &quot;error=2Eh&quot;</span><br><span> #=
-include &quot;options=2Eh&quot;</span><br><span style=3D"color: hsl(120, 10=
-0%, 40%);">+#include &quot;openvpn=2Eh&quot;</span><br><span> </span><br><s=
-pan> void</span><br><span> throw_signal_soft(const int signum, const char *=
-signal_text)</span><br><span>@@ -43,8 +44,11 @@</span><br><span>     uint64=
-_t flags =3D OPT_P_UP | OPT_P_ROUTE_EXTRAS | OPT_P_SOCKBUF | OPT_P_SOCKFLAG=
-S</span><br><span>                      | OPT_P_SETENV | OPT_P_SHAPER | OPT=
-_P_TIMER | OPT_P_COMP | OPT_P_PERSIST</span><br><span>                     =
- | OPT_P_MESSAGES | OPT_P_EXPLICIT_NOTIFY | OPT_P_ECHO | OPT_P_PULL_MODE</s=
-pan><br><span style=3D"color: hsl(0, 100%, 40%);">-                     | O=
-PT_P_PEER_ID | OPT_P_NCP | OPT_P_PUSH_MTU | OPT_P_ROUTE | OPT_P_DHCPDNS</sp=
-an><br><span style=3D"color: hsl(0, 100%, 40%);">-                     | OP=
-T_P_ACC;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+           =
-          | OPT_P_PEER_ID | OPT_P_NCP | OPT_P_PUSH_MTU | OPT_P_ACC;</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    if (!c-&gt;options=2Ero=
-ute_nopull)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    {</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        flags |=3D OPT=
-_P_ROUTE | OPT_P_DHCPDNS;</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    }</span><br><span>     return flags;</span><br><span> }</span><br=
-><span> </span><br><span>diff --git a/tests/unit_tests/openvpn/test_push_up=
-date_msg=2Ec b/tests/unit_tests/openvpn/test_push_update_msg=2Ec</span><br>=
-<span>index 08e007d=2E=2E36823b0 100644</span><br><span>--- a/tests/unit_te=
-sts/openvpn/test_push_update_msg=2Ec</span><br><span>+++ b/tests/unit_tests=
-/openvpn/test_push_update_msg=2Ec</span><br><span>@@ -11,6 +11,7 @@</span><=
-br><span> #include &quot;multi=2Eh&quot;</span><br><span> </span><br><span>=
- #include &quot;push_util=2Ec&quot;</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+#include &quot;=2E=2E/=2E=2E/=2E=2E/src/openvpn/push=2Ec&qu=
-ot;</span><br><span> </span><br><span> /*</span><br><span>  * Counters to t=
-rack route accumulation across continuation messages=2E</span><br><span>@@ =
--63,9 +64,25 @@</span><br><span>             }</span><br><span>         }</=
-span><br><span> </span><br><span style=3D"color: hsl(0, 100%, 40%);">-     =
-   /* Simulate route handling from update_option() in options=2Ec */</span>=
-<br><span style=3D"color: hsl(0, 100%, 40%);">-        if (strncmp(&amp;lin=
-e[i], &quot;route &quot;, 6) =3D=3D 0)</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+        if (!line[i])</span><br><span>         {</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+            continue;</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+        /* Simulate the relevant pe=
-rmission and option handling from options=2Ec=2E */</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+        if (!strncmp(&amp;line[i], &quot;=
-keepalive &quot;, 10))</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+       =
-     if (permission_mask &amp; OPT_P_TIMER)</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+            {</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+                *option_types_found |=3D OPT_P_TIMER;</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+            }</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><br><span sty=
-le=3D"color: hsl(120, 100%, 40%);">+        else if (strncmp(&amp;line[i], =
-&quot;route &quot;, 6) =3D=3D 0)</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+            if (!(permission_mask &amp; OPT_P_ROUTE))</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+            {</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+                continue;</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+            }</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+            *option_types_found |=3D OPT_P_R=
-OUTE;</span><br><span>             if (!(options-&gt;push_update_options_fo=
-und &amp; OPT_P_U_ROUTE))</span><br><span>             {</span><br><span>  =
-               /* First route in entire PUSH_UPDATE sequence - reset routes=
- once */</span><br><span>@@ -77,39 +94,132 @@</span><br><span>         /* S=
-imulate add_option() push-continuation logic */</span><br><span>         el=
-se if (!strcmp(&amp;line[i], &quot;push-continuation 2&quot;))</span><br><s=
-pan>         {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
-       *option_types_found |=3D OPT_P_PULL_MODE;</span><br><span>          =
-   options-&gt;push_continuation =3D 2;</span><br><span>         }</span><b=
-r><span>         else if (!strcmp(&amp;line[i], &quot;push-continuation 1&q=
-uot;))</span><br><span>         {</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+            *option_types_found |=3D OPT_P_PULL_MODE;</span><=
-br><span>             options-&gt;push_continuation =3D 1;</span><br><span>=
-         }</span><br><span>     }</span><br><span>     return true;</span><=
-br><span> }</span><br><span> </span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-int</span><br><span style=3D"color: hsl(0, 100%, 40%);">-process_in=
-coming_push_msg(struct context *c, const struct buffer *buffer,</span><br><=
-span style=3D"color: hsl(0, 100%, 40%);">-                          bool ho=
-nor_received_options, uint64_t permission_mask,</span><br><span style=3D"co=
-lor: hsl(0, 100%, 40%);">-                          uint64_t *option_types_=
-found)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-{</span><br><sp=
-an style=3D"color: hsl(0, 100%, 40%);">-    struct buffer buf =3D *buffer;<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+static int do_up_cou=
-nt =3D 0;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+static int=
- do_update_count =3D 0;</span><br><span> </span><br><span style=3D"color: h=
-sl(0, 100%, 40%);">-    if (buf_string_compare_advance(&amp;buf, &quot;PUSH=
-_REQUEST&quot;))</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {=
-</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        return PUSH_M=
-SG_REQUEST;</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    }</spa=
-n><br><span style=3D"color: hsl(0, 100%, 40%);">-    else if (honor_receive=
-d_options &amp;&amp; buf_string_compare_advance(&amp;buf, push_reply_cmd))<=
-/span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-        return PUSH_MSG_REPLY;</span><=
-br><span style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=
-=3D"color: hsl(0, 100%, 40%);">-    else if (honor_received_options &amp;&a=
-mp; buf_string_compare_advance(&amp;buf, push_update_cmd))</span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-    {</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-        return process_push_update(c, &amp;c-&gt;optio=
-ns, permission_mask, option_types_found, &amp;buf, false);</span><br><span =
-style=3D"color: hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: =
-hsl(0, 100%, 40%);">-    else</span><br><span style=3D"color: hsl(0, 100%, =
-40%);">-    {</span><br><span style=3D"color: hsl(0, 100%, 40%);">-        =
-return PUSH_MSG_ERROR;</span><br><span style=3D"color: hsl(0, 100%, 40%);">=
--    }</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+schedule_exit(struct context=
- *c)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+    return true;</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+send_control_=
-channel_string_dowork(struct tls_session *session, const char *str, msglvl_=
-t msglevel)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    return true;</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+resche=
-dule_multi_process(struct context *c)</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+int</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+openvpn_base64_encode(const void *data, int size, cha=
-r **str)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+    return 0;</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+enum tls_auth_status</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+tls_authentication_status(struct tls_multi *multi)</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    return TLS_AUTHENTICATION_FAILED;</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+co=
-nst char *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+print_in_=
-addr_t(in_addr_t addr, unsigned int flags, struct gc_arena *gc)</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+    return &quot;&quot;;</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+const =
-char *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+print_in6_add=
-r(struct in6_addr addr6, unsigned int flags, struct gc_arena *gc)</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+    return &quot;&quot;;</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+boo=
-l</span><br><span style=3D"color: hsl(120, 100%, 40%);">+tls_peer_supports_=
-ncp(const char *peer_info)</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    return =
-false;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+const char *</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+sanitize_control_message(const char *src, struct gc_arena=
- *gc)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+    return src;</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+bool</span><br><span style=3D"color: hsl(120, 100%, 40%);">+do_up(struct =
-context *c, bool pulled_options, uint64_t option_types_found)</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    do_up_count++;</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+    return true;</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+bool</span><br><s=
-pan style=3D"color: hsl(120, 100%, 40%);">+do_update(struct context *c, uin=
-t64_t option_types_found)</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    do_updat=
-e_count++;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    retur=
-n true;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+register_signal(struct signal_info *si, int sig, const char *tex=
-t)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+md_ctx_t *</span><br><span style=3D"color: hsl(120, 100%, 40%);">+md_ctx=
-_new(void)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    return (md_ctx_t *)call=
-oc(1, 1);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+md_ctx_free(md_ctx_t *ctx)</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
->+    free(ctx);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span styl=
-e=3D"color: hsl(120, 100%, 40%);">+void</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+md_ctx_init(md_ctx_t *ctx, const char *mdname)</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100=
-%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+md_ctx_cleanup(md_ctx_t=
- *ctx)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"colo=
-r: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+md_ctx_u=
-pdate(md_ctx_t *ctx, const uint8_t *src, size_t src_len)</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+void</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+md_ctx_final(md_ctx_t *ctx, uint8=
-_t *dst)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"co=
-lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+static void</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
-+receive_push_message(struct context *c, const char *msg)</span><br><span s=
-tyle=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl=
-(120, 100%, 40%);">+    struct buffer buf =3D alloc_buf(256);</span><br><sp=
-an style=3D"color: hsl(120, 100%, 40%);">+    buf_write(&amp;buf, msg, strl=
-en(msg));</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    incomi=
-ng_push_message(c, &amp;buf);</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    free_buf(&amp;buf);</span><br><span> }</span><br><span> </spa=
-n><br><span> const char *</span><br><span>@@ -340,6 +450,88 @@</span><br><s=
-pan>     assert_int_equal(route_reset_count, 1);</span><br><span> }</span><=
-br><span> </span><br><span style=3D"color: hsl(120, 100%, 40%);">+static vo=
-id</span><br><span style=3D"color: hsl(120, 100%, 40%);">+test_incoming_pus=
-h_update_applies_option(void **state)</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-    struct context *c =3D *state;</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+    do_up_count =3D 0;</span><br><span style=3D"color: hsl(12=
-0, 100%, 40%);">+    do_update_count =3D 0;</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%=
-);">+    receive_push_message(c, &quot;PUSH_REPLY,keepalive 10 60&quot;);</=
-span><br><span style=3D"color: hsl(120, 100%, 40%);">+    receive_push_mess=
-age(c, &quot;PUSH_UPDATE,route 10=2E99=2E0=2E0 255=2E255=2E0=2E0&quot;);</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(do_up_count, 1);</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(do=
-_update_count, 1);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span st=
-yle=3D"color: hsl(120, 100%, 40%);">+static void</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+test_incoming_push_update_route_nopull_skips_r=
-eopen(void **state)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-{</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    struct context=
- *c =3D *state;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
-c-&gt;options=2Eroute_nopull =3D true;</span><br><span style=3D"color: hsl(=
-120, 100%, 40%);">+    do_up_count =3D 0;</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+    do_update_count =3D 0;</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%=
-, 40%);">+    receive_push_message(c, &quot;PUSH_REPLY,keepalive 10 60&quot=
-;);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    receive_push=
-_message(c, &quot;PUSH_UPDATE,route 10=2E99=2E0=2E0 255=2E255=2E0=2E0&quot;=
-);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span =
-style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(do_up_count, 1)=
-;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equ=
-al(do_update_count, 0);</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    assert_int_equal(c-&gt;options=2Epush_option_types_found, 0);</span=
-><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
- 100%, 40%);">+static void</span><br><span style=3D"color: hsl(120, 100%, 4=
-0%);">+test_incoming_push_update_pull_filter_skips_reopen(void **state)</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    struct context *c =3D *state;</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    struct pull_filter filt=
-er =3D {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2E=
-type =3D PUF_TYPE_IGNORE,</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+        =2Esize =3D 5,</span><br><span style=3D"color: hsl(120, 100%,=
- 40%);">+        =2Epattern =3D &quot;route&quot;,</span><br><span style=3D=
-"color: hsl(120, 100%, 40%);">+    };</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    struct pull_filter_list filters =3D {</span><br><span=
- style=3D"color: hsl(120, 100%, 40%);">+        =2Ehead =3D &amp;filter,</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+        =2Etail =3D &a=
-mp;filter,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    };</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    c-&gt;options=2Epu=
-ll_filter_list =3D &amp;filters;</span><br><span style=3D"color: hsl(120, 1=
-00%, 40%);">+    do_up_count =3D 0;</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+    do_update_count =3D 0;</span><br><span style=3D"color: =
-hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    receive_push_message(c, &quot;PUSH_REPLY,keepalive 10 60&quot;);</s=
-pan><br><span style=3D"color: hsl(120, 100%, 40%);">+    receive_push_messa=
-ge(c, &quot;PUSH_UPDATE,route 10=2E99=2E0=2E0 255=2E255=2E0=2E0&quot;);</sp=
+re-wrap;">multi: keep failed client sessions out of established state<br><b=
+r>Internal client-connect handlers also set CAS_PENDING_DEFERRED_PARTIAL<br=
+>when they return CC_RET_SUCCEEDED=2E A later rejection then ran the<br>cli=
+ent-disconnect handlers even when no external client-connect plugin<br>or s=
+cript had succeeded=2E multi_connection_established() also incremented<br>n=
+_clients and emitted &gt;CLIENT:ESTABLISHED after CAS_FAILED=2E<br><br>Keep=
+ the late_setup accounting from 730aacbb5 intact=2E In the common<br>succes=
+s branch, set did_client_connect only for plugin v1/v2 and script<br>handle=
+rs, so deferred failure does not mark a session as connected=2E<br>Clear th=
+e flag after early disconnect handling to avoid a second call<br>during tea=
+rdown=2E Update n_clients and emit ESTABLISHED only when the<br>final state=
+ is not CAS_FAILED=2E<br><br>The new t_client_connect_failure=2Esh loopback=
+ test covers immediate<br>failure, disable after script success, deferred v=
+1/v2 success and<br>failure, and management client authentication=2E The or=
+iginal<br>implementation fails the test; the patched implementation passes=
+=2E Nine<br>scenarios were also measured three times each with matching res=
+ults=2E<br>make check with --enable-werror reports PASS 22, SKIP 3, FAIL 0,=
+ ERROR<br>0=2E clang-format reports no changes=2E<br><br>Change-Id: Idfefca=
+be657290dfafcaaeda2fe066be48d7d210<br>Signed-off-by: Hansaem Wi &lt;hansaem=
+w@gmail=2Ecom&gt;<br>Assisted-by: Kimi Code:kimi-k3=2E1-pro<br>Assisted-by:=
+ Claude Code:claude-opus-5-5<br>---<br>M src/openvpn/multi=2Ec<br>M tests/M=
+akefile=2Eam<br>A tests/t_client_connect_case=2Esh<br>A tests/t_client_conn=
+ect_failure=2Esh<br>4 files changed, 282 insertions(+), 10 deletions(-)<br>=
+<br></pre><pre class=3D"blocks" style=3D"font-family: monospace,monospace; =
+white-space: pre-wrap;">git pull ssh://gerrit=2Eopenvpn=2Enet:29418/openvpn=
+ refs/changes/22/2522/1</pre><pre style=3D"font-family: monospace,monospace=
+; white-space: pre-wrap;"><span>diff --git a/src/openvpn/multi=2Ec b/src/op=
+envpn/multi=2Ec</span><br><span>index 43916a2=2E=2Ebcc4663 100644</span><br=
+><span>--- a/src/openvpn/multi=2Ec</span><br><span>+++ b/src/openvpn/multi=
+=2Ec</span><br><span>@@ -2792,6 +2792,12 @@</span><br><span>               =
+   * returning a result should we go to into deferred state</span><br><span=
+>                  */</span><br><span>                 mi-&gt;context=2Ec2=
+=2Etls_multi-&gt;multi_state =3D CAS_PENDING_DEFERRED_PARTIAL;</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+                if (client_conne=
+ct_handlers[*cur_handler_index] =3D=3D multi_client_connect_call_plugin_v1<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+                    =
+|| client_connect_handlers[*cur_handler_index] =3D=3D multi_client_connect_=
+call_plugin_v2</span><br><span style=3D"color: hsl(120, 100%, 40%);">+     =
+               || client_connect_handlers[*cur_handler_index] =3D=3D multi_=
+client_connect_call_script)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+                {</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+                    mi-&gt;did_client_connect =3D true;</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+                }</span><br><span=
+>                 break;</span><br><span> </span><br><span>             cas=
+e CC_RET_SKIPPED:</span><br><span>@@ -2865,25 +2871,28 @@</span><br><span> =
+    {</span><br><span>         /* run the disconnect script if we had a con=
+nect script that</span><br><span>          * did not fail */</span><br><spa=
+n style=3D"color: hsl(0, 100%, 40%);">-        if (mi-&gt;context=2Ec2=2Etl=
+s_multi-&gt;multi_state =3D=3D CAS_PENDING_DEFERRED_PARTIAL)</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        if (mi-&gt;did_client_conn=
+ect)</span><br><span>         {</span><br><span>             multi_client_d=
+isconnect_script(mi);</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+            mi-&gt;did_client_connect =3D false;</span><br><span>        =
+ }</span><br><span> </span><br><span>         mi-&gt;context=2Ec2=2Etls_mul=
+ti-&gt;multi_state =3D CAS_FAILED;</span><br><span>     }</span><br><span> =
+</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    /* increment numb=
+er of current authenticated clients */</span><br><span style=3D"color: hsl(=
+0, 100%, 40%);">-    ++m-&gt;n_clients;</span><br><span style=3D"color: hsl=
+(0, 100%, 40%);">-    --mi-&gt;n_clients_delta;</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+    if (mi-&gt;context=2Ec2=2Etls_multi-&gt;mul=
+ti_state !=3D CAS_FAILED)</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+++m-&gt;n_clients;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+       --mi-&gt;n_clients_delta;</span><br><span> </span><br><span> #ifdef =
+ENABLE_MANAGEMENT</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    =
+if (management)</span><br><span style=3D"color: hsl(0, 100%, 40%);">-    {<=
+/span><br><span style=3D"color: hsl(0, 100%, 40%);">-        management_con=
+nection_established(management, &amp;mi-&gt;context=2Ec2=2Emda_context,</sp=
+an><br><span style=3D"color: hsl(0, 100%, 40%);">-                         =
+                 mi-&gt;context=2Ec2=2Ees);</span><br><span style=3D"color:=
+ hsl(0, 100%, 40%);">-    }</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+        if (management)</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        {</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+            management_connection_established(management, &amp;mi-&gt;con=
+text=2Ec2=2Emda_context,</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+                                              mi-&gt;context=2Ec2=2Ees=
+);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        }</span><=
+br><span> #endif</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ }</span><br><span> }</span><br><span> </span><br><span> #ifdef ENABLE_ASYN=
+C_PUSH</span><br><span>diff --git a/tests/Makefile=2Eam b/tests/Makefile=2E=
+am</span><br><span>index 3907965=2E=2Ead254cc 100644</span><br><span>--- a/=
+tests/Makefile=2Eam</span><br><span>+++ b/tests/Makefile=2Eam</span><br><sp=
+an>@@ -18,7 +18,8 @@</span><br><span> SH_LOG_DRIVER =3D $(SHELL) $(top_srcd=
+ir)/forked-test-driver</span><br><span> </span><br><span> if !WIN32</span><=
+br><span style=3D"color: hsl(0, 100%, 40%);">-test_scripts =3D t_client=2Es=
+h t_lpback=2Esh t_cltsrv=2Esh t_server_null=2Esh</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+test_scripts =3D t_client=2Esh t_lpback=2Esh t=
+_cltsrv=2Esh t_server_null=2Esh \</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+	t_client_connect_failure=2Esh</span><br><span> </span><br><s=
+pan> check_PROGRAMS =3D ntlm_support</span><br><span> if HAVE_SITNL</span><=
+br><span>@@ -32,6 +33,8 @@</span><br><span> </span><br><span> dist_noinst_S=
+CRIPTS =3D \</span><br><span> 	t_cltsrv=2Esh \</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+	t_client_connect_case=2Esh \</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+	t_client_connect_failure=2Esh \</span=
+><br><span> 	t_cltsrv-down=2Esh \</span><br><span> 	t_lpback=2Esh \</span><=
+br><span> 	t_net=2Esh \</span><br><span>diff --git a/tests/t_client_connect=
+_case=2Esh b/tests/t_client_connect_case=2Esh</span><br><span>new file mode=
+ 100755</span><br><span>index 0000000=2E=2E6a8cbbf</span><br><span>--- /dev=
+/null</span><br><span>+++ b/tests/t_client_connect_case=2Esh</span><br><spa=
+n>@@ -0,0 +1,174 @@</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+#!/bin/bash</span><br><span style=3D"color: hsl(120, 100%, 40%);">+set -eu<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+src=3D$1</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+scenario=3D$2</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+out=3D$3</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+run_id=3D$4</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+mkdir -p &quot;$out&quot;</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+out=3D$(cd &quot;$out&quot; &amp;&amp; pwd)</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+vpn_port=3D$((25000 + run_id * 2))</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+mgmt_port=3D$((vpn_port + 1))<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+keys=3D&quot;${SAMPL=
+E_KEYS:-$src/sample/sample-keys}&quot;</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+openvpn_bin=3D&quot;${OPENVPN_BIN:-$src/src/openvpn/open=
+vpn}&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+plugin_so=
+=3D&quot;${SAMPLE_CC_PLUGIN:-$src/sample/sample-plugins/client-connect/samp=
+le-client-connect=2Eso}&quot;</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+keys=3D$(cd &quot;$keys&quot; &amp;&amp; pwd)</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+openvpn_bin=3D$(cd &quot;$(dirname &quo=
+t;$openvpn_bin&quot;)&quot; &amp;&amp; pwd)/$(basename &quot;$openvpn_bin&q=
+uot;)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+plugin_so=3D$(=
+cd &quot;$(dirname &quot;$plugin_so&quot;)&quot; &amp;&amp; pwd)/$(basename=
+ &quot;$plugin_so&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+client_pid=3D</span><br><span style=3D"color: hsl(120, 100%, 40%);">+s=
+erver_pid=3D</span><br><span style=3D"color: hsl(120, 100%, 40%);">+reader_=
+pid=3D</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+cleanup() {</span><br><span styl=
+e=3D"color: hsl(120, 100%, 40%);">+    for pid in &quot;$client_pid&quot; &=
+quot;$server_pid&quot;; do</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+        if [ -n &quot;$pid&quot; ]; then</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+            kill &quot;$pid&quot; 2&gt;/dev/nul=
+l || true</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
+  wait &quot;$pid&quot; 2&gt;/dev/null || true</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+        fi</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    done</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+    if [ -n &quot;$reader_pid&quot; ]; then</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+        wait &quot;$reader_pid&quot; 2&gt;/d=
+ev/null || true</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+fi</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span=
+ style=3D"color: hsl(120, 100%, 40%);">+trap cleanup EXIT</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+server_extra=3D()</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+client_extra=3D()</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+MGMT_AUTH=3D0</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+case &quot;$scenario&quot; in</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    success)</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+        connect=3D/bin/true</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+        ;;</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+    failure)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        connect=3D/usr/bin/false</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+        ;;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+    disable)</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        connect=3D&quot;$out/connect-disable=2Esh&quot;</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+        printf &#39;#!/bin/sh\necho di=
+sable &gt; &quot;$1&quot;\nexit 0\n&#39; &gt; &quot;$connect&quot;</span><b=
+r><span style=3D"color: hsl(120, 100%, 40%);">+        chmod +x &quot;$conn=
+ect&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        ;;=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    plugin-v1-succe=
+ss|plugin-v1-fail|plugin-v2-success|plugin-v2-fail)</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        connect=3D/bin/true</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+        server_extra=3D(--plugin =
+&quot;$plugin_so&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        if [[ $scenario =3D=3D plugin-v1-* ]]; then</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+            server_extra+=3D(--setenv U=
+V_WANT_CC_ASYNC 1)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+           if [[ $scenario =3D=3D *-fail ]]; then</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+                server_extra+=3D(--setenv UV_=
+WANT_CC_FAIL 1)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    =
+        fi</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        e=
+lse</span><br><span style=3D"color: hsl(120, 100%, 40%);">+            if [=
+[ $scenario =3D=3D plugin-v2-fail ]]; then</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+                sed &#39;/OPENVPN_PLUGIN_MASK(OPENVP=
+N_PLUGIN_CLIENT_CONNECT)$/d&#39; \</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+                    &quot;${SAMPLE_CC_SOURCE:-$src/sample/sa=
+mple-plugins/client-connect/sample-client-connect=2Ec}&quot; &gt; &quot;$ou=
+t/sample-v2-only=2Ec&quot;</span><br><span style=3D"color: hsl(120, 100%, 4=
+0%);">+                ${CC:-cc} $(pkg-config --cflags openssl) -I&quot;$sr=
+c&quot; -I&quot;$src/include&quot; -fPIC -shared \</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+                    -o &quot;$out/sample-v2-=
+only=2Eso&quot; &quot;$out/sample-v2-only=2Ec&quot;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+                plugin_so=3D&quot;$out/sa=
+mple-v2-only=2Eso&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+                server_extra=3D(--plugin &quot;$plugin_so&quot;)</span>=
+<br><span style=3D"color: hsl(120, 100%, 40%);">+            fi</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+            server_extra+=3D(--=
+setenv UV_WANT_CC2_ASYNC 1)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+            if [[ $scenario =3D=3D *-fail ]]; then</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+                server_extra+=3D(--s=
+etenv UV_WANT_CC2_FAIL 1)</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+            fi</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        fi</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        =
+;;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    mgmt-auth-suc=
+cess|mgmt-auth-fail)</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++        connect=3D/bin/true</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+        MGMT_AUTH=3D1</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+        server_extra=3D(--management-client-auth --plugin &quot;=
+$plugin_so&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+      if [[ $scenario =3D=3D *-fail ]]; then</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+            server_extra+=3D(--setenv UV_WANT_CC_A=
+SYNC 1 --setenv UV_WANT_CC_FAIL 1)</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        fi</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+        printf &#39;foo\nbar\n&#39; &gt; &quot;$out/auth=2Etxt&quot;<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        client_extra=
+=3D(--auth-user-pass &quot;$out/auth=2Etxt&quot;)</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+        ;;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+    *)</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+        exit 64</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        ;;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+esac<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+export MGMT_AUTH</sp=
 an><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=
-=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(do_up_count, 1);</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(do=
-_update_count, 0);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
-   assert_int_equal(c-&gt;options=2Epush_option_types_found, 0);</span><br>=
+=3D"color: hsl(120, 100%, 40%);">+printf &#39;#!/bin/sh\necho &quot;$script=
+_type&quot; &gt;&gt; &quot;%s/disconnect-calls=2Etxt&quot;\n&#39; &quot;$ou=
+t&quot; &gt; &quot;$out/disconnect=2Esh&quot;</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+chmod +x &quot;$out/disconnect=2Esh&quot;</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+mgmt_read() {</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    local port=3D$1</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    local output=3D$2</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+    local fd line</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    local deadline=3D$((SECONDS + 8))</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+    while ((SECONDS &lt; deadline)=
+); do</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        if exe=
+c {fd}&lt;&gt;&quot;/dev/tcp/127=2E0=2E0=2E1/$port&quot;; then</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+            break</span><br><spa=
+n style=3D"color: hsl(120, 100%, 40%);">+        fi</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        sleep 0=2E1</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    done</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    if [[ -z ${fd:-} ]]; then</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+        return 1</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+    fi</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    while ((SECONDS &lt; deadline)); do</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+        if IFS=3D read -r -t 0=2E5 li=
+ne &lt;&amp;&quot;$fd&quot;; then</span><br><span style=3D"color: hsl(120, =
+100%, 40%);">+            printf &#39;%s\n&#39; &quot;$line&quot; &gt;&gt; =
+&quot;$output&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+            if [[ $MGMT_AUTH =3D=3D 1 &amp;&amp; ( $line =3D=3D &#39;&gt;CL=
+IENT:AUTH,&#39;* || $line =3D=3D &#39;&gt;CLIENT:CONNECT,&#39;* ) ]]; then<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+                ids=
+=3D${line#&gt;CLIENT:AUTH,}</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+                ids=3D${ids#&gt;CLIENT:CONNECT,}</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+                cid=3D${ids%%,*}</span=
+><br><span style=3D"color: hsl(120, 100%, 40%);">+                kid=3D${i=
+ds#*,}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+             =
+   kid=3D${kid%%,*}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
+                printf &#39;client-auth-nt %s %s\n&#39; &quot;$cid&quot; &q=
+uot;$kid&quot; &gt;&amp;&quot;$fd&quot;</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+            fi</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+        fi</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+    done</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    e=
+xec {fd}&lt;&amp;-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}=
+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+mgmt_read &quot;$mg=
+mt_port&quot; &quot;$out/management=2Etxt&quot; &amp;</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+reader_pid=3D$!</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100=
+%, 40%);">+&quot;$openvpn_bin&quot; \</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+    --dev null --ifconfig-noexec --server 10=2E99=2E0=2E0=
+ 255=2E255=2E255=2E0 \</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+    --proto udp --local 127=2E0=2E0=2E1 --lport &quot;$vpn_port&quot; \<=
+/span><br><span style=3D"color: hsl(120, 100%, 40%);">+    --ca &quot;$keys=
+/ca=2Ecrt&quot; --cert &quot;$keys/server=2Ecrt&quot; --key &quot;$keys/ser=
+ver=2Ekey&quot; \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  --tls-auth &quot;$keys/ta=2Ekey&quot; 0 --dh none \</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    --management 127=2E0=2E0=2E1 &quot;$m=
+gmt_port&quot; \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ --client-connect &quot;$connect&quot; --client-disconnect &quot;$out/disco=
+nnect=2Esh&quot; \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   --script-security 2 --verb 3 &quot;${server_extra[@]}&quot; &gt; &quot;$=
+out/server=2Elog&quot; 2&gt;&amp;1 &amp;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+server_pid=3D$!</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+sl=
+eep 0=2E5</span><br><span style=3D"color: hsl(120, 100%, 40%);">+&quot;$ope=
+nvpn_bin&quot; \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+   =
+ --client --dev null --ifconfig-noexec --nobind \</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+    --remote 127=2E0=2E0=2E1 &quot;$vpn_port&=
+quot; udp \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    --ca=
+ &quot;$keys/ca=2Ecrt&quot; --cert &quot;$keys/client=2Ecrt&quot; --key &qu=
+ot;$keys/client=2Ekey&quot; \</span><br><span style=3D"color: hsl(120, 100%=
+, 40%);">+    --tls-auth &quot;$keys/ta=2Ekey&quot; 1 --remote-cert-tls ser=
+ver \</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    --connect-=
+retry 1 1 --connect-retry-max 1 --hand-window 5 \</span><br><span style=3D"=
+color: hsl(120, 100%, 40%);">+    --script-security 2 --verb 3 &quot;${clie=
+nt_extra[@]}&quot; &gt; &quot;$out/client=2Elog&quot; 2&gt;&amp;1 &amp;</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+client_pid=3D$!</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
+olor: hsl(120, 100%, 40%);">+sleep 6</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+if [ -n &quot;$client_pid&quot; ]; then</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    kill &quot;$client_pid&quot; 2&gt;=
+/dev/null || true</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  wait &quot;$client_pid&quot; 2&gt;/dev/null || true</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    client_pid=3D</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+fi</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+if [ -n &quot;$server_pid&quot; ]; then</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+    kill &quot;$server_pid&quot; 2&gt;=
+/dev/null || true</span><br><span style=3D"color: hsl(120, 100%, 40%);">+  =
+  wait &quot;$server_pid&quot; 2&gt;/dev/null || true</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    server_pid=3D</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+fi</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+wait &quot;$reader_pid&quot;</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+reader_pid=3D</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++established=3D$(grep -c &#39;&gt;CLIENT:ESTABLISHED&#39; &quot;$out/manage=
+ment=2Etxt&quot; || true)</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+management_disconnect=3D$(grep -c &#39;&gt;CLIENT:DISCONNECT&#39; &qu=
+ot;$out/management=2Etxt&quot; || true)</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+if [[ -f $out/disconnect-calls=2Etxt ]]; then</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+    disconnect_script_calls=
+=3D$(wc -l &lt; &quot;$out/disconnect-calls=2Etxt&quot; | tr -d &#39; &#39;=
+)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+else</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+    disconnect_script_calls=3D0</=
+span><br><span style=3D"color: hsl(120, 100%, 40%);">+fi</span><br><span st=
+yle=3D"color: hsl(120, 100%, 40%);">+client_completed=3D0</span><br><span s=
+tyle=3D"color: hsl(120, 100%, 40%);">+if grep -q &#39;Initialization Sequen=
+ce Completed&#39; &quot;$out/client=2Elog&quot;; then</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    client_completed=3D1</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+fi</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+server_rejected=3D0</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+if grep -q &#39;client-connect&#39; &quot;$out/server=
+=2Elog&quot; &amp;&amp; grep -Eiq &#39;Failed running command|client-connec=
+t=2E*failed|client has been rejected&#39; &quot;$out/server=2Elog&quot;; th=
+en</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    server_reject=
+ed=3D1</span><br><span style=3D"color: hsl(120, 100%, 40%);">+fi</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+printf &#39;established=3D%s m=
+anagement_disconnect=3D%s disconnect_script_calls=3D%s client_completed=3D%=
+s server_rejected=3D%s\n&#39; \</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+    &quot;$established&quot; &quot;$management_disconnect&quot;=
+ &quot;$disconnect_script_calls&quot; &quot;$client_completed&quot; &quot;$=
+server_rejected&quot;</span><br><span>diff --git a/tests/t_client_connect_f=
+ailure=2Esh b/tests/t_client_connect_failure=2Esh</span><br><span>new file =
+mode 100755</span><br><span>index 0000000=2E=2E4c77589</span><br><span>--- =
+/dev/null</span><br><span>+++ b/tests/t_client_connect_failure=2Esh</span><=
+br><span>@@ -0,0 +1,86 @@</span><br><span style=3D"color: hsl(120, 100%, 40=
+%);">+#!/bin/bash</span><br><span style=3D"color: hsl(120, 100%, 40%);">+se=
+t -eu</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+: &quot;${top_srcdir=3D=2E=2E}&qu=
+ot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+: &quot;${top_bu=
+ilddir=3D=2E=2E}&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+: &quot;${srcdir=3D=2E}&quot;</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+work=
+=3Dt_client_connect_failure=2Ed</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+rm -rf &quot;$work&quot;</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+mkdir &quot;$work&quot;</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+trap &#39;rm -rf &quot;$work&quot;&#39; EXIT</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"col=
+or: hsl(120, 100%, 40%);">+make -C &quot;$top_builddir/sample/sample-plugin=
+s&quot; client-connect/sample-client-connect=2Eso &gt; &quot;$work/plugin-b=
+uild=2Elog&quot;</span><br><span style=3D"color: hsl(120, 100%, 40%);">+exp=
+ort OPENVPN_BIN=3D&quot;$top_builddir/src/openvpn/openvpn&quot;</span><br><=
+span style=3D"color: hsl(120, 100%, 40%);">+export SAMPLE_KEYS=3D&quot;$top=
+_srcdir/sample/sample-keys&quot;</span><br><span style=3D"color: hsl(120, 1=
+00%, 40%);">+export SAMPLE_CC_SOURCE=3D&quot;$top_srcdir/sample/sample-plug=
+ins/client-connect/sample-client-connect=2Ec&quot;</span><br><span style=3D=
+"color: hsl(120, 100%, 40%);">+export SAMPLE_CC_PLUGIN=3D&quot;$top_builddi=
+r/sample/sample-plugins/client-connect/sample-client-connect=2Eso&quot;</sp=
+an><br><span style=3D"color: hsl(120, 100%, 40%);">+case_script=3D&quot;$to=
+p_srcdir/tests/t_client_connect_case=2Esh&quot;</span><br><span style=3D"co=
+lor: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+field() {</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ =
+   printf &#39;%s\n&#39; &quot;$1&quot; | tr &#39; &#39; &#39;\n&#39; | sed=
+ -n &quot;s/^$2=3D//p&quot;</span><br><span style=3D"color: hsl(120, 100%, =
+40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+check() {</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+    local actual</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+    actual=3D$(field &quot;$2&quot; &quot=
+;$1&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    if [[=
+ $actual !=3D &quot;$3&quot; ]]; then</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+        printf &#39;FAIL %s: got %s=3D%s, expected %s; %s=
+\n&#39; &quot;$4&quot; &quot;$1&quot; &quot;$actual&quot; &quot;$3&quot; &q=
+uot;$2&quot; &gt;&amp;2</span><br><span style=3D"color: hsl(120, 100%, 40%)=
+;">+        return 1</span><br><span style=3D"color: hsl(120, 100%, 40%);">=
++    fi</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+run_case() {</span><br><span style=3D"color: hsl(=
+120, 100%, 40%);">+    local scenario=3D$1</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+    local run_id=3D$2</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+    local result</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+    result=3D$(bash &quot;$case_script&quot; &quot;$t=
+op_builddir&quot; &quot;$scenario&quot; &quot;$work/$scenario&quot; &quot;$=
+run_id&quot;)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+    pr=
+intf &#39;%s %s\n&#39; &quot;$scenario&quot; &quot;$result&quot;</span><br>=
 <span style=3D"color: hsl(120, 100%, 40%);">+}</span><br><span style=3D"col=
 or: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, =
-40%);">+static void</span><br><span style=3D"color: hsl(120, 100%, 40%);">+=
-test_incoming_push_update_after_error_starts_fresh(void **state)</span><br>=
-<span style=3D"color: hsl(120, 100%, 40%);">+{</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    struct context *c =3D *state;</span><br><spa=
-n style=3D"color: hsl(120, 100%, 40%);">+    do_update_count =3D 0;</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"c=
-olor: hsl(120, 100%, 40%);">+    receive_push_message(c, &quot;PUSH_UPDATE,=
-route 10=2E1=2E0=2E0 255=2E255=2E0=2E0,push-continuation 2&quot;);</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+    receive_push_message(c, =
-&quot;PUSH_UPDATEerr,route 10=2E2=2E0=2E0 255=2E255=2E0=2E0&quot;);</span><=
-br><span style=3D"color: hsl(120, 100%, 40%);">+    receive_push_message(c,=
- &quot;PUSH_UPDATE,route 10=2E3=2E0=2E0 255=2E255=2E0=2E0&quot;);</span><br=
-><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    assert_int_equal(do_update_count, 1);</span>=
-<br><span style=3D"color: hsl(120, 100%, 40%);">+    assert_int_equal(c-&gt=
-;options=2Epush_continuation, 0);</span><br><span style=3D"color: hsl(120, =
-100%, 40%);">+}</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</sp=
-an><br><span style=3D"color: hsl(120, 100%, 40%);">+static void</span><br><=
-span style=3D"color: hsl(120, 100%, 40%);">+test_incoming_push_update_after=
-_continuation_accepts_final(void **state)</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+{</span><br><span style=3D"color: hsl(120, 100%, 40%)=
-;">+    struct context *c =3D *state;</span><br><span style=3D"color: hsl(1=
-20, 100%, 40%);">+    do_update_count =3D 0;</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40=
-%);">+    receive_push_message(c, &quot;PUSH_UPDATE,route 10=2E1=2E0=2E0 25=
-5=2E255=2E0=2E0,push-continuation 2&quot;);</span><br><span style=3D"color:=
- hsl(120, 100%, 40%);">+    receive_push_message(c, &quot;PUSH_UPDATE,route=
- 10=2E3=2E0=2E0 255=2E255=2E0=2E0&quot;);</span><br><span style=3D"color: h=
-sl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);=
-">+    assert_int_equal(do_update_count, 1);</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+    assert_int_equal(c-&gt;options=2Epush_continua=
-tion, 0);</span><br><span style=3D"color: hsl(120, 100%, 40%);">+}</span><b=
-r><span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span> #ifdef ENA=
-BLE_MANAGEMENT</span><br><span> char *r0[] =3D {</span><br><span>     &quot=
-;PUSH_UPDATE,redirect-gateway local,route 192=2E168=2E1=2E0 255=2E255=2E255=
-=2E0&quot;,</span><br><span>@@ -626,6 +818,7 @@</span><br><span> {</span><b=
-r><span>     struct context *c =3D calloc(1, sizeof(struct context));</span=
-><br><span>     c-&gt;options=2Epull =3D true;</span><br><span style=3D"col=
-or: hsl(120, 100%, 40%);">+    c-&gt;options=2Edisable_dco =3D true;</span>=
-<br><span>     c-&gt;options=2Eroute_nopull =3D false;</span><br><span>    =
- *state =3D c;</span><br><span>     return 0;</span><br><span>@@ -654,6 +84=
-7,15 @@</span><br><span>         cmocka_unit_test_setup_teardown(test_incom=
-ing_push_message_mix2, setup, teardown),</span><br><span>         cmocka_un=
-it_test_setup_teardown(test_incoming_push_continuation_route_accumulation, =
-setup,</span><br><span>                                         teardown),<=
-/span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit_=
-test_setup_teardown(test_incoming_push_update_applies_option, setup, teardo=
-wn),</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_=
-unit_test_setup_teardown(test_incoming_push_update_route_nopull_skips_reope=
-n, setup,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+          =
-                              teardown),</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+        cmocka_unit_test_setup_teardown(test_incoming_=
-push_update_pull_filter_skips_reopen, setup,</span><br><span style=3D"color=
-: hsl(120, 100%, 40%);">+                                        teardown),=
-</span><br><span style=3D"color: hsl(120, 100%, 40%);">+        cmocka_unit=
-_test_setup_teardown(test_incoming_push_update_after_error_starts_fresh, se=
-tup,</span><br><span style=3D"color: hsl(120, 100%, 40%);">+               =
-                         teardown),</span><br><span style=3D"color: hsl(120=
-, 100%, 40%);">+        cmocka_unit_test_setup_teardown(test_incoming_push_=
-update_after_continuation_accepts_final,</span><br><span style=3D"color: hs=
-l(120, 100%, 40%);">+                                        setup, teardow=
-n),</span><br><span> #ifdef ENABLE_MANAGEMENT</span><br><span> </span><br><=
-span>         cmocka_unit_test_setup_teardown(test_send_push_msg0, setup2, =
-teardown2),</span><br></pre><p>To view, visit <a href=3D"https://gerrit=2Eo=
-penvpn=2Enet/c/openvpn/+/2521?usp=3Demail">change 2521</a>=2E To unsubscrib=
-e, or for help writing mail filters, visit <a href=3D"https://gerrit=2Eopen=
-vpn=2Enet/settings?usp=3Demail">settings</a>=2E</p><div itemscope itemtype=
-=3D"http://schema=2Eorg/EmailMessage"><div itemscope itemprop=3D"action" it=
-emtype=3D"http://schema=2Eorg/ViewAction"><link itemprop=3D"url" href=3D"ht=
-tps://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2521?usp=3Demail"/><meta itemprop=
-=3D"name" content=3D"View Change"/></div></div>
+40%);">+failure=3D$(run_case failure 11)</span><br><span style=3D"color: hs=
+l(120, 100%, 40%);">+check established &quot;$failure&quot; 0 immediate-fai=
+lure</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check disconnec=
+t_script_calls &quot;$failure&quot; 0 immediate-failure</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+check client_completed &quot;$failure&q=
+uot; 0 immediate-failure</span><br><span style=3D"color: hsl(120, 100%, 40%=
+);">+</span><br><span style=3D"color: hsl(120, 100%, 40%);">+disable=3D$(ru=
+n_case disable 12)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+c=
+heck established &quot;$disable&quot; 0 disable-after-success</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+check disconnect_script_calls &qu=
+ot;$disable&quot; 1 disable-after-success</span><br><span style=3D"color: h=
+sl(120, 100%, 40%);">+check client_completed &quot;$disable&quot; 0 disable=
+-after-success</span><br><span style=3D"color: hsl(120, 100%, 40%);">+</spa=
+n><br><span style=3D"color: hsl(120, 100%, 40%);">+success=3D$(run_case suc=
+cess 13)</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check estab=
+lished &quot;$success&quot; 1 normal-success</span><br><span style=3D"color=
+: hsl(120, 100%, 40%);">+check disconnect_script_calls &quot;$success&quot;=
+ 1 normal-success</span><br><span style=3D"color: hsl(120, 100%, 40%);">+ch=
+eck client_completed &quot;$success&quot; 1 normal-success</span><br><span =
+style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+v1_success=3D$(run_case plugin-v1-success 14)</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$v1_s=
+uccess&quot; 1 deferred-v1-success</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+check disconnect_script_calls &quot;$v1_success&quot; 1 defe=
+rred-v1-success</span><br><span style=3D"color: hsl(120, 100%, 40%);">+chec=
+k client_completed &quot;$v1_success&quot; 1 deferred-v1-success</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+v1_fail=3D$(run_case plugin-v1-fail 15)</span><br=
+><span style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$v1_f=
+ail&quot; 0 deferred-v1-failure</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+check disconnect_script_calls &quot;$v1_fail&quot; 0 deferred-v=
+1-failure</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check clie=
+nt_completed &quot;$v1_fail&quot; 0 deferred-v1-failure</span><br><span sty=
+le=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(12=
+0, 100%, 40%);">+v2_success=3D$(run_case plugin-v2-success 16)</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$v2_succ=
+ess&quot; 1 deferred-v2-success</span><br><span style=3D"color: hsl(120, 10=
+0%, 40%);">+check disconnect_script_calls &quot;$v2_success&quot; 1 deferre=
+d-v2-success</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check c=
+lient_completed &quot;$v2_success&quot; 1 deferred-v2-success</span><br><sp=
+an style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: =
+hsl(120, 100%, 40%);">+v2_fail=3D$(run_case plugin-v2-fail 17)</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$v2_fail=
+&quot; 0 deferred-v2-failure</span><br><span style=3D"color: hsl(120, 100%,=
+ 40%);">+check disconnect_script_calls &quot;$v2_fail&quot; 0 deferred-v2-f=
+ailure</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check client_=
+completed &quot;$v2_fail&quot; 0 deferred-v2-failure</span><br><span style=
+=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"color: hsl(120,=
+ 100%, 40%);">+auth_success=3D$(run_case mgmt-auth-success 18)</span><br><s=
+pan style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$auth_su=
+ccess&quot; 1 management-auth-success</span><br><span style=3D"color: hsl(1=
+20, 100%, 40%);">+check management_disconnect &quot;$auth_success&quot; 1 m=
+anagement-auth-success</span><br><span style=3D"color: hsl(120, 100%, 40%);=
+">+check disconnect_script_calls &quot;$auth_success&quot; 1 management-aut=
+h-success</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check clie=
+nt_completed &quot;$auth_success&quot; 1 management-auth-success</span><br>=
+<span style=3D"color: hsl(120, 100%, 40%);">+</span><br><span style=3D"colo=
+r: hsl(120, 100%, 40%);">+auth_fail=3D$(run_case mgmt-auth-fail 19)</span><=
+br><span style=3D"color: hsl(120, 100%, 40%);">+check established &quot;$au=
+th_fail&quot; 0 management-auth-failure</span><br><span style=3D"color: hsl=
+(120, 100%, 40%);">+check management_disconnect &quot;$auth_fail&quot; 1 ma=
+nagement-auth-failure</span><br><span style=3D"color: hsl(120, 100%, 40%);"=
+>+check disconnect_script_calls &quot;$auth_fail&quot; 0 management-auth-fa=
+ilure</span><br><span style=3D"color: hsl(120, 100%, 40%);">+check client_c=
+ompleted &quot;$auth_fail&quot; 0 management-auth-failure</span><br></pre><=
+p>To view, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/c/openvpn/+/2522=
+?usp=3Demail">change 2522</a>=2E To unsubscribe, or for help writing mail f=
+ilters, visit <a href=3D"https://gerrit=2Eopenvpn=2Enet/settings?usp=3Demai=
+l">settings</a>=2E</p><div itemscope itemtype=3D"http://schema=2Eorg/EmailM=
+essage"><div itemscope itemprop=3D"action" itemtype=3D"http://schema=2Eorg/=
+ViewAction"><link itemprop=3D"url" href=3D"https://gerrit=2Eopenvpn=2Enet/c=
+/openvpn/+/2522?usp=3Demail"/><meta itemprop=3D"name" content=3D"View Chang=
+e"/></div></div>
 
-<div style=3D"display:none=
-"> Gerrit-MessageType: newchange </div>
-<div style=3D"display:none"> Gerrit=
--Project: openvpn </div>
-<div style=3D"display:none"> Gerrit-Branch: master=
- </div>
-<div style=3D"display:none"> Gerrit-Change-Id: I5303ae20ba0e36f001b=
-aa1e294673856343c9e38 </div>
-<div style=3D"display:none"> Gerrit-Change-Num=
-ber: 2521 </div>
-<div style=3D"display:none"> Gerrit-PatchSet: 1 </div>
-<di=
-v style=3D"display:none"> Gerrit-Owner: Hansaem Wi &lt;hansaemw@gmail=2Ecom=
-&gt; </div>
-<div style=3D"display:none"> Gerrit-Reviewer: Arne Schwabe &lt;=
-arne-openvpn@rfc2549=2Eorg&gt; </div>
-<div style=3D"display:none"> Gerrit-C=
-C: openvpn-devel &lt;openvpn-devel@lists=2Esourceforge=2Enet&gt; </div>
-<di=
-v style=3D"display:none"> Gerrit-Attention: Arne Schwabe &lt;arne-openvpn@r=
-fc2549=2Eorg&gt; </div>
+<div style=3D"display:none"> Gerrit-MessageType: newchang=
+e </div>
+<div style=3D"display:none"> Gerrit-Project: openvpn </div>
+<div s=
+tyle=3D"display:none"> Gerrit-Branch: master </div>
+<div style=3D"display:n=
+one"> Gerrit-Change-Id: Idfefcabe657290dfafcaaeda2fe066be48d7d210 </div>
+<d=
+iv style=3D"display:none"> Gerrit-Change-Number: 2522 </div>
+<div style=3D"=
+display:none"> Gerrit-PatchSet: 1 </div>
+<div style=3D"display:none"> Gerri=
+t-Owner: Hansaem Wi &lt;hansaemw@gmail=2Ecom&gt; </div>
+<div style=3D"displ=
+ay:none"> Gerrit-Reviewer: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; =
+</div>
+<div style=3D"display:none"> Gerrit-CC: openvpn-devel &lt;openvpn-de=
+vel@lists=2Esourceforge=2Enet&gt; </div>
+<div style=3D"display:none"> Gerri=
+t-Attention: Arne Schwabe &lt;arne-openvpn@rfc2549=2Eorg&gt; </div>
 
-</body></html>
---7+JRakQx45U=--
+</body=
+></html>
+--DH2RWmA+Xzs=--
 
 
---===============4631659419051053723==
+--===============0081364266304437556==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
 
---===============4631659419051053723==
+--===============0081364266304437556==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -1247,5 +1299,5 @@ Openvpn-devel mailing list
 Openvpn-devel@lists.sourceforge.net
 https://lists.sourceforge.net/lists/listinfo/openvpn-devel
 
---===============4631659419051053723==--
+--===============0081364266304437556==--
 
